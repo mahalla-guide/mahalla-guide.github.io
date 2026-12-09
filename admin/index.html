@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم الطلبات | دليل المحلة الكبرى</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+<script src="admin.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="../"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى<small>لوحة تحكم الطلبات</small></span></a>
+<div class="tools"><button id="btn-logout" class="btn" hidden>تسجيل الخروج</button></div>
+</div></header>
+
+<main id="main" class="wrap adm">
+
+<section id="view-login" class="card login" hidden>
+  <h1>تسجيل دخول الإدارة</h1>
+  <p class="mute">هذه الصفحة مخصصة لإدارة الدليل فقط.</p>
+  <form id="form-login" novalidate>
+    <label for="login-email">البريد الإلكتروني</label>
+    <input id="login-email" type="email" required autocomplete="username" dir="ltr">
+    <label for="login-pass">كلمة المرور</label>
+    <input id="login-pass" type="password" required autocomplete="current-password" dir="ltr">
+    <button type="submit" class="btn pri" id="btn-login">دخول</button>
+    <p id="login-msg" class="msg" role="alert"></p>
+  </form>
+</section>
+
+<section id="view-list" hidden>
+  <div class="list-head">
+    <h1>طلبات إضافة الأنشطة</h1>
+    <button id="btn-refresh" class="btn">تحديث</button>
+  </div>
+  <div id="chips" class="chips" role="group" aria-label="تصفية حسب الحالة"></div>
+  <div class="list-tools">
+    <input id="search" type="search" placeholder="بحث برقم الطلب أو اسم النشاط" aria-label="بحث">
+  </div>
+  <p id="list-msg" class="msg" role="alert"></p>
+  <div class="table-wrap">
+    <table id="tbl">
+      <thead><tr>
+        <th>رقم الطلب</th><th>اسم النشاط</th><th>الحالة</th><th>تاريخ الإرسال</th><th>آخر مراجعة</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p id="empty" class="mute" hidden>لا توجد طلبات مطابقة.</p>
+</section>
+
+<section id="view-detail" hidden>
+  <div class="list-head">
+    <h1 id="d-title">تفاصيل الطلب</h1>
+    <button id="btn-back" class="btn">رجوع إلى القائمة</button>
+  </div>
+  <div class="card">
+    <dl id="d-fields" class="fields"></dl>
+  </div>
+  <div class="card">
+    <h2>المراجعة</h2>
+    <label for="d-status">الحالة</label>
+    <select id="d-status"></select>
+    <label for="d-note">ملاحظة المراجع (داخلية، لا تُنشر)</label>
+    <textarea id="d-note" rows="3"></textarea>
+    <div class="actions">
+      <button id="btn-save" class="btn pri">حفظ</button>
+      <span id="d-msg" class="msg" role="status"></span>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
