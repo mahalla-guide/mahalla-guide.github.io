@@ -216,19 +216,18 @@ markers = [{"id": v["id"], "name": v["name_ar"], "lat": v["coordinates"]["lat"],
             "unit": v.get("local_unit"), "status": v["verification_status"]} for v in mmap]
 unit_opts = "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
 map_page = head("الخريطة التفاعلية — قرى مركز المحلة الكبرى",
-    f"خريطة بـ{len(mmap)} قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة وحالة التحقق.", 1, "map/")
+    f"خريطة بـ{len(mmap)} قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة والاسم.", 1, "map/")
 map_page += '<section class="ph"><div class="wrap">' + crumbs([("الخريطة", "map/"), ("خريطة القرى", "")], 1)
 map_page += f'<h1>الخريطة التفاعلية</h1><p>{len(mmap)} قرية من 58 بإحداثيات Wikidata المعلنة (تقريبية). لا تُرسم حدود إدارية غير موثقة، وعند غياب إحداثيات قرية تُكتفى بصفحتها النصية.</p></div></section>'
 map_page += f'''<div class="wrap body">
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
 <div style="min-width:220px;flex:1"><label for="f-q">بحث باسم القرية</label><input id="f-q" type="search" autocomplete="off" placeholder="اكتب اسم القرية…"></div>
 <div style="min-width:220px"><label for="f-unit">الوحدة المحلية</label><select id="f-unit" data-combobox><option value="">كل الوحدات</option>{unit_opts}</select></div>
-<div style="min-width:220px"><label for="f-status">حالة التحقق</label><select id="f-status"><option value="">الكل</option><option value="verified_official">مؤكد رسمياً</option><option value="reported_secondary">بيانات ثانوية</option></select></div>
 <div style="align-self:end"><button type="button" class="btn ghost" id="f-reset">إعادة ضبط</button></div>
 </div>
 <p class="sub" id="f-count" role="status" aria-live="polite"></p>
 <div id="map" style="height:560px" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
-<p class="mapnote">الخلفية © OpenStreetMap contributors — العلامات: Wikidata (CC0). أخضر = مؤكد رسمياً، كهرماني = بيانات ثانوية. العلامة تقود إلى صفحة القرية.</p>
+<p class="mapnote">الخلفية © OpenStreetMap contributors — العلامات: Wikidata (CC0). العلامة تقود إلى صفحة القرية.</p>
 </div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
@@ -242,25 +241,24 @@ window.addEventListener("load", function () {{
   L.tileLayer("https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{attribution: "&copy; OpenStreetMap contributors", maxZoom: 18}}).addTo(map);
   var layer = L.layerGroup().addTo(map);
   function draw() {{
-    var fu = document.getElementById("f-unit").value, fs = document.getElementById("f-status").value;
+    var fu = document.getElementById("f-unit").value;
     var nq = norm(document.getElementById("f-q").value), n = 0;
     layer.clearLayers();
     data.forEach(function (m) {{
       if (fu && m.unit !== fu) return;
-      if (fs && m.status !== fs) return;
       if (nq && norm(m.name).indexOf(nq) === -1) return;
       n++;
-      L.circleMarker([m.lat, m.lon], {{radius: 8, color: m.status === "verified_official" ? "#16745c" : "#8a5a00", fillOpacity: 0.7}})
+      L.circleMarker([m.lat, m.lon], {{radius: 8, color: "#16745c", fillOpacity: 0.7}})
         .addTo(layer)
-        .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + ST[m.status] + "</small><br><a href='../village/" + m.id + "/'>صفحة القرية</a>");
+        .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><a href='../village/" + m.id + "/'>صفحة القرية</a>");
     }});
     document.getElementById("f-count").textContent = n + " قرية على الخريطة";
   }}
-  ["f-unit", "f-status"].forEach(function (i) {{ document.getElementById(i).addEventListener("change", draw); }});
+  ["f-unit"].forEach(function (i) {{ document.getElementById(i).addEventListener("change", draw); }});
   document.getElementById("f-q").addEventListener("input", draw);
   document.getElementById("f-reset").addEventListener("click", function () {{
     document.getElementById("f-q").value = "";
-    ["f-unit", "f-status"].forEach(function (i) {{ var e = document.getElementById(i); e.value = ""; e.dispatchEvent(new Event("change")); }});
+    ["f-unit"].forEach(function (i) {{ var e = document.getElementById(i); e.value = ""; e.dispatchEvent(new Event("change")); }});
     draw();
   }});
   draw();

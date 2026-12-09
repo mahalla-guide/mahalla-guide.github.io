@@ -54,7 +54,7 @@
       var secCell = r.kind === "business" ? (r.sector_name || "") : "";
       return "<tr><td><a href='" + r.href + "'>" + r.name + "</a></td><td>" + (TP[r.type] || r.type) +
         "</td><td>" + (r.unit || "—") + "</td><td>" + secCell + "</td><td>" +
-        (r.status ? '<span class="badge ' + ((r.status === "verified_official" || r.status === "VERIFIED") ? "v" : "s") + '">' + (ST[r.status] || r.status) + "</span>" : "") +
+        ((r.kind === "business" && r.status) ? '<span class="badge ' + ((r.status === "verified_official" || r.status === "VERIFIED") ? "v" : "s") + '">' + (ST[r.status] || r.status) + "</span>" : "") +
         "</td><td>" + (r.coords ? "✓ موسومة المصدر" : "—") + "</td></tr>";
     }).join("") || "<tr><td>لا نتائج مطابقة في البيانات الموثقة</td></tr>";
   }

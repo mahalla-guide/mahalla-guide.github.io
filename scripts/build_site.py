@@ -243,9 +243,9 @@ window.addEventListener("load", function () {{
   }}).addTo(map);
   var ST = {{verified_official: "مؤكد رسمياً", reported_secondary: "بيانات ثانوية"}};
   markers.forEach(function (m) {{
-    L.circleMarker([m.lat, m.lon], {{radius: 7, color: m.status === "verified_official" ? "#16745c" : "#8a5a00", fillOpacity: 0.65}})
+    L.circleMarker([m.lat, m.lon], {{radius: 7, color: "#16745c", fillOpacity: 0.65}})
       .addTo(map)
-      .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + (ST[m.status] || "") + " — " + m.precision + "</small>");
+      .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + m.precision + "</small>");
   }});
 }});
 </script>

@@ -51,7 +51,7 @@
       } else {
         sug.innerHTML = hits.map(function (r) {
           var meta = TYPES[r.type] + (r.parent ? " · " + r.parent : "");
-          var st = STATUS[r.status] ? " — " + STATUS[r.status] : "";
+          var st = "";
           return "<button type='button' data-href='" + (r.href || "") + "'>" +
             "<span>" + r.name + "</span><small>" + meta + st + "</small></button>";
         }).join("");

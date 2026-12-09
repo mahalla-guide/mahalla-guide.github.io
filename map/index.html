@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الخريطة التفاعلية — قرى مركز المحلة الكبرى</title>
-<meta name="description" content="خريطة بـ51 قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة وحالة التحقق.">
+<meta name="description" content="خريطة بـ51 قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة والاسم.">
 <meta property="og:type" content="website"><meta property="og:title" content="الخريطة التفاعلية — قرى مركز المحلة الكبرى">
-<meta property="og:description" content="خريطة بـ51 قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة وحالة التحقق."><meta property="og:locale" content="ar_AR">
+<meta property="og:description" content="خريطة بـ51 قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة والاسم."><meta property="og:locale" content="ar_AR">
 <meta property="og:image" content="https://mahalla-guide.github.io/assets/images/og-ar.png">
 <link rel="canonical" href="https://mahalla-guide.github.io/map/">
 <meta property="og:url" content="https://mahalla-guide.github.io/map/">
@@ -25,12 +25,11 @@
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
 <div style="min-width:220px;flex:1"><label for="f-q">بحث باسم القرية</label><input id="f-q" type="search" autocomplete="off" placeholder="اكتب اسم القرية…"></div>
 <div style="min-width:220px"><label for="f-unit">الوحدة المحلية</label><select id="f-unit" data-combobox><option value="">كل الوحدات</option><option value="الشهيدي">الشهيدي</option><option value="دمرو السادات">دمرو السادات</option><option value="شبرا بابل">شبرا بابل</option><option value="بشبيش">بشبيش</option><option value="صفط تراب">صفط تراب</option><option value="محلة حسن">محلة حسن</option><option value="الهياتم">الهياتم</option><option value="العامرية">العامرية</option><option value="المعتمدية">المعتمدية</option><option value="محلة أبو علي القنطرة">محلة أبو علي القنطرة</option><option value="البنوان">البنوان</option><option value="سامول">سامول</option><option value="ميت الليث هاشم">ميت الليث هاشم</option><option value="الجابرية">الجابرية</option><option value="نمرة البصل">نمرة البصل</option><option value="بلقينا">بلقينا</option></select></div>
-<div style="min-width:220px"><label for="f-status">حالة التحقق</label><select id="f-status"><option value="">الكل</option><option value="verified_official">مؤكد رسمياً</option><option value="reported_secondary">بيانات ثانوية</option></select></div>
 <div style="align-self:end"><button type="button" class="btn ghost" id="f-reset">إعادة ضبط</button></div>
 </div>
 <p class="sub" id="f-count" role="status" aria-live="polite"></p>
 <div id="map" style="height:560px" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
-<p class="mapnote">الخلفية © OpenStreetMap contributors — العلامات: Wikidata (CC0). أخضر = مؤكد رسمياً، كهرماني = بيانات ثانوية. العلامة تقود إلى صفحة القرية.</p>
+<p class="mapnote">الخلفية © OpenStreetMap contributors — العلامات: Wikidata (CC0). العلامة تقود إلى صفحة القرية.</p>
 </div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
@@ -44,25 +43,24 @@ window.addEventListener("load", function () {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "&copy; OpenStreetMap contributors", maxZoom: 18}).addTo(map);
   var layer = L.layerGroup().addTo(map);
   function draw() {
-    var fu = document.getElementById("f-unit").value, fs = document.getElementById("f-status").value;
+    var fu = document.getElementById("f-unit").value;
     var nq = norm(document.getElementById("f-q").value), n = 0;
     layer.clearLayers();
     data.forEach(function (m) {
       if (fu && m.unit !== fu) return;
-      if (fs && m.status !== fs) return;
       if (nq && norm(m.name).indexOf(nq) === -1) return;
       n++;
-      L.circleMarker([m.lat, m.lon], {radius: 8, color: m.status === "verified_official" ? "#16745c" : "#8a5a00", fillOpacity: 0.7})
+      L.circleMarker([m.lat, m.lon], {radius: 8, color: "#16745c", fillOpacity: 0.7})
         .addTo(layer)
-        .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + ST[m.status] + "</small><br><a href='../village/" + m.id + "/'>صفحة القرية</a>");
+        .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><a href='../village/" + m.id + "/'>صفحة القرية</a>");
     });
     document.getElementById("f-count").textContent = n + " قرية على الخريطة";
   }
-  ["f-unit", "f-status"].forEach(function (i) { document.getElementById(i).addEventListener("change", draw); });
+  ["f-unit"].forEach(function (i) { document.getElementById(i).addEventListener("change", draw); });
   document.getElementById("f-q").addEventListener("input", draw);
   document.getElementById("f-reset").addEventListener("click", function () {
     document.getElementById("f-q").value = "";
-    ["f-unit", "f-status"].forEach(function (i) { var e = document.getElementById(i); e.value = ""; e.dispatchEvent(new Event("change")); });
+    ["f-unit"].forEach(function (i) { var e = document.getElementById(i); e.value = ""; e.dispatchEvent(new Event("change")); });
     draw();
   });
   draw();
