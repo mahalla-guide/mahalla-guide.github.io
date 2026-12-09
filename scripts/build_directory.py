@@ -49,7 +49,7 @@ def head(title, desc, depth, path=""):
 <header class="hdr"><div class="wrap">
 <a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}categories/">الأنشطة</a>
+<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}categories/">الأنشطة</a>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>

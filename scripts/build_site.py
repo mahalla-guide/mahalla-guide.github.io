@@ -143,6 +143,7 @@ page = f"""<!DOCTYPE html>
 <a href="#categories">القطاعات</a>
 <a href="map/">الخريطة</a>
 <a href="browse/">تصفح وفلترة</a>
+<a href="add/">أضف نشاطك</a>
 <a href="categories/">الأنشطة</a>
 <a href="#about">عن الدليل</a>
 </nav>
@@ -201,6 +202,7 @@ page = f"""<!DOCTYPE html>
 <section class="sec" id="contribute"><div class="wrap prose">
 <h2>أضف نشاطك التجاري</h2>
 <p>سيفتح الدليل باب مساهمات السكان: إضافة نشاط، اقتراح قرية أو عزبة، تصحيح رقم أو عنوان، الإبلاغ عن نشاط مغلق.</p>
+<p><a class="btn pri" href="add/">أضف نشاطك الآن</a></p>
 <p><b>قاعدة ثابتة:</b> كل مساهمة تمر بمراجعة قبل النشر، ولا يُنشر أي إدخال تلقائياً، مع توثيق مصدر المعلومة ووقت تقديمها.</p>
 </div></section>
 
@@ -220,7 +222,8 @@ page = f"""<!DOCTYPE html>
 <div class="grid">
 <div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية موثقة المصادر، بلا تقييمات ولا مراجعات.</p></div>
 <div><h3>الأقسام</h3><ul><li><a href="#units">الوحدات والقرى</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
-<a href="browse/">تصفح وفلترة</a></li></ul></div>
+<a href="browse/">تصفح وفلترة</a>
+<a href="add/">أضف نشاطك</a></li></ul></div>
 <div><h3>المصادر</h3><ul><li>محافظة الغربية (gharbeia.gov.eg)</li><li>الوقائع المصرية — قرارات 959/2024 و214/2025 و546/2025</li><li>Wikidata (CC0)</li></ul></div>
 </div>
 <div class="base"><span>© 2026 دليل المحلة الكبرى</span><span>نسخة محلية قيد البناء — غير منشورة</span></div>

@@ -1,0 +1,12 @@
+{
+ "_readme": "إعدادات استقبال الطلبات. provider=none يعني أن الاستقبال غير مفعّل ولن يرسل النموذج شيئاً. القيم المدعومة: none | supabase | formsubmit. لا تضع هنا أي مفتاح سري؛ المفتاح العام anon فقط.",
+ "intake": {
+  "provider": "none",
+  "supabase_url": "",
+  "supabase_anon_key": "",
+  "receiver_email": "",
+  "endpoint_template": "https://formsubmit.co/ajax/{email}",
+  "cooldown_seconds": 30,
+  "source_tag": "mahalla-guide-web-form"
+ }
+}
