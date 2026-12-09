@@ -8,7 +8,7 @@
   }
   function el(id) { return document.getElementById(id); }
   var q = el("b-q"), fu = el("b-unit"), fv = el("b-village"), fs = el("b-status"),
-      fc = el("b-coords"), fsec = el("b-sector"), fph = el("b-phone"), fw = el("b-whatsapp"),
+      fk = el("b-kind"), fc = el("b-coords"), fsec = el("b-sector"), fph = el("b-phone"), fw = el("b-whatsapp"),
       out = el("b-results"), cnt = el("b-count");
   function fillVillages() {
     var u = fu.value;
@@ -16,11 +16,14 @@
     fv.innerHTML = '<option value="">كل القرى</option>' + vs.map(function (r) {
       return '<option value="' + r.id + '">' + r.name + "</option>";
     }).join("");
+    fv.dispatchEvent(new Event("cb-refresh"));
   }
   function draw() {
     var nq = norm(q.value), u = fu.value, vid = fv.value, st = fs.value, co = fc.value,
         sec = fsec ? fsec.value : "", ph = fph ? fph.value : "", wa = fw ? fw.value : "";
+    var kd = fk ? fk.value : "";
     var hits = data.filter(function (r) {
+      if (kd && r.kind !== kd) return false;
       if (vid && r.id !== vid && r.parent_id !== vid) return false;
       if (u && r.unit !== u && r.name !== u) return false;
       if (st && r.status !== st) return false;
@@ -55,7 +58,28 @@
         "</td><td>" + (r.coords ? "✓ موسومة المصدر" : "—") + "</td></tr>";
     }).join("") || "<tr><td>لا نتائج مطابقة في البيانات الموثقة</td></tr>";
   }
-  [q, fu, fv, fs, fc, fsec, fph, fw].forEach(function (x) { if (x) x.addEventListener("input", draw); });
-  fu.addEventListener("change", fillVillages);
-  fillVillages(); draw();
+  var FIELDS = { q: q, unit: fu, village: fv, kind: fk, status: fs, coords: fc, sector: fsec, phone: fph, wa: fw };
+  function toURL() {
+    var p = new URLSearchParams();
+    Object.keys(FIELDS).forEach(function (k) { if (FIELDS[k] && FIELDS[k].value) p.set(k, FIELDS[k].value); });
+    var qs = p.toString();
+    if (window.history && history.replaceState) history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+  }
+  function setVal(f, v) {
+    f.value = v;
+    if (f.tagName === "SELECT" && f.value !== v) f.value = "";
+    f.dispatchEvent(new Event("cb-refresh"));
+  }
+  function run() { draw(); toURL(); }
+  [q, fv, fk, fs, fc, fsec, fph, fw].forEach(function (x) { if (x) x.addEventListener("input", run); });
+  fu.addEventListener("input", function () { fillVillages(); run(); });
+  el("b-reset").addEventListener("click", function () {
+    Object.keys(FIELDS).forEach(function (k) { if (FIELDS[k]) { FIELDS[k].value = ""; FIELDS[k].dispatchEvent(new Event("cb-refresh")); } });
+    fillVillages(); run();
+  });
+  fillVillages();
+  var P = new URLSearchParams(location.search);
+  if (P.get("unit")) { setVal(fu, P.get("unit")); fillVillages(); }
+  Object.keys(FIELDS).forEach(function (k) { if (FIELDS[k] && P.get(k) && k !== "unit") setVal(FIELDS[k], P.get(k)); });
+  draw();
 })();

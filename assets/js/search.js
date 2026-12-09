@@ -69,5 +69,17 @@
       }
     });
   }
-  document.querySelectorAll(".fld[data-search]").forEach(init);
+  document.querySelectorAll(".fld[data-search]").forEach(function (box) {
+    init(box);
+    var form = box.closest("form");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = box.querySelector("input[type=search]").value.trim();
+      var u = form.querySelector("select");
+      var qs = [];
+      if (v) qs.push("q=" + encodeURIComponent(v));
+      if (u && u.selectedIndex > 0) qs.push("unit=" + encodeURIComponent(u.options[u.selectedIndex].textContent));
+      window.location.href = "browse/" + (qs.length ? "?" + qs.join("&") : "");
+    });
+  });
 })();

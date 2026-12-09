@@ -5,7 +5,7 @@ Sections with no verified data are omitted, never faked.
 """
 import json, os, html, unicodedata, datetime
 
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
 BASE_URL = "https://mahalla-guide.github.io"
 TODAY = "2026-12-09"
 
@@ -156,7 +156,7 @@ page = f"""<!DOCTYPE html>
 <p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد — كل سجل بمصدر معلن وحالة تحقق واضحة.</p>
 <form class="sbox" role="search" onsubmit="return false">
 <div class="fld" data-search><label for="q">ابحث عن قرية أو عزبة أو قطاع</label><input id="q" type="search" autocomplete="off" placeholder="مثال: بشبيش، صيدليات، عزبة جعفر…"><div class="sug" hidden></div></div>
-<div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({{behavior:'smooth'}})"><option value="">اختر الوحدة…</option>{"".join(f'<option value="u{u["id"]}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))}</select></div>
+<div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" data-combobox onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({{behavior:'smooth'}})"><option value="">اختر الوحدة…</option>{"".join(f'<option value="u{u["id"]}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))}</select></div>
 <button class="btn pri" type="submit">بحث</button>
 </form>
 <p class="hint">يغطي البحث حالياً المناطق والتصنيفات الموثقة؛ بحث الأنشطة يُفعّل مع إطلاق صفحاتها.</p>
@@ -231,6 +231,7 @@ page = f"""<!DOCTYPE html>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/combobox.js" defer></script>
 <script src="assets/js/search.js" defer></script>
 <script>
 window.addEventListener("load", function () {{

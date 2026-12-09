@@ -221,9 +221,12 @@ map_page += '<section class="ph"><div class="wrap">' + crumbs([("الخريطة"
 map_page += f'<h1>الخريطة التفاعلية</h1><p>{len(mmap)} قرية من 58 بإحداثيات Wikidata المعلنة (تقريبية). لا تُرسم حدود إدارية غير موثقة، وعند غياب إحداثيات قرية تُكتفى بصفحتها النصية.</p></div></section>'
 map_page += f'''<div class="wrap body">
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-<div style="min-width:220px"><label for="f-unit">الوحدة المحلية</label><select id="f-unit"><option value="">كل الوحدات</option>{unit_opts}</select></div>
+<div style="min-width:220px;flex:1"><label for="f-q">بحث باسم القرية</label><input id="f-q" type="search" autocomplete="off" placeholder="اكتب اسم القرية…"></div>
+<div style="min-width:220px"><label for="f-unit">الوحدة المحلية</label><select id="f-unit" data-combobox><option value="">كل الوحدات</option>{unit_opts}</select></div>
 <div style="min-width:220px"><label for="f-status">حالة التحقق</label><select id="f-status"><option value="">الكل</option><option value="verified_official">مؤكد رسمياً</option><option value="reported_secondary">بيانات ثانوية</option></select></div>
+<div style="align-self:end"><button type="button" class="btn ghost" id="f-reset">إعادة ضبط</button></div>
 </div>
+<p class="sub" id="f-count" role="status" aria-live="polite"></p>
 <div id="map" style="height:560px" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
 <p class="mapnote">الخلفية © OpenStreetMap contributors — العلامات: Wikidata (CC0). أخضر = مؤكد رسمياً، كهرماني = بيانات ثانوية. العلامة تقود إلى صفحة القرية.</p>
 </div>
@@ -234,25 +237,36 @@ window.addEventListener("load", function () {{
   if (!window.L) return;
   var data = {json.dumps(markers, ensure_ascii=False)};
   var ST = {{verified_official: "مؤكد رسمياً", reported_secondary: "بيانات ثانوية قيد التحقق"}};
+  function norm(s) {{ return (s || "").replace(/[ً-ْٰ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, ""); }}
   var map = L.map("map").setView([{city["coordinates"]["lat"]}, {city["coordinates"]["lon"]}], 11);
   L.tileLayer("https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{attribution: "&copy; OpenStreetMap contributors", maxZoom: 18}}).addTo(map);
   var layer = L.layerGroup().addTo(map);
   function draw() {{
     var fu = document.getElementById("f-unit").value, fs = document.getElementById("f-status").value;
+    var nq = norm(document.getElementById("f-q").value), n = 0;
     layer.clearLayers();
     data.forEach(function (m) {{
       if (fu && m.unit !== fu) return;
       if (fs && m.status !== fs) return;
+      if (nq && norm(m.name).indexOf(nq) === -1) return;
+      n++;
       L.circleMarker([m.lat, m.lon], {{radius: 8, color: m.status === "verified_official" ? "#16745c" : "#8a5a00", fillOpacity: 0.7}})
         .addTo(layer)
         .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + ST[m.status] + "</small><br><a href='../village/" + m.id + "/'>صفحة القرية</a>");
     }});
+    document.getElementById("f-count").textContent = n + " قرية على الخريطة";
   }}
-  document.getElementById("f-unit").addEventListener("change", draw);
-  document.getElementById("f-status").addEventListener("change", draw);
+  ["f-unit", "f-status"].forEach(function (i) {{ document.getElementById(i).addEventListener("change", draw); }});
+  document.getElementById("f-q").addEventListener("input", draw);
+  document.getElementById("f-reset").addEventListener("click", function () {{
+    document.getElementById("f-q").value = "";
+    ["f-unit", "f-status"].forEach(function (i) {{ var e = document.getElementById(i); e.value = ""; e.dispatchEvent(new Event("change")); }});
+    draw();
+  }});
   draw();
 }});
-</script>'''
+</script>
+<script src="../assets/js/combobox.js" defer></script>'''
 map_page += foot(1)
 write("map/index.html", map_page)
 
@@ -318,16 +332,18 @@ biz_filters = ('''
 bpage += f'''<div class="wrap body">
 <div class="filters">
 <div><label for="b-q">بحث بالاسم</label><input id="b-q" type="search" placeholder="اسم قرية أو عزبة أو وحدة…"></div>
-<div><label for="b-unit">الوحدة المحلية</label><select id="b-unit"><option value="">كل الوحدات</option>{unit_opts2}</select></div>
-<div><label for="b-village">القرية</label><select id="b-village"><option value="">كل القرى</option></select></div>
+<div><label for="b-kind">نوع السجل</label><select id="b-kind"><option value="">الكل</option><option value="unit">وحدات محلية</option><option value="village">قرى</option><option value="hamlet">عزب</option><option value="business">أنشطة</option></select></div>
+<div><label for="b-unit">الوحدة المحلية</label><select id="b-unit" data-combobox><option value="">كل الوحدات</option>{unit_opts2}</select></div>
+<div><label for="b-village">القرية</label><select id="b-village" data-combobox><option value="">كل القرى</option></select></div>
 <div><label for="b-status">حالة التحقق</label><select id="b-status"><option value="">الكل</option><option value="verified_official">مؤكد رسمياً</option><option value="reported_secondary">بيانات ثانوية</option><option value="UNVERIFIED">مصدر مفتوح غير مؤكد</option></select></div>
 <div><label for="b-coords">الإحداثيات</label><select id="b-coords"><option value="">الكل</option><option value="yes">متوفرة</option><option value="no">غير متوفرة</option></select></div>
 {biz_filters}
 </div>
-<p id="b-count" class="sub"></p>
+<div class="filter-bar"><p id="b-count" class="sub" role="status" aria-live="polite"></p><button type="button" class="btn ghost" id="b-reset">إعادة ضبط الفلاتر</button></div>
 <div class="tblwrap"><table class="dt"><tr><td><b>الاسم</b></td><td><b>النوع</b></td><td><b>الوحدة</b></td><td><b>التصنيف</b></td><td><b>الحالة</b></td><td><b>إحداثيات</b></td></tr><tbody id="b-results"></tbody></table></div>
 </div>
 <script>window.BROWSE_DATA = {json.dumps(browse, ensure_ascii=False)};</script>
+<script src="../assets/js/combobox.js" defer></script>
 <script src="../assets/js/browse.js" defer></script>'''
 bpage += foot(1)
 write("browse/index.html", bpage)

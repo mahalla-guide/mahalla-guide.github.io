@@ -43,7 +43,7 @@
 <p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد — كل سجل بمصدر معلن وحالة تحقق واضحة.</p>
 <form class="sbox" role="search" onsubmit="return false">
 <div class="fld" data-search><label for="q">ابحث عن قرية أو عزبة أو قطاع</label><input id="q" type="search" autocomplete="off" placeholder="مثال: بشبيش، صيدليات، عزبة جعفر…"><div class="sug" hidden></div></div>
-<div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({behavior:'smooth'})"><option value="">اختر الوحدة…</option><option value="uu001">الشهيدي</option><option value="uu002">دمرو السادات</option><option value="uu003">شبرا بابل</option><option value="uu004">بشبيش</option><option value="uu005">صفط تراب</option><option value="uu006">محلة حسن</option><option value="uu007">الهياتم</option><option value="uu008">العامرية</option><option value="uu009">المعتمدية</option><option value="uu010">محلة أبو علي القنطرة</option><option value="uu011">البنوان</option><option value="uu012">سامول</option><option value="uu013">ميت الليث هاشم</option><option value="uu014">الجابرية</option><option value="uu015">نمرة البصل</option><option value="uu016">بلقينا</option></select></div>
+<div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" data-combobox onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({behavior:'smooth'})"><option value="">اختر الوحدة…</option><option value="uu001">الشهيدي</option><option value="uu002">دمرو السادات</option><option value="uu003">شبرا بابل</option><option value="uu004">بشبيش</option><option value="uu005">صفط تراب</option><option value="uu006">محلة حسن</option><option value="uu007">الهياتم</option><option value="uu008">العامرية</option><option value="uu009">المعتمدية</option><option value="uu010">محلة أبو علي القنطرة</option><option value="uu011">البنوان</option><option value="uu012">سامول</option><option value="uu013">ميت الليث هاشم</option><option value="uu014">الجابرية</option><option value="uu015">نمرة البصل</option><option value="uu016">بلقينا</option></select></div>
 <button class="btn pri" type="submit">بحث</button>
 </form>
 <p class="hint">يغطي البحث حالياً المناطق والتصنيفات الموثقة؛ بحث الأنشطة يُفعّل مع إطلاق صفحاتها.</p>
@@ -118,6 +118,7 @@
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/combobox.js" defer></script>
 <script src="assets/js/search.js" defer></script>
 <script>
 window.addEventListener("load", function () {
