@@ -160,3 +160,20 @@ main{min-height:50vh}
 .filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 12px}
 .filter-bar .sub{margin:0}
 .btn.ghost{background:transparent}
+
+/* Submission confirmation */
+.cfm{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:22px 20px;margin-top:4px;outline:none}
+.cfm-head{display:flex;gap:14px;align-items:flex-start}
+.cfm-check{flex:none;width:46px;height:46px;border:2px solid var(--ok);border-radius:50%;color:var(--ok);display:flex;align-items:center;justify-content:center}
+.cfm h2{margin:4px 0 2px;font-size:21px;color:var(--deep)}[data-theme=dark] .cfm h2{color:var(--ink)}
+.cfm-lead{margin:0;color:var(--mute);font-size:15px}
+.cfm-meta{margin:18px 0 4px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:12px 32px}
+.cfm-lbl{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+.cfm-refrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cfm-ref{font-size:17px;letter-spacing:.02em}
+.btn.sm{padding:4px 12px;min-height:34px;font-size:13px}
+.cfm-note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.cfm h3{font-size:17px;margin:20px 0 6px;color:var(--deep)}[data-theme=dark] .cfm h3{color:var(--ink)}
+.cfm-steps{margin:0;padding-inline-start:20px}
+.cfm-steps li{margin:3px 0}
+.cfm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}

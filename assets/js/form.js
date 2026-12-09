@@ -1,6 +1,6 @@
 (function(){'use strict';
 var d=document,root=d.getElementById('intake');if(!root)return;
-var S={send:'إرسال الطلب',sending:'جارٍ الإرسال…',req:'هذا الحقل مطلوب',url:'أدخل رابطاً صحيحاً يبدأ بـ http:// أو https://',tel:'أدخل رقم هاتف صحيحاً',min:function(n){return 'الحد الأدنى '+n+' أحرف'},fix:'صحّح الحقول المحددة ثم أعد المحاولة.',ok:'تم استلام طلبك',okt:'أُرسل طلبك إلى المراجعة. لا يُنشر أي نشاط قبل مراجعته واعتماده. احتفظ برقم الطلب:',fail:'تعذر إرسال الطلب. تحقق من الاتصال وحاول مرة أخرى. بياناتك ما زالت في النموذج.',wait:'انتظر قليلاً قبل إرسال طلب آخر.',off:'استقبال الطلبات غير مفعّل بعد في هذا الدليل، فلم يُرسل شيء. حاول لاحقاً.',cfg:'تعذر تحميل إعدادات النموذج.',pick:'اختر',again:'إرسال طلب آخر'};
+var S={send:'إرسال الطلب',sending:'جارٍ الإرسال…',req:'هذا الحقل مطلوب',url:'أدخل رابطاً صحيحاً يبدأ بـ http:// أو https://',tel:'أدخل رقم هاتف صحيحاً',min:function(n){return 'الحد الأدنى '+n+' أحرف'},fix:'صحّح الحقول المحددة ثم أعد المحاولة.',ok:'تم استلام طلبك',oklead:'شكراً لك. وصل طلبك إلى القائم على الدليل وهو الآن قيد المراجعة.',statusLbl:'حالة الطلب',pending:'قيد المراجعة',refLbl:'رقم الطلب',copy:'نسخ الرقم',copied:'تم النسخ',keep:'احتفظ برقم الطلب لأي استفسار لاحق عنه.',nextT:'ماذا يحدث الآن؟',steps:['تصل بيانات نشاطك إلى القائم على الدليل.','يراجعها ويتحقق منها يدوياً قبل أي إدراج.','يُعتمد النشاط أو يُطلب استكمال بياناته أو يُرفض، ولا يُنشر أي نشاط تلقائياً.'],fail:'تعذر إرسال الطلب. تحقق من الاتصال وحاول مرة أخرى. بياناتك ما زالت في النموذج.',wait:'انتظر قليلاً قبل إرسال طلب آخر.',off:'استقبال الطلبات غير مفعّل بعد في هذا الدليل، فلم يُرسل شيء. حاول لاحقاً.',cfg:'تعذر تحميل إعدادات النموذج.',pick:'اختر',again:'إرسال طلب آخر',home:'العودة إلى الرئيسية'};
 function el(t,a,c){var e=d.createElement(t);if(a)for(var k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k])}(c||[]).forEach(function(x){e.appendChild(x)});return e}
 Promise.all([fetch('../data/settings.json').then(function(r){return r.json()}),fetch('../data/forms.json').then(function(r){return r.json()})]).then(function(a){init(a[0].intake||{},a[1].add)}).catch(function(){root.appendChild(el('p',{'class':'notice',role:'alert',text:S.cfg}))});
 function init(cfg,fields){
@@ -40,5 +40,23 @@ function init(cfg,fields){
   if(cfg.provider==='supabase'){hd.apikey=cfg.supabase_anon_key;hd.Authorization='Bearer '+cfg.supabase_anon_key;pay={p_payload:body,p_source:cfg.source_tag||'mahalla-guide-web-form'}}
   btn.disabled=true;btn.textContent=S.sending;
   fetch(ep,{method:'POST',headers:hd,body:JSON.stringify(pay)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.success==='false'||j.ok===false)throw new Error(r.status);return j})}).then(function(j){try{localStorage.setItem('mg-last-submit',String(Date.now()))}catch(e){}done((j&&j.request_no)||ref)}).catch(function(){btn.disabled=false;btn.textContent=S.send;st.className='notice';st.setAttribute('role','alert');st.textContent=S.fail})});
- function done(ref){form.hidden=true;root.appendChild(el('div',{'class':'notice',role:'status'},[el('b',{text:S.ok}),el('p',{text:S.okt}),el('p',{},[el('b',{dir:'ltr',text:ref})])]))}
+ function copyRef(t,b){function ok(){b.textContent=S.copied;setTimeout(function(){b.textContent=S.copy},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){legacy()})}else legacy();
+  function legacy(){var ta=el('textarea',{style:'position:absolute;inset-inline-start:-9999px'});ta.value=t;d.body.appendChild(ta);ta.select();try{if(d.execCommand('copy'))ok()}catch(e){}d.body.removeChild(ta)}}
+ function checkIcon(){var s=d.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width','22');s.setAttribute('height','22');s.setAttribute('aria-hidden','true');
+  var p=d.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M4.5 12.6l5 5 10-11');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','2.4');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');s.appendChild(p);return s}
+ function done(ref){form.hidden=true;
+  var panel=el('div',{'class':'cfm',tabindex:'-1'});
+  panel.appendChild(el('div',{'class':'cfm-head'},[el('span',{'class':'cfm-check'},[checkIcon()]),el('div',{},[el('h2',{text:S.ok}),el('p',{'class':'cfm-lead',text:S.oklead})])]));
+  var copyBtn=el('button',{type:'button','class':'btn sm',text:S.copy});copyBtn.addEventListener('click',function(){copyRef(ref,copyBtn)});
+  panel.appendChild(el('div',{'class':'cfm-meta'},[
+   el('div',{},[el('span',{'class':'cfm-lbl',text:S.statusLbl}),el('span',{'class':'badge s',text:S.pending})]),
+   el('div',{},[el('span',{'class':'cfm-lbl',text:S.refLbl}),el('span',{'class':'cfm-refrow'},[el('b',{dir:'ltr','class':'cfm-ref',text:ref}),copyBtn])])]));
+  panel.appendChild(el('p',{'class':'cfm-note',text:S.keep}));
+  panel.appendChild(el('h3',{text:S.nextT}));
+  var ol=el('ol',{'class':'cfm-steps'});S.steps.forEach(function(t){ol.appendChild(el('li',{text:t}))});panel.appendChild(ol);
+  var againBtn=el('button',{type:'button','class':'btn',text:S.again});
+  againBtn.addEventListener('click',function(){panel.remove();form.reset();form.hidden=false;btn.disabled=false;btn.textContent=S.send;fields.forEach(function(f){err(f,'')});btn.focus()});
+  panel.appendChild(el('div',{'class':'cfm-actions'},[againBtn,el('a',{'class':'btn ghost',href:'../',text:S.home})]));
+  root.appendChild(panel);panel.scrollIntoView({behavior:'smooth',block:'start'});panel.focus()}
 }})();

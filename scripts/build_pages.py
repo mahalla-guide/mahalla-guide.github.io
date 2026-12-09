@@ -66,7 +66,7 @@ def head(title, desc, depth, path=""):
 def foot(depth):
     base = "../" * depth
     return f"""</main>
-<footer class="ftr"><div class="wrap"><div class="base"><span>© 2026 دليل المحلة الكبرى</span><span>نسخة محلية قيد البناء — غير منشورة</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>
 """
@@ -142,7 +142,6 @@ for v in villages:
         ("المركز", "المحلة الكبرى"), ("المحافظة", "الغربية"),
         ("الإحداثيات", (f'{coords["lat"]:.5f}, {coords["lon"]:.5f} — {e(coords.get("precision",""))} (<a href="{e(coords.get("url",""))}" rel="noopener">سجل Wikidata</a>)' if coords else "غير متوفرة — يُعرض الموقع النصي فقط ولا تُخترع إحداثيات")),
         ("المصادر", sources_html(v.get("sources", []), v.get("source_documents", []))),
-        ("آخر مراجعة", v.get("last_reviewed")),
     ]) + "</div><div>"
     if hs:
         page += f'<h2 class="prose">العزب التابعة ({len(hs)})</h2><ul class="vl">' + "".join(
@@ -179,8 +178,7 @@ for u in units:
     page += f'<h1>الوحدة المحلية {e(u["name_ar"])}</h1></div></section>'
     page += '<div class="wrap body">' + kv([
         ("عدد القرى المسماة", str(len(vs))), ("العزب", str(len(hs))),
-        ("المصادر", sources_html(u.get("sources", []), u.get("source_documents", []))),
-        ("آخر مراجعة", u.get("last_reviewed"))])
+        ("المصادر", sources_html(u.get("sources", []), u.get("source_documents", [])))])
     page += f'<h2 class="prose">القرى ({len(vs)})</h2><ul class="vl">' + "".join(
         f'<li><a href="../../village/{v["id"]}/">{e(v["name_ar"])}</a>' + ('<span class="seat">المقر</span>' if v["type"]=="main_village" else "") + f'{mark(v["verification_status"])}</li>' for v in vs) + "</ul>"
     if hs:
@@ -320,7 +318,7 @@ if os.path.exists(biz_path):
     biz = [1]
 unit_opts2 = "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
 sector_opts = "".join(f'<option value="{k}">{e(v)}</option>' for k,v in CATSLUGS.items()) if biz else ""
-bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، حالة التحقق، توفر الإحداثيات.", 1, "browse/")
+bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، توفر الإحداثيات.", 1, "browse/")
 bpage += '<section class="ph"><div class="wrap">' + crumbs([("تصفح وفلترة", "browse/"), ("البحث المتقدم", "")], 1)
 bpage += f'<h1>تصفح وفلترة</h1><p>{len(browse)} سجل مناطق موثق. فلاتر الأنشطة (التصنيف، الهاتف، واتساب) تعمل على سجلات الأنشطة المضافة من مصادر مفتوحة معلنة.</p></div></section>'
 biz_filters = ('''
@@ -333,12 +331,11 @@ bpage += f'''<div class="wrap body">
 <div><label for="b-kind">نوع السجل</label><select id="b-kind"><option value="">الكل</option><option value="unit">وحدات محلية</option><option value="village">قرى</option><option value="hamlet">عزب</option><option value="business">أنشطة</option></select></div>
 <div><label for="b-unit">الوحدة المحلية</label><select id="b-unit" data-combobox><option value="">كل الوحدات</option>{unit_opts2}</select></div>
 <div><label for="b-village">القرية</label><select id="b-village" data-combobox><option value="">كل القرى</option></select></div>
-<div><label for="b-status">حالة التحقق</label><select id="b-status"><option value="">الكل</option><option value="verified_official">مؤكد رسمياً</option><option value="reported_secondary">بيانات ثانوية</option><option value="UNVERIFIED">مصدر مفتوح غير مؤكد</option></select></div>
 <div><label for="b-coords">الإحداثيات</label><select id="b-coords"><option value="">الكل</option><option value="yes">متوفرة</option><option value="no">غير متوفرة</option></select></div>
 {biz_filters}
 </div>
 <div class="filter-bar"><p id="b-count" class="sub" role="status" aria-live="polite"></p><button type="button" class="btn ghost" id="b-reset">إعادة ضبط الفلاتر</button></div>
-<div class="tblwrap"><table class="dt"><tr><td><b>الاسم</b></td><td><b>النوع</b></td><td><b>الوحدة</b></td><td><b>التصنيف</b></td><td><b>الحالة</b></td><td><b>إحداثيات</b></td></tr><tbody id="b-results"></tbody></table></div>
+<div class="tblwrap"><table class="dt"><tr><td><b>الاسم</b></td><td><b>النوع</b></td><td><b>الوحدة</b></td><td><b>التصنيف</b></td><td><b>إحداثيات</b></td></tr><tbody id="b-results"></tbody></table></div>
 </div>
 <script>window.BROWSE_DATA = {json.dumps(browse, ensure_ascii=False)};</script>
 <script src="../assets/js/combobox.js" defer></script>

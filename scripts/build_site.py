@@ -71,12 +71,12 @@ BADGE = {"verified_official": '<span class="badge v">مؤكد رسمياً</span
          "reported_secondary": '<span class="badge s">بيانات ثانوية</span>'}
 def vli(v):
     main = ' <span class="cnt">(مقر الوحدة)</span>' if v["type"] == "main_village" else ""
-    return '<li><a href="village/' + v["id"] + '/">' + e(v["name_ar"]) + "</a>" + main + BADGE.get(v["verification_status"], "") + "</li>"
+    return '<li><a href="village/' + v["id"] + '/">' + e(v["name_ar"]) + "</a>" + main + "</li>"
 unit_cards = []
 for u in sorted(units, key=lambda x: x["id"]):
     vs = sorted(by_unit.get(u["name_ar"], []), key=lambda r: (r["type"] != "main_village", r["name_ar"]))
     unit_cards.append(
-        '<div class="unit" id="u' + u["id"] + '"><h3>' + e(u["name_ar"]) + BADGE.get(u["verification_status"], "") +
+        '<div class="unit" id="u' + u["id"] + '"><h3>' + e(u["name_ar"]) +
         ' <span class="cnt">' + str(len(vs)) + ' قرية مسماة</span></h3><ul>' +
         "".join(vli(v) for v in vs) + "</ul></div>")
 if unassigned:
@@ -139,7 +139,7 @@ page = f"""<!DOCTYPE html>
 <a class="logo" href="./"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى<small>MAHALLA EL-KUBRA GUIDE</small></span></a>
 <nav class="nav" aria-label="القائمة الرئيسية">
 <a href="./" aria-current="page">الرئيسية</a>
-<a href="#units">الوحدات والقرى</a>
+<a href="#city">المدينة والمركز</a>
 <a href="#categories">القطاعات</a>
 <a href="map/">الخريطة</a>
 <a href="browse/">تصفح وفلترة</a>
@@ -153,7 +153,7 @@ page = f"""<!DOCTYPE html>
 <main id="main">
 <section class="hero"><div class="wrap">
 <h1>دليل المحلة الكبرى</h1>
-<p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد — كل سجل بمصدر معلن وحالة تحقق واضحة.</p>
+<p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد — كل سجل بمصدر معلن.</p>
 <form class="sbox" role="search" onsubmit="return false">
 <div class="fld" data-search><label for="q">ابحث في مدينة المحلة الكبرى وقراها</label><input id="q" type="search" autocomplete="off" aria-describedby="q-help" placeholder="اسم قرية أو وحدة أو نشاط، مثل: بشبيش"><div class="sug" hidden></div></div>
 <div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" data-combobox onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({{behavior:'smooth'}})"><option value="">اختر الوحدة…</option>{"".join(f'<option value="u{u["id"]}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))}</select></div>
@@ -180,15 +180,15 @@ page = f"""<!DOCTYPE html>
 <h2>دليل مدينة المحلة الكبرى</h2>
 <p class="sub">عاصمة الغزل والنسيج في مصر — مركز محافظة الغربية.</p>
 <ul class="prose">
-<li>حيّان: حي أول وحي ثانٍ <span class="badge s">أسماء من مصدر ثانوي (Wikidata)</span> — العدد مؤكد من صفحة محافظة الغربية.</li>
+<li>حيّان: حي أول وحي ثانٍ، حسب الصفحة الرسمية لمحافظة الغربية.</li>
 <li>11 شياخة حسب الصفحة الرسمية؛ أسماؤها غير متوفرة من مصدر رسمي بعد.</li>
 <li>الإحداثيات التقريبية للمدينة من Wikidata (Q312723) موسومة كمصدر ثانوي معلن.</li>
 </ul>
 </div></section>
 
 <section class="sec" id="units"><div class="wrap">
-<h2>الوحدات المحلية والقرى</h2>
-<p class="sub">{len(units)} وحدة محلية، {len(villages)} قرية مسماة. كل اسم موسوم بحالة تحققه؛ التفاصيل والمصادر في صفحات القرى (مرحلة 9).</p>
+<h2>الوحدات المحلية وقرى مركز المحلة الكبرى</h2>
+<p class="sub">{len(units)} وحدة محلية، {len(villages)} قرية مسماة. التفاصيل والمصادر في صفحات القرى.</p>
 <div class="units">{"".join(unit_cards)}</div>
 </div></section>
 
@@ -209,7 +209,7 @@ page = f"""<!DOCTYPE html>
 <section class="sec" id="about"><div class="wrap prose">
 <h2>عن الدليل</h2>
 <ul>
-<li>كل سجل من مصدر معلن مع رابط للسجل الأصلي، وتظهر حالة التحقق على كل اسم.</li>
+<li>كل سجل من مصدر معلن مع رابط للسجل الأصلي.</li>
 <li>لا نكتب بيانات اتصال أو عناوين من عندنا، ولا نعرض تقييمات أو مراجعات.</li>
 <li>الحقول غير المتوفرة تُخفى ولا تُملأ بقيم افتراضية.</li>
 <li>الأولوية للمصادر الرسمية (محافظة الغربية، القرارات المنشورة في الوقائع المصرية)، ثم المصادر المفتوحة المعلنة (Wikidata ترخيص CC0).</li>
@@ -221,12 +221,12 @@ page = f"""<!DOCTYPE html>
 <footer class="ftr"><div class="wrap">
 <div class="grid">
 <div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية موثقة المصادر، بلا تقييمات ولا مراجعات.</p></div>
-<div><h3>الأقسام</h3><ul><li><a href="#units">الوحدات والقرى</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
+<div><h3>الأقسام</h3><ul><li><a href="#city">المدينة والمركز</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
 <a href="browse/">تصفح وفلترة</a>
 <a href="add/">أضف نشاطك</a></li></ul></div>
 <div><h3>المصادر</h3><ul><li>محافظة الغربية (gharbeia.gov.eg)</li><li>الوقائع المصرية — قرارات 959/2024 و214/2025 و546/2025</li><li>Wikidata (CC0)</li></ul></div>
 </div>
-<div class="base"><span>© 2026 دليل المحلة الكبرى</span><span>نسخة محلية قيد البناء — غير منشورة</span></div>
+<div class="base"><span>© 2026 دليل المحلة الكبرى</span></div>
 </div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>

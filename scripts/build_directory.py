@@ -60,7 +60,7 @@ def foot(depth):
     base = "../" * depth
     return f"""</main>
 <footer class="ftr"><div class="wrap">
-<p>دليل المحلة الكبرى — بيانات بمصادر معلنة وحالات تحقق واضحة. <a href="{base}">الرئيسية</a></p>
+<p>دليل المحلة الكبرى — بيانات بمصادر معلنة. <a href="{base}">الرئيسية</a></p>
 </div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>"""
@@ -97,7 +97,7 @@ for s in CATS:
     cards.append(f'<div class="unit"><h3><a href="../category/{s["slug"]}/">{e(s["name_ar"])}</a></h3><p>{body}<br><span class="sub">{sub_note}</span></p></div>')
 page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط بمصادر معلنة في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من 12.", 1, "categories/")
 page += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), ("القطاعات", "")], 1)
-page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً من مصادر مفتوحة معلنة (OpenStreetMap). كل سجل موسوم بحالته ومصدره؛ ما ليس له مصدر لا يُنشر. الإسناد الجغرافي بالمسافة موسوم كتلقائي.</p></div></section>'
+page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً من مصادر مفتوحة معلنة (OpenStreetMap). كل سجل موسوم بمصدره؛ ما ليس له مصدر لا يُنشر.</p></div></section>'
 page += '<div class="wrap body"><div class="units">' + "".join(cards) + "</div></div>" + foot(1)
 write("categories/index.html", page)
 
@@ -112,9 +112,9 @@ for s in CATS:
         rows = "".join(
             f'<tr><td><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></td>'
             f'<td>{e(SUBNAMES.get(r["subcategory_slug"],"—")) if r["subcategory_slug"] else "—"}</td>'
-            f'<td>{e(area_label(r))}</td><td>{BADGE.get(r["verification_status"],"")}</td>'
+            f'<td>{e(area_label(r))}</td>'
             f'<td>{"✓" if r["contact"]["phone"] else "—"}</td></tr>' for r in recs)
-        p2 += '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>الحالة</b></td><td><b>هاتف</b></td></tr>' + rows + "</table></div></div>" + foot(2)
+        p2 += '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>هاتف</b></td></tr>' + rows + "</table></div></div>" + foot(2)
     else:
         p2 += '<div class="wrap body"><p>لا سجلات موثقة في هذا القطاع بعد. تُضاف السجلات فقط من مصادر رسمية أو مفتوحة معلنة.</p></div>' + foot(2)
     write(f'category/{s["slug"]}/index.html', p2)
@@ -131,26 +131,19 @@ for r in B:
     kvrow("القطاع", e(SECTORNAMES.get(r["category_slug"], r["category_slug"])))
     kvrow("التصنيف الفرعي", e(SUBNAMES.get(r["subcategory_slug"], "")) if r.get("subcategory_slug") else None)
     if loc["area_type"] == "village" and loc["village_id"] and loc["village_id"] in VIL:
-        kvrow("المنطقة", f'<a href="../../village/{loc["village_id"]}/">{e(VIL[loc["village_id"]]["name_ar"])}</a> (إسناد تلقائي بالمسافة — يحتاج تأكيداً)')
+        kvrow("المنطقة", f'<a href="../../village/{loc["village_id"]}/">{e(VIL[loc["village_id"]]["name_ar"])}</a>')
     else:
-        kvrow("المنطقة", "مدينة المحلة الكبرى (إسناد تلقائي بالمسافة — يحتاج تأكيداً)")
+        kvrow("المنطقة", "مدينة المحلة الكبرى")
     kvrow("الهاتف", e(r["contact"]["phone"]) if r["contact"]["phone"] else None)
     if loc.get("coordinates"):
         c = loc["coordinates"]
-        if r.get("osm_element"):
-            kvrow("الإحداثيات", f'{c["lat"]}, {c["lon"]} — <a href="https://www.openstreetmap.org/{r["osm_element"]}">مصدرها OpenStreetMap</a>')
-        else:
-            kvrow("الإحداثيات", f'{c["lat"]}, {c["lon"]} — المصدر: {e(c.get("source",""))}')
-    srcs = " · ".join(f'<a href="{e(s["url"])}">{e(s["title"])}</a>' for s in r["sources"])
-    kvrow("المصادر", srcs)
-    kvrow("تاريخ الاستخراج", r["data_extracted_at"])
-    kvrow("آخر مراجعة", r["last_reviewed"])
+        kvrow("الإحداثيات", f'{c["lat"]}, {c["lon"]}')
     p3 = head(f'{r["name_ar"]} | {SECTORNAMES.get(r["category_slug"],"")} في المحلة الكبرى',
-              f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}. الحالة: مصدر مفتوح غير مؤكد رسمياً.', 2, f'business/{r["id"]}/')
+              f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}.', 2, f'business/{r["id"]}/')
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
-    p3 += f'<h1>{e(r["name_ar"])}</h1><p>{BADGE.get(r["verification_status"],"")}</p></div></section>'
+    p3 += f'<h1>{e(r["name_ar"])}</h1></div></section>'
     p3 += f'<div class="wrap body"><div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
-    p3 += f'<p class="sub" style="margin-top:14px">هذا السجل مستخرج من بيانات مفتوحة ولم يُؤكد رسمياً بعد. {e(r["area_assignment"]["note"])}</p></div>' + foot(2)
+    p3 += '</div>' + foot(2)
     write(f'business/{r["id"]}/index.html', p3)
     urls.append(f'/business/{r["id"]}/')
 
