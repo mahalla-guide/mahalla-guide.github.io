@@ -39,6 +39,7 @@
       <a href="#/businesses" data-nav="businesses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>الأنشطة المنشورة</a>
       <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>القطاعات</a>
       <a href="#/locations" data-nav="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>المدن والقرى</a>
+      <a href="#/notifications" data-nav="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0"/></svg>الإشعارات والمراقبة <span id="nav-alert" class="n" hidden>!</span></a>
       <a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 .6-1.5-1.2L15 4h-4l-.5 2.4L9 7.6 7 7 5 11l2 1v1l-2 1 2 4 2-.6 1.5 1.2L11 20h4l.5-2.4 1.5-1.2 2 .6 2-4-2-1z"/></svg>الإعدادات والمساعدة</a>
     </nav>
     <div class="side-foot"><a href="../" target="_blank" rel="noopener">فتح الموقع العام</a></div>
@@ -141,6 +142,22 @@
   <div class="toolbar"><div class="field grow"><label for="l-search">بحث عن قرية أو وحدة</label><input id="l-search" type="search"></div></div>
   <div class="table-wrap"><table class="rt"><thead><tr><th>القرية</th><th>الوحدة المحلية</th><th>الأنشطة</th><th>التوثيق</th><th><span class="sr">فتح</span></th></tr></thead><tbody id="l-rows"></tbody></table></div>
   <div id="l-empty" class="empty" hidden></div>
+</section>
+
+<section id="view-notifications" hidden aria-labelledby="h-notifications">
+  <div class="page-head"><h1 id="h-notifications">الإشعارات والمراقبة</h1><button type="button" class="btn" id="n-refresh">تحديث</button></div>
+  <div id="n-alert" class="notice" role="alert" hidden></div>
+  <div id="n-msg" class="msg" role="status"></div>
+  <div id="n-health" class="kpis"></div>
+  <div id="n-counts" class="kpis"></div>
+  <div class="card"><h2>آخر المعلومات</h2><p>آخر إرسال ناجح: <strong id="n-lastok">—</strong></p><p>آخر خطأ مسجل: <span id="n-lasterr" dir="auto">—</span></p></div>
+  <div class="card toolbar">
+    <label>الحالة <select id="n-status"><option value="">الكل</option><option value="pending">معلّق</option><option value="processing">قيد المعالجة</option><option value="sent">مُرسل</option><option value="failed">فشل (سيعاد)</option><option value="dead_letter">يحتاج تدخلاً</option></select></label>
+    <label>من <input type="date" id="n-from"></label><label>إلى <input type="date" id="n-to"></label>
+    <button type="button" class="btn" id="n-requeue">إعادة معالجة المعلّقة</button>
+  </div>
+  <div class="table-wrap"><table class="rt"><thead><tr><th>رقم الطلب</th><th>النوع</th><th>المستلم</th><th>الحالة</th><th>المحاولات</th><th>التاريخ</th><th><span class="sr">إجراءات</span></th></tr></thead><tbody id="n-body"></tbody></table></div>
+  <div id="n-empty" class="empty" hidden><strong>لا إشعارات</strong></div>
 </section>
 
 <section id="view-settings" hidden aria-labelledby="h-settings">
