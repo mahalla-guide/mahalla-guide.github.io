@@ -83,7 +83,7 @@ window.addEventListener('hashchange',function(){
 function route(){
   var h=location.hash.replace(/^#\/?/,'').split('/'),v=h[0]||'overview';
   lastHash=location.hash;
-  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',categories:'القطاعات',locations:'المدن والقرى',settings:'الإعدادات والمساعدة'};
+  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',categories:'القطاعات',locations:'المدن والقرى',notifications:'الإشعارات والمراقبة',settings:'الإعدادات والمساعدة'};
   if(!names[v])v='overview';
   var crumbs=[['الرئيسية','#/overview']];
   if(v==='requests'&&h[1]){var r=findReq(decodeURIComponent(h[1]));
@@ -94,14 +94,14 @@ function route(){
   setCrumbs(crumbs);view=v;showView(v);
   document.title=names[v]+' | دليل المحلة الكبرى';
   if(v==='overview')renderOverview();if(v==='requests')renderRows();
-  if(v==='businesses')ensureDir(renderBiz);if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
+  if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(renderBiz);if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
   closeMenu();$('main').focus({preventScroll:true});window.scrollTo(0,0);
 }
 function setCrumbs(c){var n=$('crumbs');n.innerHTML='';c.forEach(function(x,i){
   var last=i===c.length-1;
   if(x[1]&&!last){var a=el('a',null,x[0]);a.href=x[1];n.appendChild(a)}else{var s=el('span',last?'cur':null,x[0]);if(last)s.setAttribute('aria-current','page');n.appendChild(s)}
   if(!last)n.appendChild(el('span','sep','›'))})}
-function showView(v){['overview','requests','detail','businesses','categories','locations','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
+function showView(v){['overview','requests','detail','businesses','categories','locations','notifications','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
   var navk=v==='detail'?'requests':v;
   [].forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===navk)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 function findReq(no){return rows.filter(function(r){return r.request_no===no})[0]}
@@ -369,6 +369,71 @@ function renderLocs(){
   $('l-empty').hidden=l.length>0;if(!l.length)$('l-empty').innerHTML='<strong>لا نتائج</strong>';
 }
 $('l-search').addEventListener('input',debounce(renderLocs,120));
+
+/* notifications & health (server-enforced: RLS + admin-only RPCs; this UI only displays) */
+var N={rows:[],health:{},db:'unknown',attempts:{}};
+var NST={pending:'معلّق',processing:'قيد المعالجة',sent:'مُرسل',failed:'فشل (سيعاد)',dead_letter:'يحتاج تدخلاً'};
+var NTY={admin_new_request:'إشعار للإدارة',submitter_confirmation:'تأكيد للمستخدم'};
+var HST={connected:'متصل',degraded:'متدهور',unavailable:'غير متاح مؤقتاً',recovering:'قيد الاستعادة',unknown:'غير معروف'};
+function ndt(s){if(!s)return '—';try{return new Date(s).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}catch(e){return s}}
+function renderNotif(){
+  setMsg('n-msg','');
+  var cfgUrl=sb&&sb.supabaseUrl;
+  var probe=cfgUrl?fetch(cfgUrl.replace(/\/$/,'')+'/functions/v1/process-queue?mode=health',{headers:{apikey:sb.supabaseKey,Authorization:'Bearer '+sb.supabaseKey}}).then(function(r){return r.ok?r.json():Promise.reject()}).catch(function(){return null}):Promise.resolve(null);
+  Promise.all([
+    sb.from('notification_queue').select('id,request_no,type,recipient,status,retry_count,last_error,created_at,last_attempt_at,next_retry_at,sent_at').order('created_at',{ascending:false}).limit(500),
+    sb.from('service_health').select('*'),probe
+  ]).then(function(a){
+    if(a[0].error||a[1].error){N.db='unavailable';setMsg('n-msg','تعذر تحميل الإشعارات. تحقق من اتصال قاعدة البيانات أو من تسجيل الدخول.');paintNotif();return}
+    N.rows=a[0].data||[];N.health={};(a[1].data||[]).forEach(function(h){N.health[h.component]=h});
+    N.db=a[2]?'connected':'degraded'; /* reachable DB but health endpoint failing = degraded */
+    paintNotif();
+  }).catch(function(){N.db='unavailable';setMsg('n-msg','تعذر الاتصال بقاعدة البيانات.');paintNotif()});
+}
+function paintNotif(){
+  var hb=$('n-health');hb.innerHTML='';
+  var dbS=N.db==='unavailable'?'unavailable':(N.health.database?N.health.database.state:N.db);
+  var mS=N.health.mail?N.health.mail.state:'unknown';
+  function hk(label,st,h){var d=el('div','kpi'+(st==='connected'?'':' hot'));d.appendChild(el('span','kpi-l',label));d.appendChild(el('strong','kpi-v',HST[st]||st));
+    d.appendChild(el('span','kpi-s',h?('آخر نجاح: '+ndt(h.last_ok_at)+(h.last_fail_at?' · آخر انقطاع: '+ndt(h.last_fail_at):'')):''));hb.appendChild(d)}
+  hk('قاعدة البيانات (Supabase)',dbS,N.health.database);hk('خدمة البريد (Spacemail)',mS,N.health.mail);
+  var c={sent:0,pend:0,failed:0,dead:0};N.rows.forEach(function(r){if(r.status==='sent')c.sent++;else if(r.status==='pending'||r.status==='processing')c.pend++;else if(r.status==='failed')c.failed++;else if(r.status==='dead_letter')c.dead++});
+  var cb=$('n-counts');cb.innerHTML='';
+  [['مُرسلة',c.sent,''],['معلّقة',c.pend,''],['فاشلة (ستُعاد)',c.failed,c.failed?'hot':''],['تحتاج تدخلاً',c.dead,c.dead?'hot':'']].forEach(function(x){var d=el('div','kpi '+x[2]);d.appendChild(el('span','kpi-l',x[0]));d.appendChild(el('strong','kpi-v',num(x[1])));cb.appendChild(d)});
+  var sent=N.rows.filter(function(r){return r.sent_at}).sort(function(a,b){return a.sent_at<b.sent_at?1:-1})[0];
+  $('n-lastok').textContent=sent?ndt(sent.sent_at):'—';
+  var er=N.rows.filter(function(r){return r.last_error}).sort(function(a,b){return (a.last_attempt_at||'')<(b.last_attempt_at||'')?1:-1})[0];
+  $('n-lasterr').textContent=er?(er.request_no+': '+er.last_error):(N.health.mail&&N.health.mail.last_error)||'—';
+  var warn=[];if(dbS!=='connected')warn.push('قاعدة البيانات: '+(HST[dbS]||dbS));if(mS!=='connected'&&mS!=='unknown')warn.push('خدمة البريد: '+(HST[mS]||mS));if(c.dead)warn.push(num(c.dead)+' إشعار يحتاج تدخلاً');
+  var al=$('n-alert');al.hidden=!warn.length;al.textContent=warn.join(' · ');var na=$('nav-alert');if(na)na.hidden=!warn.length;
+  paintNotifRows();
+}
+function paintNotifRows(){
+  var st=$('n-status').value,f=$('n-from').value,t=$('n-to').value;
+  var l=N.rows.filter(function(r){if(st&&r.status!==st)return false;var d=(r.created_at||'').slice(0,10);if(f&&d<f)return false;if(t&&d>t)return false;return true});
+  var tb=$('n-body');tb.innerHTML='';$('n-empty').hidden=l.length>0;
+  l.forEach(function(r){var tr=document.createElement('tr');
+    function td(label,txt,cls){var x=document.createElement('td');x.setAttribute('data-label',label);if(cls)x.className=cls;x.textContent=txt;tr.appendChild(x);return x}
+    td('رقم الطلب',r.request_no,'ltr');td('النوع',NTY[r.type]||r.type);td('المستلم',r.recipient,'ltr');td('الحالة',NST[r.status]||r.status);td('المحاولات',num(r.retry_count));td('التاريخ',ndt(r.created_at));
+    var a=document.createElement('td');a.setAttribute('data-label','');
+    var b1=el('button','btn sm','التفاصيل والمحاولات');b1.type='button';b1.addEventListener('click',function(){showAttempts(r)});a.appendChild(b1);
+    if(r.status!=='sent'&&r.status!=='processing'){var b2=el('button','btn sm','إعادة الإرسال');b2.type='button';b2.addEventListener('click',function(){retryOne(r,b2)});a.appendChild(b2)}
+    tr.appendChild(a);tb.appendChild(tr)});
+}
+function retryOne(r,btn){btn.disabled=true;sb.rpc('admin_retry_notification',{p_id:r.id}).then(function(x){btn.disabled=false;
+  if(x.error){toast('تعذر تنفيذ الإجراء (صلاحيات أو اتصال)','bad');return}
+  toast(x.data==='queued'?'أُضيف للإرسال، يُعالج خلال دقيقة':'لا يمكن إعادة هذا الإشعار','ok');renderNotif()}).catch(function(){btn.disabled=false;toast('تعذر الاتصال','bad')})}
+function showAttempts(r){
+  sb.from('notification_attempts').select('attempted_at,ok,error,duration_ms').eq('notification_id',r.id).order('attempted_at',{ascending:false}).limit(50).then(function(x){
+    var lines=[];lines.push('الحالة: '+(NST[r.status]||r.status)+' · المحاولات: '+r.retry_count);if(r.next_retry_at&&r.status!=='sent'&&r.status!=='dead_letter')lines.push('المحاولة التالية: '+ndt(r.next_retry_at));if(r.last_error)lines.push('آخر خطأ: '+r.last_error);
+    if(x.error)lines.push('تعذر تحميل سجل المحاولات');else if(!(x.data||[]).length)lines.push('لا محاولات مسجلة بعد');else x.data.forEach(function(a){lines.push(ndt(a.attempted_at)+' — '+(a.ok?'نجاح':'فشل'+(a.error?': '+a.error:''))+(a.duration_ms!=null?' ('+a.duration_ms+'ms)':''))});
+    $('dlg-t').textContent='سجل المحاولات: '+r.request_no;var b=$('dlg-b');b.textContent='';lines.forEach(function(s){b.appendChild(el('p',null,s))});
+    if($('dlg').showModal)$('dlg').showModal();else toast(lines.join(' | '))});
+}
+$('n-refresh').addEventListener('click',renderNotif);
+['n-status','n-from','n-to'].forEach(function(i){$('n-'+i.slice(2)).addEventListener('change',paintNotifRows)});
+$('n-requeue').addEventListener('click',function(){var b=this;b.disabled=true;sb.rpc('admin_requeue_pending').then(function(x){b.disabled=false;
+  if(x.error){toast('تعذر تنفيذ الإجراء','bad');return}toast('تمت جدولة '+num(x.data||0)+' إشعار للمعالجة خلال دقيقة');renderNotif()}).catch(function(){b.disabled=false;toast('تعذر الاتصال','bad')})});
 
 init();
 })();
