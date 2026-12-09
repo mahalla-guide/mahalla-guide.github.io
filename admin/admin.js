@@ -129,7 +129,7 @@ function loadRequests(manual){
       var n=rows.filter(function(x){return sidx(x.status)===0}).length;
       var nc=$('nav-count');nc.hidden=!n;nc.textContent=num(n);
       if(manual)toast('تم تحديث الطلبات');
-      if(location.hash.indexOf('#/requests/')===0&&view!=='detail')route();else{renderChips();if(view==='requests')renderRows();if(view==='overview')renderOverview()}
+      if(location.hash.indexOf('#/requests/')===0&&(view!=='detail'||!current||$('d-title').textContent==='جارٍ التحميل…'))route();else{renderChips();if(view==='requests')renderRows();if(view==='overview')renderOverview()}
     }).catch(function(){$('r-skel').hidden=true;loaded=true;setMsg('list-msg','تعذر الاتصال بقاعدة البيانات.');setMsg('ov-msg','تعذر الاتصال بقاعدة البيانات.')});
 }
 function cnt(i){return i<0?rows.length:rows.filter(function(r){return sidx(r.status)===i}).length}
