@@ -4,7 +4,7 @@ Real pages only, from verified data; every record shows status + sources + dates
 URLs use stable record IDs (v001/u001/h001) — robust against Arabic-slug collisions."""
 import json, os, html
 
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
 TODAY = "2026-12-09"
 BASE_URL = "https://mahalla-guide.github.io"
 
@@ -28,6 +28,13 @@ V = {v["id"]: v for v in villages}
 BADGE = {"verified_official": '<span class="badge v">مؤكد رسمياً</span>',
          "reported_secondary": '<span class="badge s">بيانات ثانوية قيد التحقق</span>'}
 STATUS_TXT = {"verified_official": "مؤكد رسمياً", "reported_secondary": "بيانات ثانوية قيد التحقق"}
+
+PEND = '<span class="pend">قيد التحقق</span>'
+def mark(status):
+    return PEND if status != "verified_official" else ""
+
+LEGEND = ('<p class="legend">الأسماء المعروضة مؤكدة بقرارات رسمية. ما عليه علامة <span class="pend">قيد التحقق</span> '
+          'مصدره ثانوي ولم يُؤكد رسمياً بعد.</p>')
 
 def head(title, desc, depth, path=""):
     base = "../" * depth
@@ -92,17 +99,27 @@ def write(rel, content):
     written.append(rel)
 
 # ---------- /villages/ index ----------
-rows = []
-for v in sorted(villages, key=lambda r: ((r.get("local_unit") or "￿"), r["type"] != "main_village", r["name_ar"])):
-    unit = v.get("local_unit")
-    urec = UBYNAME.get(unit)
-    ulink = f'<a href="../local-unit/{urec["id"]}/">{e(unit)}</a>' if urec else (e(unit) if unit else "—")
-    rows.append(f'<tr><td><a href="../village/{v["id"]}/">{e(v["name_ar"])}</a></td><td>{ulink}</td><td>{BADGE.get(v["verification_status"],"")}</td></tr>')
+groups = {}
+for v in sorted(villages, key=lambda r: (r["type"] != "main_village", r["name_ar"])):
+    groups.setdefault(v.get("local_unit") or "", []).append(v)
+order = [u["name_ar"] for u in sorted(units, key=lambda x: x["id"])]
+if "" in groups: order.append("")
+jump = "".join(f'<a href="#u-{UBYNAME[n]["id"]}">{e(n)}</a>' for n in order if n in UBYNAME)
+secs = []
+for n in order:
+    vs = groups.get(n)
+    if not vs: continue
+    urec = UBYNAME.get(n)
+    title = (f'<a href="../local-unit/{urec["id"]}/">وحدة {e(n)}</a>' if urec else "قرى بلا وحدة مؤكدة")
+    lis = "".join(
+        f'<li><a href="../village/{v["id"]}/">{e(v["name_ar"])}</a>{mark(v["verification_status"])}</li>' for v in vs)
+    secs.append(f'<section class="vgroup" id="u-{urec["id"] if urec else "none"}"><h2>{title} <small>{len(vs)}</small></h2><ul class="vl">{lis}</ul></section>')
+nver = sum(1 for v in villages if v["verification_status"] == "verified_official")
 write("villages/index.html", head("قرى مركز المحلة الكبرى | دليل المحلة الكبرى",
     f"{len(villages)} قرية مسماة في 16 وحدة محلية، كل قرية موسومة بحالة تحققها ومصدرها.", 1, "villages/") +
     '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), ("كل القرى", "")], 1) +
-    f'<h1>قرى مركز المحلة الكبرى</h1><p>{len(villages)} قرية مسماة — {sum(1 for v in villages if v["verification_status"]=="verified_official")} مؤكدة رسمياً بالاسم، والباقي بيانات ثانوية موسومة. العدد الرسمي 58 (16 رئيسية + 42 تابعة) حسب محافظة الغربية.</p></div></section>' +
-    '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>القرية</b></td><td><b>الوحدة المحلية</b></td><td><b>حالة التحقق</b></td></tr>' + "".join(rows) + "</table></div></div>" + foot(1))
+    f'<h1>قرى مركز المحلة الكبرى</h1><p>{len(villages)} قرية مسماة، مرتبة حسب الوحدة المحلية. العدد الرسمي 58 (16 رئيسية + 42 تابعة) حسب محافظة الغربية.</p></div></section>' +
+    '<div class="wrap body">' + LEGEND + f'<nav class="jump" aria-label="الانتقال إلى وحدة">{jump}</nav>' + "".join(secs) + "</div>" + foot(1))
 
 # ---------- /village/<id>/ ----------
 for v in villages:
@@ -129,15 +146,15 @@ for v in villages:
         ("آخر مراجعة", v.get("last_reviewed")),
     ]) + "</div><div>"
     if hs:
-        page += f'<h2 class="prose">العزب التابعة ({len(hs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
-            f'<tr><td>{e(h["name_ar"])}</td><td><span class="badge v">مؤكدة رسمياً</span></td></tr>' for h in hs) + "</table></div>"
+        page += f'<h2 class="prose">العزب التابعة ({len(hs)})</h2><ul class="vl">' + "".join(
+            f'<li><span>{e(h["name_ar"])}</span></li>' for h in hs) + "</ul>"
     if sibs:
-        page += f'<h2 class="prose">قرى نفس الوحدة ({len(sibs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
-            f'<tr><td><a href="../../village/{s["id"]}/">{e(s["name_ar"])}</a></td><td>{BADGE.get(s["verification_status"],"")}</td></tr>' for s in sibs) + "</table></div>"
+        page += f'<h2 class="prose">قرى نفس الوحدة ({len(sibs)})</h2><ul class="vl">' + "".join(
+            f'<li><a href="../../village/{s["id"]}/">{e(s["name_ar"])}</a>{mark(s["verification_status"])}</li>' for s in sibs) + "</ul>"
     vb = BIZ_BY_VILLAGE.get(v["id"], [])
     if vb:
-        page += f'<h2 class="prose">أنشطة مسجلة في {e(v["name_ar"])} ({len(vb)})</h2><div class="tblwrap"><table class="dt">' + "".join(
-            f'<tr><td><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></td><td><span class="badge s">مصدر مفتوح غير مؤكد</span></td></tr>' for r in vb) + "</table></div>"
+        page += f'<h2 class="prose">أنشطة مسجلة في {e(v["name_ar"])} ({len(vb)}) <small>مصدر مفتوح غير مؤكد</small></h2><ul class="vl one">' + "".join(
+            f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in vb) + "</ul>"
         page += '<p class="prose"><small>إسناد الأنشطة لهذه القرية تلقائي بالمسافة — يحتاج تأكيداً.</small></p>'
     if v.get("notes"):
         page += f'<p class="prose"><small>ملاحظات التحقق: {e(v["notes"])}</small></p>'
@@ -145,15 +162,18 @@ for v in villages:
     write(f'village/{v["id"]}/index.html', page)
 
 # ---------- /local-units/ + /local-unit/<id>/ ----------
-ulist = "".join(
-    f'<tr><td><a href="../local-unit/{u["id"]}/">{e(u["name_ar"])}</a></td>'
-    f'<td>{sum(1 for v in villages if v.get("local_unit")==u["name_ar"])}</td>'
-    f'<td>{sum(1 for h in hamlets if h.get("local_unit")==u["name_ar"])}</td><td>{BADGE.get(u["verification_status"],"")}</td></tr>'
-    for u in sorted(units, key=lambda x: x["id"]))
+def unit_row(u):
+    nv = sum(1 for v in villages if v.get("local_unit")==u["name_ar"])
+    nh = sum(1 for h in hamlets if h.get("local_unit")==u["name_ar"])
+    meta = f'{nv} قرية' + (f' · {nh} عزبة مؤكدة' if nh else '')
+    return (f'<li><a class="urow" href="../local-unit/{u["id"]}/"><span class="un">{e(u["name_ar"])}{mark(u["verification_status"])}</span>'
+            f'<span class="um">{meta}</span></a></li>')
+ulist = "".join(unit_row(u) for u in sorted(units, key=lambda x: x["id"]))
 write("local-units/index.html", head("الوحدات المحلية — مركز المحلة الكبرى", "16 وحدة محلية بقراها وعزبها وحالات التحقق.", 1, "local-units/") +
     '<section class="ph"><div class="wrap">' + crumbs([("الوحدات المحلية", "local-units/"), ("كل الوحدات", "")], 1) +
-    f'<h1>الوحدات المحلية ({len(units)})</h1><p>العدد مؤكد من محافظة الغربية؛ 15 اسماً ورد في قرارات رسمية، وبلقينا من مصدر ثانوي.</p></div></section>' +
-    '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>الوحدة</b></td><td><b>قرى مسماة</b></td><td><b>عزب مؤكدة</b></td><td><b>الحالة</b></td></tr>' + ulist + "</table></div></div>" + foot(1))
+    f'<h1>الوحدات المحلية ({len(units)})</h1><p>العدد مؤكد من محافظة الغربية.</p></div></section>' +
+    '<div class="wrap body">' + '<p class="legend">15 وحدة وردت أسماؤها في قرارات رسمية. الوحدة التي عليها علامة <span class="pend">قيد التحقق</span> مصدرها ثانوي.</p>' +
+    '<ul class="ulist">' + ulist + "</ul></div>" + foot(1))
 
 for u in units:
     vs = [v for v in villages if v.get("local_unit") == u["name_ar"]]
@@ -165,11 +185,11 @@ for u in units:
         ("عدد القرى المسماة", str(len(vs))), ("العزب المؤكدة رسمياً", str(len(hs))),
         ("المصادر", sources_html(u.get("sources", []), u.get("source_documents", []))),
         ("آخر مراجعة", u.get("last_reviewed")), ("ملاحظات", e(u.get("notes") or "") or None)])
-    page += f'<h2 class="prose">القرى ({len(vs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
-        f'<tr><td><a href="../../village/{v["id"]}/">{e(v["name_ar"])}</a></td><td>{"مقر الوحدة" if v["type"]=="main_village" else "تابعة"}</td><td>{BADGE.get(v["verification_status"],"")}</td></tr>' for v in vs) + "</table></div>"
+    page += f'<h2 class="prose">القرى ({len(vs)})</h2><ul class="vl">' + "".join(
+        f'<li><a href="../../village/{v["id"]}/">{e(v["name_ar"])}</a>' + ('<span class="seat">المقر</span>' if v["type"]=="main_village" else "") + f'{mark(v["verification_status"])}</li>' for v in vs) + "</ul>"
     if hs:
-        page += f'<h2 class="prose">العزب ({len(hs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
-            f'<tr><td>{e(h["name_ar"])}</td><td>{e(h.get("parent_village") or "—")}</td><td><span class="badge v">مؤكدة رسمياً</span></td></tr>' for h in hs) + "</table></div>"
+        page += f'<h2 class="prose">العزب ({len(hs)}) <small>مؤكدة رسمياً</small></h2><ul class="vl">' + "".join(
+            f'<li><span>{e(h["name_ar"])}</span>' + (f'<span class="seat">{e(h["parent_village"])}</span>' if h.get("parent_village") else "") + '</li>' for h in hs) + "</ul>"
     page += '</div>' + foot(2)
     write(f'local-unit/{u["id"]}/index.html', page)
 
