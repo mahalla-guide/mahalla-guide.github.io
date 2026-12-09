@@ -1,28 +1,56 @@
 (function(){'use strict';
 var STATUSES=['جديد','قيد المراجعة','يحتاج استكمال','مرفوض','معتمد للنشر','تم النشر'];
+var OPEN=[0,1,2];
 var SKIP_KEYS=['رقم الطلب','نوع الطلب','الصفحة','وقت الإرسال','أقر بأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها واعتمادها'];
-var sb=null,rows=[],current=null,filter=-1,query='';
+var CONFIRM_STATUS=['مرفوض','تم النشر'];
+var PER=20,BPER=25;
+var sb=null,rows=[],current=null,view='',loaded=false;
+var R={filter:-1,q:'',sort:'new',page:1,sel:{}};
+var B={q:'',cat:'',area:'',ver:'',sort:'name',page:1};
+var dir=null,dirP=null,dirOK=false;
 var $=function(id){return document.getElementById(id)};
-var dfmt;
+var dfmt,nfmt;
 try{dfmt=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}catch(e){dfmt=null}
+try{nfmt=new Intl.NumberFormat('ar-EG-u-nu-latn')}catch(e){nfmt=null}
 function fdate(s){if(!s)return '—';try{return dfmt?dfmt.format(new Date(s)):s}catch(e){return s}}
+function num(n){return nfmt?nfmt.format(n):String(n)}
 function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
-function show(v){['login','list','detail'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
-  $('btn-logout').hidden=(v==='login');
-  if(v==='list')loadList();}
-function setMsg(id,t,ok){var e=$(id);e.textContent=t||'';e.className='msg'+(t?(ok?' ok':' bad'):'');}
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')}
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function setMsg(id,t,ok){var e=$(id);if(!e)return;e.textContent=t||'';e.className='msg'+(t?(ok?' ok':' bad'):'');}
+function toast(t,kind){var d=el('div','toast '+(kind||'ok'),t);$('toasts').appendChild(d);setTimeout(function(){d.remove()},kind==='bad'?6000:3500)}
+function chip(si){return '<span class="st s'+(si<0?0:si)+'">'+esc(STATUSES[si]||'—')+'</span>'}
+function sidx(s){return STATUSES.indexOf(s)}
+function pay(r,key){var p=r.payload||{};if(p[key]!=null&&p[key]!=='')return p[key];
+  var k=Object.keys(p).filter(function(x){return x.indexOf(key)>=0})[0];return k?p[k]:''}
+function catName(v){if(!v)return '—';if(dirOK&&dir.catBySlug[v])return dir.catBySlug[v].name_ar;return v}
 
+/* confirm dialog */
+function confirmBox(title,body,okText){return new Promise(function(res){
+  var d=$('dlg');
+  if(!d.showModal){res(window.confirm(title+'\n'+body));return}
+  $('dlg-t').textContent=title;$('dlg-b').textContent=body;$('dlg-ok').textContent=okText||'تأكيد';
+  d.onclose=function(){res(d.returnValue==='ok')};d.returnValue='cancel';d.showModal();$('dlg-cancel').focus();
+});}
+
+/* auth + boot */
 function init(){
+  $('pw-toggle').addEventListener('click',function(){var i=$('login-pass'),s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'إخفاء':'إظهار';this.setAttribute('aria-pressed',s)});
   fetch('config.json').then(function(r){return r.json()}).then(function(cfg){
-    if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');return}
+    if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key);
-    sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){show('login')}});
+    sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];showLogin()}});
     return sb.auth.getSession().then(function(r){
-      if(r.data&&r.data.session){show('list')}else{show('login')}
+      if(r.data&&r.data.session){enter(r.data.session)}else{showLogin()}
     });
-  }).catch(function(){setMsg('login-msg','تعذر تحميل الإعدادات. تحقق من الاتصال.')});
+  }).catch(function(e){if(window.console)console.error('admin init',e);showLogin();setMsg('login-msg','تعذر تحميل الإعدادات. تحقق من الاتصال.')});
 }
-
+function showLogin(){$('app').hidden=true;$('view-login').hidden=false;document.title='تسجيل الدخول | دليل المحلة الكبرى';setTimeout(function(){$('login-email').focus()},50)}
+function enter(session){
+  $('view-login').hidden=true;$('app').hidden=false;
+  var em=(session&&session.user&&session.user.email)||'';$('who').textContent=em;$('s-email').textContent=em||'—';
+  route();loadRequests();
+}
 $('form-login').addEventListener('submit',function(ev){
   ev.preventDefault();
   var email=$('login-email').value.trim(),pass=$('login-pass').value;
@@ -31,101 +59,314 @@ $('form-login').addEventListener('submit',function(ev){
   sb.auth.signInWithPassword({email:email,password:pass}).then(function(r){
     b.disabled=false;b.textContent='دخول';
     if(r.error){setMsg('login-msg','بيانات الدخول غير صحيحة.');return}
-    $('login-pass').value='';show('list');
+    $('login-pass').value='';if(!location.hash)location.hash='#/overview';enter(r.data&&r.data.session);
   }).catch(function(){b.disabled=false;b.textContent='دخول';setMsg('login-msg','تعذر الاتصال. حاول مرة أخرى.')});
 });
+$('btn-logout').addEventListener('click',function(){guard().then(function(ok){if(ok&&sb)sb.auth.signOut()})});
 
-$('btn-logout').addEventListener('click',function(){if(sb)sb.auth.signOut()});
-$('btn-refresh').addEventListener('click',loadList);
-$('btn-back').addEventListener('click',function(){show('list')});
-$('search').addEventListener('input',function(){query=this.value.trim();renderRows()});
+/* unsaved guard */
+function dirty(){return view==='detail'&&current&&($('d-status').value!==(current.status||'')||$('d-note').value.trim()!==(current.reviewer_note||''))}
+function guard(){if(!dirty())return Promise.resolve(true);return confirmBox('تغييرات غير محفوظة','لديك تعديلات لم تُحفظ على هذا الطلب. هل تريد تجاهلها؟','تجاهل التعديلات')}
+window.addEventListener('beforeunload',function(e){if(dirty()){e.preventDefault();e.returnValue=''}});
 
-function loadList(){
-  setMsg('list-msg','جارٍ التحميل…',true);
+/* routing */
+var lastHash='';
+function go(h){location.hash=h}
+window.addEventListener('hashchange',function(){
+  if(location.hash===lastHash)return;
+  var nh=location.hash;
+  if(dirty()){location.hash=lastHash;guard().then(function(ok){if(ok){current=null;location.hash=nh}});return}
+  route();
+});
+function route(){
+  var h=location.hash.replace(/^#\/?/,'').split('/'),v=h[0]||'overview';
+  lastHash=location.hash;
+  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',categories:'القطاعات',locations:'المدن والقرى',settings:'الإعدادات والمساعدة'};
+  if(!names[v])v='overview';
+  var crumbs=[['الرئيسية','#/overview']];
+  if(v==='requests'&&h[1]){var r=findReq(decodeURIComponent(h[1]));
+    if(!r&&!loaded){view='detail';showView('detail');$('d-title').textContent='جارٍ التحميل…';return}
+    if(r){crumbs.push(['طلبات الإضافة','#/requests']);crumbs.push([r.request_no,null]);openDetail(r);setCrumbs(crumbs);return}
+    toast('الطلب غير موجود','bad');go('#/requests');return}
+  if(v!=='overview')crumbs.push([names[v],null]);
+  setCrumbs(crumbs);view=v;showView(v);
+  document.title=names[v]+' | دليل المحلة الكبرى';
+  if(v==='overview')renderOverview();if(v==='requests')renderRows();
+  if(v==='businesses')ensureDir(renderBiz);if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
+  closeMenu();$('main').focus({preventScroll:true});window.scrollTo(0,0);
+}
+function setCrumbs(c){var n=$('crumbs');n.innerHTML='';c.forEach(function(x,i){
+  var last=i===c.length-1;
+  if(x[1]&&!last){var a=el('a',null,x[0]);a.href=x[1];n.appendChild(a)}else{var s=el('span',last?'cur':null,x[0]);if(last)s.setAttribute('aria-current','page');n.appendChild(s)}
+  if(!last)n.appendChild(el('span','sep','›'))})}
+function showView(v){['overview','requests','detail','businesses','categories','locations','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
+  var navk=v==='detail'?'requests':v;
+  [].forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===navk)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
+function findReq(no){return rows.filter(function(r){return r.request_no===no})[0]}
+
+/* mobile menu */
+function closeMenu(){$('side').classList.remove('open');$('scrim').hidden=true;$('btn-menu').setAttribute('aria-expanded','false')}
+$('btn-menu').addEventListener('click',function(){var o=!$('side').classList.contains('open');$('side').classList.toggle('open',o);$('scrim').hidden=!o;this.setAttribute('aria-expanded',o);if(o)$('nav').querySelector('a').focus()});
+$('scrim').addEventListener('click',closeMenu);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeMenu();
+  if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!$('dlg').open){
+    var s={requests:'r-search',businesses:'b-search',locations:'l-search'}[view];if(s){e.preventDefault();$(s).focus()}}
+});
+[].forEach.call(document.querySelectorAll('[data-refresh]'),function(b){b.addEventListener('click',function(){loadRequests(true)})});
+
+/* requests data */
+function loadRequests(manual){
+  setMsg('list-msg','');setMsg('ov-msg','');$('r-skel').hidden=false;
   sb.from('requests').select('id,request_no,business_name,status,source,payload,reviewer_note,created_at,reviewed_at')
-    .order('created_at',{ascending:false}).limit(500)
+    .order('created_at',{ascending:false}).limit(1000)
     .then(function(r){
-      if(r.error){setMsg('list-msg','تعذر تحميل الطلبات. قد تكون الجلسة انتهت؛ سجّل الخروج ثم ادخل من جديد.');return}
-      rows=r.data||[];setMsg('list-msg','');
-      renderChips();renderRows();
-    }).catch(function(){setMsg('list-msg','تعذر الاتصال بقاعدة البيانات.')});
+      $('r-skel').hidden=true;
+      if(r.error){loaded=true;var m='تعذر تحميل الطلبات. قد تكون الجلسة انتهت؛ سجّل الخروج ثم ادخل من جديد.';setMsg('list-msg',m);setMsg('ov-msg',m);renderOverview();return}
+      rows=r.data||[];loaded=true;R.sel={};
+      var n=rows.filter(function(x){return sidx(x.status)===0}).length;
+      var nc=$('nav-count');nc.hidden=!n;nc.textContent=num(n);
+      if(manual)toast('تم تحديث الطلبات');
+      if(location.hash.indexOf('#/requests/')===0&&view!=='detail')route();else{renderChips();if(view==='requests')renderRows();if(view==='overview')renderOverview()}
+    }).catch(function(){$('r-skel').hidden=true;loaded=true;setMsg('list-msg','تعذر الاتصال بقاعدة البيانات.');setMsg('ov-msg','تعذر الاتصال بقاعدة البيانات.')});
+}
+function cnt(i){return i<0?rows.length:rows.filter(function(r){return sidx(r.status)===i}).length}
+
+/* overview */
+function stat(label,val,sub,href,cls){var a=el(href?'a':'div','kpi'+(cls?' '+cls:''));if(href)a.href=href;
+  a.innerHTML='<span class="kpi-n">'+esc(val)+'</span><span class="kpi-l">'+esc(label)+'</span>'+(sub?'<span class="kpi-s">'+esc(sub)+'</span>':'');return a}
+function renderOverview(){
+  var q=$('ov-req');q.innerHTML='';
+  if(!loaded){q.innerHTML='<div class="skel"><i></i><i></i></div>'}
+  else{
+    q.appendChild(stat('إجمالي الطلبات',num(rows.length),null,'#/requests'));
+    q.appendChild(stat('جديدة',num(cnt(0)),'تنتظر أول مراجعة','#/requests','hot'));
+    q.appendChild(stat('قيد المراجعة أو تحتاج استكمال',num(cnt(1)+cnt(2))));
+    q.appendChild(stat('معتمدة أو منشورة',num(cnt(4)+cnt(5))));
+    q.appendChild(stat('مرفوضة',num(cnt(3))));
+  }
+  var L=$('ov-latest');L.innerHTML='';
+  var open=rows.filter(function(r){return OPEN.indexOf(sidx(r.status))>=0}).slice(0,6);
+  if(!open.length)L.innerHTML='<p class="empty-s">'+(loaded?'لا توجد طلبات تنتظر المراجعة.':'جارٍ التحميل…')+'</p>';
+  open.forEach(function(r){var a=el('a','li');a.href='#/requests/'+encodeURIComponent(r.request_no);
+    a.innerHTML='<span class="li-t">'+esc(r.business_name||'—')+'</span><span class="li-m">'+chip(sidx(r.status))+'<span class="mute small">'+esc(fdate(r.created_at))+'</span></span>';L.appendChild(a)});
+  var A=$('ov-activity');A.innerHTML='';
+  var act=rows.filter(function(r){return r.reviewed_at}).sort(function(a,b){return new Date(b.reviewed_at)-new Date(a.reviewed_at)}).slice(0,6);
+  if(!act.length)A.innerHTML='<p class="empty-s">'+(loaded?'لم تتم أي مراجعة بعد.':'جارٍ التحميل…')+'</p>';
+  act.forEach(function(r){var a=el('a','li');a.href='#/requests/'+encodeURIComponent(r.request_no);
+    a.innerHTML='<span class="li-t">'+esc(r.business_name||'—')+'</span><span class="li-m">'+chip(sidx(r.status))+'<span class="mute small">'+esc(fdate(r.reviewed_at))+'</span></span>';A.appendChild(a)});
+  ensureDir(renderDirStats);
+}
+function renderDirStats(){
+  var d=$('ov-dir');d.innerHTML='';
+  if(!dirOK){d.innerHTML='<p class="msg bad">تعذر تحميل بيانات الدليل العامة.</p>';return}
+  d.appendChild(stat('نشاط في الدليل',num(dir.recs.length),null,'#/businesses'));
+  d.appendChild(stat('موثّق ومنشور',num(dir.recs.filter(function(r){return r.verification_status==='PUBLISHED'}).length),'الباقي غير مؤكد من مصادر مفتوحة'));
+  d.appendChild(stat('قطاع',num(dir.cats.length),null,'#/categories'));
+  d.appendChild(stat('قرية',num(dir.villages.length),null,'#/locations'));
+  d.appendChild(stat('وحدة محلية',num(dir.units.length),null,'#/locations'));
+  var b=$('ov-bars');b.innerHTML='';var max=Math.max.apply(null,dir.cats.map(function(c){return c.n}))||1;
+  dir.cats.slice().sort(function(a,c){return c.n-a.n}).forEach(function(c){
+    var r=el('a','bar');r.href='#/businesses';r.addEventListener('click',function(){B.cat=c.slug});
+    r.innerHTML='<span class="bar-l">'+esc(c.name_ar)+'</span><span class="bar-t"><i style="width:'+Math.max(2,Math.round(c.n/max*100))+'%"></i></span><span class="bar-n">'+num(c.n)+'</span>';b.appendChild(r)});
 }
 
+/* requests list */
 function renderChips(){
   var c=$('chips');c.innerHTML='';
-  var names=['الكل'].concat(STATUSES);
-  names.forEach(function(n,i){
-    var idx=i-1;
-    var cnt=idx<0?rows.length:rows.filter(function(r){return r.status===STATUSES[idx]}).length;
-    var b=document.createElement('button');b.className='btn';b.type='button';
-    b.textContent=n+' ('+cnt+')';b.setAttribute('aria-pressed',filter===idx?'true':'false');
-    b.addEventListener('click',function(){filter=idx;renderChips();renderRows()});
-    c.appendChild(b);
-  });
+  ['الكل'].concat(STATUSES).forEach(function(n,i){var idx=i-1;
+    var b=el('button','btn sm chipb');b.type='button';b.textContent=n+' ('+num(cnt(idx))+')';b.setAttribute('aria-pressed',R.filter===idx?'true':'false');
+    b.addEventListener('click',function(){R.filter=idx;R.page=1;R.sel={};renderChips();renderRows()});c.appendChild(b)});
+  var bs=$('bulk-status');if(!bs.options.length)STATUSES.forEach(function(s){var o=el('option',null,s);o.value=s;bs.appendChild(o)});
 }
-
+function filtered(){
+  var q=norm(R.q);
+  var l=rows.filter(function(r){
+    if(R.filter>=0&&sidx(r.status)!==R.filter)return false;
+    if(q&&!(norm(r.request_no).indexOf(q)>=0||norm(r.business_name).indexOf(q)>=0||norm(pay(r,'الهاتف')).indexOf(q)>=0))return false;
+    return true});
+  var s=R.sort;
+  l.sort(function(a,b){
+    if(s==='old')return new Date(a.created_at)-new Date(b.created_at);
+    if(s==='name')return String(a.business_name||'').localeCompare(String(b.business_name||''),'ar');
+    if(s==='status')return sidx(a.status)-sidx(b.status)||new Date(b.created_at)-new Date(a.created_at);
+    return new Date(b.created_at)-new Date(a.created_at)});
+  return l;
+}
 function renderRows(){
+  renderChips();
+  var list=filtered(),pages=Math.max(1,Math.ceil(list.length/PER));if(R.page>pages)R.page=pages;
   var tb=$('rows');tb.innerHTML='';
-  var q=query.toLowerCase();
-  var list=rows.filter(function(r){
-    if(filter>=0&&r.status!==STATUSES[filter])return false;
-    if(q&&!(String(r.request_no||'').toLowerCase().includes(q)||String(r.business_name||'').toLowerCase().includes(q)))return false;
-    return true;
-  });
-  $('empty').hidden=list.length>0;
-  list.forEach(function(r){
-    var tr=document.createElement('tr');
-    var si=STATUSES.indexOf(r.status);
-    tr.innerHTML='<td class="ltr">'+esc(r.request_no)+'</td><td>'+esc(r.business_name||'—')+
-      '</td><td><span class="st s'+(si<0?0:si)+'">'+esc(r.status)+'</span></td><td>'+esc(fdate(r.created_at))+
-      '</td><td>'+esc(fdate(r.reviewed_at))+'</td>';
-    tr.addEventListener('click',function(){openDetail(r)});
-    tb.appendChild(tr);
-  });
+  var page=list.slice((R.page-1)*PER,R.page*PER);
+  var em=$('r-empty');em.hidden=page.length>0;
+  if(!page.length){em.innerHTML=!rows.length&&loaded?'<strong>لا توجد طلبات بعد</strong><p>عند إرسال أي طلب من صفحة «أضف نشاطك» سيظهر هنا.</p>':(loaded?'<strong>لا توجد طلبات مطابقة</strong><p>غيّر البحث أو الحالة المحددة.</p>':'جارٍ التحميل…')}
+  page.forEach(function(r){
+    var si=sidx(r.status),tr=el('tr',R.sel[r.id]?'sel':'');
+    tr.innerHTML='<td class="chk" data-label=""><input type="checkbox" aria-label="تحديد الطلب '+esc(r.request_no)+'"'+(R.sel[r.id]?' checked':'')+'></td>'+
+      '<td class="ltr" data-label="رقم الطلب"><a href="#/requests/'+encodeURIComponent(r.request_no)+'">'+esc(r.request_no)+'</a></td>'+
+      '<td data-label="اسم النشاط" class="nm">'+esc(r.business_name||'—')+'</td>'+
+      '<td data-label="القطاع">'+esc(catName(pay(r,'القطاع')))+'</td>'+
+      '<td data-label="الحالة">'+chip(si)+'</td>'+
+      '<td data-label="تاريخ الإرسال">'+esc(fdate(r.created_at))+'</td>'+
+      '<td data-label="آخر مراجعة">'+esc(fdate(r.reviewed_at))+'</td>';
+    tr.querySelector('input').addEventListener('change',function(){if(this.checked)R.sel[r.id]=1;else delete R.sel[r.id];tr.classList.toggle('sel',this.checked);bulkUI()});
+    tr.addEventListener('click',function(e){if(e.target.closest('a,input'))return;go('#/requests/'+encodeURIComponent(r.request_no))});
+    tb.appendChild(tr)});
+  pager('r-pager',list.length,R.page,PER,function(p){R.page=p;renderRows()});
+  var all=$('r-all');all.checked=page.length>0&&page.every(function(r){return R.sel[r.id]});all.onchange=function(){page.forEach(function(r){if(all.checked)R.sel[r.id]=1;else delete R.sel[r.id]});renderRows()};
+  bulkUI();
+}
+function bulkUI(){var n=Object.keys(R.sel).length;$('bulk').hidden=!n;$('bulk-n').textContent='المحدد: '+num(n)}
+$('bulk-clear').addEventListener('click',function(){R.sel={};renderRows()});
+$('bulk-apply').addEventListener('click',function(){
+  var ids=Object.keys(R.sel),st=$('bulk-status').value;if(!ids.length)return;
+  confirmBox('تغيير حالة '+num(ids.length)+' طلب','ستتغير الحالة إلى «'+st+'» ويُسجَّل وقت المراجعة. هل تتابع؟','تطبيق').then(function(ok){
+    if(!ok)return;var b=$('bulk-apply');b.disabled=true;
+    sb.from('requests').update({status:st,reviewed_at:new Date().toISOString()}).in('id',ids).select().then(function(r){
+      b.disabled=false;
+      if(r.error){toast('تعذر التحديث: '+(r.error.message||'خطأ'),'bad');return}
+      var got=r.data||[];got.forEach(function(u){var i=rows.findIndex(function(x){return x.id===u.id});if(i>=0)rows[i]=Object.assign({},rows[i],u)});
+      if(got.length!==ids.length)toast('تم تحديث '+num(got.length)+' من '+num(ids.length)+'، والباقي بلا صلاحية','bad');else toast('تم تحديث '+num(got.length)+' طلب');
+      R.sel={};renderRows();
+    }).catch(function(){b.disabled=false;toast('تعذر الاتصال. حاول مرة أخرى.','bad')})});
+});
+$('r-search').addEventListener('input',debounce(function(){R.q=this.value.trim();R.page=1;renderRows()},120));
+$('r-sort').addEventListener('change',function(){R.sort=this.value;R.page=1;renderRows()});
+function debounce(f,ms){var t;return function(){var s=this,a=arguments;clearTimeout(t);t=setTimeout(function(){f.apply(s,a)},ms)}}
+function pager(id,total,page,per,cb){
+  var p=$(id);p.innerHTML='';if(total<=per){if(total)p.appendChild(el('span','mute small','النتائج: '+num(total)));return}
+  var pages=Math.ceil(total/per);
+  function b(t,pg,dis,lab){var x=el('button','btn sm',t);x.type='button';x.disabled=dis;if(lab)x.setAttribute('aria-label',lab);x.addEventListener('click',function(){cb(pg);window.scrollTo({top:0})});return x}
+  p.appendChild(b('السابق',page-1,page<=1));
+  p.appendChild(el('span','pg','صفحة '+num(page)+' من '+num(pages)+' ('+num(total)+' نتيجة)'));
+  p.appendChild(b('التالي',page+1,page>=pages));
 }
 
+/* request detail */
 function openDetail(r){
-  current=r;
-  $('d-title').textContent='طلب '+r.request_no;
+  current=r;view='detail';showView('detail');
+  document.title='طلب '+r.request_no+' | دليل المحلة الكبرى';
+  $('d-title').textContent=r.business_name||('طلب '+r.request_no);
+  $('d-chip').innerHTML=chip(sidx(r.status));
   var dl=$('d-fields');dl.innerHTML='';
   function add(k,v,ltr){if(v==null||v==='')return;
-    var dt=document.createElement('dt');dt.textContent=k;
-    var dd=document.createElement('dd');dd.textContent=v;if(ltr)dd.className='ltr';
+    var dt=el('dt',null,k),dd=el('dd',ltr?'ltr':null);
+    if(/^https?:\/\//.test(v)){var a=el('a',null,v);a.href=v;a.target='_blank';a.rel='noopener noreferrer';dd.appendChild(a)}
+    else if(/^\+?[\d\s\-()]{7,}$/.test(v)){var t=el('a',null,v);t.href='tel:'+v.replace(/[^\d+]/g,'');dd.appendChild(t)}
+    else dd.textContent=v;
     dl.appendChild(dt);dl.appendChild(dd);}
-  add('رقم الطلب',r.request_no,true);
-  add('الحالة الحالية',r.status);
-  add('تاريخ الإرسال',fdate(r.created_at));
-  add('آخر مراجعة',fdate(r.reviewed_at));
-  add('المصدر',r.source,true);
+  add('رقم الطلب',r.request_no,true);add('تاريخ الإرسال',fdate(r.created_at));add('آخر مراجعة',fdate(r.reviewed_at));add('المصدر',r.source,true);
   var p=r.payload||{};
   Object.keys(p).forEach(function(k){
-    if(SKIP_KEYS.indexOf(k)>=0)return;
-    var v=p[k];if(v==null||v==='')return;
+    if(SKIP_KEYS.indexOf(k)>=0)return;var v=p[k];if(v==null||v==='')return;
     var ltr=/^\+?[\d\s\-()]+$/.test(v)||/^https?:\/\//.test(v)||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    add(k,v,ltr);
-  });
+    add(k,k==='القطاع'?catName(v):v,ltr);});
   var sel=$('d-status');sel.innerHTML='';
-  STATUSES.forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=s;if(s===r.status)o.selected=true;sel.appendChild(o)});
+  STATUSES.forEach(function(s){var o=el('option',null,s);o.value=s;if(s===r.status)o.selected=true;sel.appendChild(o)});
   $('d-note').value=r.reviewer_note||'';
-  setMsg('d-msg','');
-  show('detail');
+  $('d-count').textContent=num($('d-note').value.length);
+  setMsg('d-msg','');syncDirty();
+  var list=filtered(),i=list.findIndex(function(x){return x.id===r.id});
+  $('btn-prev').disabled=i<=0;$('btn-next').disabled=i<0||i>=list.length-1;
+  $('btn-prev').onclick=function(){if(i>0)go('#/requests/'+encodeURIComponent(list[i-1].request_no))};
+  $('btn-next').onclick=function(){if(i<list.length-1)go('#/requests/'+encodeURIComponent(list[i+1].request_no))};
+  window.scrollTo(0,0);$('main').focus({preventScroll:true});
+}
+function syncDirty(){var d=dirty();$('btn-save').disabled=!d;$('btn-reset').disabled=!d}
+$('d-status').addEventListener('change',function(){setMsg('d-msg','');syncDirty()});
+$('d-note').addEventListener('input',function(){$('d-count').textContent=num(this.value.length);setMsg('d-msg','');syncDirty()});
+$('btn-reset').addEventListener('click',function(){if(current)openDetail(current)});
+$('btn-back').addEventListener('click',function(){go('#/requests')});
+$('d-form').addEventListener('submit',function(ev){ev.preventDefault();save()});
+function save(){
+  if(!current||!dirty())return;
+  var st=$('d-status').value,changed=st!==current.status;
+  var pre=(changed&&CONFIRM_STATUS.indexOf(st)>=0)?confirmBox('تأكيد تغيير الحالة','سيتم تغيير حالة الطلب إلى «'+st+'». هل تتابع؟','تأكيد وحفظ'):Promise.resolve(true);
+  pre.then(function(ok){if(!ok)return;
+    var b=$('btn-save');b.disabled=true;b.textContent='جارٍ الحفظ…';setMsg('d-msg','');
+    sb.from('requests').update({status:st,reviewer_note:$('d-note').value.trim()||null,reviewed_at:new Date().toISOString()}).eq('id',current.id).select()
+    .then(function(r){
+      b.textContent='حفظ';
+      if(r.error){b.disabled=false;setMsg('d-msg','تعذر الحفظ: '+(r.error.message||'خطأ غير معروف'));toast('تعذر الحفظ','bad');return}
+      if(!r.data||r.data.length===0){b.disabled=false;setMsg('d-msg','لم يُحفظ التغيير: لا يملك هذا الحساب صلاحية المراجعة.');toast('لم يُحفظ التغيير','bad');return}
+      var u=r.data[0],i=rows.findIndex(function(x){return x.id===u.id});
+      if(i>=0)rows[i]=Object.assign({},rows[i],u);current=rows[i]||current;
+      openDetail(current);setMsg('d-msg','تم الحفظ.',true);toast('تم حفظ المراجعة');
+    }).catch(function(){b.disabled=false;b.textContent='حفظ';setMsg('d-msg','تعذر الاتصال. حاول مرة أخرى.');toast('تعذر الاتصال','bad')})});
 }
 
-$('btn-save').addEventListener('click',function(){
-  if(!current)return;
-  var b=$('btn-save');b.disabled=true;b.textContent='جارٍ الحفظ…';setMsg('d-msg','');
-  sb.from('requests').update({status:$('d-status').value,reviewer_note:$('d-note').value.trim()||null,reviewed_at:new Date().toISOString()})
-    .eq('id',current.id).select()
-    .then(function(r){
-      b.disabled=false;b.textContent='حفظ';
-      if(r.error){setMsg('d-msg','تعذر الحفظ: '+(r.error.message||'خطأ غير معروف'));return}
-      if(!r.data||r.data.length===0){setMsg('d-msg','لم يُحفظ التغيير: لا يملك هذا الحساب صلاحية المراجعة.');return}
-      var u=r.data[0],i=rows.findIndex(function(x){return x.id===u.id});
-      if(i>=0)rows[i]=Object.assign({},rows[i],u);
-      current=rows[i]||current;setMsg('d-msg','تم الحفظ.',true);
-      openDetail(current);setMsg('d-msg','تم الحفظ.',true);
-    }).catch(function(){b.disabled=false;b.textContent='حفظ';setMsg('d-msg','تعذر الاتصال. حاول مرة أخرى.')});
-});
+/* public directory (read-only static data) */
+function ensureDir(cb){
+  if(dirOK){cb();return}
+  if(!dirP){
+    ['b-skel'].forEach(function(i){$(i).hidden=false});
+    var g=function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})};
+    dirP=Promise.all([g('../data/businesses/records.json'),g('../data/categories/categories.json'),g('../data/geography/villages.json'),g('../data/geography/local-units.json'),g('../data/geography/neighborhoods.json')]).then(function(a){
+      var recs=a[0].records,cats=a[1].records,villages=a[2].records,units=a[3].records,nb=a[4].records;
+      var byV={},byU={},byN={},cs={};villages.forEach(function(v){byV[v.id]=v});units.forEach(function(u){byU[u.id]=u});nb.forEach(function(n){byN[n.id]=n});
+      cats.forEach(function(c){cs[c.slug]=c;c.n=0});
+      recs.forEach(function(r){if(cs[r.category_slug])cs[r.category_slug].n++;
+        var l=r.location||{};r._area=l.village_id&&byV[l.village_id]?byV[l.village_id].name_ar:(l.district_id&&byN[l.district_id]?byN[l.district_id].name_ar:'مدينة المحلة الكبرى');
+        r._vid=l.village_id||'';r._n=norm(r.name_ar+' '+(r.name_en||'')+' '+((r.contact||{}).phone||''))});
+      villages.forEach(function(v){v.n=recs.filter(function(r){return r._vid===v.id}).length});
+      dir={recs:recs,cats:cats,catBySlug:cs,villages:villages,units:units,byU:byU};dirOK=true;
+    }).catch(function(){dirOK=false;dirP=null});
+  }
+  dirP.then(function(){['b-skel'].forEach(function(i){$(i).hidden=true});if(!dirOK)toast('تعذر تحميل بيانات الدليل العامة','bad');cb()});
+}
+
+/* businesses (read-only) */
+function fillSelect(id,opts,val){var s=$(id);if(s.options.length)return;opts.forEach(function(o){var e=el('option',null,o[1]);e.value=o[0];s.appendChild(e)});s.value=val||''}
+function renderBiz(){
+  if(!dirOK){$('b-rows').innerHTML='';$('b-empty').hidden=false;$('b-empty').innerHTML='<strong>تعذر تحميل بيانات الدليل</strong><p>حدّث الصفحة وحاول مرة أخرى.</p>';return}
+  fillSelect('b-cat',[['','كل القطاعات']].concat(dir.cats.map(function(c){return [c.slug,c.name_ar]})),B.cat);
+  var areas={};dir.recs.forEach(function(r){areas[r._area]=1});
+  fillSelect('b-area',[['','كل المناطق']].concat(Object.keys(areas).sort(function(a,b){return a.localeCompare(b,'ar')}).map(function(a){return [a,a]})),B.area);
+  $('b-cat').value=B.cat;
+  var q=norm(B.q);
+  var l=dir.recs.filter(function(r){
+    if(B.cat&&r.category_slug!==B.cat)return false;if(B.area&&r._area!==B.area)return false;if(B.ver&&r.verification_status!==B.ver)return false;
+    return !q||r._n.indexOf(q)>=0});
+  l.sort(function(a,b){
+    if(B.sort==='cat')return catName(a.category_slug).localeCompare(catName(b.category_slug),'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
+    if(B.sort==='area')return a._area.localeCompare(b._area,'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
+    return a.name_ar.localeCompare(b.name_ar,'ar')});
+  var pages=Math.max(1,Math.ceil(l.length/BPER));if(B.page>pages)B.page=pages;
+  var tb=$('b-rows');tb.innerHTML='';
+  l.slice((B.page-1)*BPER,B.page*BPER).forEach(function(r){var tr=el('tr');
+    var ph=(r.contact||{}).phone||'';
+    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||'—')+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+(r.verification_status==='PUBLISHED'?'منشور ومؤكد':'غير مؤكد')+'</span></td><td data-label=""><a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a></td>';
+    tb.appendChild(tr)});
+  var em=$('b-empty');em.hidden=l.length>0;if(!l.length)em.innerHTML='<strong>لا توجد أنشطة مطابقة</strong><p>غيّر البحث أو الفلاتر.</p>';
+  $('b-msg').textContent=num(l.length)+' من '+num(dir.recs.length)+' نشاط';
+  pager('b-pager',l.length,B.page,BPER,function(p){B.page=p;renderBiz()});
+}
+$('b-search').addEventListener('input',debounce(function(){B.q=this.value.trim();B.page=1;renderBiz()},150));
+['cat','area','ver','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
+
+/* categories */
+function renderCats(){
+  var tb=$('c-rows');tb.innerHTML='';if(!dirOK){tb.innerHTML='<tr><td colspan="4">تعذر تحميل البيانات.</td></tr>';return}
+  dir.cats.slice().sort(function(a,b){return a.sort_order-b.sort_order}).forEach(function(c){var tr=el('tr');
+    tr.innerHTML='<td data-label="القطاع" class="nm">'+esc(c.name_ar)+'<br><span class="mute small ltr">'+esc(c.name_en||'')+'</span></td><td data-label="التصنيفات الفرعية">'+num((c.subcategories||[]).length)+'</td><td data-label="الأنشطة">'+num(c.n)+'</td><td data-label=""><a class="btn sm" href="#/businesses">عرض الأنشطة</a></td>';
+    tr.querySelector('a').addEventListener('click',function(){B.cat=c.slug;B.page=1;$('b-cat').value=c.slug});tb.appendChild(tr)});
+}
+
+/* locations */
+function renderLocs(){
+  if(!dirOK){$('l-rows').innerHTML='<tr><td colspan="5">تعذر تحميل البيانات.</td></tr>';return}
+  var s=$('l-stats');s.innerHTML='';
+  s.appendChild(stat('وحدة محلية',num(dir.units.length)));s.appendChild(stat('قرية',num(dir.villages.length)));
+  s.appendChild(stat('أنشطة في المدينة',num(dir.recs.filter(function(r){return !r._vid}).length)));
+  s.appendChild(stat('أنشطة في القرى',num(dir.recs.filter(function(r){return r._vid}).length)));
+  var q=norm($('l-search').value);
+  var l=dir.villages.filter(function(v){return !q||norm(v.name_ar+' '+(v.local_unit||'')).indexOf(q)>=0}).sort(function(a,b){return (a.local_unit?0:1)-(b.local_unit?0:1)||String(a.local_unit||'').localeCompare(String(b.local_unit||''),'ar')||a.name_ar.localeCompare(b.name_ar,'ar')});
+  var tb=$('l-rows');tb.innerHTML='';
+  l.forEach(function(v){var tr=el('tr');var conf=(v.sources&&v.sources.length)?'':'';
+    tr.innerHTML='<td data-label="القرية" class="nm">'+esc(v.name_ar)+'</td><td data-label="الوحدة المحلية">'+esc(v.local_unit||'—')+'</td><td data-label="الأنشطة">'+num(v.n)+'</td><td data-label="التوثيق">'+esc({verified_official:'مؤكد رسمياً',reported_secondary:'مصدر ثانوي'}[v.verification_status]||'—')+'</td><td data-label=""><a class="btn sm" target="_blank" rel="noopener" href="../village/'+encodeURIComponent(v.id)+'/">الصفحة العامة<span class="sr"> لـ '+esc(v.name_ar)+'</span></a></td>';tb.appendChild(tr)});
+  $('l-empty').hidden=l.length>0;if(!l.length)$('l-empty').innerHTML='<strong>لا نتائج</strong>';
+}
+$('l-search').addEventListener('input',debounce(renderLocs,120));
 
 init();
 })();

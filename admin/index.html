@@ -4,76 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>لوحة تحكم الطلبات | دليل المحلة الكبرى</title>
+<meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
+<title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="admin.css">
 <script src="supabase.min.js" defer></script>
 <script src="admin.js" defer></script>
 </head>
-<body>
+<body class="admin-body">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="hdr"><div class="wrap">
-<a class="logo" href="../"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى<small>لوحة تحكم الطلبات</small></span></a>
-<div class="tools"><button id="btn-logout" class="btn" hidden>تسجيل الخروج</button></div>
-</div></header>
 
-<main id="main" class="wrap adm">
-
-<section id="view-login" class="card login" hidden>
-  <h1>تسجيل دخول الإدارة</h1>
-  <p class="mute">هذه الصفحة مخصصة لإدارة الدليل فقط.</p>
-  <form id="form-login" novalidate>
-    <label for="login-email">البريد الإلكتروني</label>
-    <input id="login-email" type="email" required autocomplete="username" dir="ltr">
-    <label for="login-pass">كلمة المرور</label>
-    <input id="login-pass" type="password" required autocomplete="current-password" dir="ltr">
-    <button type="submit" class="btn pri" id="btn-login">دخول</button>
-    <p id="login-msg" class="msg" role="alert"></p>
-  </form>
+<section id="view-login" class="login-page" hidden>
+  <div class="card login">
+    <div class="login-brand"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى</span></div>
+    <h1>تسجيل دخول الإدارة</h1>
+    <p class="mute">هذه الصفحة مخصصة لإدارة الدليل فقط.</p>
+    <form id="form-login" novalidate>
+      <label for="login-email">البريد الإلكتروني</label>
+      <input id="login-email" type="email" required autocomplete="username" dir="ltr" aria-describedby="login-msg">
+      <label for="login-pass">كلمة المرور</label>
+      <div class="pw"><input id="login-pass" type="password" required autocomplete="current-password" dir="ltr" aria-describedby="login-msg"><button type="button" class="btn sm" id="pw-toggle" aria-pressed="false">إظهار</button></div>
+      <button type="submit" class="btn pri" id="btn-login">دخول</button>
+      <p id="login-msg" class="msg" role="alert"></p>
+    </form>
+  </div>
 </section>
 
-<section id="view-list" hidden>
-  <div class="list-head">
-    <h1>طلبات إضافة الأنشطة</h1>
-    <button id="btn-refresh" class="btn">تحديث</button>
+<div id="app" class="app" hidden>
+  <aside id="side" class="side" aria-label="القائمة الرئيسية">
+    <a class="logo" href="#/overview"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى<small>لوحة الإدارة</small></span></a>
+    <nav id="nav" class="snav">
+      <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/></svg>الرئيسية</a>
+      <a href="#/requests" data-nav="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>طلبات الإضافة <span id="nav-count" class="nbadge" hidden></span></a>
+      <a href="#/businesses" data-nav="businesses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>الأنشطة المنشورة</a>
+      <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>القطاعات</a>
+      <a href="#/locations" data-nav="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>المدن والقرى</a>
+      <a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 .6-1.5-1.2L15 4h-4l-.5 2.4L9 7.6 7 7 5 11l2 1v1l-2 1 2 4 2-.6 1.5 1.2L11 20h4l.5-2.4 1.5-1.2 2 .6 2-4-2-1z"/></svg>الإعدادات والمساعدة</a>
+    </nav>
+    <div class="side-foot"><a href="../" target="_blank" rel="noopener">فتح الموقع العام</a></div>
+  </aside>
+  <div id="scrim" class="scrim" hidden></div>
+  <div class="main-col">
+    <header class="top">
+      <button id="btn-menu" class="btn icon" aria-controls="side" aria-expanded="false" aria-label="فتح القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav id="crumbs" class="bcrumbs" aria-label="مسار التنقل"></nav>
+      <div class="top-tools">
+        <span id="who" class="mute who" dir="ltr"></span>
+        <button id="btn-theme" class="btn sm" data-theme-toggle type="button">الوضع</button>
+        <button id="btn-logout" class="btn sm" type="button">تسجيل الخروج</button>
+      </div>
+    </header>
+    <main id="main" class="content" tabindex="-1">
+
+<section id="view-overview" hidden aria-labelledby="h-overview">
+  <div class="page-head"><h1 id="h-overview">الرئيسية</h1><button class="btn sm" data-refresh type="button">تحديث</button></div>
+  <p id="ov-msg" class="msg" role="alert"></p>
+  <h2 class="sec-t">طلبات الإضافة</h2>
+  <div id="ov-req" class="kpis"></div>
+  <h2 class="sec-t">الدليل المنشور</h2>
+  <div id="ov-dir" class="kpis"></div>
+  <div class="grid2">
+    <div class="card"><div class="card-h"><h2>تحتاج مراجعة</h2><a href="#/requests">كل الطلبات</a></div><div id="ov-latest"></div></div>
+    <div class="card"><div class="card-h"><h2>آخر المراجعات</h2></div><div id="ov-activity"></div></div>
   </div>
+  <div class="card"><div class="card-h"><h2>الأنشطة المنشورة حسب القطاع</h2><a href="#/categories">التفاصيل</a></div><div id="ov-bars"></div></div>
+</section>
+
+<section id="view-requests" hidden aria-labelledby="h-requests">
+  <div class="page-head"><h1 id="h-requests">طلبات الإضافة</h1><button class="btn sm" data-refresh type="button">تحديث</button></div>
   <div id="chips" class="chips" role="group" aria-label="تصفية حسب الحالة"></div>
-  <div class="list-tools">
-    <input id="search" type="search" placeholder="بحث برقم الطلب أو اسم النشاط" aria-label="بحث">
+  <div class="toolbar">
+    <div class="field grow"><label for="r-search">بحث</label><input id="r-search" type="search" placeholder="رقم الطلب أو اسم النشاط أو الهاتف"></div>
+    <div class="field"><label for="r-sort">الترتيب</label><select id="r-sort"><option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option><option value="name">اسم النشاط</option><option value="status">الحالة</option></select></div>
+  </div>
+  <div id="bulk" class="bulk" hidden>
+    <span id="bulk-n"></span>
+    <label for="bulk-status" class="sr">الحالة الجديدة</label>
+    <select id="bulk-status"></select>
+    <button id="bulk-apply" class="btn sm pri" type="button">تطبيق على المحدد</button>
+    <button id="bulk-clear" class="btn sm" type="button">إلغاء التحديد</button>
   </div>
   <p id="list-msg" class="msg" role="alert"></p>
-  <div class="table-wrap">
-    <table id="tbl">
-      <thead><tr>
-        <th>رقم الطلب</th><th>اسم النشاط</th><th>الحالة</th><th>تاريخ الإرسال</th><th>آخر مراجعة</th>
-      </tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-  <p id="empty" class="mute" hidden>لا توجد طلبات مطابقة.</p>
+  <div id="r-skel" class="skel" hidden><i></i><i></i><i></i><i></i></div>
+  <div class="table-wrap"><table id="tbl" class="rt">
+    <thead><tr><th class="chk"><input type="checkbox" id="r-all" aria-label="تحديد كل الصفوف في الصفحة"></th><th>رقم الطلب</th><th>اسم النشاط</th><th>القطاع</th><th>الحالة</th><th>تاريخ الإرسال</th><th>آخر مراجعة</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <div id="r-empty" class="empty" hidden></div>
+  <div id="r-pager" class="pager"></div>
 </section>
 
-<section id="view-detail" hidden>
-  <div class="list-head">
-    <h1 id="d-title">تفاصيل الطلب</h1>
-    <button id="btn-back" class="btn">رجوع إلى القائمة</button>
-  </div>
-  <div class="card">
-    <dl id="d-fields" class="fields"></dl>
-  </div>
-  <div class="card">
-    <h2>المراجعة</h2>
-    <label for="d-status">الحالة</label>
-    <select id="d-status"></select>
-    <label for="d-note">ملاحظة المراجع (داخلية، لا تُنشر)</label>
-    <textarea id="d-note" rows="3"></textarea>
-    <div class="actions">
-      <button id="btn-save" class="btn pri">حفظ</button>
-      <span id="d-msg" class="msg" role="status"></span>
-    </div>
+<section id="view-detail" hidden aria-labelledby="d-title">
+  <div class="page-head"><h1 id="d-title">تفاصيل الطلب</h1>
+    <div class="head-actions"><button id="btn-prev" class="btn sm" type="button">السابق</button><button id="btn-next" class="btn sm" type="button">التالي</button><button id="btn-back" class="btn sm" type="button">رجوع إلى القائمة</button></div></div>
+  <div class="detail-grid">
+    <div class="card"><div class="card-h"><h2>بيانات الطلب</h2><span id="d-chip"></span></div><dl id="d-fields" class="fields"></dl></div>
+    <form id="d-form" class="card sticky" novalidate>
+      <h2>المراجعة</h2>
+      <label for="d-status">الحالة</label>
+      <select id="d-status"></select>
+      <label for="d-note">ملاحظة المراجع <span class="mute">(داخلية، لا تُنشر)</span></label>
+      <textarea id="d-note" rows="5" maxlength="2000"></textarea>
+      <p class="mute small"><span id="d-count">0</span> / 2000</p>
+      <div class="actions"><button id="btn-save" class="btn pri" type="submit" disabled>حفظ</button><button id="btn-reset" class="btn" type="button" disabled>تراجع</button></div>
+      <p id="d-msg" class="msg" role="status"></p>
+      <p class="mute small">اعتماد الطلب لا ينشره في الدليل؛ النشر خطوة يدوية منفصلة.</p>
+    </form>
   </div>
 </section>
 
-</main>
+<section id="view-businesses" hidden aria-labelledby="h-businesses">
+  <div class="page-head"><h1 id="h-businesses">الأنشطة المنشورة</h1><span class="pill">عرض فقط</span></div>
+  <p class="mute">بيانات الدليل العامة كما في الموقع. التعديل يتم في ملفات البيانات ثم النشر، وليس من هذه الصفحة.</p>
+  <div class="toolbar">
+    <div class="field grow"><label for="b-search">بحث</label><input id="b-search" type="search" placeholder="اسم النشاط أو الهاتف"></div>
+    <div class="field"><label for="b-cat">القطاع</label><select id="b-cat"></select></div>
+    <div class="field"><label for="b-area">المنطقة</label><select id="b-area"></select></div>
+    <div class="field"><label for="b-ver">حالة التحقق</label><select id="b-ver"><option value="">الكل</option><option value="PUBLISHED">منشور ومؤكد</option><option value="UNVERIFIED">غير مؤكد</option></select></div>
+    <div class="field"><label for="b-sort">الترتيب</label><select id="b-sort"><option value="name">الاسم</option><option value="cat">القطاع</option><option value="area">المنطقة</option></select></div>
+  </div>
+  <p id="b-msg" class="msg" role="status"></p>
+  <div id="b-skel" class="skel" hidden><i></i><i></i><i></i><i></i></div>
+  <div class="table-wrap"><table class="rt"><thead><tr><th>النشاط</th><th>القطاع</th><th>المنطقة</th><th>الهاتف</th><th>التحقق</th><th><span class="sr">فتح</span></th></tr></thead><tbody id="b-rows"></tbody></table></div>
+  <div id="b-empty" class="empty" hidden></div>
+  <div id="b-pager" class="pager"></div>
+</section>
+
+<section id="view-categories" hidden aria-labelledby="h-categories">
+  <div class="page-head"><h1 id="h-categories">القطاعات</h1><span class="pill">عرض فقط</span></div>
+  <div class="table-wrap"><table class="rt"><thead><tr><th>القطاع</th><th>التصنيفات الفرعية</th><th>الأنشطة</th><th><span class="sr">فتح</span></th></tr></thead><tbody id="c-rows"></tbody></table></div>
+</section>
+
+<section id="view-locations" hidden aria-labelledby="h-locations">
+  <div class="page-head"><h1 id="h-locations">المدن والقرى</h1><span class="pill">عرض فقط</span></div>
+  <div id="l-stats" class="kpis"></div>
+  <div class="toolbar"><div class="field grow"><label for="l-search">بحث عن قرية أو وحدة</label><input id="l-search" type="search"></div></div>
+  <div class="table-wrap"><table class="rt"><thead><tr><th>القرية</th><th>الوحدة المحلية</th><th>الأنشطة</th><th>التوثيق</th><th><span class="sr">فتح</span></th></tr></thead><tbody id="l-rows"></tbody></table></div>
+  <div id="l-empty" class="empty" hidden></div>
+</section>
+
+<section id="view-settings" hidden aria-labelledby="h-settings">
+  <div class="page-head"><h1 id="h-settings">الإعدادات والمساعدة</h1></div>
+  <div class="card"><h2>الحساب</h2><p>الحساب الحالي: <strong id="s-email" dir="ltr"></strong></p><p class="mute">حساب إدارة واحد فقط، والتسجيل العام مغلق. تغيير كلمة المرور من لوحة Supabase.</p></div>
+  <div class="card"><h2>حدود هذه اللوحة</h2><ul class="plain">
+    <li>تغيير حالة الطلبات وكتابة الملاحظات يحفظ في قاعدة البيانات مباشرة.</li>
+    <li>الأنشطة والقطاعات والقرى للعرض فقط، لأن الدليل ملفات ثابتة تُحدَّث بالنشر وليس بقاعدة بيانات.</li>
+    <li>اعتماد طلب لا ينشره؛ نقل النشاط إلى البيانات خطوة يدوية (docs/MAINTENANCE.md).</li>
+    <li>لا يوجد حذف للطلبات من اللوحة عمداً؛ الرفض يحفظ السجل.</li>
+    <li>مشروع Supabase المجاني قد يتوقف بعد أسبوع بلا نشاط، ويُستأنف من لوحته.</li>
+  </ul></div>
+  <div class="card"><h2>اختصارات لوحة المفاتيح</h2><p class="mute">اضغط <kbd>/</kbd> للانتقال إلى البحث، و<kbd>Esc</kbd> لإغلاق النوافذ.</p></div>
+</section>
+
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-t" aria-describedby="dlg-b">
+  <form method="dialog"><h2 id="dlg-t"></h2><p id="dlg-b"></p>
+  <div class="actions"><button value="ok" class="btn pri" id="dlg-ok">تأكيد</button><button value="cancel" class="btn" id="dlg-cancel">إلغاء</button></div></form>
+</dialog>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
 </body>
 </html>
