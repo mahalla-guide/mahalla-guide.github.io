@@ -2,7 +2,7 @@
 """Build /add/index.html (submission page). Run after build_pages. Form fields live in data/forms.json,
 intake config in data/settings.json. Nothing is published from here: submissions only reach a reviewer."""
 import os
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
 BASE_URL = "https://mahalla-guide.github.io"
 T = "أضف نشاطك إلى دليل المحلة الكبرى"
 D = "قدّم بيانات نشاطك ليراجعها الدليل. لا يُنشر أي نشاط قبل مراجعته واعتماده."

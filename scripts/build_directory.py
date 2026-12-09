@@ -3,7 +3,7 @@
 Every record shows its source + status; missing fields are hidden, never filled."""
 import json, os, html, importlib.util, sys, shutil
 
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
 for d in ("business", "category", "categories"):
     dp = os.path.join(ROOT, d)
     if os.path.isdir(dp): shutil.rmtree(dp)
@@ -137,7 +137,7 @@ for r in B:
     kvrow("الهاتف", e(r["contact"]["phone"]) if r["contact"]["phone"] else None)
     if loc.get("coordinates"):
         c = loc["coordinates"]
-        kvrow("الإحداثيات", f'{c["lat"]}, {c["lon"]}')
+        kvrow("الإحداثيات", f'<span dir="ltr">{c["lat"]}, {c["lon"]}</span> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={c["lat"]},{c["lon"]}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a>')
     p3 = head(f'{r["name_ar"]} | {SECTORNAMES.get(r["category_slug"],"")} في المحلة الكبرى',
               f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}.', 2, f'business/{r["id"]}/')
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
