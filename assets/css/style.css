@@ -179,3 +179,18 @@ main{min-height:50vh}
 .cfm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 
 .maplink{margin-inline-start:8px;white-space:nowrap;font-weight:600}
+
+/* official contact email */
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 0}
+.contact-cap{font-weight:700;margin-inline-end:4px}
+.contact-mail{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:8px 12px;border:1px solid currentColor;border-radius:8px;word-break:break-all}
+.contact-mail:hover,.contact-mail:focus-visible{text-decoration:underline}
+.contact-ico{flex:none}
+.contact-copy{font:inherit;cursor:pointer;padding:8px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;min-height:40px}
+.contact-copy:hover,.contact-copy:focus-visible{background:rgba(127,127,127,.18)}
+.contact-msg{font-size:13px;min-width:70px}
+.ftr .contact{padding-top:4px}
+.ftr .contact-mail{color:#fff}
+.contact--inline{margin:16px 0 0}
+.contact--inline .contact-mail{color:var(--pri-d)}
+@media(max-width:600px){.contact{flex-direction:column;align-items:stretch}.contact-mail,.contact-copy{justify-content:center;text-align:center}}
