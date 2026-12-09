@@ -331,7 +331,7 @@ biz_filters = ('''
 <div><label for="b-whatsapp">توفر واتساب</label><select id="b-whatsapp"><option value="">الكل</option><option value="yes">متوفر</option><option value="no">غير متوفر</option></select></div>''' if biz else "")
 bpage += f'''<div class="wrap body">
 <div class="filters">
-<div><label for="b-q">بحث بالاسم</label><input id="b-q" type="search" placeholder="اسم قرية أو عزبة أو وحدة…"></div>
+<div><label for="b-q">بحث بالاسم</label><input id="b-q" type="search" placeholder="اسم قرية أو وحدة أو عزبة أو نشاط…"></div>
 <div><label for="b-kind">نوع السجل</label><select id="b-kind"><option value="">الكل</option><option value="unit">وحدات محلية</option><option value="village">قرى</option><option value="hamlet">عزب</option><option value="business">أنشطة</option></select></div>
 <div><label for="b-unit">الوحدة المحلية</label><select id="b-unit" data-combobox><option value="">كل الوحدات</option>{unit_opts2}</select></div>
 <div><label for="b-village">القرية</label><select id="b-village" data-combobox><option value="">كل القرى</option></select></div>

@@ -155,11 +155,11 @@ page = f"""<!DOCTYPE html>
 <h1>دليل المحلة الكبرى</h1>
 <p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد — كل سجل بمصدر معلن وحالة تحقق واضحة.</p>
 <form class="sbox" role="search" onsubmit="return false">
-<div class="fld" data-search><label for="q">ابحث عن قرية أو عزبة أو قطاع</label><input id="q" type="search" autocomplete="off" placeholder="مثال: بشبيش، صيدليات، عزبة جعفر…"><div class="sug" hidden></div></div>
+<div class="fld" data-search><label for="q">ابحث في مدينة المحلة الكبرى وقراها</label><input id="q" type="search" autocomplete="off" aria-describedby="q-help" placeholder="اسم قرية أو وحدة محلية أو نشاط، مثل: بشبيش أو صيدلية"><div class="sug" hidden></div></div>
 <div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" data-combobox onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({{behavior:'smooth'}})"><option value="">اختر الوحدة…</option>{"".join(f'<option value="u{u["id"]}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))}</select></div>
 <button class="btn pri" type="submit">بحث</button>
 </form>
-<p class="hint">يغطي البحث حالياً المناطق والتصنيفات الموثقة؛ بحث الأنشطة يُفعّل مع إطلاق صفحاتها.</p>
+<p class="hint" id="q-help">يشمل البحث الوحدات المحلية والقرى والعزب في مركز المحلة الكبرى، والأنشطة والقطاعات المسجلة في المدينة والقرى.</p>
 </div></section>
 
 <section class="stats"><div class="wrap">

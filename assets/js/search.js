@@ -6,7 +6,7 @@
     return (s || "").replace(/[ً-ْٰ]/g, "")
       .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "");
   }
-  var TYPES = { unit: "وحدة محلية", village: "قرية", hamlet: "عزبة", category: "قطاع", subcategory: "تصنيف فرعي" };
+  var TYPES = { unit: "وحدة محلية", village: "قرية", hamlet: "عزبة", business: "نشاط", category: "قطاع", subcategory: "تصنيف فرعي" };
   var STATUS = { verified_official: "مؤكد رسمياً", reported_secondary: "بيانات ثانوية" };
 
   function init(box) {
