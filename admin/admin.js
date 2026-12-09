@@ -7,7 +7,9 @@ var PER=20,BPER=25;
 var sb=null,rows=[],current=null,view='',loaded=false;
 var R={filter:-1,q:'',sort:'new',page:1,sel:{}};
 var B={q:'',cat:'',area:'',ver:'',sort:'name',page:1};
-var dir=null,dirP=null,dirOK=false;
+var dir=null,dirP=null,dirOK=false,VMAP={};
+function loadForms(){fetch('../data/forms.json').then(function(r){return r.json()}).then(function(f){(f.add||[]).forEach(function(x){if(x.options){var m={};x.options.forEach(function(o){m[o.v]=o.t});VMAP[x.label.replace(/\s*\*$/,'')]=m}});if(view==='detail'&&current&&!dirty())openDetail(current);else if(view==='requests')renderRows()}).catch(function(){})}
+function vlabel(k,v){var m=VMAP[k];return m&&m[v]?m[v]:v}
 var $=function(id){return document.getElementById(id)};
 var dfmt,nfmt;
 try{dfmt=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{dateStyle:'medium',timeStyle:'short'})}catch(e){dfmt=null}
@@ -23,7 +25,7 @@ function chip(si){return '<span class="st s'+(si<0?0:si)+'">'+esc(STATUSES[si]||
 function sidx(s){return STATUSES.indexOf(s)}
 function pay(r,key){var p=r.payload||{};if(p[key]!=null&&p[key]!=='')return p[key];
   var k=Object.keys(p).filter(function(x){return x.indexOf(key)>=0})[0];return k?p[k]:''}
-function catName(v){if(!v)return '—';if(dirOK&&dir.catBySlug[v])return dir.catBySlug[v].name_ar;return v}
+function catName(v){if(!v)return '—';if(dirOK&&dir.catBySlug[v])return dir.catBySlug[v].name_ar;return vlabel('القطاع',v)}
 
 /* confirm dialog */
 function confirmBox(title,body,okText){return new Promise(function(res){
@@ -49,7 +51,7 @@ function showLogin(){$('app').hidden=true;$('view-login').hidden=false;document.
 function enter(session){
   $('view-login').hidden=true;$('app').hidden=false;
   var em=(session&&session.user&&session.user.email)||'';$('who').textContent=em;$('s-email').textContent=em||'—';
-  route();loadRequests();
+  route();loadRequests();loadForms();
 }
 $('form-login').addEventListener('submit',function(ev){
   ev.preventDefault();
@@ -260,7 +262,7 @@ function openDetail(r){
   Object.keys(p).forEach(function(k){
     if(SKIP_KEYS.indexOf(k)>=0)return;var v=p[k];if(v==null||v==='')return;
     var ltr=/^\+?[\d\s\-()]+$/.test(v)||/^https?:\/\//.test(v)||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-    add(k,k==='القطاع'?catName(v):v,ltr);});
+    add(k,k==='القطاع'?catName(v):vlabel(k,v),ltr);});
   var sel=$('d-status');sel.innerHTML='';
   STATUSES.forEach(function(s){var o=el('option',null,s);o.value=s;if(s===r.status)o.selected=true;sel.appendChild(o)});
   $('d-note').value=r.reviewer_note||'';
