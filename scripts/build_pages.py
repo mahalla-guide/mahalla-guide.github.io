@@ -137,7 +137,7 @@ for v in villages:
     page += '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), (v["name_ar"], "")], 2)
     page += f'<h1>{e(v["name_ar"])}</h1></div></section>'
     page += '<div class="wrap body"><div class="two"><div>' + kv([
-        ("النوع", {"main_village": "قرية رئيسية (مقر وحدة محلية)", "dependent_village": "قرية تابعة", "village": "قرية (إسناد الوحدة غير مؤكد)"}.get(v["type"])),
+        ("النوع", {"main_village": "قرية رئيسية (مقر وحدة محلية)", "dependent_village": "قرية تابعة", "village": "قرية"}.get(v["type"])),
         ("الوحدة المحلية", f'<a href="../../local-unit/{u["id"]}/">{e(unit_name)}</a>' if u else (e(unit_name) if unit_name else None)),
         ("المركز", "المحلة الكبرى"), ("المحافظة", "الغربية"),
         ("الإحداثيات", (f'{coords["lat"]:.5f}, {coords["lon"]:.5f} — {e(coords.get("precision",""))} (<a href="{e(coords.get("url",""))}" rel="noopener">سجل Wikidata</a>)' if coords else "غير متوفرة — يُعرض الموقع النصي فقط ولا تُخترع إحداثيات")),
