@@ -1,12 +1,13 @@
 {
  "_readme": "إعدادات استقبال الطلبات. provider=none يعني أن الاستقبال غير مفعّل ولن يرسل النموذج شيئاً. القيم المدعومة: none | supabase | formsubmit. لا تضع هنا أي مفتاح سري؛ المفتاح العام anon فقط.",
  "intake": {
-  "provider": "none",
-  "supabase_url": "",
-  "supabase_anon_key": "",
+  "provider": "supabase",
+  "supabase_url": "https://icpqzsemkqnelijqzllh.supabase.co",
+  "supabase_anon_key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImljcHF6c2Vta3FuZWxpanF6bGxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MTE0ODYsImV4cCI6MjExMjM4NzQ4Nn0.s2JG-n40_jyaapkQdEYEFqQmbuMsCIQrgnNNbzfs3SY",
   "receiver_email": "",
   "endpoint_template": "https://formsubmit.co/ajax/{email}",
   "cooldown_seconds": 30,
-  "source_tag": "mahalla-guide-web-form"
+  "source_tag": "mahalla-guide-web-form",
+  "_readme": "provider supabase: public anon key only (safe to publish; RLS blocks reads). The table can only be written through the submit_request RPC."
  }
 }
