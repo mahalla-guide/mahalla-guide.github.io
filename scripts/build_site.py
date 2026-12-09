@@ -6,7 +6,7 @@ Sections with no verified data are omitted, never faked.
 import json, os, html, unicodedata, datetime
 
 ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
-BASE_URL = "https://mahalla-guide.github.io"
+BASE_URL = "https://www.daleelelmahalla.com"
 TODAY = "2026-12-09"
 
 def load(p):
@@ -254,7 +254,7 @@ window.addEventListener("load", function () {{
 """
 
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
-open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nSitemap: sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: "+BASE_URL+"/sitemap.xml\n")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     f"  <url><loc>{BASE_URL}/</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")

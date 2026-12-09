@@ -1,6 +1,6 @@
 # دليل المحلة الكبرى — النسخة الثابتة
 
-دليل عربي ثابت (static) لمركز ومدينة المحلة الكبرى، الغربية: جغرافيا موثقة + دليل أنشطة بمصادر معلنة وحالات تحقق على كل سجل. مبني للنشر على GitHub Pages على https://mahalla-guide.github.io/ (لم يُنشر بعد — يتطلب موافقة المستخدم الصريحة).
+دليل عربي ثابت (static) لمركز ومدينة المحلة الكبرى، الغربية: جغرافيا موثقة + دليل أنشطة بمصادر معلنة وحالات تحقق على كل سجل. مبني للنشر على GitHub Pages على https://www.daleelelmahalla.com/ (لم يُنشر بعد — يتطلب موافقة المستخدم الصريحة).
 
 مشروع مستقل تماماً عن مشروع mahalla-guide القديم (Render) — لا يمسه ولا يخلط بياناته.
 
@@ -33,9 +33,9 @@ scripts/ (البناء)  tests/validate.py  docs/
 
 ## النشر على GitHub Pages (عند الموافقة)
 1. إنشاء مستودع عام باسم mahalla-guide.github.io على حساب YusufMawj (أو حساب المستخدم).
-2. رفع هذه الشجرة كما هي (تشمل .nojekyll و404.html وCNAME غير مطلوب لنطاق github.io).
+2. رفع هذه الشجرة كما هي (تشمل .nojekyll و404.html وCNAME = www.daleelelmahalla.com).
 3. Settings → Pages → Deploy from branch → main / root.
-كل الروابط المطلقة مبنية على BASE_URL=https://mahalla-guide.github.io (متغير في scripts/).
+كل الروابط المطلقة مبنية على BASE_URL=https://www.daleelelmahalla.com (متغير في scripts/).
 
 ## القواعد الحاكمة (لا تُكسر)
 - لا بيانات مختلقة؛ كل سجل بمصدر معلن وحالة تحقق وتاريخ مراجعة.

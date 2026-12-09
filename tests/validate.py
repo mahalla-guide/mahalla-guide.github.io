@@ -84,7 +84,7 @@ for base, _, files in os.walk(ROOT):
             html_files.append(os.path.join(base, fn))
 check(len(html_files) >= 75, f"expected >=75 html pages, found {len(html_files)}")
 
-ALLOWED_EXT = re.compile(r"^https?://(mahalla-guide\.github\.io|www\.openstreetmap\.org|openstreetmap\.org|overturemaps\.org|unpkg\.com|tile\.openstreetmap\.org|www\.wikidata\.org|gharbeia\.gov\.eg|ar\.wikipedia\.org|www\.alamiria\.com|openadmindata\.org|www\.google\.com/maps/search/|schema\.org)")
+ALLOWED_EXT = re.compile(r"^https?://(www\.daleelelmahalla\.com|www\.openstreetmap\.org|openstreetmap\.org|overturemaps\.org|unpkg\.com|tile\.openstreetmap\.org|www\.wikidata\.org|gharbeia\.gov\.eg|ar\.wikipedia\.org|www\.alamiria\.com|openadmindata\.org|www\.google\.com/maps/search/|schema\.org)")
 for hf in html_files:
     # 404.html uses root-absolute links (correct on GitHub Pages at any depth); skip it in the file-path crawl
     if os.path.basename(hf) == "404.html":

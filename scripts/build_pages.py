@@ -6,7 +6,7 @@ import json, os, html
 
 ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
 TODAY = "2026-12-09"
-BASE_URL = "https://mahalla-guide.github.io"
+BASE_URL = "https://www.daleelelmahalla.com"
 
 def load(p):
     return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))["records"]

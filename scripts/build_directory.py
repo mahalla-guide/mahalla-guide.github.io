@@ -10,7 +10,7 @@ for d in ("business", "category", "categories"):
 spec = importlib.util.spec_from_file_location("bp", os.path.join(ROOT, "scripts/build_pages.py"))
 # reuse head/foot/crumbs/kv without running bp's build: copy needed helpers inline instead
 e = html.escape
-BASE_URL = "https://mahalla-guide.github.io"
+BASE_URL = "https://www.daleelelmahalla.com"
 TODAY = "2026-12-09"
 
 B = json.load(open(os.path.join(ROOT,"data/businesses/records.json"),encoding="utf-8"))["records"]

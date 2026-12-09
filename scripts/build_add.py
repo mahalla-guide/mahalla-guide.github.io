@@ -3,7 +3,7 @@
 intake config in data/settings.json. Nothing is published from here: submissions only reach a reviewer."""
 import os
 ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
-BASE_URL = "https://mahalla-guide.github.io"
+BASE_URL = "https://www.daleelelmahalla.com"
 T = "أضف نشاطك إلى دليل المحلة الكبرى"
 D = "قدّم بيانات نشاطك ليراجعها الدليل. لا يُنشر أي نشاط قبل مراجعته واعتماده."
 page = f"""<!DOCTYPE html>

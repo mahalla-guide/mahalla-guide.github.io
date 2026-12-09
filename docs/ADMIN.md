@@ -3,7 +3,7 @@
 صفحة محمية لمراجعة طلبات «أضف نشاطك» الواردة إلى قاعدة بيانات Supabase (مشروع mahalla-guide، منفصل تماماً عن أي مشروع آخر).
 
 ## الدخول
-- الرابط: https://mahalla-guide.github.io/admin/
+- الرابط: https://www.daleelelmahalla.com/admin/
 - حساب واحد فقط: البريد yusuffezzat.wedding3@gmail.com (Supabase Auth). كلمة المرور في خزنة كلمات المرور لدى المالك.
 - التسجيل العام (sign-up) معطّل من إعدادات المشروع، فلا يمكن لأي شخص آخر إنشاء حساب.
 
