@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "title": "الأسماء البديلة",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 21,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية."
+  },
+  "records": [
+    {
+      "id": "a001",
+      "name_ar": "الشرقية (أحمد باشا راشد)",
+      "canonical_name_ar": "الشرقية",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "الاسم الكامل كما ورد في قرار 959/2024",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a002",
+      "name_ar": "أبو النجاة",
+      "canonical_name_ar": "أبو النجا",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+      "notes": "ورد في قرار 214/2025 بالتاء المربوطة",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a003",
+      "name_ar": "الإنشاء",
+      "canonical_name_ar": "الأنشا",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "صيغة القرار الرسمي الإنشاء",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a004",
+      "name_ar": "منشية الأوقاف",
+      "canonical_name_ar": "منشأة الأوقاف",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "صيغة القرار الرسمي منشية",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a005",
+      "name_ar": "طرينه",
+      "canonical_name_ar": "طرينة",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a006",
+      "name_ar": "القراطية",
+      "canonical_name_ar": "القيراطية",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "صيغة القرار الرسمي القراطية",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a007",
+      "name_ar": "كفر الجنينة القبلى",
+      "canonical_name_ar": "كفر الجنينة القبلي",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a008",
+      "name_ar": "كفر دمنتو",
+      "canonical_name_ar": "كفر دمتنو",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "صيغة القرار الرسمي دمنتو",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a009",
+      "name_ar": "كفر قريطنه",
+      "canonical_name_ar": "كفر قريطنة",
+      "kind": "spelling_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a010",
+      "name_ar": "محلة أبو على",
+      "canonical_name_ar": "محلة أبو علي القنطرة",
+      "kind": "name_variant",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "اسم الوحدة كما ورد في جدول العزب بقرار 959/2024",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a011",
+      "name_ar": "لابشيط",
+      "canonical_name_ar": "الأبشيط",
+      "kind": "possible_variant",
+      "source": "https://openadmindata.org/eg/districts/el-mahalla-el-kobra-eg1607/",
+      "notes": "احتمال صيغة مختلفة - غير مؤكد، لا دمج",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a012",
+      "name_ar": "دمرو (دمرو خمارة)",
+      "canonical_name_ar": "دمرو السادات",
+      "kind": "possible_variant",
+      "source": "https://openadmindata.org/eg/districts/el-mahalla-el-kobra-eg1607/",
+      "notes": "احتمال اسم شهرة لمقر الوحدة - غير مؤكد",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a013",
+      "name_ar": "دمتنو",
+      "canonical_name_ar": "كفر دمتنو",
+      "kind": "possible_duplicate",
+      "source": "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+      "notes": "ويكيبيديا تضع دمتنو تحت سامول وكفر دمتنو تحت نمرة البصل؛ الرسمي يؤكد كفر دمنتو تحت نمرة البصل فقط",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a014",
+      "name_ar": "منشأة طنبارة",
+      "canonical_name_ar": "طنبارة",
+      "kind": "possible_duplicate",
+      "source": "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+      "notes": "ويكيبيديا تضع طنبارة تحت الشهيدي ومنشأة طنبارة تحت دمرو السادات؛ الرسمي يؤكد طنباره تحت الشهيدي فقط",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a015",
+      "name_ar": "جرجس الأسيوطى",
+      "canonical_name_ar": "جرجس حنا شلبى",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a016",
+      "name_ar": "جنوب أبو بسيونى",
+      "canonical_name_ar": "محمد بسيونى",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a017",
+      "name_ar": "واصف الزيادى",
+      "canonical_name_ar": "جرجس",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a018",
+      "name_ar": "موسى نبيه",
+      "canonical_name_ar": "أبو غنيم",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a019",
+      "name_ar": "مختار بك ممتاز",
+      "canonical_name_ar": "ممتاز",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a020",
+      "name_ar": "حمدى",
+      "canonical_name_ar": "البطنية زكى",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    },
+    {
+      "id": "a021",
+      "name_ar": "جعفر خضر",
+      "canonical_name_ar": "جعفر",
+      "kind": "official_alt_name",
+      "source": "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+      "notes": "",
+      "last_reviewed": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+ {
+  "osm": "way/474489726",
+  "name": "Samanoud Sports CLub",
+  "name_ar": "نادي سمنود الرياضيي",
+  "name_en": null,
+  "kind": "leisure=sports_centre",
+  "phone": null,
+  "lat": 30.964772,
+  "lon": 31.244969
+ },
+ {
+  "osm": "way/975835075",
+  "name": "ابو احمد للمشويات والمندي",
+  "name_ar": "ابو احمد للمشويات والمندي",
+  "name_en": "Abo Ahmed Grills and Mandi",
+  "kind": "amenity=restaurant",
+  "phone": null,
+  "lat": 30.92234,
+  "lon": 31.281509
+ },
+ {
+  "osm": "way/1310608231",
+  "name": "معهد الامام الشافعى النموذجى",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=school",
+  "phone": null,
+  "lat": 30.976864,
+  "lon": 31.195646
+ },
+ {
+  "osm": "way/1310608232",
+  "name": "مسجد السلام",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.974794,
+  "lon": 31.195411
+ },
+ {
+  "osm": "way/1310609594",
+  "name": "مسجد على بن ابى طالب",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.977525,
+  "lon": 31.196561
+ }
+]

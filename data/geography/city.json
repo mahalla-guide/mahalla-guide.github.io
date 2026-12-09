@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "title": "مدينة المحلة الكبرى",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 1,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية."
+  },
+  "records": [
+    {
+      "id": "city-mahalla",
+      "name_ar": "المحلة الكبرى (مدينة)",
+      "name_en": "El-Mahalla El-Kubra City",
+      "type": "city",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.966667,
+        "lon": 31.166667,
+        "source": "wikidata",
+        "qid": "Q312723",
+        "url": "https://www.wikidata.org/wiki/Q312723",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "حيّان و11 شياخة حسب gharbeia.gov.eg؛ أسماء الأحياء والشياخات غير متوفرة من مصدر رسمي حتى الآن. يوجد تعارض غير محسوم حول عدد الأحياء (2 مقابل 3) بين الصفحة الرسمية والأخبار الصحفية"
+    }
+  ]
+}

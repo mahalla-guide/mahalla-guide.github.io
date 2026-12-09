@@ -1,0 +1,410 @@
+{
+  "metadata": {
+    "title": "العزب المؤكدة رسمياً",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 19,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية."
+  },
+  "records": [
+    {
+      "id": "h001",
+      "name_ar": "البطنية زكى",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة أبو علي القنطرة",
+      "parent_village": null,
+      "parent_village_stated": false,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز - الاسم البديل الرسمي: حمدى"
+    },
+    {
+      "id": "h002",
+      "name_ar": "الأوقاف",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "عطاف",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h003",
+      "name_ar": "أبو العينين قادوس",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "محلة حسن",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h004",
+      "name_ar": "أبو خميس",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "محلة حسن",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h005",
+      "name_ar": "السرجانى",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "محلة حسن",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h006",
+      "name_ar": "الشيخ رمضان",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "محلة حسن",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h007",
+      "name_ar": "الكشك",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "محلة حسن",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h008",
+      "name_ar": "البواب",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "منشية الأمراء",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h009",
+      "name_ar": "الشراكى",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "منشية الأمراء",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h010",
+      "name_ar": "عبد الله خضر",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "ميت السراج",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "أول مرة"
+    },
+    {
+      "id": "h011",
+      "name_ar": "سامح",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "منشية الأمراء",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h012",
+      "name_ar": "الشيخ محمد يونس",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "عطاف",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز"
+    },
+    {
+      "id": "h013",
+      "name_ar": "جعفر",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "محلة حسن",
+      "parent_village": "محلة حسن",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تحديث الحيز - الاسم البديل الرسمي: جعفر خضر"
+    },
+    {
+      "id": "h014",
+      "name_ar": "جرجس حنا شلبى",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "بشبيش",
+      "parent_village": "أبو النجاة",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "الاسم البديل الرسمي: جرجس الأسيوطى"
+    },
+    {
+      "id": "h015",
+      "name_ar": "كركور ثانى",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "بشبيش",
+      "parent_village": "بشبيش",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": ""
+    },
+    {
+      "id": "h016",
+      "name_ar": "محمد بسيونى",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "بشبيش",
+      "parent_village": "بشبيش",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "الاسم البديل الرسمي: جنوب أبو بسيونى"
+    },
+    {
+      "id": "h017",
+      "name_ar": "جرجس",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "سامول",
+      "parent_village": "طرينة",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "الاسم البديل الرسمي: واصف الزيادى"
+    },
+    {
+      "id": "h018",
+      "name_ar": "أبو غنيم",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "صفط تراب",
+      "parent_village": "صفط تراب",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "الاسم البديل الرسمي: موسى نبيه"
+    },
+    {
+      "id": "h019",
+      "name_ar": "ممتاز",
+      "name_en": null,
+      "type": "hamlet_izba",
+      "local_unit": "صفط تراب",
+      "parent_village": "منية شنتنا عياش",
+      "parent_village_stated": true,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "الاسم البديل الرسمي: مختار بك ممتاز"
+    }
+  ]
+}

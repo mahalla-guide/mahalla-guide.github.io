@@ -1,0 +1,158 @@
+# -*- coding: utf-8 -*-
+"""Build business directory pages: /categories/, /category/<sector>/, /business/<id>/.
+Every record shows its source + status; missing fields are hidden, never filled."""
+import json, os, html, importlib.util, sys, shutil
+
+ROOT = "/downloads/mahalla-static"
+for d in ("business", "category", "categories"):
+    dp = os.path.join(ROOT, d)
+    if os.path.isdir(dp): shutil.rmtree(dp)
+spec = importlib.util.spec_from_file_location("bp", os.path.join(ROOT, "scripts/build_pages.py"))
+# reuse head/foot/crumbs/kv without running bp's build: copy needed helpers inline instead
+e = html.escape
+BASE_URL = "https://mahalla-guide.github.io"
+TODAY = "2026-12-09"
+
+B = json.load(open(os.path.join(ROOT,"data/businesses/records.json"),encoding="utf-8"))["records"]
+CATS = json.load(open(os.path.join(ROOT,"data/categories/categories.json"),encoding="utf-8"))["records"]
+VIL = {v["id"]: v for v in json.load(open(os.path.join(ROOT,"data/geography/villages.json"),encoding="utf-8"))["records"]}
+SUBNAMES = {}
+SECTORNAMES = {}
+for s in CATS:
+    SECTORNAMES[s["slug"]] = s["name_ar"]
+    for x in s.get("subcategories", []):
+        SUBNAMES[x["slug"]] = x["name_ar"]
+
+BADGE = {"UNVERIFIED": '<span class="badge s">مصدر مفتوح — غير مؤكد رسمياً</span>',
+         "PUBLISHED": '<span class="badge v">منشور بمصدر معلن</span>',
+         "VERIFIED": '<span class="badge v">مؤكد رسمياً</span>',
+         "PENDING": '<span class="badge s">قيد المراجعة</span>',
+         "INCOMPLETE": '<span class="badge s">بيانات ناقصة</span>'}
+
+def head(title, desc, depth, path=""):
+    base = "../" * depth
+    canon = (f'<link rel="canonical" href="{BASE_URL}/{path}">\n<meta property="og:url" content="{BASE_URL}/{path}">' if path else "")
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{canon}
+<link rel="stylesheet" href="{base}assets/css/style.css">
+</head><body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="{base}">دليل المحلة الكبرى</a>
+<nav class="nav" aria-label="القائمة الرئيسية">
+<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}categories/">الأنشطة</a>
+</nav>
+<div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
+</div></header>
+<main id="main">
+"""
+
+def foot(depth):
+    base = "../" * depth
+    return f"""</main>
+<footer class="ftr"><div class="wrap">
+<p>دليل المحلة الكبرى — بيانات بمصادر معلنة وحالات تحقق واضحة. <a href="{base}">الرئيسية</a></p>
+</div></footer>
+<script src="{base}assets/js/main.js" defer></script>
+</body></html>"""
+
+def crumbs(items, depth):
+    base = "../" * depth
+    parts = [f'<a href="{base}">الرئيسية</a>']
+    for label, href in items:
+        parts.append(f'<a href="{base}{href}">{e(label)}</a>' if href else f"<span>{e(label)}</span>")
+    return '<nav class="crumbs" aria-label="مسار">' + " / ".join(parts) + "</nav>"
+
+def write(path, content):
+    fp = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    open(fp, "w", encoding="utf-8").write(content)
+
+def area_label(r):
+    loc = r["location"]
+    if loc["area_type"] == "village" and loc["village_id"] and loc["village_id"] in VIL:
+        return VIL[loc["village_id"]]["name_ar"]
+    d = loc.get("district_id")
+    if d == "n001": return "المحلة الكبرى — حي أول"
+    if d == "n002": return "المحلة الكبرى — حي ثانٍ"
+    return "مدينة المحلة الكبرى"
+
+# ---- /categories/ ----
+counts = {}
+for r in B: counts[r["category_slug"]] = counts.get(r["category_slug"], 0) + 1
+cards = []
+for s in CATS:
+    n = counts.get(s["slug"], 0)
+    sub_note = f"{len(s.get('subcategories',[]))} تصنيفاً فرعياً"
+    body = f"<b>{n}</b> سجل بمصدر معلن" if n else "لا سجلات موثقة بعد — تُضاف فقط من مصادر معلنة"
+    cards.append(f'<div class="unit"><h3><a href="../category/{s["slug"]}/">{e(s["name_ar"])}</a></h3><p>{body}<br><span class="sub">{sub_note}</span></p></div>')
+page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط بمصادر معلنة في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من 12.", 1, "categories/")
+page += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), ("القطاعات", "")], 1)
+page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً من مصادر مفتوحة معلنة (OpenStreetMap). كل سجل موسوم بحالته ومصدره؛ ما ليس له مصدر لا يُنشر. الإسناد الجغرافي بالمسافة موسوم كتلقائي.</p></div></section>'
+page += '<div class="wrap body"><div class="units">' + "".join(cards) + "</div></div>" + foot(1)
+write("categories/index.html", page)
+
+# ---- /category/<sector>/ ----
+urls = ["/categories/"]
+for s in CATS:
+    recs = [r for r in B if r["category_slug"] == s["slug"]]
+    p2 = head(f'{s["name_ar"]} — الأنشطة | دليل المحلة الكبرى', f'{len(recs)} سجل بمصدر معلن في قطاع {s["name_ar"]}.', 2, f'category/{s["slug"]}/')
+    p2 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (s["name_ar"], "")], 2)
+    p2 += f'<h1>{e(s["name_ar"])}</h1><p>{len(recs)} سجل بمصدر معلن.</p></div></section>'
+    if recs:
+        rows = "".join(
+            f'<tr><td><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></td>'
+            f'<td>{e(SUBNAMES.get(r["subcategory_slug"],"—")) if r["subcategory_slug"] else "—"}</td>'
+            f'<td>{e(area_label(r))}</td><td>{BADGE.get(r["verification_status"],"")}</td>'
+            f'<td>{"✓" if r["contact"]["phone"] else "—"}</td></tr>' for r in recs)
+        p2 += '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>الحالة</b></td><td><b>هاتف</b></td></tr>' + rows + "</table></div></div>" + foot(2)
+    else:
+        p2 += '<div class="wrap body"><p>لا سجلات موثقة في هذا القطاع بعد. تُضاف السجلات فقط من مصادر رسمية أو مفتوحة معلنة.</p></div>' + foot(2)
+    write(f'category/{s["slug"]}/index.html', p2)
+    urls.append(f'/category/{s["slug"]}/')
+
+# ---- /business/<id>/ ----
+for r in B:
+    loc = r["location"]
+    kv_rows = []
+    def kvrow(k, v):
+        if v: kv_rows.append(f"<tr><td><b>{k}</b></td><td>{v}</td></tr>")
+    kvrow("الاسم", e(r["name_ar"]))
+    kvrow("الاسم بالإنجليزية", e(r["name_en"]) if r.get("name_en") else None)
+    kvrow("القطاع", e(SECTORNAMES.get(r["category_slug"], r["category_slug"])))
+    kvrow("التصنيف الفرعي", e(SUBNAMES.get(r["subcategory_slug"], "")) if r.get("subcategory_slug") else None)
+    if loc["area_type"] == "village" and loc["village_id"] and loc["village_id"] in VIL:
+        kvrow("المنطقة", f'<a href="../../village/{loc["village_id"]}/">{e(VIL[loc["village_id"]]["name_ar"])}</a> (إسناد تلقائي بالمسافة — يحتاج تأكيداً)')
+    else:
+        kvrow("المنطقة", "مدينة المحلة الكبرى (إسناد تلقائي بالمسافة — يحتاج تأكيداً)")
+    kvrow("الهاتف", e(r["contact"]["phone"]) if r["contact"]["phone"] else None)
+    if loc.get("coordinates"):
+        c = loc["coordinates"]
+        if r.get("osm_element"):
+            kvrow("الإحداثيات", f'{c["lat"]}, {c["lon"]} — <a href="https://www.openstreetmap.org/{r["osm_element"]}">مصدرها OpenStreetMap</a>')
+        else:
+            kvrow("الإحداثيات", f'{c["lat"]}, {c["lon"]} — المصدر: {e(c.get("source",""))}')
+    srcs = " · ".join(f'<a href="{e(s["url"])}">{e(s["title"])}</a>' for s in r["sources"])
+    kvrow("المصادر", srcs)
+    kvrow("تاريخ الاستخراج", r["data_extracted_at"])
+    kvrow("آخر مراجعة", r["last_reviewed"])
+    p3 = head(f'{r["name_ar"]} | {SECTORNAMES.get(r["category_slug"],"")} في المحلة الكبرى',
+              f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}. الحالة: مصدر مفتوح غير مؤكد رسمياً.', 2, f'business/{r["id"]}/')
+    p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
+    p3 += f'<h1>{e(r["name_ar"])}</h1><p>{BADGE.get(r["verification_status"],"")}</p></div></section>'
+    p3 += f'<div class="wrap body"><div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
+    p3 += f'<p class="sub" style="margin-top:14px">هذا السجل مستخرج من بيانات مفتوحة ولم يُؤكد رسمياً بعد. {e(r["area_assignment"]["note"])}</p></div>' + foot(2)
+    write(f'business/{r["id"]}/index.html', p3)
+    urls.append(f'/business/{r["id"]}/')
+
+json.dump(urls, open(os.path.join(ROOT,"data/businesses/directory_urls.json"),"w",encoding="utf-8"), ensure_ascii=False)
+print("directory pages:", len(urls), "| businesses:", len(B))

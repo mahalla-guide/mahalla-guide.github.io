@@ -1,0 +1,433 @@
+{
+  "metadata": {
+    "title": "الوحدات المحلية (16)",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 16,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية."
+  },
+  "records": [
+    {
+      "id": "u001",
+      "name_ar": "الشهيدي",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.127008,
+        "lon": 31.093576,
+        "source": "wikidata",
+        "qid": "Q12189129",
+        "url": "https://www.wikidata.org/wiki/Q12189129",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u002",
+      "name_ar": "دمرو السادات",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u003",
+      "name_ar": "شبرا بابل",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.897213,
+        "lon": 31.182241,
+        "source": "wikidata",
+        "qid": "Q12218278",
+        "url": "https://www.wikidata.org/wiki/Q12218278",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u004",
+      "name_ar": "بشبيش",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.115568,
+        "lon": 31.19182,
+        "source": "wikidata",
+        "qid": "Q12198416",
+        "url": "https://www.wikidata.org/wiki/Q12198416",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u005",
+      "name_ar": "صفط تراب",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.893865,
+        "lon": 31.117691,
+        "source": "wikidata",
+        "qid": "Q15148963",
+        "url": "https://www.wikidata.org/wiki/Q15148963",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u006",
+      "name_ar": "محلة حسن",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.030813,
+        "lon": 31.172979,
+        "source": "wikidata",
+        "qid": "Q12239459",
+        "url": "https://www.wikidata.org/wiki/Q12239459",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u007",
+      "name_ar": "الهياتم",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.913025,
+        "lon": 31.099699,
+        "source": "wikidata",
+        "qid": "Q12194746",
+        "url": "https://www.wikidata.org/wiki/Q12194746",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u008",
+      "name_ar": "العامرية",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.987787,
+        "lon": 31.09599,
+        "source": "wikidata",
+        "qid": "Q12189953",
+        "url": "https://www.wikidata.org/wiki/Q12189953",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u009",
+      "name_ar": "المعتمدية",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.027559,
+        "lon": 31.094891,
+        "source": "wikidata",
+        "qid": "Q12193374",
+        "url": "https://www.wikidata.org/wiki/Q12193374",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u010",
+      "name_ar": "محلة أبو علي القنطرة",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.972456,
+        "lon": 31.196495,
+        "source": "wikidata",
+        "qid": "Q12239448",
+        "url": "https://www.wikidata.org/wiki/Q12239448",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u011",
+      "name_ar": "البنوان",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.08,
+        "lon": 31.073841,
+        "source": "wikidata",
+        "qid": "Q12184648",
+        "url": "https://www.wikidata.org/wiki/Q12184648",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u012",
+      "name_ar": "سامول",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.054011,
+        "lon": 31.136405,
+        "source": "wikidata",
+        "qid": "Q12215174",
+        "url": "https://www.wikidata.org/wiki/Q12215174",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u013",
+      "name_ar": "ميت الليث هاشم",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.010572,
+        "lon": 31.159363,
+        "source": "wikidata",
+        "qid": "Q12246474",
+        "url": "https://www.wikidata.org/wiki/Q12246474",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u014",
+      "name_ar": "الجابرية",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.002665,
+        "lon": 31.100788,
+        "source": "wikidata",
+        "qid": "Q12185290",
+        "url": "https://www.wikidata.org/wiki/Q12185290",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u015",
+      "name_ar": "نمرة البصل",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.058341,
+        "lon": 31.07473,
+        "source": "wikidata",
+        "qid": "Q12248896",
+        "url": "https://www.wikidata.org/wiki/Q12248896",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg"
+    },
+    {
+      "id": "u016",
+      "name_ar": "بلقينا",
+      "name_en": null,
+      "type": "local_unit",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.94729,
+        "lon": 31.131142,
+        "source": "wikidata",
+        "qid": "Q12199116",
+        "url": "https://www.wikidata.org/wiki/Q12199116",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "العدد الرسمي 16 وحدة مؤكد من gharbeia.gov.eg - الاسم من ويكيبيديا فقط ولم يرد في القرارات المفحوصة"
+    }
+  ]
+}

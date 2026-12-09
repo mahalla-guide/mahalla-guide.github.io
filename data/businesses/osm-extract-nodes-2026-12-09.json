@@ -1,0 +1,882 @@
+[
+ {
+  "osm": "node/768565869",
+  "name": "سيدي إبراهيم العراقي",
+  "name_ar": "سيدي إبراهيم العراقي",
+  "name_en": "Sidi al Iraqi",
+  "kind": "amenity=grave_yard",
+  "phone": null,
+  "lat": 30.9,
+  "lon": 31.25
+ },
+ {
+  "osm": "node/768580008",
+  "name": "سيدي عبد الله المشايع",
+  "name_ar": "سيدي عبد الله المشايع",
+  "name_en": "Sidi Abd Allah al Mushayi",
+  "kind": "amenity=grave_yard",
+  "phone": null,
+  "lat": 31.033333,
+  "lon": 31.233333
+ },
+ {
+  "osm": "node/768600810",
+  "name": "صيدلية د / أسماء عبيد",
+  "name_ar": "صيدلية د / أسماء عبيد",
+  "name_en": "DrAsmaaEbeidPharmacy",
+  "kind": "amenity=hospital",
+  "phone": null,
+  "lat": 30.962778,
+  "lon": 31.244444
+ },
+ {
+  "osm": "node/4172103889",
+  "name": "مسجد النور",
+  "name_ar": "مسجد النور",
+  "name_en": "Mosque of Light",
+  "kind": "tourism=hostel",
+  "phone": "01114667783",
+  "lat": 30.959079,
+  "lon": 31.150556
+ },
+ {
+  "osm": "node/4274752292",
+  "name": "HOME",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "shop=confectionery",
+  "phone": null,
+  "lat": 30.970343,
+  "lon": 31.201748
+ },
+ {
+  "osm": "node/4517764290",
+  "name": "صيدلية ميرفت زكريا كامل",
+  "name_ar": "صيدلية ميرفت زكريا كامل",
+  "name_en": "Mervat zakarya kamel pharmacy",
+  "kind": "amenity=pharmacy",
+  "phone": "0020402231880",
+  "lat": 30.98217,
+  "lon": 31.163177
+ },
+ {
+  "osm": "node/4517891692",
+  "name": "بنزينة الاسيوطي",
+  "name_ar": "بنزينة الاسيوطي",
+  "name_en": null,
+  "kind": "amenity=fuel",
+  "phone": null,
+  "lat": 30.979142,
+  "lon": 31.177436
+ },
+ {
+  "osm": "node/4517891693",
+  "name": "بنزينة لواية",
+  "name_ar": "بنزينة لواية",
+  "name_en": null,
+  "kind": "amenity=fuel",
+  "phone": null,
+  "lat": 30.966211,
+  "lon": 31.163471
+ },
+ {
+  "osm": "node/4517891694",
+  "name": "بنزينة التعاون",
+  "name_ar": "بنزينة التعاون",
+  "name_en": null,
+  "kind": "amenity=fuel",
+  "phone": null,
+  "lat": 30.964877,
+  "lon": 31.163191
+ },
+ {
+  "osm": "node/4517894795",
+  "name": "نادي غزل المحلة",
+  "name_ar": "نادي غزل المحلة",
+  "name_en": null,
+  "kind": "leisure=fitness_centre",
+  "phone": null,
+  "lat": 30.967666,
+  "lon": 31.16861
+ },
+ {
+  "osm": "node/4517919891",
+  "name": "مطاعم البغل الكبرى",
+  "name_ar": "مطاعم البغل الكبرى",
+  "name_en": null,
+  "kind": "amenity=fast_food",
+  "phone": null,
+  "lat": 30.979178,
+  "lon": 31.175567
+ },
+ {
+  "osm": "node/4518003789",
+  "name": "كافيتريا الزعيم",
+  "name_ar": "كافيتريا الزعيم",
+  "name_en": "Elzaeem cafe",
+  "kind": "amenity=cafe",
+  "phone": "0020402212029",
+  "lat": 30.966001,
+  "lon": 31.168954
+ },
+ {
+  "osm": "node/4518003791",
+  "name": "سينيما مصر غزل المحلة",
+  "name_ar": "سينيما مصر غزل المحلة",
+  "name_en": null,
+  "kind": "amenity=cinema",
+  "phone": null,
+  "lat": 30.967582,
+  "lon": 31.168194
+ },
+ {
+  "osm": "node/4518003792",
+  "name": "كافيتريا ماسبيرو",
+  "name_ar": "كافيتريا ماسبيرو",
+  "name_en": null,
+  "kind": "amenity=cafe",
+  "phone": null,
+  "lat": 30.976043,
+  "lon": 31.173642
+ },
+ {
+  "osm": "node/4518016489",
+  "name": "نادي بلدية المحلة الكبرى",
+  "name_ar": "نادي بلدية المحلة الكبرى",
+  "name_en": null,
+  "kind": "leisure=fitness_centre",
+  "phone": null,
+  "lat": 30.981133,
+  "lon": 31.172245
+ },
+ {
+  "osm": "node/4518020290",
+  "name": "سوبر ماركت اولاد رجب",
+  "name_ar": "سوبر ماركت اولاد رجب",
+  "name_en": null,
+  "kind": "shop=supermarket",
+  "phone": null,
+  "lat": 30.978841,
+  "lon": 31.177109
+ },
+ {
+  "osm": "node/4518020291",
+  "name": "بنزينة الكموني",
+  "name_ar": "بنزينة الكموني",
+  "name_en": null,
+  "kind": "amenity=fuel",
+  "phone": null,
+  "lat": 30.974934,
+  "lon": 31.168486
+ },
+ {
+  "osm": "node/4518020292",
+  "name": "بنزينة شكيل",
+  "name_ar": "بنزينة شكيل",
+  "name_en": null,
+  "kind": "amenity=fuel",
+  "phone": null,
+  "lat": 30.977456,
+  "lon": 31.183171
+ },
+ {
+  "osm": "node/4518035189",
+  "name": "تعاون غزل المحلة",
+  "name_ar": "تعاون غزل المحلة",
+  "name_en": null,
+  "kind": "shop=department_store",
+  "phone": null,
+  "lat": 30.966049,
+  "lon": 31.168611
+ },
+ {
+  "osm": "node/4518035389",
+  "name": "بنزينة موبيل",
+  "name_ar": "بنزينة موبيل",
+  "name_en": null,
+  "kind": "amenity=fuel",
+  "phone": null,
+  "lat": 30.964543,
+  "lon": 31.162289
+ },
+ {
+  "osm": "node/4518035489",
+  "name": "كنيسة السيدة العذراء",
+  "name_ar": "كنيسة السيدة العذراء",
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.964708,
+  "lon": 31.164432
+ },
+ {
+  "osm": "node/4518035589",
+  "name": "كنيسة الانبا انطونيوس",
+  "name_ar": "كنيسة الانبا انطونيوس",
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.968924,
+  "lon": 31.166132
+ },
+ {
+  "osm": "node/4518397388",
+  "name": "مستشفى المحلة الكبرى العام",
+  "name_ar": "مستشفى المحلة الكبرى العام",
+  "name_en": null,
+  "kind": "amenity=hospital",
+  "phone": null,
+  "lat": 30.976644,
+  "lon": 31.17599
+ },
+ {
+  "osm": "node/4571614791",
+  "name": "دار الطب",
+  "name_ar": "دار الطب",
+  "name_en": "Dar Elteb Clinic",
+  "kind": "amenity=clinic",
+  "phone": null,
+  "lat": 30.868007,
+  "lon": 31.007264
+ },
+ {
+  "osm": "node/4665191698",
+  "name": "الحرمين",
+  "name_ar": "الحرمين",
+  "name_en": null,
+  "kind": "shop=electronics",
+  "phone": null,
+  "lat": 31.058159,
+  "lon": 31.077422
+ },
+ {
+  "osm": "node/4737071321",
+  "name": "مصر",
+  "name_ar": "مصر",
+  "name_en": null,
+  "kind": "amenity=casino",
+  "phone": null,
+  "lat": 30.971619,
+  "lon": 31.161452
+ },
+ {
+  "osm": "node/5013317023",
+  "name": "منزل ابراهيم عباس سلامة /بانوب",
+  "name_ar": "منزل ابراهيم عباس سلامة /بانوب",
+  "name_en": null,
+  "kind": "tourism=hostel",
+  "phone": null,
+  "lat": 31.063527,
+  "lon": 31.240061
+ },
+ {
+  "osm": "node/5028904321",
+  "name": "مركز الحرمين للاتصالات والكمبيوتر وخدمات الانترنت",
+  "name_ar": "مركز الحرمين للاتصالات والكمبيوتر وخدمات الانترنت",
+  "name_en": "elharmin group",
+  "kind": "office=telecommunication",
+  "phone": null,
+  "lat": 31.058167,
+  "lon": 31.077415
+ },
+ {
+  "osm": "node/5487222821",
+  "name": "شركه طيبه للتكيف وفلاتر المياه",
+  "name_ar": "شركه طيبه للتكيف وفلاتر المياه",
+  "name_en": null,
+  "kind": "tourism=artwork",
+  "phone": null,
+  "lat": 30.978655,
+  "lon": 31.171709
+ },
+ {
+  "osm": "node/5673806522",
+  "name": "باسم النمر",
+  "name_ar": "باسم النمر",
+  "name_en": "Basem Elnemr",
+  "kind": "tourism=guest_house",
+  "phone": "01276049891",
+  "lat": 30.948903,
+  "lon": 31.16261
+ },
+ {
+  "osm": "node/7007424599",
+  "name": "Grand Cleopatra Hotel",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "tourism=hotel",
+  "phone": null,
+  "lat": 30.981439,
+  "lon": 31.172698
+ },
+ {
+  "osm": "node/7010525554",
+  "name": "Housing and Development Bank",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=bank",
+  "phone": null,
+  "lat": 30.981576,
+  "lon": 31.173017
+ },
+ {
+  "osm": "node/7011136285",
+  "name": "مكتب أ.محمد محيسن",
+  "name_ar": "مكتب أ.محمد محيسن",
+  "name_en": "mohamed mehisen",
+  "kind": "office=company",
+  "phone": null,
+  "lat": 31.026555,
+  "lon": 31.234292
+ },
+ {
+  "osm": "node/7011946924",
+  "name": "Spazio",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=restaurant",
+  "phone": null,
+  "lat": 30.98047,
+  "lon": 31.172784
+ },
+ {
+  "osm": "node/7013123477",
+  "name": "FedEx",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=post_box",
+  "phone": null,
+  "lat": 30.981175,
+  "lon": 31.172574
+ },
+ {
+  "osm": "node/7013123478",
+  "name": "Pizza Hut Delivery",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=fast_food",
+  "phone": null,
+  "lat": 30.980621,
+  "lon": 31.172704
+ },
+ {
+  "osm": "node/7134081945",
+  "name": "رايت ليف | ترجمة معتمدة",
+  "name_ar": "رايت ليف | ترجمة معتمدة",
+  "name_en": null,
+  "kind": "office=company",
+  "phone": null,
+  "lat": 30.963511,
+  "lon": 31.165007
+ },
+ {
+  "osm": "node/7840198885",
+  "name": "مصنع ام احمد وعبدالله للملابس بالمحلة",
+  "name_ar": "مصنع ام احمد وعبدالله للملابس بالمحلة",
+  "name_en": null,
+  "kind": "shop=wine",
+  "phone": null,
+  "lat": 30.967636,
+  "lon": 31.238327
+ },
+ {
+  "osm": "node/7846202685",
+  "name": "ملا",
+  "name_ar": "ملابس حريمى اشرف المحلة",
+  "name_en": null,
+  "kind": "shop=wine",
+  "phone": null,
+  "lat": 30.964137,
+  "lon": 31.161935
+ },
+ {
+  "osm": "node/7967330028",
+  "name": "روكيت للملابس الرجالي",
+  "name_ar": "روكيت للملابس الرجالي",
+  "name_en": "Rocket",
+  "kind": "shop=clothes",
+  "phone": null,
+  "lat": 30.976015,
+  "lon": 31.170726
+ },
+ {
+  "osm": "node/8022947289",
+  "name": "مطعم تظبيطه",
+  "name_ar": "مطعم تظبيطه",
+  "name_en": "Tazbeita Restaurant",
+  "kind": "amenity=restaurant",
+  "phone": null,
+  "lat": 30.980859,
+  "lon": 31.172823
+ },
+ {
+  "osm": "node/8164208441",
+  "name": "صيدلية د / أسماء عبيد",
+  "name_ar": "صيدلية د / أسماء عبيد",
+  "name_en": null,
+  "kind": "amenity=pharmacy",
+  "phone": null,
+  "lat": 30.970254,
+  "lon": 31.238646
+ },
+ {
+  "osm": "node/8339725591",
+  "name": "الاصيل",
+  "name_ar": "الاصيل",
+  "name_en": "Al Aseel",
+  "kind": "shop=sewing",
+  "phone": null,
+  "lat": 30.972675,
+  "lon": 31.201852
+ },
+ {
+  "osm": "node/8424190844",
+  "name": "Glass Store جلاس ستور",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "shop=houseware",
+  "phone": "+201020767630",
+  "lat": 30.934391,
+  "lon": 31.261723
+ },
+ {
+  "osm": "node/8455400178",
+  "name": "سنتر سامح جمعه",
+  "name_ar": "سنتر سامح جمعه",
+  "name_en": "Samih Jumaa Center",
+  "kind": "shop=clothes",
+  "phone": null,
+  "lat": 30.974439,
+  "lon": 31.164102
+ },
+ {
+  "osm": "node/8986267749",
+  "name": "معرض محمد سمير لتجاره الاجهزه الكهرائيه",
+  "name_ar": "معرض محمد سمير لتجاره الاجهزه الكهرائيه",
+  "name_en": "Mohamed Samir Exhibition for Appliances Trading",
+  "kind": "shop=appliance",
+  "phone": null,
+  "lat": 30.961454,
+  "lon": 31.163188
+ },
+ {
+  "osm": "node/9014684771",
+  "name": "مكتبه ياسمين وريحان",
+  "name_ar": "مكتبه ياسمين وريحان",
+  "name_en": "Yasmine and Rihan Library",
+  "kind": "amenity=library",
+  "phone": null,
+  "lat": 30.963075,
+  "lon": 31.237778
+ },
+ {
+  "osm": "node/9041940721",
+  "name": "سوبر ماركت عماد الدين",
+  "name_ar": "سوبر ماركت عماد الدين",
+  "name_en": "Emmd Al Din Supermarket",
+  "kind": "shop=supermarket",
+  "phone": null,
+  "lat": 31.090899,
+  "lon": 31.242195
+ },
+ {
+  "osm": "node/9152442528",
+  "name": "اتيليه فستاني",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "tourism=information",
+  "phone": null,
+  "lat": 30.980341,
+  "lon": 31.175595
+ },
+ {
+  "osm": "node/9222085468",
+  "name": "Pink Woman",
+  "name_ar": null,
+  "name_en": "Pink Woman",
+  "kind": "shop=clothes",
+  "phone": null,
+  "lat": 30.96142,
+  "lon": 31.241964
+ },
+ {
+  "osm": "node/9278199807",
+  "name": "سنتر المجد لمستحضرات التجميل",
+  "name_ar": "سنتر المجد لمستحضرات التجميل",
+  "name_en": "Al Majd Cosmetics Center",
+  "kind": "shop=cosmetics",
+  "phone": null,
+  "lat": 30.982847,
+  "lon": 31.171317
+ },
+ {
+  "osm": "node/9490253796",
+  "name": "مدرسة خالد بن الوليد التجارية للبنات بدمرو",
+  "name_ar": "مدرسة خالد بن الوليد التجارية للبنات بدمرو",
+  "name_en": "Khalid Bin Al Waleed Commercial School for Girls In Demro",
+  "kind": "amenity=school",
+  "phone": null,
+  "lat": 31.092895,
+  "lon": 31.145
+ },
+ {
+  "osm": "node/9525794168",
+  "name": "مكتب المهندس كرم الشهاوى",
+  "name_ar": "مكتب المهندس كرم الشهاوى",
+  "name_en": "Engineer Karam El Shahawy's Office",
+  "kind": "office=engineer",
+  "phone": "+20 109 530 8196",
+  "lat": 31.082611,
+  "lon": 31.073896
+ },
+ {
+  "osm": "node/9606412427",
+  "name": "المركز المصرى",
+  "name_ar": "المركز المصرى",
+  "name_en": "Al Masri Center",
+  "kind": "shop=car_repair",
+  "phone": "+20 122 3908585; +20 109 7550315; +20 109 7231105",
+  "lat": 30.992204,
+  "lon": 31.165737
+ },
+ {
+  "osm": "node/9670857598",
+  "name": "مستشفى صدر المحلة",
+  "name_ar": null,
+  "name_en": "Chest Hospital",
+  "kind": "amenity=hospital",
+  "phone": null,
+  "lat": 30.953228,
+  "lon": 31.149847
+ },
+ {
+  "osm": "node/9757845361",
+  "name": "صيدلية علاء الطحان",
+  "name_ar": "صيدلية علاء الطحان",
+  "name_en": "Alaa Eltahan Pharmacy",
+  "kind": "amenity=pharmacy",
+  "phone": null,
+  "lat": 30.980309,
+  "lon": 31.174214
+ },
+ {
+  "osm": "node/10001432716",
+  "name": "منزل الحاج عبدالله عبداللا",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.897359,
+  "lon": 31.121748
+ },
+ {
+  "osm": "node/10127269451",
+  "name": "مسجد أبو قرع",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.957979,
+  "lon": 31.25462
+ },
+ {
+  "osm": "node/10173355416",
+  "name": "مزرعة مصنع الحسن والحسين",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "leisure=garden",
+  "phone": null,
+  "lat": 30.917793,
+  "lon": 31.138929
+ },
+ {
+  "osm": "node/10311430420",
+  "name": "أبو هاني",
+  "name_ar": "أبو هاني",
+  "name_en": "Abu Hany",
+  "kind": "shop=butcher",
+  "phone": "+20 122 7510440",
+  "lat": 30.975702,
+  "lon": 31.196649
+ },
+ {
+  "osm": "node/10599893476",
+  "name": "حكاية",
+  "name_ar": "حكاية",
+  "name_en": "Hekaya",
+  "kind": "shop=clothes",
+  "phone": "+20 106 1475114",
+  "lat": 30.851627,
+  "lon": 31.273243
+ },
+ {
+  "osm": "node/10604769389",
+  "name": "شركة سلامه ساوند",
+  "name_ar": "شركة سلامه ساوند",
+  "name_en": "Salama Sound Company",
+  "kind": "shop=car_parts",
+  "phone": null,
+  "lat": 31.091164,
+  "lon": 31.239663
+ },
+ {
+  "osm": "node/10807779909",
+  "name": "مطبعة سنس",
+  "name_ar": "مطبعة سنس",
+  "name_en": "Sense Printing Press",
+  "kind": "shop=copyshop",
+  "phone": null,
+  "lat": 30.980525,
+  "lon": 31.156061
+ },
+ {
+  "osm": "node/10868087844",
+  "name": "البرازيلي",
+  "name_ar": "البرازيلي",
+  "name_en": "Al Brazely",
+  "kind": "shop=frozen_food",
+  "phone": "+20 120 3656371; +20 106 5272413",
+  "lat": 30.961288,
+  "lon": 31.24441
+ },
+ {
+  "osm": "node/11103480868",
+  "name": "مسجد الرحمن",
+  "name_ar": "مسجد الرحمن",
+  "name_en": "Al Rahman Mosque",
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 31.062798,
+  "lon": 31.248956
+ },
+ {
+  "osm": "node/11357226669",
+  "name": "مرسيدس بنز",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "office=company",
+  "phone": null,
+  "lat": 30.915157,
+  "lon": 31.282066
+ },
+ {
+  "osm": "node/11357231469",
+  "name": "صيدلية الطرشوبي",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=pharmacy",
+  "phone": null,
+  "lat": 30.944229,
+  "lon": 31.287274
+ },
+ {
+  "osm": "node/11357235169",
+  "name": "صيدلية الشفاء",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=pharmacy",
+  "phone": null,
+  "lat": 30.942557,
+  "lon": 31.292697
+ },
+ {
+  "osm": "node/11357238169",
+  "name": "كنيسة مارجرجس",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.940887,
+  "lon": 31.293001
+ },
+ {
+  "osm": "node/11357280669",
+  "name": "مستشفى أجا المركزي",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=community_centre",
+  "phone": null,
+  "lat": 30.935666,
+  "lon": 31.29023
+ },
+ {
+  "osm": "node/11357283969",
+  "name": "المجلس المحلي",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "office=government",
+  "phone": null,
+  "lat": 30.944395,
+  "lon": 31.286459
+ },
+ {
+  "osm": "node/11357289069",
+  "name": "وكالة المنصورة",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "shop=supermarket",
+  "phone": null,
+  "lat": 30.940745,
+  "lon": 31.293185
+ },
+ {
+  "osm": "node/11357289569",
+  "name": "موبينيل",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "office=telecommunication",
+  "phone": null,
+  "lat": 30.943823,
+  "lon": 31.288528
+ },
+ {
+  "osm": "node/11357290069",
+  "name": "إتصالات",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "office=telecommunication",
+  "phone": null,
+  "lat": 30.943838,
+  "lon": 31.288456
+ },
+ {
+  "osm": "node/11357290569",
+  "name": "إتصالات",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "office=telecommunication",
+  "phone": null,
+  "lat": 30.943838,
+  "lon": 31.288473
+ },
+ {
+  "osm": "node/11357290570",
+  "name": "سامي فودة",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "shop=bakery",
+  "phone": null,
+  "lat": 30.942494,
+  "lon": 31.293207
+ },
+ {
+  "osm": "node/11357293669",
+  "name": "الفخراني",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=restaurant",
+  "phone": null,
+  "lat": 30.941647,
+  "lon": 31.293772
+ },
+ {
+  "osm": "node/11357297669",
+  "name": "البغل",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=restaurant",
+  "phone": null,
+  "lat": 30.942214,
+  "lon": 31.29237
+ },
+ {
+  "osm": "node/11357298269",
+  "name": "ميدان المحطة",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=restaurant",
+  "phone": null,
+  "lat": 30.941928,
+  "lon": 31.292625
+ },
+ {
+  "osm": "node/11357299569",
+  "name": "البنك الاهلي المصري",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=bank",
+  "phone": null,
+  "lat": 30.942895,
+  "lon": 31.290324
+ },
+ {
+  "osm": "node/12005802565",
+  "name": "الفادي للمجوهرات",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "shop=jewelry",
+  "phone": null,
+  "lat": 30.941955,
+  "lon": 31.293073
+ },
+ {
+  "osm": "node/13174200301",
+  "name": "مخبوزات لقمة الهانم",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "shop=bakery",
+  "phone": null,
+  "lat": 30.979108,
+  "lon": 31.176978
+ },
+ {
+  "osm": "node/13614056001",
+  "name": "ezpet abu elgood",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "tourism=guest_house",
+  "phone": null,
+  "lat": 30.880406,
+  "lon": 31.171263
+ },
+ {
+  "osm": "node/13959634868",
+  "name": "مسجد الدوحة",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.898067,
+  "lon": 31.122069
+ },
+ {
+  "osm": "node/13959777890",
+  "name": "مسجد التوحيد",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=place_of_worship",
+  "phone": null,
+  "lat": 30.896736,
+  "lon": 31.122021
+ },
+ {
+  "osm": "node/13959833905",
+  "name": "مركز شباب صفط تراب",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "leisure=park",
+  "phone": null,
+  "lat": 30.896649,
+  "lon": 31.120185
+ },
+ {
+  "osm": "node/14202143701",
+  "name": "سعيد شوكه",
+  "name_ar": null,
+  "name_en": null,
+  "kind": "amenity=restaurant",
+  "phone": null,
+  "lat": 30.972653,
+  "lon": 31.166203
+ },
+ {
+  "osm": "node/14431703811",
+  "name": "Huff Puff",
+  "name_ar": "هف بف",
+  "name_en": null,
+  "kind": "amenity=fast_food",
+  "phone": null,
+  "lat": 30.979601,
+  "lon": 31.174875
+ }
+]

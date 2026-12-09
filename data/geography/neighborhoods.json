@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "الأحياء والشياخات",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 2,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية.",
+    "notes": "أسماء الشياخات الـ11 غير متوفرة من أي مصدر بعد"
+  },
+  "records": [
+    {
+      "id": "n001",
+      "name_ar": "حي أول المحلة الكبرى",
+      "name_en": null,
+      "type": "district",
+      "city": "المحلة الكبرى",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "wikidata_qid": "Q6737380",
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "عدد الأحياء (2) مؤكد من صفحة المحافظة؛ الاسم من Wikidata فقط. تنبيه: التسمية العربية الحالية لكيان Q6737380 هي «المنشية القديمة» وتحتاج تحققاً — لا ندمج الاسمين"
+    },
+    {
+      "id": "n002",
+      "name_ar": "حي ثانٍ المحلة الكبرى",
+      "name_en": null,
+      "type": "district",
+      "city": "المحلة الكبرى",
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "wikidata_qid": "Q12209540",
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "عدد الأحياء (2) مؤكد من صفحة المحافظة؛ الاسم من Wikidata فقط"
+    }
+  ]
+}

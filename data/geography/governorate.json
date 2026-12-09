@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "title": "محافظة الغربية",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 1,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية."
+  },
+  "records": [
+    {
+      "id": "gov-gharbia",
+      "name_ar": "الغربية",
+      "name_en": "Gharbia",
+      "type": "governorate",
+      "coordinates": null,
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31"
+      ],
+      "source_documents": [],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": ""
+    }
+  ]
+}

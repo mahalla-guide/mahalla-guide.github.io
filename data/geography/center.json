@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "title": "مركز المحلة الكبرى",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 1,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية."
+  },
+  "records": [
+    {
+      "id": "c-mahalla",
+      "name_ar": "المحلة الكبرى (مركز)",
+      "name_en": "El-Mahalla El-Kubra Markaz",
+      "type": "markaz",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.020833,
+        "lon": 31.133889,
+        "source": "wikidata",
+        "qid": "Q12242263",
+        "url": "https://www.wikidata.org/wiki/Q12242263",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "الأرقام الرسمية من gharbeia.gov.eg: 16 وحدة محلية، 58 قرية (16 رئيسية + 42 تابعة)، 352 عزبة، حيّان، 11 شياخة"
+    }
+  ]
+}

@@ -1,0 +1,1611 @@
+{
+  "metadata": {
+    "title": "القرى",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 58,
+    "disclaimer": "بيانات قيد التحقق. حالة التحقق مذكورة لكل سجل. لا تعتبر قائمة إدارية نهائية."
+  },
+  "records": [
+    {
+      "id": "v001",
+      "name_ar": "الشهيدي",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "الشهيدي",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.127008,
+        "lon": 31.093576,
+        "source": "wikidata",
+        "qid": "Q12189129",
+        "url": "https://www.wikidata.org/wiki/Q12189129",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v002",
+      "name_ar": "دمرو السادات",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "دمرو السادات",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية - الوحدة مؤكدة رسمياً لكن اسم المقر لم يرد باسمه في القرارات المفحوصة"
+    },
+    {
+      "id": "v003",
+      "name_ar": "شبرا بابل",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "شبرا بابل",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.897213,
+        "lon": 31.182241,
+        "source": "wikidata",
+        "qid": "Q12218278",
+        "url": "https://www.wikidata.org/wiki/Q12218278",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v004",
+      "name_ar": "بشبيش",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "بشبيش",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.115568,
+        "lon": 31.19182,
+        "source": "wikidata",
+        "qid": "Q12198416",
+        "url": "https://www.wikidata.org/wiki/Q12198416",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية",
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v005",
+      "name_ar": "صفط تراب",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "صفط تراب",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.893865,
+        "lon": 31.117691,
+        "source": "wikidata",
+        "qid": "Q15148963",
+        "url": "https://www.wikidata.org/wiki/Q15148963",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v006",
+      "name_ar": "محلة حسن",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "محلة حسن",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.030813,
+        "lon": 31.172979,
+        "source": "wikidata",
+        "qid": "Q12239459",
+        "url": "https://www.wikidata.org/wiki/Q12239459",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v007",
+      "name_ar": "الهياتم",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "الهياتم",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.913025,
+        "lon": 31.099699,
+        "source": "wikidata",
+        "qid": "Q12194746",
+        "url": "https://www.wikidata.org/wiki/Q12194746",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v008",
+      "name_ar": "العامرية",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "العامرية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.987787,
+        "lon": 31.09599,
+        "source": "wikidata",
+        "qid": "Q12189953",
+        "url": "https://www.wikidata.org/wiki/Q12189953",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية - الوحدة مؤكدة رسمياً لكن اسم المقر لم يرد باسمه في القرارات المفحوصة | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v009",
+      "name_ar": "المعتمدية",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "المعتمدية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.027559,
+        "lon": 31.094891,
+        "source": "wikidata",
+        "qid": "Q12193374",
+        "url": "https://www.wikidata.org/wiki/Q12193374",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v010",
+      "name_ar": "محلة أبو علي القنطرة",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "محلة أبو علي القنطرة",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.972456,
+        "lon": 31.196495,
+        "source": "wikidata",
+        "qid": "Q12239448",
+        "url": "https://www.wikidata.org/wiki/Q12239448",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية - الوحدة مؤكدة رسمياً لكن اسم المقر لم يرد باسمه في القرارات المفحوصة | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v011",
+      "name_ar": "البنوان",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "البنوان",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.08,
+        "lon": 31.073841,
+        "source": "wikidata",
+        "qid": "Q12184648",
+        "url": "https://www.wikidata.org/wiki/Q12184648",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v012",
+      "name_ar": "سامول",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "سامول",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.054011,
+        "lon": 31.136405,
+        "source": "wikidata",
+        "qid": "Q12215174",
+        "url": "https://www.wikidata.org/wiki/Q12215174",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية - الوحدة مؤكدة رسمياً لكن اسم المقر لم يرد باسمه في القرارات المفحوصة | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v013",
+      "name_ar": "ميت الليث هاشم",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "ميت الليث هاشم",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.010572,
+        "lon": 31.159363,
+        "source": "wikidata",
+        "qid": "Q12246474",
+        "url": "https://www.wikidata.org/wiki/Q12246474",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | ويكيبيديا تسنده أيضاً كقرية تابعة تحت محلة حسن بينما هو مقر وحدة ميت الليث هاشم | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v014",
+      "name_ar": "الجابرية",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "الجابرية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.002665,
+        "lon": 31.100788,
+        "source": "wikidata",
+        "qid": "Q12185290",
+        "url": "https://www.wikidata.org/wiki/Q12185290",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v015",
+      "name_ar": "نمرة البصل",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "نمرة البصل",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.058341,
+        "lon": 31.07473,
+        "source": "wikidata",
+        "qid": "Q12248896",
+        "url": "https://www.wikidata.org/wiki/Q12248896",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v016",
+      "name_ar": "بلقينا",
+      "name_en": null,
+      "type": "main_village",
+      "local_unit": "بلقينا",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.94729,
+        "lon": 31.131142,
+        "source": "wikidata",
+        "qid": "Q12199116",
+        "url": "https://www.wikidata.org/wiki/Q12199116",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://gharbeia.gov.eg/Pages/entity.aspx?entID=31",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "مقر الوحدة المحلية - اسم الوحدة والمقر من ويكيبيديا فقط ولم يردا في القرارات الرسمية المفحوصة | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v017",
+      "name_ar": "الشرقية",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "البنوان",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "http://www.alamiria.com/Sec/TashTxt?id=4MV%2F1qjgtuE%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية",
+        "قرار وزير الإسكان 546 لسنة 2025 (12/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "الاسم الرسمي الكامل في القرار: الشرقية (أحمد باشا راشد)"
+    },
+    {
+      "id": "v018",
+      "name_ar": "دخميس",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "البنوان",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.110348,
+        "lon": 31.071962,
+        "source": "wikidata",
+        "qid": "Q12211512",
+        "url": "https://www.wikidata.org/wiki/Q12211512",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v019",
+      "name_ar": "سيدى حمود",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "البنوان",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "http://www.alamiria.com/Sec/TashTxt?id=4MV%2F1qjgtuE%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية",
+        "قرار وزير الإسكان 546 لسنة 2025 (12/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": ""
+    },
+    {
+      "id": "v021",
+      "name_ar": "كفر العبايدة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "الجابرية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.997768,
+        "lon": 31.101365,
+        "source": "wikidata",
+        "qid": "Q12235220",
+        "url": "https://www.wikidata.org/wiki/Q12235220",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v022",
+      "name_ar": "راغب الحديثة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "الشهيدي",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "http://www.alamiria.com/Sec/TashTxt?id=4MV%2F1qjgtuE%3D"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية",
+        "قرار وزير الإسكان 546 لسنة 2025 (12/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": ""
+    },
+    {
+      "id": "v023",
+      "name_ar": "طنباره",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "الشهيدي",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.104592,
+        "lon": 31.135067,
+        "source": "wikidata",
+        "qid": "Q12221886",
+        "url": "https://www.wikidata.org/wiki/Q12221886",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v024",
+      "name_ar": "كفر البسطويسى",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "الشهيدي",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.118525,
+        "lon": 31.104393,
+        "source": "wikidata",
+        "qid": "Q12235077",
+        "url": "https://www.wikidata.org/wiki/Q12235077",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v025",
+      "name_ar": "كفر دخميس",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "الشهيدي",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.133742,
+        "lon": 31.05605,
+        "source": "wikidata",
+        "qid": "Q12235384",
+        "url": "https://www.wikidata.org/wiki/Q12235384",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v026",
+      "name_ar": "الدواخلية",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "العامرية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.970332,
+        "lon": 31.119949,
+        "source": "wikidata",
+        "qid": "Q12187407",
+        "url": "https://www.wikidata.org/wiki/Q12187407",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v027",
+      "name_ar": "السجاعية",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "العامرية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.977912,
+        "lon": 31.063044,
+        "source": "wikidata",
+        "qid": "Q12188295",
+        "url": "https://www.wikidata.org/wiki/Q12188295",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v028",
+      "name_ar": "دنوشر",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "العامرية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.954973,
+        "lon": 31.096672,
+        "source": "wikidata",
+        "qid": "Q12211970",
+        "url": "https://www.wikidata.org/wiki/Q12211970",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v029",
+      "name_ar": "سندسيس",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "المعتمدية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.015135,
+        "lon": 31.134463,
+        "source": "wikidata",
+        "qid": "Q12217031",
+        "url": "https://www.wikidata.org/wiki/Q12217031",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v030",
+      "name_ar": "الأبشيط",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "الهياتم",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.95275,
+        "lon": 31.085983,
+        "source": "wikidata",
+        "qid": "Q12183256",
+        "url": "https://www.wikidata.org/wiki/Q12183256",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v032",
+      "name_ar": "محلة القصب",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "بشبيش",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.074086,
+        "lon": 31.200445,
+        "source": "wikidata",
+        "qid": "Q12239453",
+        "url": "https://www.wikidata.org/wiki/Q12239453",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v033",
+      "name_ar": "سنبارة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "دمرو السادات",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.11893,
+        "lon": 31.157823,
+        "source": "wikidata",
+        "qid": "Q12216966",
+        "url": "https://www.wikidata.org/wiki/Q12216966",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v034",
+      "name_ar": "كفر دمرو",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "دمرو السادات",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.090332,
+        "lon": 31.152432,
+        "source": "wikidata",
+        "qid": "Q12235393",
+        "url": "https://www.wikidata.org/wiki/Q12235393",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v035",
+      "name_ar": "طرينه",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "سامول",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.069949,
+        "lon": 31.116368,
+        "source": "wikidata",
+        "qid": "Q12221783",
+        "url": "https://www.wikidata.org/wiki/Q12221783",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v036",
+      "name_ar": "الكمالية",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "شبرا بابل",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.904314,
+        "lon": 31.155225,
+        "source": "wikidata",
+        "qid": "Q12191849",
+        "url": "https://www.wikidata.org/wiki/Q12191849",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v037",
+      "name_ar": "كفر فيالة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "شبرا بابل",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.915935,
+        "lon": 31.155718,
+        "source": "wikidata",
+        "qid": "Q12235555",
+        "url": "https://www.wikidata.org/wiki/Q12235555",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v038",
+      "name_ar": "شبرا ملكان",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "صفط تراب",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.933601,
+        "lon": 31.139784,
+        "source": "wikidata",
+        "qid": "Q12218291",
+        "url": "https://www.wikidata.org/wiki/Q12218291",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v039",
+      "name_ar": "منية شنتنا عياش",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "صفط تراب",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": ""
+    },
+    {
+      "id": "v040",
+      "name_ar": "عطاف",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "محلة حسن",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.070851,
+        "lon": 31.155772,
+        "source": "wikidata",
+        "qid": "Q12227351",
+        "url": "https://www.wikidata.org/wiki/Q12227351",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v041",
+      "name_ar": "منشية الأمراء",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "محلة حسن",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.031249,
+        "lon": 31.173689,
+        "source": "wikidata",
+        "qid": "Q12245547",
+        "url": "https://www.wikidata.org/wiki/Q12245547",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v042",
+      "name_ar": "ميت السراج",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "محلة حسن",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.072574,
+        "lon": 31.205996,
+        "source": "wikidata",
+        "qid": "Q12246452",
+        "url": "https://www.wikidata.org/wiki/Q12246452",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v045",
+      "name_ar": "كفر قريطنه",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "نمرة البصل",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.034552,
+        "lon": 31.045315,
+        "source": "wikidata",
+        "qid": "Q12235561",
+        "url": "https://www.wikidata.org/wiki/Q12235561",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v047",
+      "name_ar": "محب الجديدة",
+      "name_en": null,
+      "type": "village",
+      "local_unit": null,
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "http://www.alamiria.com/Sec/TashTxt?id=4MV%2F1qjgtuE%3D"
+      ],
+      "source_documents": [
+        "قرار وزير الإسكان 546 لسنة 2025 (12/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "وحدة محلية غير مذكورة في القرار - لم تُسند لوحدة التزاماً بعدم الإسناد بلا دليل"
+    },
+    {
+      "id": "v048",
+      "name_ar": "بطينة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "محلة أبو علي القنطرة",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.987035,
+        "lon": 31.19491,
+        "source": "wikidata",
+        "qid": "Q12198741",
+        "url": "https://www.wikidata.org/wiki/Q12198741",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v049",
+      "name_ar": "القصيرية",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "محلة أبو علي القنطرة",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.98789,
+        "lon": 31.206011,
+        "source": "wikidata",
+        "qid": "Q12191586",
+        "url": "https://www.wikidata.org/wiki/Q12191586",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً؛ طابقت عبر صيغة الاسم في ويكي بيانات: القيصرية"
+    },
+    {
+      "id": "v050",
+      "name_ar": "لومانا الجديدة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "بشبيش",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.095421,
+        "lon": 31.186282,
+        "source": "wikidata",
+        "qid": "Q12237646",
+        "url": "https://www.wikidata.org/wiki/Q12237646",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v051",
+      "name_ar": "أبو النجاة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "بشبيش",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.139983,
+        "lon": 31.170391,
+        "source": "wikidata",
+        "qid": "Q12177840",
+        "url": "https://www.wikidata.org/wiki/Q12177840",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=ndU%2F%2FKfZY7w%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 214 لسنة 2025 (10/5/2025) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | دمج مع صيغة ويكيبيديا: أبو النجا | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً؛ طابقت عبر صيغة الاسم في ويكي بيانات: أبو النجا"
+    },
+    {
+      "id": "v052",
+      "name_ar": "الإنشاء",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "بشبيش",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.103095,
+        "lon": 31.21747,
+        "source": "wikidata",
+        "qid": "Q12201313",
+        "url": "https://www.wikidata.org/wiki/Q12201313",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | دمج مع صيغة ويكيبيديا: الأنشا | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً؛ طابقت عبر صيغة الاسم في ويكي بيانات: الأنشا"
+    },
+    {
+      "id": "v053",
+      "name_ar": "العتمانية",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "بشبيش",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.086075,
+        "lon": 31.215513,
+        "source": "wikidata",
+        "qid": "Q12190026",
+        "url": "https://www.wikidata.org/wiki/Q12190026",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v054",
+      "name_ar": "المحمودية الجديدة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "محلة حسن",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": null,
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية"
+    },
+    {
+      "id": "v055",
+      "name_ar": "كفر الجنينة القبلي",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "ميت الليث هاشم",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.010716,
+        "lon": 31.184621,
+        "source": "wikidata",
+        "qid": "Q12235094",
+        "url": "https://www.wikidata.org/wiki/Q12235094",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "تعارض: ورد اسم مشابه في قرار رسمي تحت وحدة ميت الليث هاشم بينما ويكيبيديا تضعه تحت محلة حسن | ويكيبيديا أسندته إلى محلة حسن بينما القرار الرسمي يسنده إلى ميت الليث هاشم | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v056",
+      "name_ar": "ديرب هاشم",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "محلة حسن",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.001514,
+        "lon": 31.164064,
+        "source": "wikidata",
+        "qid": "Q12212424",
+        "url": "https://www.wikidata.org/wiki/Q12212424",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v057",
+      "name_ar": "منشأة طنبارة",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "دمرو السادات",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.095668,
+        "lon": 31.133151,
+        "source": "wikidata",
+        "qid": "Q12245572",
+        "url": "https://www.wikidata.org/wiki/Q12245572",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً؛ طابقت عبر صيغة الاسم في ويكي بيانات: منشية طنبارة"
+    },
+    {
+      "id": "v058",
+      "name_ar": "شبرا نبات",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "دمرو السادات",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.090132,
+        "lon": 31.151701,
+        "source": "wikidata",
+        "qid": "Q12218293",
+        "url": "https://www.wikidata.org/wiki/Q12218293",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v059",
+      "name_ar": "دمتنو",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "سامول",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.054928,
+        "lon": 31.127617,
+        "source": "wikidata",
+        "qid": "Q12211904",
+        "url": "https://www.wikidata.org/wiki/Q12211904",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    },
+    {
+      "id": "v060",
+      "name_ar": "منشية الأوقاف",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "البنوان",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.102614,
+        "lon": 31.087873,
+        "source": "wikidata",
+        "qid": "Q12245336",
+        "url": "https://www.wikidata.org/wiki/Q12245336",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | دمج مع صيغة ويكيبيديا: منشأة الأوقاف | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً؛ طابقت عبر صيغة الاسم في ويكي بيانات: منشأة الأوقاف"
+    },
+    {
+      "id": "v061",
+      "name_ar": "كفر دمنتو",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "نمرة البصل",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.056442,
+        "lon": 31.092358,
+        "source": "wikidata",
+        "qid": "Q12235391",
+        "url": "https://www.wikidata.org/wiki/Q12235391",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | دمج مع صيغة ويكيبيديا: كفر دمتنو | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً؛ طابقت عبر صيغة الاسم في ويكي بيانات: كفر دمتنو"
+    },
+    {
+      "id": "v062",
+      "name_ar": "القراطية",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "الجابرية",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 31.006476,
+        "lon": 31.102055,
+        "source": "wikidata",
+        "qid": "Q12191575",
+        "url": "https://www.wikidata.org/wiki/Q12191575",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "http://www.alamiria.com/Sec/TashTxt?id=8rcFrPlrudo%3D",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [
+        "قرار محافظ الغربية 959 لسنة 2024 (23/9/2024) - الوقائع المصرية/المطابع الأميرية"
+      ],
+      "verification_status": "verified_official",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | دمج مع صيغة ويكيبيديا: القيراطية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً؛ طابقت عبر صيغة الاسم في ويكي بيانات: القيراطية"
+    },
+    {
+      "id": "v063",
+      "name_ar": "كفر حجازي",
+      "name_en": null,
+      "type": "dependent_village",
+      "local_unit": "شبرا بابل",
+      "parent_village": null,
+      "markaz": "المحلة الكبرى",
+      "governorate": "الغربية",
+      "coordinates": {
+        "lat": 30.949117,
+        "lon": 31.176748,
+        "source": "wikidata",
+        "qid": "Q12235345",
+        "url": "https://www.wikidata.org/wiki/Q12235345",
+        "precision": "تقريبية (مصدر ثانوي معلن)"
+      },
+      "sources": [
+        "https://ar.wikipedia.org/wiki/المحلة_الكبرى_(مركز)",
+        "https://www.wikidata.org/"
+      ],
+      "source_documents": [],
+      "verification_status": "reported_secondary",
+      "last_reviewed": "2026-12-09",
+      "notes": "من سجل ويكيبيديا الثانوي - يحتاج مطابقة بقائمة رسمية | إحداثيات من Wikidata (CC0) — ثانوية، تحتاج تأكيداً ميدانياً"
+    }
+  ]
+}

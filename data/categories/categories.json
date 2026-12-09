@@ -1,0 +1,496 @@
+{
+  "metadata": {
+    "title": "تصنيفات الأنشطة والخدمات — دليل المحلة الكبرى",
+    "project": "mahalla-guide-static",
+    "generated_at": "2026-12-09",
+    "record_count": 12,
+    "source": "الماستر برومبت §5 مع مواءمة بنية موقع دليل الأعمال (daleel-alamal.github.io)",
+    "disclaimer": "التصنيفات قابلة للتوسع حسب الاحتياج المحلي الحقيقي. لا يُنشأ تصنيف فارغ بلا أنشطة عند النشر."
+  },
+  "records": [
+    {
+      "id": "cat01",
+      "slug": "trade-shopping",
+      "name_ar": "التجارة والتسوق",
+      "name_en": "Trade & Shopping",
+      "sort_order": 1,
+      "subcategories": [
+        {
+          "slug": "clothing",
+          "name_ar": "الملابس"
+        },
+        {
+          "slug": "shoes",
+          "name_ar": "الأحذية"
+        },
+        {
+          "slug": "furniture",
+          "name_ar": "المفروشات"
+        },
+        {
+          "slug": "appliances",
+          "name_ar": "الأجهزة الكهربائية"
+        },
+        {
+          "slug": "electronics",
+          "name_ar": "الإلكترونيات"
+        },
+        {
+          "slug": "phones",
+          "name_ar": "الهواتف"
+        },
+        {
+          "slug": "computers",
+          "name_ar": "الكمبيوتر"
+        },
+        {
+          "slug": "supermarket",
+          "name_ar": "السوبر ماركت"
+        },
+        {
+          "slug": "grocery",
+          "name_ar": "البقالة"
+        },
+        {
+          "slug": "home-supplies",
+          "name_ar": "الأدوات المنزلية"
+        },
+        {
+          "slug": "gold-jewelry",
+          "name_ar": "محلات الذهب والمجوهرات"
+        },
+        {
+          "slug": "kids-supplies",
+          "name_ar": "مستلزمات الأطفال"
+        },
+        {
+          "slug": "auto-parts-retail",
+          "name_ar": "قطع غيار السيارات"
+        }
+      ]
+    },
+    {
+      "id": "cat02",
+      "slug": "food-restaurants",
+      "name_ar": "المطاعم والأغذية",
+      "name_en": "Food & Restaurants",
+      "sort_order": 2,
+      "subcategories": [
+        {
+          "slug": "restaurants",
+          "name_ar": "المطاعم"
+        },
+        {
+          "slug": "traditional-food",
+          "name_ar": "المطاعم الشعبية"
+        },
+        {
+          "slug": "fast-food",
+          "name_ar": "الوجبات السريعة"
+        },
+        {
+          "slug": "cafes",
+          "name_ar": "الكافيهات"
+        },
+        {
+          "slug": "bakeries",
+          "name_ar": "المخابز"
+        },
+        {
+          "slug": "desserts",
+          "name_ar": "الحلويات"
+        },
+        {
+          "slug": "butchers",
+          "name_ar": "محلات اللحوم"
+        },
+        {
+          "slug": "fish-shops",
+          "name_ar": "محلات الأسماك"
+        },
+        {
+          "slug": "fruits-vegetables",
+          "name_ar": "الخضروات والفواكه"
+        }
+      ]
+    },
+    {
+      "id": "cat03",
+      "slug": "health-medical",
+      "name_ar": "الصحة والطب",
+      "name_en": "Health & Medical",
+      "sort_order": 3,
+      "subcategories": [
+        {
+          "slug": "hospitals",
+          "name_ar": "المستشفيات"
+        },
+        {
+          "slug": "clinics",
+          "name_ar": "العيادات"
+        },
+        {
+          "slug": "doctors",
+          "name_ar": "الأطباء"
+        },
+        {
+          "slug": "radiology",
+          "name_ar": "مراكز الأشعة"
+        },
+        {
+          "slug": "labs",
+          "name_ar": "معامل التحاليل"
+        },
+        {
+          "slug": "pharmacies",
+          "name_ar": "الصيدليات"
+        },
+        {
+          "slug": "physical-therapy",
+          "name_ar": "العلاج الطبيعي"
+        },
+        {
+          "slug": "dental",
+          "name_ar": "مراكز الأسنان"
+        },
+        {
+          "slug": "medical-supplies",
+          "name_ar": "المستلزمات الطبية"
+        }
+      ]
+    },
+    {
+      "id": "cat04",
+      "slug": "education",
+      "name_ar": "التعليم",
+      "name_en": "Education",
+      "sort_order": 4,
+      "subcategories": [
+        {
+          "slug": "public-schools",
+          "name_ar": "المدارس الحكومية"
+        },
+        {
+          "slug": "private-schools",
+          "name_ar": "المدارس الخاصة"
+        },
+        {
+          "slug": "institutes",
+          "name_ar": "المعاهد"
+        },
+        {
+          "slug": "nurseries",
+          "name_ar": "الحضانات"
+        },
+        {
+          "slug": "tutoring-centers",
+          "name_ar": "مراكز الدروس"
+        },
+        {
+          "slug": "training-centers",
+          "name_ar": "مراكز التدريب"
+        },
+        {
+          "slug": "libraries",
+          "name_ar": "المكتبات"
+        },
+        {
+          "slug": "educational-activities",
+          "name_ar": "الأنشطة التعليمية"
+        }
+      ]
+    },
+    {
+      "id": "cat05",
+      "slug": "professional-services",
+      "name_ar": "الخدمات المهنية",
+      "name_en": "Professional Services",
+      "sort_order": 5,
+      "subcategories": [
+        {
+          "slug": "lawyers",
+          "name_ar": "المحامون"
+        },
+        {
+          "slug": "accountants",
+          "name_ar": "المحاسبون"
+        },
+        {
+          "slug": "engineers",
+          "name_ar": "المهندسون"
+        },
+        {
+          "slug": "consulting-offices",
+          "name_ar": "المكاتب الاستشارية"
+        },
+        {
+          "slug": "government-services-offices",
+          "name_ar": "مكاتب الخدمات الحكومية"
+        },
+        {
+          "slug": "printing",
+          "name_ar": "مراكز الطباعة"
+        },
+        {
+          "slug": "translation",
+          "name_ar": "الترجمة"
+        },
+        {
+          "slug": "it-services",
+          "name_ar": "خدمات الكمبيوتر"
+        }
+      ]
+    },
+    {
+      "id": "cat06",
+      "slug": "maintenance-crafts",
+      "name_ar": "الصيانة والحرف",
+      "name_en": "Maintenance & Crafts",
+      "sort_order": 6,
+      "subcategories": [
+        {
+          "slug": "plumbing",
+          "name_ar": "السباكة"
+        },
+        {
+          "slug": "electrical",
+          "name_ar": "الكهرباء"
+        },
+        {
+          "slug": "carpentry",
+          "name_ar": "النجارة"
+        },
+        {
+          "slug": "blacksmithing",
+          "name_ar": "الحدادة"
+        },
+        {
+          "slug": "appliance-repair",
+          "name_ar": "صيانة الأجهزة"
+        },
+        {
+          "slug": "car-repair",
+          "name_ar": "صيانة السيارات"
+        },
+        {
+          "slug": "air-conditioning",
+          "name_ar": "التكييف"
+        },
+        {
+          "slug": "painting",
+          "name_ar": "الدهانات"
+        },
+        {
+          "slug": "contracting",
+          "name_ar": "المقاولات"
+        },
+        {
+          "slug": "finishing",
+          "name_ar": "التشطيبات"
+        }
+      ]
+    },
+    {
+      "id": "cat07",
+      "slug": "automotive-transport",
+      "name_ar": "السيارات والمواصلات",
+      "name_en": "Automotive & Transport",
+      "sort_order": 7,
+      "subcategories": [
+        {
+          "slug": "car-dealers",
+          "name_ar": "معارض السيارات"
+        },
+        {
+          "slug": "service-centers",
+          "name_ar": "مراكز الصيانة"
+        },
+        {
+          "slug": "spare-parts",
+          "name_ar": "قطع الغيار"
+        },
+        {
+          "slug": "tires",
+          "name_ar": "الإطارات"
+        },
+        {
+          "slug": "car-wash",
+          "name_ar": "مراكز الغسيل"
+        },
+        {
+          "slug": "transport-services",
+          "name_ar": "خدمات النقل"
+        },
+        {
+          "slug": "parking",
+          "name_ar": "المواقف"
+        },
+        {
+          "slug": "delivery",
+          "name_ar": "خدمات التوصيل"
+        }
+      ]
+    },
+    {
+      "id": "cat08",
+      "slug": "financial-services",
+      "name_ar": "الخدمات المالية",
+      "name_en": "Financial Services",
+      "sort_order": 8,
+      "subcategories": [
+        {
+          "slug": "banks",
+          "name_ar": "البنوك"
+        },
+        {
+          "slug": "exchange",
+          "name_ar": "الصرافة"
+        },
+        {
+          "slug": "atm",
+          "name_ar": "ماكينات ATM"
+        },
+        {
+          "slug": "insurance",
+          "name_ar": "التأمين"
+        },
+        {
+          "slug": "accounting-services",
+          "name_ar": "الخدمات المحاسبية"
+        }
+      ]
+    },
+    {
+      "id": "cat09",
+      "slug": "public-services",
+      "name_ar": "الخدمات العامة",
+      "name_en": "Public Services",
+      "sort_order": 9,
+      "subcategories": [
+        {
+          "slug": "government-offices",
+          "name_ar": "المصالح الحكومية"
+        },
+        {
+          "slug": "post-offices",
+          "name_ar": "مكاتب البريد"
+        },
+        {
+          "slug": "youth-centers",
+          "name_ar": "مراكز الشباب"
+        },
+        {
+          "slug": "ngos",
+          "name_ar": "الجمعيات الأهلية"
+        },
+        {
+          "slug": "worship",
+          "name_ar": "دور العبادة",
+          "notes": "تُدرج كأماكن عامة محايدة ببيانات موثقة ومصدر معلن — بقرار المستخدم 2026-12-09",
+          "enabled": true
+        },
+        {
+          "slug": "public-libraries",
+          "name_ar": "المكتبات العامة"
+        },
+        {
+          "slug": "community-centers",
+          "name_ar": "مراكز الخدمات المجتمعية"
+        }
+      ]
+    },
+    {
+      "id": "cat10",
+      "slug": "events-entertainment",
+      "name_ar": "المناسبات والترفيه",
+      "name_en": "Events & Entertainment",
+      "sort_order": 10,
+      "subcategories": [
+        {
+          "slug": "wedding-halls",
+          "name_ar": "قاعات الأفراح"
+        },
+        {
+          "slug": "rest-houses",
+          "name_ar": "الاستراحات"
+        },
+        {
+          "slug": "parks",
+          "name_ar": "الحدائق"
+        },
+        {
+          "slug": "clubs",
+          "name_ar": "الأندية"
+        },
+        {
+          "slug": "playgrounds",
+          "name_ar": "الملاعب"
+        },
+        {
+          "slug": "entertainment-venues",
+          "name_ar": "أماكن الترفيه"
+        },
+        {
+          "slug": "photography",
+          "name_ar": "التصوير"
+        },
+        {
+          "slug": "event-planning",
+          "name_ar": "تنظيم المناسبات"
+        }
+      ]
+    },
+    {
+      "id": "cat11",
+      "slug": "textiles-fabrics",
+      "name_ar": "الغزل والنسيج والمنسوجات",
+      "name_en": "Textiles & Fabrics",
+      "sort_order": 11,
+      "notes": "قطاع مضاف حسب الاحتياج المحلي الحقيقي — المحلة الكبرى مدينة النسيج الأولى في مصر",
+      "subcategories": [
+        {
+          "slug": "textile-factories",
+          "name_ar": "مصانع الغزل والنسيج"
+        },
+        {
+          "slug": "fabric-stores",
+          "name_ar": "محلات الأقمشة"
+        },
+        {
+          "slug": "tailoring",
+          "name_ar": "التفصيل والخياطة"
+        },
+        {
+          "slug": "home-textiles",
+          "name_ar": "المفروشات والملابس الجاهزة بالجملة"
+        }
+      ]
+    },
+    {
+      "id": "cat12",
+      "slug": "agriculture-livestock",
+      "name_ar": "الزراعة والثروة الحيوانية",
+      "name_en": "Agriculture & Livestock",
+      "sort_order": 12,
+      "notes": "قطاع مضاف حسب الاحتياج المحلي — القرى التابعة منطقة زراعية",
+      "subcategories": [
+        {
+          "slug": "agri-supplies",
+          "name_ar": "مستلزمات الزراعة والأسمدة"
+        },
+        {
+          "slug": "veterinary",
+          "name_ar": "البيطرة والأدوية البيطرية"
+        },
+        {
+          "slug": "feed-stores",
+          "name_ar": "محلات الأعلاف"
+        },
+        {
+          "slug": "irrigation-equipment",
+          "name_ar": "معدات الري"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mahalla-guide.local/data/schema/contribution.schema.json",
+  "title": "مساهمة سكان — تُراجع قبل النشر ولا تُنشر تلقائياً",
+  "type": "object",
+  "required": ["id", "type", "submitted_at", "payload", "status"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^c[0-9]{5}$"},
+    "type": {"enum": [
+      "new_business", "suggest_village", "suggest_hamlet", "edit_business",
+      "report_closed", "report_wrong_phone", "suggest_category", "missing_info"
+    ]},
+    "submitted_at": {"type": "string", "format": "date-time"},
+    "payload": {"type": "object", "description": "حقول النشاط أو المنطقة المقترحة كما أرسلها المساهم"},
+    "submitter_source_note": {"type": ["string", "null"], "description": "مصدر معلومة المساهم (مثال: صاحب النشاط، جار، لافتة) — حقل توثيق إلزامي عند الإدخال"},
+    "contact_optional": {"type": ["string", "null"], "description": "اختياري للمتابعة؛ لا يُنشر (خصوصية)"},
+    "status": {"enum": ["PENDING", "APPROVED", "REJECTED", "NEEDS_INFO"]},
+    "review": {
+      "type": ["object", "null"],
+      "properties": {
+        "reviewed_at": {"type": "string", "format": "date"},
+        "reviewer_note": {"type": "string"},
+        "evidence": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "rules": [
+    "لا تنشر مساهمات المستخدمين تلقائياً — كل مساهمة تمر بمراجعة",
+    "تحفظ بيانات التواصل خارج ملفات GitHub Pages العامة"
+  ]
+}

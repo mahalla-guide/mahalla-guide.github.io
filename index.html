@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل المحلة الكبرى | المدينة والقرى والخدمات في مكان واحد</title>
+<meta name="description" content="دليل المحلة الكبرى: الوحدات المحلية والقرى والعزب والخدمات والأنشطة المحلية، ببيانات موثقة المصادر وحالات تحقق معلنة.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="دليل المحلة الكبرى">
+<meta property="og:description" content="المدينة والقرى والخدمات في مكان واحد — بيانات موثقة المصادر.">
+<meta property="og:locale" content="ar_AR">
+<link rel="canonical" href="https://mahalla-guide.github.io/">
+<meta property="og:url" content="https://mahalla-guide.github.io/">
+<meta property="og:image" content="https://mahalla-guide.github.io/assets/images/og-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#123f34">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "دليل المحلة الكبرى", "inLanguage": "ar", "about": {"@type": "City", "name": "المحلة الكبرى", "containedInPlace": {"@type": "AdministrativeArea", "name": "محافظة الغربية، مصر"}}}</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="./"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى<small>MAHALLA EL-KUBRA GUIDE</small></span></a>
+<nav class="nav" aria-label="القائمة الرئيسية">
+<a href="./" aria-current="page">الرئيسية</a>
+<a href="#units">الوحدات والقرى</a>
+<a href="#categories">القطاعات</a>
+<a href="map/">الخريطة</a>
+<a href="browse/">تصفح وفلترة</a>
+<a href="categories/">الأنشطة</a>
+<a href="#about">عن الدليل</a>
+</nav>
+<div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+<h1>دليل المحلة الكبرى</h1>
+<p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد — كل سجل بمصدر معلن وحالة تحقق واضحة.</p>
+<form class="sbox" role="search" onsubmit="return false">
+<div class="fld" data-search><label for="q">ابحث عن قرية أو عزبة أو قطاع</label><input id="q" type="search" autocomplete="off" placeholder="مثال: بشبيش، صيدليات، عزبة جعفر…"><div class="sug" hidden></div></div>
+<div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({behavior:'smooth'})"><option value="">اختر الوحدة…</option><option value="uu001">الشهيدي</option><option value="uu002">دمرو السادات</option><option value="uu003">شبرا بابل</option><option value="uu004">بشبيش</option><option value="uu005">صفط تراب</option><option value="uu006">محلة حسن</option><option value="uu007">الهياتم</option><option value="uu008">العامرية</option><option value="uu009">المعتمدية</option><option value="uu010">محلة أبو علي القنطرة</option><option value="uu011">البنوان</option><option value="uu012">سامول</option><option value="uu013">ميت الليث هاشم</option><option value="uu014">الجابرية</option><option value="uu015">نمرة البصل</option><option value="uu016">بلقينا</option></select></div>
+<button class="btn pri" type="submit">بحث</button>
+</form>
+<p class="hint">يغطي البحث حالياً المناطق والتصنيفات الموثقة؛ بحث الأنشطة يُفعّل مع إطلاق صفحاتها.</p>
+</div></section>
+
+<section class="stats"><div class="wrap">
+<div class="stat"><b>16</b><span>وحدة محلية</span></div>
+<div class="stat"><b>58</b><span>قرية مسماة (43 مؤكدة رسمياً)</span></div>
+<div class="stat"><b>19</b><span>عزبة مؤكدة رسمياً (من أصل 352)</span></div>
+<div class="stat"><b>51</b><span>قرية بإحداثيات موسومة المصدر</span></div>
+<div class="src">الأعداد محسوبة من بيانات الدليل الفعلية عند البناء — 2026-12-09</div>
+</div></section>
+
+<section class="sec" id="categories"><div class="wrap">
+<div class="sechead"><h2>القطاعات الرئيسية</h2></div>
+<p class="sub">2534 سجل أنشطة من مصادر مفتوحة معلنة (OpenStreetMap) في 10 قطاعات من 12؛ القطاعات الفارغة تنتظر سجلات موثقة فقط.</p>
+<div class="sectors"><a class="cell" href="category/trade-shopping/"><span class="ic" aria-hidden="true">◈</span><div><b>التجارة والتسوق</b><span>858 سجل بمصدر معلن · 13 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/food-restaurants/"><span class="ic" aria-hidden="true">◈</span><div><b>المطاعم والأغذية</b><span>385 سجل بمصدر معلن · 9 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/health-medical/"><span class="ic" aria-hidden="true">◈</span><div><b>الصحة والطب</b><span>435 سجل بمصدر معلن · 9 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/education/"><span class="ic" aria-hidden="true">◈</span><div><b>التعليم</b><span>146 سجل بمصدر معلن · 8 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/professional-services/"><span class="ic" aria-hidden="true">◈</span><div><b>الخدمات المهنية</b><span>286 سجل بمصدر معلن · 8 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/maintenance-crafts/"><span class="ic" aria-hidden="true">◈</span><div><b>الصيانة والحرف</b><span>158 سجل بمصدر معلن · 10 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/automotive-transport/"><span class="ic" aria-hidden="true">◈</span><div><b>السيارات والمواصلات</b><span>51 سجل بمصدر معلن · 8 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/financial-services/"><span class="ic" aria-hidden="true">◈</span><div><b>الخدمات المالية</b><span>1 سجل بمصدر معلن · 5 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/public-services/"><span class="ic" aria-hidden="true">◈</span><div><b>الخدمات العامة</b><span>88 سجل بمصدر معلن · 7 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/events-entertainment/"><span class="ic" aria-hidden="true">◈</span><div><b>المناسبات والترفيه</b><span>126 سجل بمصدر معلن · 8 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/textiles-fabrics/"><span class="ic" aria-hidden="true">◈</span><div><b>الغزل والنسيج والمنسوجات</b><span>لا سجلات موثقة بعد · 4 تصنيفاً فرعياً</span></div></a><a class="cell" href="category/agriculture-livestock/"><span class="ic" aria-hidden="true">◈</span><div><b>الزراعة والثروة الحيوانية</b><span>لا سجلات موثقة بعد · 4 تصنيفاً فرعياً</span></div></a></div>
+</div></section>
+
+<section class="sec" id="city"><div class="wrap">
+<h2>دليل مدينة المحلة الكبرى</h2>
+<p class="sub">عاصمة الغزل والنسيج في مصر — مركز محافظة الغربية.</p>
+<ul class="prose">
+<li>حيّان: حي أول وحي ثانٍ <span class="badge s">أسماء من مصدر ثانوي (Wikidata)</span> — العدد مؤكد من صفحة محافظة الغربية.</li>
+<li>11 شياخة حسب الصفحة الرسمية؛ أسماؤها غير متوفرة من مصدر رسمي بعد.</li>
+<li>الإحداثيات التقريبية للمدينة من Wikidata (Q312723) موسومة كمصدر ثانوي معلن.</li>
+</ul>
+</div></section>
+
+<section class="sec" id="units"><div class="wrap">
+<h2>الوحدات المحلية والقرى</h2>
+<p class="sub">16 وحدة محلية، 58 قرية مسماة. كل اسم موسوم بحالة تحققه؛ التفاصيل والمصادر في صفحات القرى (مرحلة 9).</p>
+<div class="units"><div class="unit" id="uu001"><h3>الشهيدي<span class="badge v">مؤكد رسمياً</span> <span class="cnt">5 قرية مسماة</span></h3><ul><li><a href="village/v001/">الشهيدي</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v022/">راغب الحديثة</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v023/">طنباره</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v024/">كفر البسطويسى</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v025/">كفر دخميس</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu002"><h3>دمرو السادات<span class="badge v">مؤكد رسمياً</span> <span class="cnt">5 قرية مسماة</span></h3><ul><li><a href="village/v002/">دمرو السادات</a> <span class="cnt">(مقر الوحدة)</span><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v033/">سنبارة</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v058/">شبرا نبات</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v034/">كفر دمرو</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v057/">منشأة طنبارة</a><span class="badge s">بيانات ثانوية</span></li></ul></div><div class="unit" id="uu003"><h3>شبرا بابل<span class="badge v">مؤكد رسمياً</span> <span class="cnt">4 قرية مسماة</span></h3><ul><li><a href="village/v003/">شبرا بابل</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v036/">الكمالية</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v063/">كفر حجازي</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v037/">كفر فيالة</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu004"><h3>بشبيش<span class="badge v">مؤكد رسمياً</span> <span class="cnt">6 قرية مسماة</span></h3><ul><li><a href="village/v004/">بشبيش</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v051/">أبو النجاة</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v052/">الإنشاء</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v053/">العتمانية</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v050/">لومانا الجديدة</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v032/">محلة القصب</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu005"><h3>صفط تراب<span class="badge v">مؤكد رسمياً</span> <span class="cnt">3 قرية مسماة</span></h3><ul><li><a href="village/v005/">صفط تراب</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v038/">شبرا ملكان</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v039/">منية شنتنا عياش</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu006"><h3>محلة حسن<span class="badge v">مؤكد رسمياً</span> <span class="cnt">6 قرية مسماة</span></h3><ul><li><a href="village/v006/">محلة حسن</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v054/">المحمودية الجديدة</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v056/">ديرب هاشم</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v040/">عطاف</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v041/">منشية الأمراء</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v042/">ميت السراج</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu007"><h3>الهياتم<span class="badge v">مؤكد رسمياً</span> <span class="cnt">2 قرية مسماة</span></h3><ul><li><a href="village/v007/">الهياتم</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v030/">الأبشيط</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu008"><h3>العامرية<span class="badge v">مؤكد رسمياً</span> <span class="cnt">4 قرية مسماة</span></h3><ul><li><a href="village/v008/">العامرية</a> <span class="cnt">(مقر الوحدة)</span><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v026/">الدواخلية</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v027/">السجاعية</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v028/">دنوشر</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu009"><h3>المعتمدية<span class="badge v">مؤكد رسمياً</span> <span class="cnt">2 قرية مسماة</span></h3><ul><li><a href="village/v009/">المعتمدية</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v029/">سندسيس</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu010"><h3>محلة أبو علي القنطرة<span class="badge v">مؤكد رسمياً</span> <span class="cnt">3 قرية مسماة</span></h3><ul><li><a href="village/v010/">محلة أبو علي القنطرة</a> <span class="cnt">(مقر الوحدة)</span><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v049/">القصيرية</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v048/">بطينة</a><span class="badge s">بيانات ثانوية</span></li></ul></div><div class="unit" id="uu011"><h3>البنوان<span class="badge v">مؤكد رسمياً</span> <span class="cnt">5 قرية مسماة</span></h3><ul><li><a href="village/v011/">البنوان</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v017/">الشرقية</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v018/">دخميس</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v019/">سيدى حمود</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v060/">منشية الأوقاف</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu012"><h3>سامول<span class="badge v">مؤكد رسمياً</span> <span class="cnt">3 قرية مسماة</span></h3><ul><li><a href="village/v012/">سامول</a> <span class="cnt">(مقر الوحدة)</span><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v059/">دمتنو</a><span class="badge s">بيانات ثانوية</span></li><li><a href="village/v035/">طرينه</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu013"><h3>ميت الليث هاشم<span class="badge v">مؤكد رسمياً</span> <span class="cnt">2 قرية مسماة</span></h3><ul><li><a href="village/v013/">ميت الليث هاشم</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v055/">كفر الجنينة القبلي</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu014"><h3>الجابرية<span class="badge v">مؤكد رسمياً</span> <span class="cnt">3 قرية مسماة</span></h3><ul><li><a href="village/v014/">الجابرية</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v062/">القراطية</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v021/">كفر العبايدة</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu015"><h3>نمرة البصل<span class="badge v">مؤكد رسمياً</span> <span class="cnt">3 قرية مسماة</span></h3><ul><li><a href="village/v015/">نمرة البصل</a> <span class="cnt">(مقر الوحدة)</span><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v061/">كفر دمنتو</a><span class="badge v">مؤكد رسمياً</span></li><li><a href="village/v045/">كفر قريطنه</a><span class="badge v">مؤكد رسمياً</span></li></ul></div><div class="unit" id="uu016"><h3>بلقينا<span class="badge s">بيانات ثانوية</span> <span class="cnt">1 قرية مسماة</span></h3><ul><li><a href="village/v016/">بلقينا</a> <span class="cnt">(مقر الوحدة)</span><span class="badge s">بيانات ثانوية</span></li></ul></div><div class="unit"><h3>قرى رسمية بلا إسناد لوحدة <span class="cnt">1</span></h3><ul><li><a href="village/v047/">محب الجديدة</a><span class="badge v">مؤكد رسمياً</span></li></ul></div></div>
+</div></section>
+
+<section class="sec" id="map-sec"><div class="wrap">
+<h2>الخريطة التفاعلية</h2>
+<p class="sub">51 قرية بإحداثيات من Wikidata (مصدر ثانوي معلن، تقريبية). لا تُرسم حدود إدارية غير موثقة.</p>
+<div id="map" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
+<p class="mapnote">الخلفية: OpenStreetMap contributors — الإحداثيات: Wikidata (CC0) بمطابقة موثقة. مواقع تقريبية لمراكز القرى وليست حدوداً.</p>
+</div></section>
+
+<section class="sec" id="contribute"><div class="wrap prose">
+<h2>أضف نشاطك التجاري</h2>
+<p>سيفتح الدليل باب مساهمات السكان: إضافة نشاط، اقتراح قرية أو عزبة، تصحيح رقم أو عنوان، الإبلاغ عن نشاط مغلق.</p>
+<p><b>قاعدة ثابتة:</b> كل مساهمة تمر بمراجعة قبل النشر، ولا يُنشر أي إدخال تلقائياً، مع توثيق مصدر المعلومة ووقت تقديمها.</p>
+</div></section>
+
+<section class="sec" id="about"><div class="wrap prose">
+<h2>عن الدليل</h2>
+<ul>
+<li>كل سجل من مصدر معلن مع رابط للسجل الأصلي، وتظهر حالة التحقق على كل اسم.</li>
+<li>لا نكتب بيانات اتصال أو عناوين من عندنا، ولا نعرض تقييمات أو مراجعات.</li>
+<li>الحقول غير المتوفرة تُخفى ولا تُملأ بقيم افتراضية.</li>
+<li>الأولوية للمصادر الرسمية (محافظة الغربية، القرارات المنشورة في الوقائع المصرية)، ثم المصادر المفتوحة المعلنة (Wikidata ترخيص CC0).</li>
+</ul>
+<p>حدود الدليل حالياً: تغطية العزب 19 من 352 رسمياً، وأسماء الشياخات غير متوفرة، وصفحات الأنشطة لم تُفتح بعد. التفاصيل الكاملة في تقرير اكتمال التغطية الجغرافية.</p>
+</div></section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+<div class="grid">
+<div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية موثقة المصادر، بلا تقييمات ولا مراجعات.</p></div>
+<div><h3>الأقسام</h3><ul><li><a href="#units">الوحدات والقرى</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
+<a href="browse/">تصفح وفلترة</a></li></ul></div>
+<div><h3>المصادر</h3><ul><li>محافظة الغربية (gharbeia.gov.eg)</li><li>الوقائع المصرية — قرارات 959/2024 و214/2025 و546/2025</li><li>Wikidata (CC0)</li></ul></div>
+</div>
+<div class="base"><span>© 2026 دليل المحلة الكبرى</span><span>نسخة محلية قيد البناء — غير منشورة</span></div>
+</div></footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/search.js" defer></script>
+<script>
+window.addEventListener("load", function () {
+  if (!window.L) return;
+  var markers = [{"name": "الشهيدي", "lat": 31.127008, "lon": 31.093576, "unit": "الشهيدي", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "شبرا بابل", "lat": 30.897213, "lon": 31.182241, "unit": "شبرا بابل", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "بشبيش", "lat": 31.115568, "lon": 31.19182, "unit": "بشبيش", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "صفط تراب", "lat": 30.893865, "lon": 31.117691, "unit": "صفط تراب", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "محلة حسن", "lat": 31.030813, "lon": 31.172979, "unit": "محلة حسن", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "الهياتم", "lat": 30.913025, "lon": 31.099699, "unit": "الهياتم", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "العامرية", "lat": 30.987787, "lon": 31.09599, "unit": "العامرية", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "المعتمدية", "lat": 31.027559, "lon": 31.094891, "unit": "المعتمدية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "محلة أبو علي القنطرة", "lat": 30.972456, "lon": 31.196495, "unit": "محلة أبو علي القنطرة", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "البنوان", "lat": 31.08, "lon": 31.073841, "unit": "البنوان", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "سامول", "lat": 31.054011, "lon": 31.136405, "unit": "سامول", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "ميت الليث هاشم", "lat": 31.010572, "lon": 31.159363, "unit": "ميت الليث هاشم", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "الجابرية", "lat": 31.002665, "lon": 31.100788, "unit": "الجابرية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "نمرة البصل", "lat": 31.058341, "lon": 31.07473, "unit": "نمرة البصل", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "بلقينا", "lat": 30.94729, "lon": 31.131142, "unit": "بلقينا", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "دخميس", "lat": 31.110348, "lon": 31.071962, "unit": "البنوان", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر العبايدة", "lat": 30.997768, "lon": 31.101365, "unit": "الجابرية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "طنباره", "lat": 31.104592, "lon": 31.135067, "unit": "الشهيدي", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر البسطويسى", "lat": 31.118525, "lon": 31.104393, "unit": "الشهيدي", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر دخميس", "lat": 31.133742, "lon": 31.05605, "unit": "الشهيدي", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "الدواخلية", "lat": 30.970332, "lon": 31.119949, "unit": "العامرية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "السجاعية", "lat": 30.977912, "lon": 31.063044, "unit": "العامرية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "دنوشر", "lat": 30.954973, "lon": 31.096672, "unit": "العامرية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "سندسيس", "lat": 31.015135, "lon": 31.134463, "unit": "المعتمدية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "الأبشيط", "lat": 30.95275, "lon": 31.085983, "unit": "الهياتم", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "محلة القصب", "lat": 31.074086, "lon": 31.200445, "unit": "بشبيش", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "سنبارة", "lat": 31.11893, "lon": 31.157823, "unit": "دمرو السادات", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر دمرو", "lat": 31.090332, "lon": 31.152432, "unit": "دمرو السادات", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "طرينه", "lat": 31.069949, "lon": 31.116368, "unit": "سامول", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "الكمالية", "lat": 30.904314, "lon": 31.155225, "unit": "شبرا بابل", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر فيالة", "lat": 30.915935, "lon": 31.155718, "unit": "شبرا بابل", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "شبرا ملكان", "lat": 30.933601, "lon": 31.139784, "unit": "صفط تراب", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "عطاف", "lat": 31.070851, "lon": 31.155772, "unit": "محلة حسن", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "منشية الأمراء", "lat": 31.031249, "lon": 31.173689, "unit": "محلة حسن", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "ميت السراج", "lat": 31.072574, "lon": 31.205996, "unit": "محلة حسن", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر قريطنه", "lat": 31.034552, "lon": 31.045315, "unit": "نمرة البصل", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "بطينة", "lat": 30.987035, "lon": 31.19491, "unit": "محلة أبو علي القنطرة", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "القصيرية", "lat": 30.98789, "lon": 31.206011, "unit": "محلة أبو علي القنطرة", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "لومانا الجديدة", "lat": 31.095421, "lon": 31.186282, "unit": "بشبيش", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "أبو النجاة", "lat": 31.139983, "lon": 31.170391, "unit": "بشبيش", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "الإنشاء", "lat": 31.103095, "lon": 31.21747, "unit": "بشبيش", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "العتمانية", "lat": 31.086075, "lon": 31.215513, "unit": "بشبيش", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر الجنينة القبلي", "lat": 31.010716, "lon": 31.184621, "unit": "ميت الليث هاشم", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "ديرب هاشم", "lat": 31.001514, "lon": 31.164064, "unit": "محلة حسن", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "منشأة طنبارة", "lat": 31.095668, "lon": 31.133151, "unit": "دمرو السادات", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "شبرا نبات", "lat": 31.090132, "lon": 31.151701, "unit": "دمرو السادات", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "دمتنو", "lat": 31.054928, "lon": 31.127617, "unit": "سامول", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "منشية الأوقاف", "lat": 31.102614, "lon": 31.087873, "unit": "البنوان", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر دمنتو", "lat": 31.056442, "lon": 31.092358, "unit": "نمرة البصل", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "القراطية", "lat": 31.006476, "lon": 31.102055, "unit": "الجابرية", "status": "verified_official", "precision": "تقريبية (مصدر ثانوي معلن)"}, {"name": "كفر حجازي", "lat": 30.949117, "lon": 31.176748, "unit": "شبرا بابل", "status": "reported_secondary", "precision": "تقريبية (مصدر ثانوي معلن)"}];
+  var map = L.map("map").setView([30.966667, 31.166667], 11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors", maxZoom: 18
+  }).addTo(map);
+  var ST = {verified_official: "مؤكد رسمياً", reported_secondary: "بيانات ثانوية"};
+  markers.forEach(function (m) {
+    L.circleMarker([m.lat, m.lon], {radius: 7, color: m.status === "verified_official" ? "#16745c" : "#8a5a00", fillOpacity: 0.65})
+      .addTo(map)
+      .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + (ST[m.status] || "") + " — " + m.precision + "</small>");
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+# -*- coding: utf-8 -*-
+"""Build geographic pages: /villages/, /village/<id>/, /local-units/, /local-unit/<id>/, /hamlets/.
+Real pages only, from verified data; every record shows status + sources + dates.
+URLs use stable record IDs (v001/u001/h001) — robust against Arabic-slug collisions."""
+import json, os, html
+
+ROOT = "/downloads/mahalla-static"
+TODAY = "2026-12-09"
+BASE_URL = "https://mahalla-guide.github.io"
+
+def load(p):
+    return json.load(open(os.path.join(ROOT, p), encoding="utf-8"))["records"]
+
+units = load("data/geography/local-units.json")
+villages = load("data/geography/villages.json")
+hamlets = load("data/geography/hamlets.json")
+biz_path = os.path.join(ROOT, "data/businesses/records.json")
+biz = json.load(open(biz_path, encoding="utf-8"))["records"] if os.path.exists(biz_path) else []
+BIZ_BY_VILLAGE = {}
+for r in biz:
+    vid = r["location"].get("village_id")
+    if vid: BIZ_BY_VILLAGE.setdefault(vid, []).append(r)
+e = html.escape
+U = {u["id"]: u for u in units}
+UBYNAME = {u["name_ar"]: u for u in units}
+V = {v["id"]: v for v in villages}
+
+BADGE = {"verified_official": '<span class="badge v">مؤكد رسمياً</span>',
+         "reported_secondary": '<span class="badge s">بيانات ثانوية قيد التحقق</span>'}
+STATUS_TXT = {"verified_official": "مؤكد رسمياً", "reported_secondary": "بيانات ثانوية قيد التحقق"}
+
+def head(title, desc, depth, path=""):
+    base = "../" * depth
+    canon = (f'<link rel="canonical" href="{BASE_URL}/{path}">\n<meta property="og:url" content="{BASE_URL}/{path}">' if path else "")
+    return f"""<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
+{canon}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="stylesheet" href="{base}assets/css/style.css">
+</head><body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="hdr"><div class="wrap">
+<a class="logo" href="{base}">دليل المحلة الكبرى</a>
+<nav class="nav" aria-label="القائمة الرئيسية">
+<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a>
+</nav>
+<div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
+</div></header>
+<main id="main">
+"""
+
+def foot(depth):
+    base = "../" * depth
+    return f"""</main>
+<footer class="ftr"><div class="wrap"><div class="base"><span>© 2026 دليل المحلة الكبرى</span><span>نسخة محلية قيد البناء — غير منشورة</span></div></div></footer>
+<script src="{base}assets/js/main.js" defer></script>
+</body></html>
+"""
+
+def crumbs(items, depth):
+    base = "../" * depth
+    lis = [f'<li><a href="{base}">الرئيسية</a></li>']
+    for label, href in items[:-1]:
+        lis.append(f'<li><a href="{base}{href}">{e(label)}</a></li>')
+    lis.append(f"<li>{e(items[-1][0])}</li>")
+    return '<ol class="crumbs">' + "".join(lis) + "</ol>"
+
+def kv(rows):
+    body = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows if v)
+    return f'<div class="tblwrap"><table class="dt">{body}</table></div>'
+
+def sources_html(srcs, docs):
+    out = []
+    for s in srcs:
+        out.append(f'<a href="{e(s)}" rel="noopener">{e(s)}</a>')
+    if docs:
+        out.append(" — ".join(e(d) for d in docs))
+    return "<br>".join(out)
+
+written = []
+def write(rel, content):
+    p = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, "w", encoding="utf-8").write(content)
+    written.append(rel)
+
+# ---------- /villages/ index ----------
+rows = []
+for v in sorted(villages, key=lambda r: ((r.get("local_unit") or "￿"), r["type"] != "main_village", r["name_ar"])):
+    unit = v.get("local_unit")
+    urec = UBYNAME.get(unit)
+    ulink = f'<a href="../local-unit/{urec["id"]}/">{e(unit)}</a>' if urec else (e(unit) if unit else "—")
+    rows.append(f'<tr><td><a href="../village/{v["id"]}/">{e(v["name_ar"])}</a></td><td>{ulink}</td><td>{BADGE.get(v["verification_status"],"")}</td></tr>')
+write("villages/index.html", head("قرى مركز المحلة الكبرى | دليل المحلة الكبرى",
+    f"{len(villages)} قرية مسماة في 16 وحدة محلية، كل قرية موسومة بحالة تحققها ومصدرها.", 1, "villages/") +
+    '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), ("كل القرى", "")], 1) +
+    f'<h1>قرى مركز المحلة الكبرى</h1><p>{len(villages)} قرية مسماة — {sum(1 for v in villages if v["verification_status"]=="verified_official")} مؤكدة رسمياً بالاسم، والباقي بيانات ثانوية موسومة. العدد الرسمي 58 (16 رئيسية + 42 تابعة) حسب محافظة الغربية.</p></div></section>' +
+    '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>القرية</b></td><td><b>الوحدة المحلية</b></td><td><b>حالة التحقق</b></td></tr>' + "".join(rows) + "</table></div></div>" + foot(1))
+
+# ---------- /village/<id>/ ----------
+for v in villages:
+    unit_name = v.get("local_unit")
+    u = UBYNAME.get(unit_name)
+    hs = [h for h in hamlets if h.get("parent_village") == v["name_ar"]]
+    sibs = [x for x in villages if x.get("local_unit") == unit_name and x["id"] != v["id"]]
+    coords = v.get("coordinates")
+    ld = {"@context": "https://schema.org", "@type": "Place", "name": v["name_ar"],
+          "containedInPlace": {"@type": "AdministrativeArea", "name": (unit_name or "") + "، مركز المحلة الكبرى، الغربية"}}
+    if coords:
+        ld["geo"] = {"@type": "GeoCoordinates", "latitude": coords["lat"], "longitude": coords["lon"]}
+    page = head(f'{v["name_ar"]} | {"قرية" if v["type"]!="main_village" else "قرية مقر وحدة"} في مركز المحلة الكبرى',
+                f'{v["name_ar"]} — {STATUS_TXT.get(v["verification_status"],"")}. الوحدة: {unit_name or "غير مسندة"}.', 2, f'village/{v["id"]}/')
+    page += '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), (v["name_ar"], "")], 2)
+    page += f'<h1>{e(v["name_ar"])}</h1><p>{BADGE.get(v["verification_status"],"")}</p></div></section>'
+    page += '<div class="wrap body"><div class="two"><div>' + kv([
+        ("النوع", {"main_village": "قرية رئيسية (مقر وحدة محلية)", "dependent_village": "قرية تابعة", "village": "قرية (إسناد الوحدة غير مؤكد)"}.get(v["type"])),
+        ("الوحدة المحلية", f'<a href="../../local-unit/{u["id"]}/">{e(unit_name)}</a>' if u else (e(unit_name) if unit_name else None)),
+        ("المركز", "المحلة الكبرى"), ("المحافظة", "الغربية"),
+        ("الإحداثيات", (f'{coords["lat"]:.5f}, {coords["lon"]:.5f} — {e(coords.get("precision",""))} (<a href="{e(coords.get("url",""))}" rel="noopener">سجل Wikidata</a>)' if coords else "غير متوفرة — يُعرض الموقع النصي فقط ولا تُخترع إحداثيات")),
+        ("حالة التحقق", STATUS_TXT.get(v["verification_status"])),
+        ("المصادر", sources_html(v.get("sources", []), v.get("source_documents", []))),
+        ("آخر مراجعة", v.get("last_reviewed")),
+    ]) + "</div><div>"
+    if hs:
+        page += f'<h2 class="prose">العزب التابعة ({len(hs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
+            f'<tr><td>{e(h["name_ar"])}</td><td><span class="badge v">مؤكدة رسمياً</span></td></tr>' for h in hs) + "</table></div>"
+    if sibs:
+        page += f'<h2 class="prose">قرى نفس الوحدة ({len(sibs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
+            f'<tr><td><a href="../../village/{s["id"]}/">{e(s["name_ar"])}</a></td><td>{BADGE.get(s["verification_status"],"")}</td></tr>' for s in sibs) + "</table></div>"
+    vb = BIZ_BY_VILLAGE.get(v["id"], [])
+    if vb:
+        page += f'<h2 class="prose">أنشطة مسجلة في {e(v["name_ar"])} ({len(vb)})</h2><div class="tblwrap"><table class="dt">' + "".join(
+            f'<tr><td><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></td><td><span class="badge s">مصدر مفتوح غير مؤكد</span></td></tr>' for r in vb) + "</table></div>"
+        page += '<p class="prose"><small>إسناد الأنشطة لهذه القرية تلقائي بالمسافة — يحتاج تأكيداً.</small></p>'
+    if v.get("notes"):
+        page += f'<p class="prose"><small>ملاحظات التحقق: {e(v["notes"])}</small></p>'
+    page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' + foot(2)
+    write(f'village/{v["id"]}/index.html', page)
+
+# ---------- /local-units/ + /local-unit/<id>/ ----------
+ulist = "".join(
+    f'<tr><td><a href="../local-unit/{u["id"]}/">{e(u["name_ar"])}</a></td>'
+    f'<td>{sum(1 for v in villages if v.get("local_unit")==u["name_ar"])}</td>'
+    f'<td>{sum(1 for h in hamlets if h.get("local_unit")==u["name_ar"])}</td><td>{BADGE.get(u["verification_status"],"")}</td></tr>'
+    for u in sorted(units, key=lambda x: x["id"]))
+write("local-units/index.html", head("الوحدات المحلية — مركز المحلة الكبرى", "16 وحدة محلية بقراها وعزبها وحالات التحقق.", 1, "local-units/") +
+    '<section class="ph"><div class="wrap">' + crumbs([("الوحدات المحلية", "local-units/"), ("كل الوحدات", "")], 1) +
+    f'<h1>الوحدات المحلية ({len(units)})</h1><p>العدد مؤكد من محافظة الغربية؛ 15 اسماً ورد في قرارات رسمية، وبلقينا من مصدر ثانوي.</p></div></section>' +
+    '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>الوحدة</b></td><td><b>قرى مسماة</b></td><td><b>عزب مؤكدة</b></td><td><b>الحالة</b></td></tr>' + ulist + "</table></div></div>" + foot(1))
+
+for u in units:
+    vs = [v for v in villages if v.get("local_unit") == u["name_ar"]]
+    hs = [h for h in hamlets if h.get("local_unit") == u["name_ar"]]
+    page = head(f'الوحدة المحلية {u["name_ar"]} | مركز المحلة الكبرى', f'قرى وعزب الوحدة المحلية {u["name_ar"]}.', 2, f'local-unit/{u["id"]}/')
+    page += '<section class="ph"><div class="wrap">' + crumbs([("الوحدات المحلية", "local-units/"), (u["name_ar"], "")], 2)
+    page += f'<h1>الوحدة المحلية {e(u["name_ar"])}</h1><p>{BADGE.get(u["verification_status"],"")}</p></div></section>'
+    page += '<div class="wrap body">' + kv([
+        ("عدد القرى المسماة", str(len(vs))), ("العزب المؤكدة رسمياً", str(len(hs))),
+        ("المصادر", sources_html(u.get("sources", []), u.get("source_documents", []))),
+        ("آخر مراجعة", u.get("last_reviewed")), ("ملاحظات", e(u.get("notes") or "") or None)])
+    page += f'<h2 class="prose">القرى ({len(vs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
+        f'<tr><td><a href="../../village/{v["id"]}/">{e(v["name_ar"])}</a></td><td>{"مقر الوحدة" if v["type"]=="main_village" else "تابعة"}</td><td>{BADGE.get(v["verification_status"],"")}</td></tr>' for v in vs) + "</table></div>"
+    if hs:
+        page += f'<h2 class="prose">العزب ({len(hs)})</h2><div class="tblwrap"><table class="dt">' + "".join(
+            f'<tr><td>{e(h["name_ar"])}</td><td>{e(h.get("parent_village") or "—")}</td><td><span class="badge v">مؤكدة رسمياً</span></td></tr>' for h in hs) + "</table></div>"
+    page += '</div>' + foot(2)
+    write(f'local-unit/{u["id"]}/index.html', page)
+
+# ---------- /hamlets/ ----------
+hrows = "".join(
+    f'<tr><td>{e(h["name_ar"])}</td><td>{e(h.get("parent_village") or "—")}</td><td>{e(h.get("local_unit") or "—")}</td>'
+    f'<td>{e((h.get("source_documents") or [""])[0].split(" - ")[0])}</td></tr>'
+    for h in hamlets)
+write("hamlets/index.html", head("العزب المؤكدة رسمياً — مركز المحلة الكبرى",
+    f"{len(hamlets)} عزبة مؤكدة بقرارات رسمية من أصل 352 — الفجوة موثقة.", 1, "hamlets/") +
+    '<section class="ph"><div class="wrap">' + crumbs([("العزب", "hamlets/"), ("العزب المؤكدة", "")], 1) +
+    f'<h1>العزب ({len(hamlets)} مؤكدة من 352)</h1><p>فقط العزب الواردة بالاسم في القرارين الرسميين 959/2024 و214/2025. لا ننسب عزبة لقرية بلا دليل، وبقية العزب الـ333 لم تُنشر أسماؤها في مصدر مفتوح وجدناه — الفجوة موثقة في تقرير الاكتمال.</p></div></section>' +
+    '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>العزبة</b></td><td><b>القرية الأم</b></td><td><b>الوحدة</b></td><td><b>القرار</b></td></tr>' + hrows + "</table></div></div>" + foot(1))
+
+# ---------- sitemap (real pages only) ----------
+urls = ["/"] + ["/" + w.replace("index.html", "") for w in written]
+xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    xml.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>")
+xml.append("</urlset>")
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml) + "\n")
+print(json.dumps({"pages": len(written) + 1, "village_pages": len(villages), "unit_pages": len(units)}, ensure_ascii=False))
+
+# ---------- /map/ dedicated page ----------
+city = load("data/geography/city.json")[0]
+mmap = [v for v in villages if v.get("coordinates")]
+markers = [{"id": v["id"], "name": v["name_ar"], "lat": v["coordinates"]["lat"], "lon": v["coordinates"]["lon"],
+            "unit": v.get("local_unit"), "status": v["verification_status"]} for v in mmap]
+unit_opts = "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
+map_page = head("الخريطة التفاعلية — قرى مركز المحلة الكبرى",
+    f"خريطة بـ{len(mmap)} قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة وحالة التحقق.", 1, "map/")
+map_page += '<section class="ph"><div class="wrap">' + crumbs([("الخريطة", "map/"), ("خريطة القرى", "")], 1)
+map_page += f'<h1>الخريطة التفاعلية</h1><p>{len(mmap)} قرية من 58 بإحداثيات Wikidata المعلنة (تقريبية). لا تُرسم حدود إدارية غير موثقة، وعند غياب إحداثيات قرية تُكتفى بصفحتها النصية.</p></div></section>'
+map_page += f'''<div class="wrap body">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<div style="min-width:220px"><label for="f-unit">الوحدة المحلية</label><select id="f-unit"><option value="">كل الوحدات</option>{unit_opts}</select></div>
+<div style="min-width:220px"><label for="f-status">حالة التحقق</label><select id="f-status"><option value="">الكل</option><option value="verified_official">مؤكد رسمياً</option><option value="reported_secondary">بيانات ثانوية</option></select></div>
+</div>
+<div id="map" style="height:560px" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
+<p class="mapnote">الخلفية © OpenStreetMap contributors — العلامات: Wikidata (CC0). أخضر = مؤكد رسمياً، كهرماني = بيانات ثانوية. العلامة تقود إلى صفحة القرية.</p>
+</div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script>
+window.addEventListener("load", function () {{
+  if (!window.L) return;
+  var data = {json.dumps(markers, ensure_ascii=False)};
+  var ST = {{verified_official: "مؤكد رسمياً", reported_secondary: "بيانات ثانوية قيد التحقق"}};
+  var map = L.map("map").setView([{city["coordinates"]["lat"]}, {city["coordinates"]["lon"]}], 11);
+  L.tileLayer("https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{attribution: "&copy; OpenStreetMap contributors", maxZoom: 18}}).addTo(map);
+  var layer = L.layerGroup().addTo(map);
+  function draw() {{
+    var fu = document.getElementById("f-unit").value, fs = document.getElementById("f-status").value;
+    layer.clearLayers();
+    data.forEach(function (m) {{
+      if (fu && m.unit !== fu) return;
+      if (fs && m.status !== fs) return;
+      L.circleMarker([m.lat, m.lon], {{radius: 8, color: m.status === "verified_official" ? "#16745c" : "#8a5a00", fillOpacity: 0.7}})
+        .addTo(layer)
+        .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + ST[m.status] + "</small><br><a href='../village/" + m.id + "/'>صفحة القرية</a>");
+    }});
+  }}
+  document.getElementById("f-unit").addEventListener("change", draw);
+  document.getElementById("f-status").addEventListener("change", draw);
+  draw();
+}});
+</script>'''
+map_page += foot(1)
+write("map/index.html", map_page)
+
+# refresh sitemap with map page
+urls = ["/"] + ["/" + w.replace("index.html", "") for w in written]
+xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    xml.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>")
+xml.append("</urlset>")
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml) + "\n")
+print("map page added; total urls:", len(urls))
+
+# ---------- /browse/ advanced filters (Phase 11) ----------
+def norm_ar(s):
+    import unicodedata as uc
+    s = uc.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not uc.combining(c))
+    for a, b in [("أ","ا"),("إ","ا"),("آ","ا"),("ى","ي"),("ة","ه")]:
+        s = s.replace(a,b)
+    return s.replace(" ","")
+
+browse = []
+for u in units:
+    browse.append({"id": u["id"], "kind": "unit", "type": "unit", "name": u["name_ar"], "norm": norm_ar(u["name_ar"]),
+                   "unit": u["name_ar"], "status": u["verification_status"], "coords": bool(u.get("coordinates")),
+                   "href": "../local-unit/" + u["id"] + "/", "parent_id": None})
+VID2 = {v["id"]: v for v in villages}
+for v in villages:
+    browse.append({"id": v["id"], "kind": "village", "type": v["type"], "name": v["name_ar"], "norm": norm_ar(v["name_ar"]),
+                   "unit": v.get("local_unit"), "status": v["verification_status"], "coords": bool(v.get("coordinates")),
+                   "href": "../village/" + v["id"] + "/", "parent_id": None})
+for h in hamlets:
+    pv = next((x for x in villages if norm_ar(x["name_ar"]) == norm_ar(h.get("parent_village"))), None)
+    browse.append({"id": h["id"], "kind": "hamlet", "type": "hamlet_izba", "name": h["name_ar"], "norm": norm_ar(h["name_ar"]),
+                   "unit": h.get("local_unit"), "status": h["verification_status"], "coords": False,
+                   "href": ("../village/" + pv["id"] + "/") if pv else "../hamlets/", "parent_id": pv["id"] if pv else None})
+# business records join browse data
+biz = []
+CATSLUGS = {}
+biz_path = os.path.join(ROOT, "data/businesses/records.json")
+if os.path.exists(biz_path):
+    for sec in json.load(open(os.path.join(ROOT,"data/categories/categories.json"),encoding="utf-8"))["records"]:
+        CATSLUGS[sec["slug"]] = sec["name_ar"]
+    for r in json.load(open(biz_path,encoding="utf-8"))["records"]:
+        v = V.get(r["location"].get("village_id") or "")
+        unit_name = v["local_unit"] if v else None
+        browse.append({"id": r["id"], "kind": "business", "type": "business", "name": r["name_ar"], "norm": norm_ar(r["name_ar"]),
+                       "unit": unit_name or ("مدينة المحلة الكبرى" if r["location"]["area_type"]=="city" else ""),
+                       "status": r["verification_status"], "coords": True,
+                       "phone": bool(r["contact"]["phone"]), "whatsapp": bool(r["contact"]["whatsapp"]),
+                       "sector": r["category_slug"], "sector_name": CATSLUGS.get(r["category_slug"], r["category_slug"]),
+                       "href": "../business/" + r["id"] + "/", "parent_id": r["location"].get("village_id")})
+    biz = [1]
+unit_opts2 = "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
+sector_opts = "".join(f'<option value="{k}">{e(v)}</option>' for k,v in CATSLUGS.items()) if biz else ""
+bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، حالة التحقق، توفر الإحداثيات.", 1, "browse/")
+bpage += '<section class="ph"><div class="wrap">' + crumbs([("تصفح وفلترة", "browse/"), ("البحث المتقدم", "")], 1)
+bpage += f'<h1>تصفح وفلترة</h1><p>{len(browse)} سجل مناطق موثق. فلاتر الأنشطة (التصنيف، الهاتف، واتساب) تعمل على سجلات الأنشطة المضافة من مصادر مفتوحة معلنة.</p></div></section>'
+biz_filters = ('''
+<div><label for="b-sector">التصنيف</label><select id="b-sector"><option value="">كل القطاعات</option>''' + sector_opts + '''</select></div>
+<div><label for="b-phone">توفر هاتف</label><select id="b-phone"><option value="">الكل</option><option value="yes">متوفر</option><option value="no">غير متوفر</option></select></div>
+<div><label for="b-whatsapp">توفر واتساب</label><select id="b-whatsapp"><option value="">الكل</option><option value="yes">متوفر</option><option value="no">غير متوفر</option></select></div>''' if biz else "")
+bpage += f'''<div class="wrap body">
+<div class="filters">
+<div><label for="b-q">بحث بالاسم</label><input id="b-q" type="search" placeholder="اسم قرية أو عزبة أو وحدة…"></div>
+<div><label for="b-unit">الوحدة المحلية</label><select id="b-unit"><option value="">كل الوحدات</option>{unit_opts2}</select></div>
+<div><label for="b-village">القرية</label><select id="b-village"><option value="">كل القرى</option></select></div>
+<div><label for="b-status">حالة التحقق</label><select id="b-status"><option value="">الكل</option><option value="verified_official">مؤكد رسمياً</option><option value="reported_secondary">بيانات ثانوية</option><option value="UNVERIFIED">مصدر مفتوح غير مؤكد</option></select></div>
+<div><label for="b-coords">الإحداثيات</label><select id="b-coords"><option value="">الكل</option><option value="yes">متوفرة</option><option value="no">غير متوفرة</option></select></div>
+{biz_filters}
+</div>
+<p id="b-count" class="sub"></p>
+<div class="tblwrap"><table class="dt"><tr><td><b>الاسم</b></td><td><b>النوع</b></td><td><b>الوحدة</b></td><td><b>التصنيف</b></td><td><b>الحالة</b></td><td><b>إحداثيات</b></td></tr><tbody id="b-results"></tbody></table></div>
+</div>
+<script>window.BROWSE_DATA = {json.dumps(browse, ensure_ascii=False)};</script>
+<script src="../assets/js/browse.js" defer></script>'''
+bpage += foot(1)
+write("browse/index.html", bpage)
+urls = ["/"] + ["/" + w.replace("index.html", "") for w in written]
+if os.path.exists(os.path.join(ROOT, "data/businesses/directory_urls.json")):
+    urls += json.load(open(os.path.join(ROOT, "data/businesses/directory_urls.json"), encoding="utf-8"))
+xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u_ in urls:
+    xml.append(f"  <url><loc>{BASE_URL}{u_}</loc><lastmod>{TODAY}</lastmod></url>")
+xml.append("</urlset>")
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml) + "\n")
+print("browse added; urls:", len(urls))
