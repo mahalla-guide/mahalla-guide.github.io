@@ -2,6 +2,8 @@
 """Build /add/index.html (submission page). Run after build_pages. Form fields live in data/forms.json,
 intake config in data/settings.json. Nothing is published from here: submissions only reach a reviewer."""
 import os
+from brand_identity import brand_html
+
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
 T = "أضف نشاطك إلى دليل المحلة الكبرى"
@@ -44,7 +46,7 @@ page = f"""<!DOCTYPE html>
 </body></html>
 """
 os.makedirs(os.path.join(ROOT, "add"), exist_ok=True)
-open(os.path.join(ROOT, "add", "index.html"), "w", encoding="utf-8").write(page)
+open(os.path.join(ROOT, "add", "index.html"), "w", encoding="utf-8").write(brand_html(page, "add/index.html"))
 # sitemap entry
 sp = os.path.join(ROOT, "sitemap.xml"); s = open(sp, encoding="utf-8").read()
 u = f"{BASE_URL}/add/"

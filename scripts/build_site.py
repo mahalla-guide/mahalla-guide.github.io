@@ -5,6 +5,8 @@ Sections with no verified data are omitted, never faked.
 """
 import json, os, html, unicodedata, datetime
 
+from brand_identity import brand_html, brand_manifest
+
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
 TODAY = "2026-12-09"
@@ -253,14 +255,14 @@ window.addEventListener("load", function () {{
 </html>
 """
 
-open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(page)
+open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(brand_html(page, "index.html"))
 open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: "+BASE_URL+"/sitemap.xml\n")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     f"  <url><loc>{BASE_URL}/</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
-json.dump({"name": "دليل المحلة الكبرى", "short_name": "دليل المحلة", "lang": "ar", "dir": "rtl",
+json.dump(brand_manifest({"name": "دليل المحلة الكبرى", "short_name": "دليل المحلة", "lang": "ar", "dir": "rtl",
            "start_url": "./", "display": "standalone", "background_color": "#ffffff",
-           "theme_color": "#123f34"},
+           "theme_color": "#123f34"}),
           open(os.path.join(ROOT, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(json.dumps({"index_bytes": len(page.encode()), "search_index": len(idx),
                   "markers": len(markers), "unit_cards": len(unit_cards)}, ensure_ascii=False))

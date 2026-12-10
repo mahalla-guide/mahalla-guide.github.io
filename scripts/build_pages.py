@@ -4,6 +4,8 @@ Real pages only, from verified data; every record shows status + sources + dates
 URLs use stable record IDs (v001/u001/h001) — robust against Arabic-slug collisions."""
 import json, os, html
 
+from brand_identity import brand_html
+
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TODAY = "2026-12-09"
 BASE_URL = "https://www.daleelelmahalla.com"
@@ -95,7 +97,7 @@ written = []
 def write(rel, content):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w", encoding="utf-8").write(content)
+    open(p, "w", encoding="utf-8").write(brand_html(content, rel))
     written.append(rel)
 
 # ---------- /villages/ index ----------

@@ -7,7 +7,7 @@
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url(../fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-:root{--deep:#123f34;--pri:#16745c;--pri-d:#0f5c48;--acc:#c8912a;--bg:#fff;--soft:#f2f6f4;--line:#d8e0dc;--ink:#1d2b26;--mute:#59706a;--ok:#1b7a43;--warn:#8a5a00;--bad:#a32626;--focus:#e8a100;--r:4px;--max:1180px}
+:root{--deep:#104638;--pri:#177A60;--pri-d:#0f5c48;--acc:#D6A52C;--bg:#fff;--soft:#f2f6f4;--line:#d8e0dc;--ink:#1D302B;--mute:#59706a;--ok:#1b7a43;--warn:#8a5a00;--bad:#a32626;--focus:#e8a100;--r:4px;--max:1180px}
 [data-theme=dark]{--deep:#0c2620;--pri:#4fae92;--pri-d:#79c6ad;--acc:#e0b04a;--bg:#101a17;--soft:#182622;--line:#2a3d37;--ink:#e5eee9;--mute:#93a9a1;--ok:#58c184;--warn:#e0b04a;--bad:#ef8b8b}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -194,3 +194,15 @@ main{min-height:50vh}
 .contact--inline{margin:16px 0 0}
 .contact--inline .contact-mail{color:var(--pri-d)}
 @media(max-width:600px){.contact{flex-direction:column;align-items:stretch}.contact-mail,.contact-copy{justify-content:center;text-align:center}}
+
+/* Official site identity. Keep the navigation and dashboard routes unchanged. */
+.hdr .brand-logo{gap:8px;line-height:1.18;flex:none}
+.brand-title{white-space:nowrap}
+.hdr .brand-title small{margin-top:3px;letter-spacing:.025em;text-align:right}
+.brand-mark{display:block;object-fit:contain;flex:none;border-radius:4px;background:#fff}
+.brand-footer .brand-mark{display:inline-block;vertical-align:middle;margin-inline-end:8px}
+@media(max-width:420px){.hdr .brand-logo{font-size:16px;gap:6px}.hdr .brand-logo .brand-mark{width:34px;height:34px}.hdr .brand-title small{font-size:9px}.hdr .wrap:has(.brand-logo){column-gap:10px}.hdr .brand-logo + .tools{margin-inline-start:auto}}
+@media(max-width:360px){.hdr .brand-title small{display:none}.hdr .brand-logo{font-size:15px}}
+
+.brand-desktop{display:none;width:188px;height:44px;object-fit:contain;padding:3px 4px;background:#fff;border-radius:4px}
+@media(min-width:901px){.hdr .brand-logo:has(.brand-desktop) .brand-desktop{display:block}.hdr .brand-logo:has(.brand-desktop) .brand-title,.hdr .brand-logo:has(.brand-desktop) .brand-mark{display:none}}

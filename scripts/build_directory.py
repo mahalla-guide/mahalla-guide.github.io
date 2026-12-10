@@ -3,6 +3,8 @@
 Every record shows its source + status; missing fields are hidden, never filled."""
 import json, os, html, importlib.util, sys, shutil
 
+from brand_identity import brand_html
+
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 for d in ("business", "category", "categories"):
     dp = os.path.join(ROOT, d)
@@ -75,7 +77,7 @@ def crumbs(items, depth):
 def write(path, content):
     fp = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
-    open(fp, "w", encoding="utf-8").write(content)
+    open(fp, "w", encoding="utf-8").write(brand_html(content, path))
 
 def area_label(r):
     loc = r["location"]

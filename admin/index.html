@@ -10,13 +10,17 @@
 <link rel="stylesheet" href="admin.css">
 <script src="supabase.min.js" defer></script>
 <script src="admin.js" defer></script>
+<meta name="theme-color" content="#104638">
+<link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
+<link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
 </head>
 <body class="admin-body">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <section id="view-login" class="login-page" hidden>
   <div class="card login">
-    <div class="login-brand"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى</span></div>
+    <div class="login-brand"><img class="brand-mark" src="../assets/images/logo-mark.webp" width="34" height="34" alt="شعار دليل المحلة الكبرى"><span>دليل المحلة الكبرى</span></div>
     <h1>تسجيل دخول الإدارة</h1>
     <p class="mute">هذه الصفحة مخصصة لإدارة الدليل فقط.</p>
     <form id="form-login" novalidate>
@@ -32,7 +36,7 @@
 
 <div id="app" class="app" hidden>
   <aside id="side" class="side" aria-label="القائمة الرئيسية">
-    <a class="logo" href="#/overview"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى<small>لوحة الإدارة</small></span></a>
+    <a class="logo brand-logo" href="#/overview"><img class="brand-mark" src="../assets/images/logo-mark.webp" width="30" height="30" alt="شعار دليل المحلة الكبرى"><span>دليل المحلة الكبرى<small>لوحة الإدارة</small></span>
     <nav id="nav" class="snav">
       <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/></svg>الرئيسية</a>
       <a href="#/requests" data-nav="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>طلبات الإضافة <span id="nav-count" class="nbadge" hidden></span></a>
