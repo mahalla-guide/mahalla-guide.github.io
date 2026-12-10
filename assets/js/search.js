@@ -78,7 +78,7 @@
       var u = form.querySelector("select");
       var qs = [];
       if (v) qs.push("q=" + encodeURIComponent(v));
-      if (u && u.selectedIndex > 0) qs.push("unit=" + encodeURIComponent(u.options[u.selectedIndex].textContent));
+    if (u && u.value !== "") qs.push("unit=" + encodeURIComponent(u.options[u.selectedIndex].textContent));
       window.location.href = "browse/" + (qs.length ? "?" + qs.join("&") : "");
     });
   });
