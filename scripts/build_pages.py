@@ -4,7 +4,7 @@ Real pages only, from verified data; every record shows status + sources + dates
 URLs use stable record IDs (v001/u001/h001) — robust against Arabic-slug collisions."""
 import json, os, html
 
-ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TODAY = "2026-12-09"
 BASE_URL = "https://www.daleelelmahalla.com"
 

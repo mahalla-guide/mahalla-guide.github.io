@@ -7,7 +7,7 @@ No record is invented; every record carries its source and verification status.
 """
 import csv, json, os, unicodedata
 
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "geography")
 os.makedirs(OUT, exist_ok=True)
 TODAY = "2026-12-09"

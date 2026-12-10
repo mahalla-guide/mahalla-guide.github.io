@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2732
+  "record_count": 2743
  },
  "records": [
   {
@@ -1589,6 +1589,86 @@
    "href": "category/agriculture-livestock/"
   },
   {
+   "name": "مصانع المحلة الكبرى",
+   "norm": "مصانعالمحلهالكبري",
+   "type": "category",
+   "parent": null,
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "الغزل والنسيج والمنسوجات",
+   "norm": "الغزلوالنسيجوالمنسوجات",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "الملابس الجاهزة",
+   "norm": "الملابسالجاهزه",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "المفروشات والوبريات",
+   "norm": "المفروشاتوالوبريات",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "الصباغة والطباعة والتجهيز",
+   "norm": "الصباغهوالطباعهوالتجهيز",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "البلاستيك والتعبئة",
+   "norm": "البلاستيكوالتعبيه",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "التصنيع الغذائي",
+   "norm": "التصنيعالغذايي",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "المعادن والماكينات",
+   "norm": "المعادنوالماكينات",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "الأخشاب والأثاث",
+   "norm": "الاخشابوالاثاث",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
+   "name": "تصنيع آخر (النشاط غير محدد)",
+   "norm": "تصنيعاخر(النشاطغيرمحدد)",
+   "type": "subcategory",
+   "parent": "مصانع المحلة الكبرى",
+   "status": null,
+   "href": "category/industry-factories/"
+  },
+  {
    "name": "سيدي عبد الله المشايع",
    "norm": "سيديعبداللهالمشايع",
    "type": "business",
@@ -1856,7 +1936,7 @@
    "name": "مصنع ام احمد وعبدالله للملابس بالمحلة",
    "norm": "مصنعاماحمدوعبداللهللملابسبالمحله",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00034/"
   },
@@ -2128,7 +2208,7 @@
    "name": "Tanta Motors EMAGRO Factory",
    "norm": "TantaMotorsEMAGROFactory",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00069/"
   },
@@ -3160,7 +3240,7 @@
    "name": "مصنع سيف الدين لـلاثاث المكتبي",
    "norm": "مصنعسيفالدينلـلاثاثالمكتبي",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00201/"
   },
@@ -3208,7 +3288,7 @@
    "name": "مصنع جنى للمفروشات الراقية",
    "norm": "مصنعجنيللمفروشاتالراقيه",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00207/"
   },
@@ -3520,7 +3600,7 @@
    "name": "Celia Fabric Textiles - سيليا لصناعة المنسوجات",
    "norm": "CeliaFabricTextiles-سيليالصناعهالمنسوجات",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00246/"
   },
@@ -3560,7 +3640,7 @@
    "name": "مصنع الهنا سيتي للمفروشات",
    "norm": "مصنعالهناسيتيللمفروشات",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00251/"
   },
@@ -3784,7 +3864,7 @@
    "name": "Mariam Factory for Hijab and Lingerie",
    "norm": "MariamFactoryforHijabandLingerie",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00280/"
   },
@@ -3792,7 +3872,7 @@
    "name": "مصنع الماسه El Masa Scarf",
    "norm": "مصنعالماسهElMasaScarf",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00281/"
   },
@@ -7160,7 +7240,7 @@
    "name": "القليني للوبريات",
    "norm": "القلينيللوبريات",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b00705/"
   },
@@ -10480,7 +10560,7 @@
    "name": "مصنع Sezar للملابس الجاهزه",
    "norm": "مصنعSezarللملابسالجاهزه",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01126/"
   },
@@ -11120,7 +11200,7 @@
    "name": "مصنع ريحان لليونيفورم",
    "norm": "مصنعريحانلليونيفورم",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "PUBLISHED",
    "href": "business/b01216/"
   },
@@ -12432,7 +12512,7 @@
    "name": "مصنع سيدرا للمفروشات الراقية",
    "norm": "مصنعسيدراللمفروشاتالراقيه",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01391/"
   },
@@ -12880,7 +12960,7 @@
    "name": "مصنع الرائد",
    "norm": "مصنعالرايد",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01451/"
   },
@@ -14296,7 +14376,7 @@
    "name": "مصنع نور جروب للملابس الجاهزة",
    "norm": "مصنعنورجروبللملابسالجاهزه",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01633/"
   },
@@ -14368,7 +14448,7 @@
    "name": "مصنع لقوشه للملابس الحريمي",
    "norm": "مصنعلقوشهللملابسالحريمي",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01642/"
   },
@@ -14416,7 +14496,7 @@
    "name": "مصنع كيان للملابس الجاهزة",
    "norm": "مصنعكيانللملابسالجاهزه",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01648/"
   },
@@ -14440,7 +14520,7 @@
    "name": "مصنع ابو حليمه لمستلزمات بطاريات الارانب والدواجن البياض والتسمين",
    "norm": "مصنعابوحليمهلمستلزماتبطارياتالارانبوالدواجنالبياضوالتسمين",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01651/"
   },
@@ -14448,7 +14528,7 @@
    "name": "مصنع كريستال للمفروشات",
    "norm": "مصنعكريستالللمفروشات",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01652/"
   },
@@ -14832,7 +14912,7 @@
    "name": "مصنع الضحى للوبريات والمفروشات",
    "norm": "مصنعالضحيللوبرياتوالمفروشات",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01704/"
   },
@@ -14880,7 +14960,7 @@
    "name": "مصنع ڤيكو للعبايه البيتى",
    "norm": "مصنعڤيكوللعبايهالبيتي",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01710/"
   },
@@ -15872,7 +15952,7 @@
    "name": "مصنع bellona bags",
    "norm": "مصنعbellonabags",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01839/"
   },
@@ -15960,7 +16040,7 @@
    "name": "مصنع البشاير للمفروشات",
    "norm": "مصنعالبشايرللمفروشات",
    "type": "business",
-   "parent": "المناسبات والترفيه",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01850/"
   },
@@ -15992,7 +16072,7 @@
    "name": "نهضه رمضان للوبريات_Nahdet Ramadan Textile",
    "norm": "نهضهرمضانللوبريات_NahdetRamadanTextile",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01854/"
   },
@@ -16032,7 +16112,7 @@
    "name": "مصنع الحماقي للمفروشات",
    "norm": "مصنعالحماقيللمفروشات",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01859/"
   },
@@ -16160,7 +16240,7 @@
    "name": "مصنع الصياد للملابس الجاهزة",
    "norm": "مصنعالصيادللملابسالجاهزه",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01875/"
   },
@@ -16176,7 +16256,7 @@
    "name": "مصنع عيون للصناعات النسيجيه S.I.B",
    "norm": "مصنععيونللصناعاتالنسيجيهS.I.B",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01877/"
   },
@@ -16584,7 +16664,7 @@
    "name": "مصنع ابوالعنين جروب",
    "norm": "مصنعابوالعنينجروب",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01932/"
   },
@@ -16632,7 +16712,7 @@
    "name": "مصنع توت tot",
    "norm": "مصنعتوتtot",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b01938/"
   },
@@ -18256,7 +18336,7 @@
    "name": "مصنع مفروشات البيت الحديث",
    "norm": "مصنعمفروشاتالبيتالحديث",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "PUBLISHED",
    "href": "business/b02149/"
   },
@@ -19216,7 +19296,7 @@
    "name": "مصنع الزماني و tomsolga",
    "norm": "مصنعالزمانيوtomsolga",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02284/"
   },
@@ -19568,7 +19648,7 @@
    "name": "مصنع مس رغد",
    "norm": "مصنعمسرغد",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02331/"
   },
@@ -20120,7 +20200,7 @@
    "name": "شركه غزل ونسيج المحله",
    "norm": "شركهغزلونسيجالمحله",
    "type": "business",
-   "parent": "المناسبات والترفيه",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02402/"
   },
@@ -20272,7 +20352,7 @@
    "name": "مصنع حور عين",
    "norm": "مصنعحورعين",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02424/"
   },
@@ -20536,7 +20616,7 @@
    "name": "مصنع المصطفي لتصنيع شريط الترنج",
    "norm": "مصنعالمصطفيلتصنيعشريطالترنج",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02460/"
   },
@@ -20552,7 +20632,7 @@
    "name": "مصنع الشافعى للبطاطين السوبر لوكس_عصام الشافعي",
    "norm": "مصنعالشافعيللبطاطينالسوبرلوكس_عصامالشافعي",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02462/"
   },
@@ -20592,7 +20672,7 @@
    "name": "مصنع فرست وشباب للملابس الجاهزة",
    "norm": "مصنعفرستوشبابللملابسالجاهزه",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02467/"
   },
@@ -20808,7 +20888,7 @@
    "name": "انساج لصناعات النسيجيه_Ansaj for textile industries",
    "norm": "انساجلصناعاتالنسيجيه_Ansajfortextileindustries",
    "type": "business",
-   "parent": "الخدمات المهنية",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02496/"
   },
@@ -20960,7 +21040,7 @@
    "name": "مصنع احمد العربي لجميع انواع الملابس المحله الكبري",
    "norm": "مصنعاحمدالعربيلجميعانواعالملابسالمحلهالكبري",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02516/"
   },
@@ -21104,7 +21184,7 @@
    "name": "مصانع السكرى لقماش البيليسيه و الدربي",
    "norm": "مصانعالسكريلقماشالبيليسيهوالدربي",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02535/"
   },
@@ -21216,7 +21296,7 @@
    "name": "Saad Sport Factory",
    "norm": "SaadSportFactory",
    "type": "business",
-   "parent": "التجارة والتسوق",
+   "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02552/"
   },
@@ -21859,6 +21939,14 @@
    "parent": "التجارة والتسوق",
    "status": "UNVERIFIED",
    "href": "business/b02635/"
+  },
+  {
+   "name": "الحسن والحيبن للوبريات",
+   "norm": "الحسنوالحيبنللوبريات",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "UNVERIFIED",
+   "href": "business/b02636/"
   }
  ]
 }

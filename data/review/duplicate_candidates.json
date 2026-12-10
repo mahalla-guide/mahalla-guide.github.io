@@ -1,0 +1,574 @@
+{
+ "generated": "2026-12-10",
+ "policy": "لا دمج ولا حذف تلقائي. القائمة للمراجعة البشرية.",
+ "count": 63,
+ "pairs": [
+  {
+   "a": "b00003",
+   "b": "b00160",
+   "reason": "same_name",
+   "distance_km": 6.4,
+   "name_a": "مسجد النور",
+   "name_b": "مسجد النور",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00051",
+   "b": "b02081",
+   "reason": "same_name",
+   "distance_km": 7.63,
+   "name_a": "مسجد التوحيد",
+   "name_b": "مسجد التوحيد",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00115",
+   "b": "b01364",
+   "reason": "same_name",
+   "distance_km": 6.81,
+   "name_a": "معمل مصر للتحاليل الطبية",
+   "name_b": "معمل مصر للتحاليل الطبية",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00128",
+   "b": "b02105",
+   "reason": "same_name",
+   "distance_km": 8.93,
+   "name_a": "حضانة نبتة",
+   "name_b": "حضانة نبتة",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00168",
+   "b": "b00171",
+   "reason": "same_name",
+   "distance_km": 0.47,
+   "name_a": "Wady Elamar",
+   "name_b": "Wady elamar",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00173",
+   "b": "b01265",
+   "reason": "same_name",
+   "distance_km": 8.89,
+   "name_a": "High Institute of Engineering and Textile Technology HIETT",
+   "name_b": "High Institute of Engineering and Textile Technology HIETT",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00483",
+   "b": "b02565",
+   "reason": "same_name",
+   "distance_km": 1.87,
+   "name_a": "Toleé Garden",
+   "name_b": "Toleé Garden",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00558",
+   "b": "b02337",
+   "reason": "same_name",
+   "distance_km": 3.57,
+   "name_a": "Bike juice",
+   "name_b": "Bike.juice",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00597",
+   "b": "b02225",
+   "reason": "same_name",
+   "distance_km": 3.24,
+   "name_a": "Sun store",
+   "name_b": "Sun store",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00869",
+   "b": "b02303",
+   "reason": "same_name",
+   "distance_km": 3.75,
+   "name_a": "Buy & fly",
+   "name_b": "Buy & fly",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01244",
+   "b": "b02464",
+   "reason": "same_name",
+   "distance_km": 3.35,
+   "name_a": "شركة التوحيد والنور للبطاطين الأصلية",
+   "name_b": "شركة التوحيد والنور للبطاطين الأصلية",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01255",
+   "b": "b02095",
+   "reason": "same_name",
+   "distance_km": 1.99,
+   "name_a": "M-ahlawy",
+   "name_b": "M-ahlawy",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01287",
+   "b": "b02283",
+   "reason": "same_name",
+   "distance_km": 2.31,
+   "name_a": "Dr.mohamed gamal dental clinic",
+   "name_b": "Dr.mohamed gamal dental clinic",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01534",
+   "b": "b02625",
+   "reason": "same_name",
+   "distance_km": 5.8,
+   "name_a": "مفروشات هشام الحلو",
+   "name_b": "مفروشات هشام الحلو",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01673",
+   "b": "b02301",
+   "reason": "same_name",
+   "distance_km": 2.05,
+   "name_a": "اسماك النيل",
+   "name_b": "اسماك النيل",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01714",
+   "b": "b02398",
+   "reason": "same_name",
+   "distance_km": 3.33,
+   "name_a": "نادي الشرطة بالمحلة",
+   "name_b": "نادي الشرطة بالمحلة",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01764",
+   "b": "b02307",
+   "reason": "same_name",
+   "distance_km": 1.59,
+   "name_a": "بالم بارك - Palm Park",
+   "name_b": "بالم بارك - Palm Park",
+   "status": "needs_review"
+  },
+  {
+   "a": "b02230",
+   "b": "b02564",
+   "reason": "same_name",
+   "distance_km": 5.03,
+   "name_a": "كافية كركر",
+   "name_b": "كافيه كركر",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00011",
+   "b": "b00940",
+   "reason": "same_phone",
+   "distance_km": 0.02,
+   "name_a": "كافيتريا الزعيم",
+   "name_b": "Elzaeem Cafe",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00133",
+   "b": "b01296",
+   "reason": "same_phone",
+   "distance_km": 7.02,
+   "name_a": "معمل الأوائل للتحاليل الطبية",
+   "name_b": "Kaabo Lab - معمل كعبو",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00187",
+   "b": "b00343",
+   "reason": "same_phone",
+   "distance_km": 5.85,
+   "name_a": "صيدليات كريم karem pharmacies",
+   "name_b": "صيدليات كريم",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00213",
+   "b": "b00214",
+   "reason": "same_phone",
+   "distance_km": 0.0,
+   "name_a": "سوق المحلة الكبرى",
+   "name_b": "كليم المحلة الكبرى",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00242",
+   "b": "b01275",
+   "reason": "same_phone",
+   "distance_km": 2.23,
+   "name_a": "Glory International  Schools  Mahalla",
+   "name_b": "Glory Mahalla k.G. Planet",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00283",
+   "b": "b01305",
+   "reason": "same_phone",
+   "distance_km": 5.99,
+   "name_a": "كزابلانكا",
+   "name_b": "بريق bariq",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00297",
+   "b": "b00703",
+   "reason": "same_phone",
+   "distance_km": 0.22,
+   "name_a": "كوكي ورودي",
+   "name_b": "طنط كوكي للحوم والمجمدات",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00300",
+   "b": "b00342",
+   "reason": "same_phone",
+   "distance_km": 0.35,
+   "name_a": "مركز العسيلي لفرش السيارات والكاركير",
+   "name_b": "مركز العسيلى لصناعة وتجديد فرش السيارات | El-Asseily Automotive Upholstery",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00313",
+   "b": "b01564",
+   "reason": "same_phone",
+   "distance_km": 1.18,
+   "name_a": "Dental Home Clinic",
+   "name_b": "Dental Home Clinics",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00337",
+   "b": "b02606",
+   "reason": "same_phone",
+   "distance_km": 0.6,
+   "name_a": "BellyStation",
+   "name_b": "Belly Town",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00357",
+   "b": "b00359",
+   "reason": "same_phone",
+   "distance_km": 0.02,
+   "name_a": "بيت المطرزات",
+   "name_b": "إدارة الموارد البشرية - شركة بيت المطرزات",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00446",
+   "b": "b01191",
+   "reason": "same_phone",
+   "distance_km": 0.79,
+   "name_a": "Tresor Perfumes",
+   "name_b": "Sultan perfumes & cosmetics",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00447",
+   "b": "b00450",
+   "reason": "same_phone",
+   "distance_km": 0.01,
+   "name_a": "Forbed",
+   "name_b": "4bed-فـور بـد-المحلة",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00490",
+   "b": "b00491",
+   "reason": "same_phone",
+   "distance_km": 0.0,
+   "name_a": "عيادة الدكتور أسامة أبو العينين",
+   "name_b": "د محمد كمال ابو العينين",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00510",
+   "b": "b02295",
+   "reason": "same_phone",
+   "distance_km": 4.06,
+   "name_a": "Chilli's | El",
+   "name_b": "Chilli's",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00535",
+   "b": "b01120",
+   "reason": "same_phone",
+   "distance_km": 0.78,
+   "name_a": "Rosto Kozy",
+   "name_b": "Rosto - روستو",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00646",
+   "b": "b00843",
+   "reason": "same_phone",
+   "distance_km": 0.41,
+   "name_a": "ركن السعاده",
+   "name_b": "Choco.zone",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00684",
+   "b": "b01188",
+   "reason": "same_phone",
+   "distance_km": 0.93,
+   "name_a": "Lg Brand Shop Elmahalla",
+   "name_b": "شركة العراقى لتجارة الأجهزة الكهربائية والأدوات المنزلية",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00735",
+   "b": "b01155",
+   "reason": "same_phone",
+   "distance_km": 0.61,
+   "name_a": "مركز د. إبراهيم حمودة ود. أحمد السراجي للعلاج الطبيعي والتخسيس",
+   "name_b": "مركز النيل للعلاج الطبيعي والتخسيس",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00795",
+   "b": "b00796",
+   "reason": "same_phone",
+   "distance_km": 0.0,
+   "name_a": "Karishma Clinic - Dody Awad",
+   "name_b": "Karishma Clinic - Soad Hassan",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00905",
+   "b": "b02051",
+   "reason": "same_phone",
+   "distance_km": 0.88,
+   "name_a": "Etisalat",
+   "name_b": "اتصالات",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00957",
+   "b": "b02007",
+   "reason": "same_phone",
+   "distance_km": 0.83,
+   "name_a": "عيادة د.عمرو الالفي لجراحات الثدي والغدد والاورام",
+   "name_b": "عيادة دكتور عمرو الألفي لجراحات الأورام",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00969",
+   "b": "b00986",
+   "reason": "same_phone",
+   "distance_km": 0.04,
+   "name_a": "Joe Tattoo studio",
+   "name_b": "tattoo&skin temple",
+   "status": "needs_review"
+  },
+  {
+   "a": "b00971",
+   "b": "b01182",
+   "reason": "same_phone",
+   "distance_km": 0.4,
+   "name_a": "CRAFT",
+   "name_b": "شركة النور للأدوات الصحية",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01046",
+   "b": "b02232",
+   "reason": "same_phone",
+   "distance_km": 3.13,
+   "name_a": "Vodafone",
+   "name_b": "Vodafone Store",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01105",
+   "b": "b01220",
+   "reason": "same_phone",
+   "distance_km": 0.08,
+   "name_a": "صيدلية مشعل",
+   "name_b": "صيدلية عزام",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01117",
+   "b": "b01352",
+   "reason": "same_phone",
+   "distance_km": 0.55,
+   "name_a": "بيوتي سنتر أحمد الشربيني | كوافير سيدات",
+   "name_b": "Egypt Tattoo Elshrbeeny",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01117",
+   "b": "b01441",
+   "reason": "same_phone",
+   "distance_km": 0.64,
+   "name_a": "بيوتي سنتر أحمد الشربيني | كوافير سيدات",
+   "name_b": "بيوتي سنتر أحمد الشربيني",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01352",
+   "b": "b01441",
+   "reason": "same_phone",
+   "distance_km": 0.1,
+   "name_a": "Egypt Tattoo Elshrbeeny",
+   "name_b": "بيوتي سنتر أحمد الشربيني",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01183",
+   "b": "b01466",
+   "reason": "same_phone",
+   "distance_km": 0.84,
+   "name_a": "St Antony church construction",
+   "name_b": "كنيسة الأنبا انطونيوس والشهيد جورجيوس بالمحلة الكبرى",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01199",
+   "b": "b01386",
+   "reason": "same_phone",
+   "distance_km": 0.58,
+   "name_a": "معامل برايم لاب - Primelab",
+   "name_b": "معامل بدايه للتحاليل الطبية",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01206",
+   "b": "b01276",
+   "reason": "same_phone",
+   "distance_km": 0.0,
+   "name_a": "Elevate - إليڤيت",
+   "name_b": "Hilti shoes",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01209",
+   "b": "b02186",
+   "reason": "same_phone",
+   "distance_km": 2.36,
+   "name_a": "Dice Underwear منشية البكرى -المحلة",
+   "name_b": "قطونيل الشعبيه  - منشيه البكري المحله",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01223",
+   "b": "b01848",
+   "reason": "same_phone",
+   "distance_km": 1.29,
+   "name_a": "أميجو والدهان - Amigo & ElDahan",
+   "name_b": "Moda Home",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01241",
+   "b": "b01475",
+   "reason": "same_phone",
+   "distance_km": 0.96,
+   "name_a": "Crystala Mobile Center",
+   "name_b": "Khan Al Khalili Mall",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01301",
+   "b": "b02608",
+   "reason": "same_phone",
+   "distance_km": 9.15,
+   "name_a": "سنتر حكاية للملابس الكاجول والعبايه الخليجي",
+   "name_b": "سنتر عائشه",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01308",
+   "b": "b02332",
+   "reason": "same_phone",
+   "distance_km": 3.01,
+   "name_a": "مركز الدكتور محمد الغر لجراحات التجميل والليزر - Dr Mohamed El Ghor",
+   "name_b": "مركز الدكتور محمد الغر لجراحات التجميل والليزر .استشارى جراحات التجميل",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01373",
+   "b": "b01430",
+   "reason": "same_phone",
+   "distance_km": 0.4,
+   "name_a": "الهضبة ترافيل",
+   "name_b": "Elhadba Travel",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01405",
+   "b": "b01408",
+   "reason": "same_phone",
+   "distance_km": 0.01,
+   "name_a": "Talaat Harb Private School",
+   "name_b": "مدارس طلعت حرب الخاصة بالمحلة الكبرى",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01526",
+   "b": "b01926",
+   "reason": "same_phone",
+   "distance_km": 0.43,
+   "name_a": "سنتر محمد الحلو للمفروشات",
+   "name_b": "ElHelw For Beddings -محمد زغلول الحلو للمفروشات",
+   "status": "needs_review"
+  },
+  {
+   "a": "b01802",
+   "b": "b02289",
+   "reason": "same_phone",
+   "distance_km": 2.27,
+   "name_a": "Dedo Learning",
+   "name_b": "DeDosya",
+   "status": "needs_review"
+  },
+  {
+   "a": "b02003",
+   "b": "b02097",
+   "reason": "same_phone",
+   "distance_km": 0.14,
+   "name_a": "Al-Farida Designs",
+   "name_b": "Egyptian Company for Real Estate Investment",
+   "status": "needs_review"
+  },
+  {
+   "a": "b02010",
+   "b": "b02018",
+   "reason": "same_phone",
+   "distance_km": 0.08,
+   "name_a": "شبكة أخبار المحلة لحظة بلحظة",
+   "name_b": "شبكة اخبار المحله | News.Mnn",
+   "status": "needs_review"
+  },
+  {
+   "a": "b02048",
+   "b": "b02069",
+   "reason": "same_phone",
+   "distance_km": 0.09,
+   "name_a": "معمل الصديق",
+   "name_b": "معمل أبو العز",
+   "status": "needs_review"
+  },
+  {
+   "a": "b02078",
+   "b": "b02079",
+   "reason": "same_phone",
+   "distance_km": 0.0,
+   "name_a": "دكتور عاطف سليم - Dr Atef Sliem",
+   "name_b": "مركز سليم للعلاج الطبيعي والتغذية العلاجية",
+   "status": "needs_review"
+  }
+ ]
+}

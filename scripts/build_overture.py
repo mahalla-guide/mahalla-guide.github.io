@@ -4,7 +4,7 @@ Scope: locality in Mahalla set, or within 6km of a known anchor. Dedupe vs exist
 (norm-name + <150m). Double-sourced records become PUBLISHED; single-source stay UNVERIFIED."""
 import json, os, math, unicodedata as uc, collections
 
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TODAY = "2026-12-09"
 
 def norm(s):

@@ -3,7 +3,7 @@
 Run: python3 tests/validate.py — exits non-zero on any failure."""
 import json, os, re, sys, unicodedata
 
-ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 fails = []
 
 def check(ok, msg):

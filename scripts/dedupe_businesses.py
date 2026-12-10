@@ -3,7 +3,7 @@
 Merged record keeps all sources (so it may gain a second declared source) and a note."""
 import json, os, math, unicodedata as uc, collections
 
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 p = os.path.join(ROOT, "data/businesses/records.json")
 out = json.load(open(p, encoding="utf-8"))
 records = out["records"]

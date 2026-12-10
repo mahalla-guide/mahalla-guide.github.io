@@ -1,0 +1,5 @@
+{"ts": "2026-12-09", "source": "OpenStreetMap Geofabrik", "action": "initial import", "records": 57}
+{"ts": "2026-12-09", "source": "Overture Maps", "action": "initial import+merge", "records": 2477}
+{"ts": "2026-12-09", "source": "Wikidata", "action": "coordinates merge", "records": 67}
+{"ts": "2026-12-10", "source": "OSM Overpass", "action": "probe (31 elements in bbox; 10 already present; 1 added; 6 previously dropped as out of scope; 9 substations/unnamed not added)", "records": 1}
+{"ts": "2026-12-10", "source": "internal", "action": "batch1: relabel 41 name-based factories to industry-factories; verification fields on all records; duplicate review list (63 pairs); no deletions", "records": 2535}

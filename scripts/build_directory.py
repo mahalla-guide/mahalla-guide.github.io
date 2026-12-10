@@ -3,7 +3,7 @@
 Every record shows its source + status; missing fields are hidden, never filled."""
 import json, os, html, importlib.util, sys, shutil
 
-ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 for d in ("business", "category", "categories"):
     dp = os.path.join(ROOT, d)
     if os.path.isdir(dp): shutil.rmtree(dp)
@@ -95,7 +95,7 @@ for s in CATS:
     sub_note = f"{len(s.get('subcategories',[]))} تصنيفاً فرعياً"
     body = f"<b>{n}</b> سجل بمصدر معلن" if n else "لا سجلات موثقة بعد — تُضاف فقط من مصادر معلنة"
     cards.append(f'<div class="unit"><h3><a href="../category/{s["slug"]}/">{e(s["name_ar"])}</a></h3><p>{body}<br><span class="sub">{sub_note}</span></p></div>')
-page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط بمصادر معلنة في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من 12.", 1, "categories/")
+page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط بمصادر معلنة في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من {len(CATS)}.", 1, "categories/")
 page += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), ("القطاعات", "")], 1)
 page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً من مصادر مفتوحة معلنة (OpenStreetMap). كل سجل موسوم بمصدره؛ ما ليس له مصدر لا يُنشر.</p></div></section>'
 page += '<div class="wrap body"><div class="units">' + "".join(cards) + "</div></div>" + foot(1)

@@ -6,7 +6,7 @@ unmatched Wikidata items are reported as candidates only.
 """
 import json, re, unicodedata, os
 
-ROOT = "/downloads/mahalla-static/data/geography"
+ROOT = os.path.join(os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data/geography")
 TODAY = "2026-12-09"
 WD_SOURCE = "https://www.wikidata.org/"
 

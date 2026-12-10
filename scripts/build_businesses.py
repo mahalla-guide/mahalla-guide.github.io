@@ -4,7 +4,7 @@ Only records with a declared source; area assignment by distance is flagged as a
 Writes data/businesses/records.json. No invented data: missing fields stay null/absent."""
 import json, os, math, unicodedata as uc
 
-ROOT = "/downloads/mahalla-static"
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TODAY = "2026-12-09"
 EXTRACT_NOTE = "Geofabrik Egypt extract 2026-12-09 (ODbL), via OSM"
 

@@ -5,7 +5,7 @@ Sections with no verified data are omitted, never faked.
 """
 import json, os, html, unicodedata, datetime
 
-ROOT = os.environ.get("SITE_ROOT", "/downloads/mahalla-static")
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
 TODAY = "2026-12-09"
 
@@ -100,9 +100,9 @@ cat_cells = "".join(
     str(len(c["subcategories"])) + ' تصنيفاً فرعياً</span></div></a>'
     for c in categories)
 
-sector_note = (f'{len(biz)} سجل أنشطة من مصادر مفتوحة معلنة (OpenStreetMap) في ' +
+sector_note = (f'{len(biz)} سجل أنشطة من مصادر مفتوحة معلنة (OpenStreetMap وOverture Maps) في ' +
                str(sum(1 for c in categories if biz_counts.get(c["slug"]))) +
-               ' قطاعات من 12؛ القطاعات الفارغة تنتظر سجلات موثقة فقط.')
+               ' قطاعاً من ' + str(len(categories)) + '؛ القطاعات الفارغة تنتظر سجلات موثقة فقط.')
 
 ld = {
     "@context": "https://schema.org", "@type": "WebSite",

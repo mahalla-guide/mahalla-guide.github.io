@@ -3,7 +3,7 @@
     "title": "تصنيفات الأنشطة والخدمات — دليل المحلة الكبرى",
     "project": "mahalla-guide-static",
     "generated_at": "2026-12-09",
-    "record_count": 12,
+    "record_count": 13,
     "source": "الماستر برومبت §5 مع مواءمة بنية موقع دليل الأعمال (daleel-alamal.github.io)",
     "disclaimer": "التصنيفات قابلة للتوسع حسب الاحتياج المحلي الحقيقي. لا يُنشأ تصنيف فارغ بلا أنشطة عند النشر."
   },
@@ -491,6 +491,51 @@
           "name_ar": "معدات الري"
         }
       ]
+    },
+    {
+      "slug": "industry-factories",
+      "name_ar": "مصانع المحلة الكبرى",
+      "name_en": "Factories",
+      "subcategories": [
+        {
+          "slug": "textile-spinning-weaving",
+          "name_ar": "الغزل والنسيج والمنسوجات"
+        },
+        {
+          "slug": "garments",
+          "name_ar": "الملابس الجاهزة"
+        },
+        {
+          "slug": "home-furnishings",
+          "name_ar": "المفروشات والوبريات"
+        },
+        {
+          "slug": "dyeing-printing-finishing",
+          "name_ar": "الصباغة والطباعة والتجهيز"
+        },
+        {
+          "slug": "plastics-packaging",
+          "name_ar": "البلاستيك والتعبئة"
+        },
+        {
+          "slug": "food-manufacturing",
+          "name_ar": "التصنيع الغذائي"
+        },
+        {
+          "slug": "metal-machinery",
+          "name_ar": "المعادن والماكينات"
+        },
+        {
+          "slug": "wood-furniture",
+          "name_ar": "الأخشاب والأثاث"
+        },
+        {
+          "slug": "other-manufacturing",
+          "name_ar": "تصنيع آخر (النشاط غير محدد)"
+        }
+      ],
+      "id": "cat13",
+      "sort_order": 13
     }
   ]
 }
