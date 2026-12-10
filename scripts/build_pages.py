@@ -312,13 +312,13 @@ if os.path.exists(biz_path):
         v = V.get(r["location"].get("village_id") or "")
         unit_name = v["local_unit"] if v else None
         browse.append({"id": r["id"], "kind": "business", "type": "business", "name": r["name_ar"], "norm": norm_ar(r["name_ar"]),
-                       "unit": unit_name or ("مدينة المحلة الكبرى" if r["location"]["area_type"]=="city" else ""),
+                       "unit": unit_name or ("مدينة المحلة الكبرى" if (r["location"].get("area_type")=="city" and not r["location"].get("village_id")) else ""),
                        "status": r["verification_status"], "coords": True,
                        "phone": bool(r["contact"]["phone"]), "whatsapp": bool(r["contact"]["whatsapp"]),
                        "sector": r["category_slug"], "sector_name": CATSLUGS.get(r["category_slug"], r["category_slug"]),
                        "href": "../business/" + r["id"] + "/", "parent_id": r["location"].get("village_id")})
     biz = [1]
-unit_opts2 = "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
+unit_opts2 = '<option value="مدينة المحلة الكبرى">مدينة المحلة الكبرى</option>' + "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
 sector_opts = "".join(f'<option value="{k}">{e(v)}</option>' for k,v in CATSLUGS.items()) if biz else ""
 bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، توفر الإحداثيات.", 1, "browse/")
 bpage += '<section class="ph"><div class="wrap">' + crumbs([("تصفح وفلترة", "browse/"), ("البحث المتقدم", "")], 1)
@@ -327,6 +327,7 @@ biz_filters = ('''
 <div><label for="b-sector">التصنيف</label><select id="b-sector"><option value="">كل القطاعات</option>''' + sector_opts + '''</select></div>
 <div><label for="b-phone">توفر هاتف</label><select id="b-phone"><option value="">الكل</option><option value="yes">متوفر</option><option value="no">غير متوفر</option></select></div>
 <div><label for="b-whatsapp">توفر واتساب</label><select id="b-whatsapp"><option value="">الكل</option><option value="yes">متوفر</option><option value="no">غير متوفر</option></select></div>''' if biz else "")
+bpage += '<style>.cb-input{padding-inline-start:70px}</style>'
 bpage += f'''<div class="wrap body">
 <div class="filters">
 <div><label for="b-q">بحث بالاسم</label><input id="b-q" type="search" placeholder="اسم قرية أو وحدة أو عزبة أو نشاط…"></div>
