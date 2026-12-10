@@ -155,3 +155,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
 }
 @media(max-width:420px){.kpis{grid-template-columns:1fr 1fr}.kpi-n{font-size:24px}#btn-theme{display:none}}
 .side-foot a{display:inline-block;padding:8px 0}
+
+#b-export{inline-size:min(30rem,calc(100% - 2rem));max-block-size:calc(100dvh - 2rem);box-sizing:border-box;overflow:auto;border:1px solid var(--line,#d2dfd8);border-radius:14px;padding:1.15rem;background:var(--card,#fff);color:inherit;box-shadow:0 16px 54px #142c2540}
+#b-export .field{margin-block:.7rem} #b-export select{inline-size:100%}
+.business-export-actions{display:flex;justify-content:flex-end;gap:.55rem;flex-wrap:wrap}

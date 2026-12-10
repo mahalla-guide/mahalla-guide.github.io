@@ -4,7 +4,7 @@ var OPEN=[0,1,2];
 var SKIP_KEYS=['رقم الطلب','نوع الطلب','الصفحة','وقت الإرسال','أقر بأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها واعتمادها'];
 var CONFIRM_STATUS=['مرفوض','تم النشر'];
 var PER=20,BPER=25;
-var sb=null,rows=[],current=null,view='',loaded=false;
+var sb=null,rows=[],current=null,view='',loaded=false,businessExport=null;
 var R={filter:-1,q:'',sort:'new',page:1,sel:{}};
 var B={q:'',cat:'',area:'',ver:'',sort:'name',page:1};
 var dir=null,dirP=null,dirOK=false,VMAP={};
@@ -41,8 +41,10 @@ function init(){
   fetch('config.json').then(function(r){return r.json()}).then(function(cfg){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key);
-    sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];showLogin()}});
-    return sb.auth.getSession().then(function(r){
+    sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
+    return (cfg.business_export_enabled===true?import('./business-export.mjs').then(function(m){
+      businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}}});
+    }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       if(r.data&&r.data.session){enter(r.data.session)}else{showLogin()}
     });
   }).catch(function(e){if(window.console)console.error('admin init',e);showLogin();setMsg('login-msg','تعذر تحميل الإعدادات. تحقق من الاتصال.')});
@@ -87,12 +89,13 @@ function route(){
   if(!names[v])v='overview';
   var crumbs=[['الرئيسية','#/overview']];
   if(v==='requests'&&h[1]){var r=findReq(decodeURIComponent(h[1]));
-    if(!r&&!loaded){view='detail';showView('detail');$('d-title').textContent='جارٍ التحميل…';return}
+    if(!r&&!loaded){view='detail';if(businessExport)businessExport.route(false);showView('detail');$('d-title').textContent='جارٍ التحميل…';return}
     if(r){crumbs.push(['طلبات الإضافة','#/requests']);crumbs.push([r.request_no,null]);openDetail(r);setCrumbs(crumbs);return}
     toast('الطلب غير موجود','bad');go('#/requests');return}
   if(v!=='overview')crumbs.push([names[v],null]);
   setCrumbs(crumbs);view=v;showView(v);
   document.title=names[v]+' | دليل المحلة الكبرى';
+  if(businessExport)businessExport.route(v==='businesses');
   if(v==='overview')renderOverview();if(v==='requests')renderRows();
   if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(renderBiz);if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
   closeMenu();$('main').focus({preventScroll:true});window.scrollTo(0,0);
@@ -246,7 +249,7 @@ function pager(id,total,page,per,cb){
 
 /* request detail */
 function openDetail(r){
-  current=r;view='detail';showView('detail');
+  current=r;view='detail';if(businessExport)businessExport.route(false);showView('detail');
   document.title='طلب '+r.request_no+' | دليل المحلة الكبرى';
   $('d-title').textContent=r.business_name||('طلب '+r.request_no);
   $('d-chip').innerHTML=chip(sidx(r.status));
