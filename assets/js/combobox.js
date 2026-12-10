@@ -26,7 +26,8 @@
     var opts = [], shown = [], active = -1, open = false;
     function rebuild() {
       opts = Array.prototype.map.call(sel.options, function (o) { return { v: o.value, t: o.textContent, n: norm(o.textContent) }; });
-      input.placeholder = (opts[0] && opts[0].v === "") ? opts[0].t.replace(/…$/, "") + "… اكتب للبحث" : "اكتب للبحث";
+      var empty = opts.find(function (o) { return o.v === ""; });
+      input.placeholder = empty ? empty.t.replace(/…$/, "") + "… اكتب للبحث" : "اكتب للبحث";
       syncFromSelect();
     }
     function syncFromSelect() {
@@ -36,12 +37,11 @@
     }
     function render(q) {
       var nq = norm(q);
-      shown = opts.filter(function (o) { return o.v !== "" && (!nq || o.n.indexOf(nq) !== -1); });
+      shown = opts.filter(function (o) { return !nq || (o.v !== "" && o.n.indexOf(nq) !== -1); });
       list.innerHTML = "";
-      if (opts[0] && opts[0].v === "" && !nq) shown.unshift(opts[0]);
       shown.forEach(function (o, i) {
         var li = document.createElement("li");
-        li.id = id + "-o" + i; li.setAttribute("role", "option"); li.textContent = o.v === "" ? opts[0].t.replace(/…$/, "") : o.t;
+        li.id = id + "-o" + i; li.setAttribute("role", "option"); li.textContent = o.v === "" ? o.t.replace(/…$/, "") : o.t;
         if (o.v === sel.value) li.setAttribute("aria-selected", "true");
         li.addEventListener("mousedown", function (e) { e.preventDefault(); });
         li.addEventListener("click", function () { choose(o); });
