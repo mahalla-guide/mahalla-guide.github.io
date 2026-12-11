@@ -106,6 +106,40 @@ sector_note = (f'{len(biz)} سجل أنشطة من مصادر مفتوحة مع�
                str(sum(1 for c in categories if biz_counts.get(c["slug"]))) +
                ' قطاعاً من ' + str(len(categories)) + '؛ القطاعات الفارغة تنتظر سجلات موثقة فقط.')
 
+
+# ---- share section (static content; official platform share URLs, pre-encoded) ----
+from urllib.parse import quote as _q
+_share_url = BASE_URL + "/"
+_share_text = "دليل المحلة الكبرى — المدينة والقرى والخدمات في مكان واحد"
+_wa = "https://wa.me/?text=" + _q(_share_text + " " + _share_url)
+_fb = "https://www.facebook.com/sharer/sharer.php?u=" + _q(_share_url)
+_tg = "https://t.me/share/url?url=" + _q(_share_url) + "&text=" + _q(_share_text)
+_x  = "https://twitter.com/intent/tweet?text=" + _q(_share_text) + "&url=" + _q(_share_url)
+_ico_share = '<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>'
+_ico_link = '<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>'
+_ico_wa = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.96L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.95 1.35-.5.05-1.13.24-3.8-.8-3.2-1.26-5.24-4.53-5.4-4.74-.16-.21-1.3-1.73-1.3-3.3 0-1.57.82-2.34 1.11-2.66.29-.32.63-.4.84-.4h.6c.2 0 .46-.07.71.55.26.63.88 2.17.96 2.33.08.16.13.35.02.56-.1.21-.16.34-.31.53-.16.18-.33.42-.47.56-.16.16-.32.33-.14.64.18.32.82 1.35 1.76 2.18 1.2 1.08 2.22 1.41 2.54 1.57.32.16.5.13.69-.08.19-.21.79-.92 1-1.24.21-.32.42-.26.71-.16.29.11 1.85.87 2.17 1.03.32.16.53.24.6.37.08.13.08.77-.16 1.45Z"/></svg>'
+_ico_fb = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.84.23-1.4 1.44-1.4h1.56V5.7c-.27-.04-1.2-.12-2.27-.12-2.25 0-3.79 1.37-3.79 3.9v2.15H8v2.9h2.44v7.4a10 10 0 0 0 3.06 0Z"/></svg>'
+_ico_tg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.6c-1 .4-1 1.9.1 2.2l4.5 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.5-2.6 4.4 3.2c.8.6 2 .1 2.2-.9l1.8-14ZM8.6 12.6l9.2-5.8c.2-.1.4.1.2.3l-7.6 6.9-.3 2.9-1.5-4.3Z"/></svg>'
+_ico_x = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.7 3H21l-7.2 8.2L22.3 21h-6.6l-5.2-6.2L4.6 21H1.3l7.7-8.8L1.7 3h6.8l4.7 5.6L17.7 3Zm-1.2 16h1.8L7.1 4.9H5.2L16.5 19Z"/></svg>'
+share_section = (
+'<section class="sec" id="share"><div class="wrap">\n'
+'<div class="share-card">\n'
+'<h2 id="share-title">' + _ico_share + ' انشر دليل المحلة الكبرى وساعدنا نوصل لكل الناس</h2>\n'
+'<p class="share-desc">لو الموقع عجبك، شاركه مع أصحابك وأهلك وساعدنا نخلي كل خدمات المحلة ومعلوماتها أقرب لكل الناس.</p>\n'
+'<div class="share-actions">\n'
+'<button type="button" class="btn share-go" id="share-native">شارك دليل المحلة الكبرى مع أصحابك</button>\n'
+'<button type="button" class="btn share-copy" id="share-copy">' + _ico_link + ' نسخ رابط الموقع</button>\n'
+'</div>\n'
+'<p class="share-msg" id="share-msg" role="status" aria-live="polite"></p>\n'
+'<div class="share-platforms" id="share-platforms" aria-label="مشاركة عبر منصات التواصل">\n'
+'<a class="share-plat" href="' + _wa + '" target="_blank" rel="noopener" aria-label="مشاركة عبر واتساب">' + _ico_wa + 'واتساب</a>\n'
+'<a class="share-plat" href="' + _fb + '" target="_blank" rel="noopener" aria-label="مشاركة عبر فيسبوك">' + _ico_fb + 'فيسبوك</a>\n'
+'<a class="share-plat" href="' + _tg + '" target="_blank" rel="noopener" aria-label="مشاركة عبر تيليجرام">' + _ico_tg + 'تيليجرام</a>\n'
+'<a class="share-plat" href="' + _x + '" target="_blank" rel="noopener" aria-label="مشاركة عبر إكس">' + _ico_x + 'إكس</a>\n'
+'</div>\n'
+'</div>\n'
+'</div></section>\n')
+
 ld = {
     "@context": "https://schema.org", "@type": "WebSite",
     "name": "دليل المحلة الكبرى", "inLanguage": "ar",
@@ -178,6 +212,7 @@ page = f"""<!DOCTYPE html>
 <div class="sectors">{cat_cells}</div>
 </div></section>
 
+{share_section}
 <section class="sec" id="city"><div class="wrap">
 <h2>دليل مدينة المحلة الكبرى</h2>
 <p class="sub">عاصمة الغزل والنسيج في مصر — مركز محافظة الغربية.</p>
@@ -234,7 +269,7 @@ page = f"""<!DOCTYPE html>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/combobox.js" defer></script>
-<script src="assets/js/search.js" defer></script>
+<script src="assets/js/search.js" defer></script>\n<script src="assets/js/share.js" defer></script>
 <script>
 window.addEventListener("load", function () {{
   if (!window.L) return;

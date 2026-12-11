@@ -206,3 +206,24 @@ main{min-height:50vh}
 
 .brand-desktop{display:none;width:188px;height:44px;object-fit:contain;padding:3px 4px;background:#fff;border-radius:4px}
 @media(min-width:901px){.hdr .brand-logo:has(.brand-desktop) .brand-desktop{display:block}.hdr .brand-logo:has(.brand-desktop) .brand-title,.hdr .brand-logo:has(.brand-desktop) .brand-mark{display:none}}
+/* share section */
+.share-card{background:linear-gradient(160deg,var(--soft),var(--bg));border:1px solid var(--line);border-radius:16px;padding:28px 24px;text-align:center}
+.share-card h2{margin:0 0 8px;font-size:1.35rem}
+.share-desc{color:var(--mute);max-width:52ch;margin:0 auto 18px}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:6px}
+.share-go{background:linear-gradient(135deg,var(--pri),var(--pri-d));border:none;color:#fff;font-weight:700;padding:12px 22px;border-radius:10px;min-height:48px;transition:transform .15s ease,box-shadow .15s ease}
+.share-go:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(23,122,96,.35)}
+[data-theme=dark] .share-go{color:#0c2620}
+.share-copy{background:transparent;border:1.5px solid var(--pri);color:var(--pri);border-radius:10px;padding:12px 20px;min-height:48px;transition:background .15s ease}
+.share-copy:hover{background:var(--soft)}
+.share-msg{min-height:1.5em;margin:6px 0 10px;color:var(--ok);font-weight:600}
+.share-platforms{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;border-radius:12px;transition:box-shadow .3s ease}
+.share-platforms.share-hint{box-shadow:0 0 0 3px var(--focus)}
+.share-plat{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;color:var(--ink);background:var(--bg);font-size:15px;transition:background .15s ease,border-color .15s ease}
+.share-plat:hover{background:var(--soft);border-color:var(--pri);text-decoration:none}
+@media (max-width:520px){
+.share-card{padding:22px 16px}
+.share-actions{flex-direction:column}
+.share-go,.share-copy{width:100%;justify-content:center}
+.share-plat{flex:1 1 40%;justify-content:center}
+}
