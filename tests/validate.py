@@ -115,7 +115,7 @@ for hf in html_files:
             continue
         if url.startswith(("mailto:", "tel:", "javascript:")):
             continue
-        target = url.split("#")[0]
+        target = url.split("#")[0].split("?")[0]  # cache-busting ?v= is not part of the file path
         if not target:
             continue
         p = os.path.normpath(os.path.join(os.path.dirname(hf), target))
