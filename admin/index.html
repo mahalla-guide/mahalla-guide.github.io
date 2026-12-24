@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261225-4">
+<link rel="stylesheet" href="admin.css?v=20261225-5">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261225-4" defer></script>
+<script src="admin.js?v=20261225-5" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -252,7 +252,25 @@
 </section>
 
 <section id="view-locations" hidden aria-labelledby="h-locations">
-  <div class="page-head"><h1 id="h-locations">المدن والقرى</h1><span class="pill">عرض فقط</span></div>
+  <div class="page-head"><h1 id="h-locations">المدن والقرى</h1><span class="pill">إضافة قرية أو عزبة</span></div>
+  <form id="lv-add" class="card" novalidate>
+    <h2 id="lv-form-title">إضافة قرية أو عزبة</h2>
+    <p class="mute">تظهر فوراً بعد النشر في صفحة القرية وقوائم المناطق (نموذج الإضافة، التعديل، الاستيراد). الإحداثيات اختيارية وتساعد التحديث اليومي — انسخها من خرائط جوجل بصيغة خط العرض، خط الطول.</p>
+    <div class="toolbar">
+      <div class="field grow"><label for="lv-name">الاسم *</label><input id="lv-name" type="text" required placeholder="مثال: عزبة النور"></div>
+      <div class="field"><label for="lv-type">النوع</label><select id="lv-type"><option value="village">قرية</option><option value="hamlet">عزبة</option></select></div>
+      <div class="field grow"><label for="lv-unit">الوحدة المحلية</label><select id="lv-unit"></select></div>
+    </div>
+    <div class="toolbar">
+      <div class="field"><label for="lv-lat">خط العرض</label><input id="lv-lat" type="text" inputmode="decimal" dir="ltr" placeholder="30.97"></div>
+      <div class="field"><label for="lv-lon">خط الطول</label><input id="lv-lon" type="text" inputmode="decimal" dir="ltr" placeholder="31.16"></div>
+      <a class="btn sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=30.9685,31.1636">فتح الخريطة لنسخ الإحداثيات</a>
+      <button type="submit" class="btn pri" id="lv-save">إضافة ونشر</button>
+      <button type="button" class="btn" id="lv-cancel" hidden>إلغاء التعديل</button>
+    </div>
+    <p id="lv-msg" class="msg" role="status"></p>
+  </form>
+  <div class="card"><h2>قرى وعزب أضيفت من اللوحة</h2><div id="lv-admin-list"></div></div>
   <div id="l-stats" class="kpis"></div>
   <div class="toolbar"><div class="field grow"><label for="l-search">بحث عن قرية أو وحدة</label><input id="l-search" type="search"></div></div>
   <div class="table-wrap"><table class="rt"><thead><tr><th>القرية</th><th>الوحدة المحلية</th><th>الأنشطة</th><th>التوثيق</th><th><span class="sr">فتح</span></th></tr></thead><tbody id="l-rows"></tbody></table></div>

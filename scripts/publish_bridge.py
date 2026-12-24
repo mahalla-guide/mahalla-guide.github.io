@@ -39,6 +39,13 @@ SUPABASE_SERVICE_ROLE_KEY) and are expected in GitHub Actions repo secrets.
 Without them, sync/mark exit 0 with a clear notice and change nothing, so a
 scheduled run never fails noisily before the secrets are configured.
 
+Admin villages (migration 010): sync also fetches public.admin_villages
+(owner/editor-added قرية/عزبة, ids v1001+) and merges active rows into
+data/geography/villages.json (source_admin) before builds, so the village
+page/counts/sitemap and area validation include them. Deactivating a
+village that still has businesses is blocked and reported, never orphaning
+records. Last known set is kept in data/geography/admin-villages-applied.json.
+
 Privacy: submitter name/contact and reviewer notes are never copied. The
 business phone is published only with explicit consent in the payload.
 Conflicts (address vs chosen area, specialty vs sector, local-unit/other area,
@@ -563,9 +570,95 @@ def apply_overrides(records, overrides, ctx, state):
     return out, applied, new_state
 
 
+# --- admin villages (add village/hamlet, migration 010) -------------------
+
+def villages_state_path():
+    return "data/geography/admin-villages-applied.json"
+
+
+def load_villages_state():
+    d = load_json(villages_state_path(), None)
+    return d if isinstance(d, dict) and isinstance(d.get("villages"), list) else {"villages": []}
+
+
+def fetch_admin_villages():
+    q = urllib.parse.urlencode({
+        "select": "id,name_ar,type,local_unit_id,local_unit_name,parent_village_id,lat,lon,is_active,created_by,updated_at",
+        "order": "id.asc",
+    })
+    _, rows = supabase_request("GET", f"/rest/v1/admin_villages?{q}")
+    return rows or []
+
+
+def admin_village_record(row):
+    coords = None
+    if row.get("lat") is not None and row.get("lon") is not None:
+        coords = {"lat": row["lat"], "lon": row["lon"],
+                  "source": "إضافة إدارية من لوحة تحكم الدليل",
+                  "precision": "مدخلة إدارياً — تحتاج تأكيداً ميدانياً"}
+    return {
+        "id": row["id"], "name_ar": row["name_ar"], "name_en": None,
+        "type": "hamlet_izba" if row.get("type") == "hamlet" else "village",
+        "local_unit": row.get("local_unit_name"),
+        "parent_village": row.get("parent_village_id"),
+        "markaz": "المحلة الكبرى", "governorate": "الغربية",
+        "coordinates": coords,
+        "sources": ["https://www.daleelelmahalla.com/admin/#/locations"],
+        "source_documents": [],
+        "verification_status": "reported_secondary",
+        "last_reviewed": date_part(row.get("updated_at"), None),
+        "notes": "أُضيفت من لوحة الإدارة" + (f" بواسطة {row['created_by']}" if row.get("created_by") else ""),
+        "source_admin": True,
+    }
+
+
+def merge_admin_villages(villages_data, rows, records):
+    """Merge admin villages into villages.json data. Returns
+    (villages_data, report_list). Idempotent: previously merged admin
+    records are dropped and rebuilt from the current row set. An inactive
+    village that still has businesses is kept and reported blocked."""
+    used = {}
+    for r in records or []:
+        vid = (r.get("location") or {}).get("village_id")
+        if vid:
+            used[vid] = used.get(vid, 0) + 1
+    kept = [v for v in villages_data.get("records", []) if not v.get("source_admin")]
+    static_ids = {v["id"] for v in kept}
+    report = []
+    for row in sorted(rows or [], key=lambda x: x.get("id") or ""):
+        vid = row.get("id")
+        if not vid or vid in static_ids or not str(row.get("name_ar") or "").strip():
+            report.append({"id": vid, "status": "rejected",
+                           "reason": "معرف متعارض مع قرية ثابتة أو اسم فارغ"})
+            continue
+        if row.get("is_active") is False:
+            if used.get(vid):
+                kept.append(admin_village_record(row))
+                report.append({"id": vid, "name_ar": row["name_ar"], "status": "blocked",
+                               "reason": f"لا يمكن إيقاف قرية بها {used[vid]} نشاط — انقل الأنشطة أولاً"})
+            else:
+                report.append({"id": vid, "name_ar": row["name_ar"], "status": "inactive"})
+            continue
+        kept.append(admin_village_record(row))
+        report.append({"id": vid, "name_ar": row["name_ar"], "status": "applied"})
+    villages_data = dict(villages_data)
+    villages_data["records"] = sorted(kept, key=lambda v: v["id"])
+    return villages_data, report
+
+
+def apply_admin_villages(rows, records, ctx):
+    """Merge into villages.json data and refresh ctx village lookups."""
+    data = load_json("data/geography/villages.json", {"metadata": {}, "records": []})
+    data, report = merge_admin_villages(data, rows, records)
+    ctx.villages = {v["id"]: v for v in data["records"]}
+    ctx.place_names = [(norm(v["name_ar"]), v["name_ar"]) for v in ctx.villages.values()]
+    ctx.place_names += [(norm(u["name_ar"]), u["name_ar"]) for u in ctx.units.values()]
+    return data, report
+
+
 def cmd_sync(args):
     report = {"mode": "sync", "skipped": False, "published_candidates": [], "held": [],
-              "unchanged": [], "overrides_applied": []}
+              "unchanged": [], "overrides_applied": [], "villages_applied": []}
     if args.input:
         with open(args.input, encoding="utf-8") as f:
             requests = json.load(f)
@@ -580,6 +673,22 @@ def cmd_sync(args):
         requests = fetch_approved()
 
     ctx = Context()
+    # Admin villages first, so approved requests in a new village convert.
+    vstate = load_villages_state()
+    if getattr(args, "villages_input", None):
+        with open(args.villages_input, encoding="utf-8") as f:
+            admin_villages = json.load(f)
+    elif args.input:
+        admin_villages = vstate["villages"]
+    else:
+        try:
+            admin_villages = fetch_admin_villages()
+        except Exception as ex:
+            admin_villages = vstate["villages"]
+            report["villages_note"] = f"تعذر جلب القرى الإدارية ({ex}) — أُعيد تطبيق آخر مجموعة معروفة"
+    directory0 = load_json("data/businesses/records.json", {"records": []})["records"]
+    villages_data, report["villages_applied"] = apply_admin_villages(
+        admin_villages, directory0, ctx)
     contributions = load_contributions()
     directory = load_json("data/businesses/records.json", {"records": []})["records"]
     existing = directory + contributions["records"]
@@ -625,6 +734,8 @@ def cmd_sync(args):
         data["records"], overrides, ctx, state)
 
     if not args.dry_run:
+        save_json("data/geography/villages.json", villages_data)
+        save_json(villages_state_path(), {"villages": admin_villages})
         save_json(contributions_path(), contributions)
         save_json(overrides_state_path(), new_state)
         report["records_total"] = save_records(data)
@@ -637,15 +748,22 @@ def cmd_sync(args):
 
 
 def cmd_merge(args):
+    ctx = Context()
+    vstate = load_villages_state()
+    directory0 = load_json("data/businesses/records.json", {"records": []})["records"]
+    villages_data, villages_report = apply_admin_villages(
+        vstate["villages"], directory0, ctx)
+    save_json("data/geography/villages.json", villages_data)
     contributions = load_contributions()
     state = load_overrides_state()
     data = load_json("data/businesses/records.json", {"metadata": {}, "records": []})
     data = merge_contributions_into(data, contributions)
     data["records"], applied, new_state = apply_overrides(
-        data["records"], state["overrides"], Context(), state)
+        data["records"], state["overrides"], ctx, state)
     save_json(overrides_state_path(), new_state)
     total = save_records(data)
-    print(json.dumps({"contributions": len(contributions["records"]),
+    print(json.dumps({"villages": len([v for v in villages_report if v["status"] == "applied"]),
+                      "contributions": len(contributions["records"]),
                       "overrides": len([a for a in applied if a["status"] == "applied"]),
                       "records_total": total}, ensure_ascii=False))
     return 0
@@ -662,6 +780,7 @@ def cmd_verify_live(args):
     contributions = load_contributions()
     targets = contributions["records"]
     override_checks = []
+    village_checks = []
     if args.report and os.path.exists(args.report):
         with open(args.report, encoding="utf-8") as f:
             rep = json.load(f)
@@ -672,7 +791,9 @@ def cmd_verify_live(args):
             targets = []
         override_checks = [o for o in rep.get("overrides_applied", [])
                            if o.get("status") == "applied"]
-    if not targets and not override_checks:
+        village_checks = [v for v in rep.get("villages_applied", [])
+                          if v.get("status") == "applied"]
+    if not targets and not override_checks and not village_checks:
         print("لا مساهمات أو تجاوزات للفحص الحي")
         return 0
     failures = []
@@ -698,6 +819,15 @@ def cmd_verify_live(args):
                 failures.append(f"{r['id']}: غير موجود في فهرس البحث")
             if f"/business/{r['id']}/" not in sitemap:
                 failures.append(f"{r['id']}: غير موجود في sitemap")
+        for v in village_checks:
+            try:
+                status, page = fetch_text(f"{BASE_URL}/village/{v['id']}/")
+                if status != 200 or (v.get("name_ar") and v["name_ar"] not in page):
+                    failures.append(f"{v['id']}: صفحة القرية لا تحمل الاسم")
+            except Exception as ex:
+                failures.append(f"{v['id']}: {ex}")
+            if f"/village/{v['id']}/" not in sitemap:
+                failures.append(f"{v['id']}: القرية غير موجودة في sitemap")
         for o in override_checks:
             bid = o["business_id"]
             if o["action"] == "delete" or o.get("active") is False:
@@ -761,7 +891,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="mode", required=True)
     s = sub.add_parser("sync"); s.add_argument("--input"); s.add_argument("--report")
-    s.add_argument("--overrides-input")
+    s.add_argument("--overrides-input"); s.add_argument("--villages-input")
     s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_sync)
     m = sub.add_parser("merge"); m.set_defaults(fn=cmd_merge)
     v = sub.add_parser("verify-live"); v.add_argument("--report")

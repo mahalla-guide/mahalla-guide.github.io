@@ -459,8 +459,16 @@ function ensureDir(cb){
   if(!dirP){
     ['b-skel'].forEach(function(i){$(i).hidden=false});
     var g=function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json()})};
-    dirP=Promise.all([g('../data/businesses/records.json'),g('../data/categories/categories.json'),g('../data/geography/villages.json'),g('../data/geography/local-units.json'),g('../data/geography/neighborhoods.json')]).then(function(a){
+    var adminVillages=sb?sb.from('admin_villages').select('*').order('id')
+      .then(function(x){return x.error?[]:(x.data||[])}).catch(function(){return[]}):Promise.resolve([]);
+    dirP=Promise.all([g('../data/businesses/records.json'),g('../data/categories/categories.json'),g('../data/geography/villages.json'),g('../data/geography/local-units.json'),g('../data/geography/neighborhoods.json'),adminVillages]).then(function(a){
       var recs=a[0].records,cats=a[1].records,villages=a[2].records,units=a[3].records,nb=a[4].records;
+      window.__adminVillages=a[5]||[];
+      var known={};villages.forEach(function(v){known[v.id]=1});
+      (a[5]||[]).forEach(function(r){if(r.is_active&&!known[r.id])villages.push({
+        id:r.id,name_ar:r.name_ar,type:r.type==='hamlet'?'hamlet_izba':'village',
+        local_unit:r.local_unit_name,verification_status:'reported_secondary',
+        source_admin:true,coordinates:(r.lat!=null&&r.lon!=null)?{lat:r.lat,lon:r.lon}:null})});
       var byV={},byU={},byN={},cs={};villages.forEach(function(v){byV[v.id]=v});units.forEach(function(u){byU[u.id]=u});nb.forEach(function(n){byN[n.id]=n});
       cats.forEach(function(c){cs[c.slug]=c;c.n=0});
       recs.forEach(function(r){if(cs[r.category_slug])cs[r.category_slug].n++;
@@ -678,6 +686,7 @@ function renderCats(){
 
 /* locations */
 function renderLocs(){
+  renderAdminVillages();
   if(!dirOK){$('l-rows').innerHTML='<tr><td colspan="5">تعذر تحميل البيانات.</td></tr>';return}
   var s=$('l-stats');s.innerHTML='';
   s.appendChild(stat('وحدة محلية',num(dir.units.length)));s.appendChild(stat('قرية',num(dir.villages.length)));
@@ -691,6 +700,92 @@ function renderLocs(){
   $('l-empty').hidden=l.length>0;if(!l.length)$('l-empty').innerHTML='<strong>لا نتائج</strong>';
 }
 $('l-search').addEventListener('input',debounce(renderLocs,120));
+/* admin villages: add/edit/deactivate village or hamlet (migration 010) */
+var LV={editing:null};
+function lvMsg(t,bad){var m=$('lv-msg');m.textContent=t||'';m.className='msg'+(bad?' bad':'')}
+function renderAdminVillages(){
+  var host=$('lv-admin-list');if(!host)return;host.innerHTML='';
+  var rows=window.__adminVillages||[];
+  if(!canEdit()){$('lv-add').hidden=true}
+  var unitSel=$('lv-unit');
+  if(unitSel&&!unitSel.options.length&&dirOK){
+    unitSel.appendChild(el('option',null,'— بدون وحدة محلية —')).value='';
+    dir.units.slice().sort(function(a,b){return a.name_ar.localeCompare(b.name_ar,'ar')})
+      .forEach(function(u){var o=el('option',null,u.name_ar);o.value=u.id;unitSel.appendChild(o)});}
+  if(!rows.length){host.appendChild(el('p','mute','لا قرى أو عزب مضافة من اللوحة بعد.'));return}
+  rows.forEach(function(r){
+    var line=el('div','toolbar');
+    line.appendChild(el('strong',null,(r.type==='hamlet'?'عزبة ':'قرية ')+r.name_ar));
+    line.appendChild(el('span','pill',r.is_active?'نشطة':'موقوفة'));
+    if(r.local_unit_name)line.appendChild(el('span','mute',r.local_unit_name));
+    if(canEdit()){
+      var eb=el('button','btn sm','تعديل');eb.type='button';
+      eb.addEventListener('click',function(){
+        LV.editing=r.id;$('lv-form-title').textContent='تعديل: '+r.name_ar;
+        $('lv-name').value=r.name_ar;$('lv-type').value=r.type;
+        $('lv-unit').value=r.local_unit_id||'';
+        $('lv-lat').value=r.lat==null?'':r.lat;$('lv-lon').value=r.lon==null?'':r.lon;
+        $('lv-save').textContent='حفظ ونشر';$('lv-cancel').hidden=false;
+        $('lv-name').focus();window.scrollTo(0,0)});
+      line.appendChild(eb);
+      var tb=el('button','btn sm',r.is_active?'إيقاف':'تفعيل');tb.type='button';
+      tb.addEventListener('click',function(){
+        var n=dirOK?dir.recs.filter(function(x){return x._vid===r.id}).length:0;
+        if(r.is_active&&n>0){lvMsg('لا يمكن إيقاف «'+r.name_ar+'» لأن بها '+num(n)+' نشاطاً — انقل الأنشطة إلى منطقة أخرى أولاً.',true);return}
+        confirmBox(r.is_active?'إيقاف القرية':'تفعيل القرية',
+          (r.is_active?'ستختفي «':'ستعود «')+r.name_ar+'» '+(r.is_active?'من الموقع وقوائم المناطق بعد النشر.':'إلى الموقع وقوائم المناطق بعد النشر.'),
+          r.is_active?'إيقاف':'تفعيل').then(function(ok){if(!ok)return;
+          sb.from('admin_villages').update({is_active:!r.is_active,updated_at:new Date().toISOString()})
+            .eq('id',r.id).select().then(function(x){
+              if(x.error||!x.data||!x.data.length){lvMsg('تعذر التنفيذ: '+((x.error||{}).message||'صلاحيات'),true);return}
+              r.is_active=!r.is_active;renderAdminVillages();
+              triggerPublish('admin-village').then(function(started){
+                lvMsg(started?'بدأ النشر فوراً — يظهر التغيير خلال دقائق.':'حُفظ — سيُنشر في التشغيل المجدول خلال 5 دقائق.')});
+            }).catch(function(){lvMsg('تعذر الاتصال.',true)})})});
+      line.appendChild(tb);}
+    host.appendChild(line)});
+}
+$('lv-cancel').addEventListener('click',function(){
+  LV.editing=null;$('lv-add').reset();$('lv-form-title').textContent='إضافة قرية أو عزبة';
+  $('lv-save').textContent='إضافة ونشر';$('lv-cancel').hidden=true;lvMsg('')});
+$('lv-add').addEventListener('submit',function(ev){
+  ev.preventDefault();if(!canEdit()){lvMsg('هذا الإجراء للمالك والمحرر فقط.',true);return}
+  var name=$('lv-name').value.trim();
+  if(name.length<2){lvMsg('اكتب اسم القرية أو العزبة.',true);return}
+  var dup=(dirOK?dir.villages:[]).some(function(v){
+    return norm(v.name_ar)===norm(name)&&v.id!==LV.editing});
+  if(dup){lvMsg('يوجد مكان بنفس الاسم في الدليل أصلاً — لا تكرار.',true);return}
+  var lat=$('lv-lat').value.trim(),lon=$('lv-lon').value.trim();
+  if((lat==='')!==(lon==='')){lvMsg('الإحداثيات: اكتب خط العرض والطول معاً أو اتركهما فارغين.',true);return}
+  var la=lat===''?null:parseFloat(lat),lo=lon===''?null:parseFloat(lon);
+  if(la!==null&&(isNaN(la)||isNaN(lo)||la<29||la>32||lo<30||lo>33)){
+    lvMsg('إحداثيات غير صالحة لمنطقة المحلة الكبرى.',true);return}
+  var unitId=$('lv-unit').value||null;
+  var unit=unitId&&dirOK?dir.units.filter(function(u){return u.id===unitId})[0]:null;
+  var row={name_ar:name,type:$('lv-type').value,local_unit_id:unitId,
+    local_unit_name:unit?unit.name_ar:null,lat:la,lon:lo,
+    updated_at:new Date().toISOString()};
+  var b=$('lv-save');b.disabled=true;lvMsg('جارٍ الحفظ…');
+  var q=LV.editing?sb.from('admin_villages').update(row).eq('id',LV.editing).select()
+    :sb.from('admin_villages').insert(Object.assign({created_by:(myEmail||null)},row)).select();
+  q.then(function(x){b.disabled=false;
+    if(x.error||!x.data||!x.data.length){
+      lvMsg('تعذر الحفظ: '+((x.error||{}).message||'قد تحتاج هجرة 010 إلى تطبيق بعد.'),true);return}
+    var saved=x.data[0];
+    window.__adminVillages=window.__adminVillages||[];
+    var i=window.__adminVillages.findIndex(function(r){return r.id===saved.id});
+    if(i>=0)window.__adminVillages[i]=saved;else window.__adminVillages.push(saved);
+    if(dirOK&&!dir.villages.some(function(v){return v.id===saved.id}))
+      dir.villages.push({id:saved.id,name_ar:saved.name_ar,local_unit:saved.local_unit_name,
+        verification_status:'reported_secondary',source_admin:true,n:0});
+    LV.editing=null;$('lv-add').reset();$('lv-cancel').hidden=true;
+    $('lv-form-title').textContent='إضافة قرية أو عزبة';$('lv-save').textContent='إضافة ونشر';
+    renderAdminVillages();renderLocs();
+    triggerPublish('admin-village').then(function(started){
+      lvMsg(started?'حُفظ وبدأ النشر فوراً — تظهر «'+saved.name_ar+'» في الموقع وقوائم المناطق خلال دقائق.'
+        :'حُفظ — سيُنشر في التشغيل المجدول خلال 5 دقائق.')});
+  }).catch(function(){b.disabled=false;lvMsg('تعذر الاتصال.',true)})});
+
 
 /* notifications & health (server-enforced: RLS + admin-only RPCs; this UI only displays) */
 var N={rows:[],health:{},db:'unknown',attempts:{}};
