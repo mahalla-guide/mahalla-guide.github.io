@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2743
+  "record_count": 2744
  },
  "records": [
   {
@@ -21947,6 +21947,14 @@
    "parent": "مصانع المحلة الكبرى",
    "status": "UNVERIFIED",
    "href": "business/b02636/"
+  },
+  {
+   "name": "أولاد جمعة للأدوات الصحية",
+   "norm": "اولادجمعهللادواتالصحيه",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90001/"
   }
  ]
 }

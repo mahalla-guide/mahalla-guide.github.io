@@ -1,1 +1,54 @@
-{"metadata":{"id_range":"b90001+","note":"طبقة مستقلة لا تمحوها إعادة بناء OSM؛ المفتاح request_no في contribution_id. تُدمج في records.json بسكربت scripts/publish_bridge.py قبل بناء الصفحات.","title":"مساهمات معتمدة منشورة"},"records":[]}
+{
+  "metadata": {
+    "id_range": "b90001+",
+    "note": "طبقة مستقلة لا تمحوها إعادة بناء OSM؛ المفتاح request_no في contribution_id. تُدمج في records.json بسكربت scripts/publish_bridge.py قبل بناء الصفحات.",
+    "title": "مساهمات معتمدة منشورة"
+  },
+  "records": [
+    {
+      "id": "b90001",
+      "slug": "b90001",
+      "name_ar": "أولاد جمعة للأدوات الصحية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "أولاد جمعة للأدوات الصحية هو وجهتك المتكاملة لبيع وتوريد وتركيب كافة مستلزمات السباكة والأدوات الصحية في قرية بلقينا ومركز المحلة الكبرى ومحافظة الغربية.\nنقدم تشكيلة واسعة من أطقم الحمامات، الخلاطات العصرية، البانيوهات، كبائن الشاور، المواسير، وقطع الغيار الأصلية بأفضل الأسعار. كما نوفر خدمات تنفيذ وتأسيس السباكة الحديثة للمنازل والمنشآت، بالإضافة إلى أعمال الصيانة الشاملة، عزل الحمامات والأسطح، وتصميم وتنفيذ النافورات بدقة واحترافية عالية.",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": "plumbing",
+      "specialty": "اعمال سباكه",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v016",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u016",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "بلقينا مركز المحله الكبري",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01200259817",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://web.facebook.com/tamergomaa11?locale=ar_AR"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261224-8W8X7",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-24"
+        }
+      ],
+      "contribution_id": "MG-20261224-8W8X7",
+      "data_extracted_at": "2026-12-24",
+      "last_reviewed": "2026-12-24",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    }
+  ]
+}
