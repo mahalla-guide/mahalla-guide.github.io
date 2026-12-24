@@ -315,7 +315,7 @@ export function validateImport(table, ctx) {
     if (raw.area === 'city-mahalla' || areaNorm === normName('مدينة المحلة الكبرى') ||
         areaNorm === normName('المحلة الكبرى') || areaNorm === normName('المدينة'))
       area = 'city-mahalla';
-    else if (/^v\d{3}$/.test(raw.area) && villageIds.has(raw.area)) area = raw.area;
+    else if (/^v\d+$/.test(raw.area) && villageIds.has(raw.area)) area = raw.area;
     else if (villageByNorm[areaNorm]) area = villageByNorm[areaNorm].id;
     else errors.push('المنطقة غير معروفة: «' + (raw.area || 'فارغة') + '» — مدينة المحلة الكبرى أو قرية من ورقة القرى في القالب');
 

@@ -181,7 +181,7 @@ Deno.serve(async (req: Request) => {
     // Restoring a business deletes its override row, so no recent row
     // remains to detect. The caller is already verified as the admin
     // above, so an explicit admin-override dispatch is sufficient.
-    if (body?.source === "admin-override") hasWork = true;
+    if (body?.source === "admin-override" || body?.source === "admin-village") hasWork = true;
   }
   if (!hasWork) {
     // Override-only change (edit/delete/restore). A missing table

@@ -41,6 +41,16 @@ function init(cfg,fields){
  var st=el('div',{role:'status','aria-live':'polite'}),btn=el('button',{'class':'btn pri',type:'submit',text:S.send});
  form.appendChild(btn);form.appendChild(st);root.appendChild(form);
  refreshDeps();
+ // Admin-added villages/hamlets (migration 010) join the area list
+ // dynamically; static options remain the fallback on any failure.
+ if(cfg.provider==='supabase'&&cfg.supabase_url&&cfg.supabase_anon_key&&C.location){
+  fetch(cfg.supabase_url.replace(/\/$/,'')+'/rest/v1/admin_villages?select=id,name_ar,type&is_active=eq.true&order=name_ar.asc',
+   {headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key}})
+  .then(function(r){return r.ok?r.json():[]}).then(function(rows){
+   var have={};[].forEach.call(C.location.options,function(o){have[o.value]=1});
+   (rows||[]).forEach(function(v){if(v&&v.id&&!have[v.id])
+    C.location.appendChild(el('option',{value:v.id,text:(v.type==='hamlet'?'عزبة ':'قرية ')+v.name_ar}))});
+  }).catch(function(){});}
  function endpoint(){if(cfg.provider==='supabase'&&cfg.supabase_url&&cfg.supabase_anon_key)return cfg.supabase_url.replace(/\/$/,'')+'/rest/v1/rpc/submit_request';if(cfg.provider==='formsubmit'&&cfg.receiver_email)return (cfg.endpoint_template||'').replace('{email}',encodeURIComponent(cfg.receiver_email));if(cfg.provider==='test'&&cfg.endpoint)return cfg.endpoint;return ''}
  form.addEventListener('submit',function(ev){ev.preventDefault();st.textContent='';st.className='';
   var first=null,bad=0;fields.forEach(function(f){var m=check(f);err(f,m);if(m){bad++;if(!first)first=C[f.name]}});

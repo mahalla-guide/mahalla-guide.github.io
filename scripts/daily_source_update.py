@@ -187,10 +187,30 @@ def hav(a, b, c, d):
     return 2 * R * math.asin(math.sqrt(x))
 
 
+def fetch_admin_village_anchors():
+    """Admin-added villages (migration 010) with coordinates join the
+    anchors even before a publish run merges them into villages.json.
+    Graceful: no secrets / table missing -> no extra anchors."""
+    url, key = supabase_env()
+    if not url or not key:
+        return []
+    try:
+        q = urllib.parse.urlencode({
+            "select": "id,name_ar,lat,lon",
+            "is_active": "eq.true", "lat": "not.is.null", "lon": "not.is.null"})
+        _, rows = supabase_request("GET", f"/rest/v1/admin_villages?{q}")
+    except Exception:
+        return []
+    return [(r["name_ar"], r["lat"], r["lon"], "village", r["id"])
+            for r in rows or [] if r.get("lat") is not None and r.get("lon") is not None]
+
+
 def anchors():
     villages = load_json("data/geography/villages.json", {"records": []})["records"]
     out = [(v["name_ar"], v["coordinates"]["lat"], v["coordinates"]["lon"], "village", v["id"])
            for v in villages if v.get("coordinates")]
+    known = {a[4] for a in out}
+    out += [a for a in fetch_admin_village_anchors() if a[4] not in known]
     out.append(CITY_ANCHOR)
     return out
 
