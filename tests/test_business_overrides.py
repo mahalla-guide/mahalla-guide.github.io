@@ -88,6 +88,40 @@ def main():
         assert a[0]["status"] == "rejected", fields
         assert {r["id"]: r for r in o}["b00001"] == base[0]
 
+    # Deactivate: active=false removes like delete, snapshot kept.
+    deact = [{"business_id": "b00001", "action": "edit",
+              "fields": {"name_ar": "نشاط أول معدّل", "active": False,
+                         "contact": {"phone": "01111111111"}}}]
+    o, a, st = pb.apply_overrides(copy.deepcopy(base), deact, CTX,
+                                  {"overrides": [], "originals": {}})
+    assert "b00001" not in {r["id"] for r in o}, "inactive must leave public records"
+    assert a[0]["status"] == "applied" and a[0]["active"] is False
+    assert st["originals"]["b00001"] == base[0], "snapshot must keep the original"
+    # Idempotent while inactive.
+    o2, _, st2 = pb.apply_overrides(copy.deepcopy(o), deact, CTX, st)
+    assert o2 == o
+    # Edit while inactive: fields change, still inactive.
+    deact_edit = [{"business_id": "b00001", "action": "edit",
+                   "fields": {"name_ar": "اسم أثناء الإيقاف", "active": False}}]
+    o3, a3, st3 = pb.apply_overrides(copy.deepcopy(o2), deact_edit, CTX, st2)
+    assert "b00001" not in {r["id"] for r in o3} and a3[0]["active"] is False
+    assert a3[0]["name_ar"] == "اسم أثناء الإيقاف"
+    # Reactivate: active=true brings it back with the edited fields.
+    react = [{"business_id": "b00001", "action": "edit",
+              "fields": {"name_ar": "اسم أثناء الإيقاف", "active": True}}]
+    o4, a4, st4 = pb.apply_overrides(copy.deepcopy(o3), react, CTX, st3)
+    back = {r["id"]: r for r in o4}["b00001"]
+    assert back["name_ar"] == "اسم أثناء الإيقاف" and a4[0]["active"] is True
+    # Restore-original after deactivation returns the exact original.
+    o5, _, _ = pb.apply_overrides(copy.deepcopy(o3), [], CTX, st3)
+    assert {r["id"]: r for r in o5} == {r["id"]: r for r in base}
+    # Non-boolean active is rejected, record untouched.
+    o6, a6, _ = pb.apply_overrides(copy.deepcopy(base),
+        [{"business_id": "b00001", "action": "edit", "fields": {"active": "no"}}],
+        CTX, {"overrides": [], "originals": {}})
+    assert a6[0]["status"] == "rejected"
+    assert {r["id"]: r for r in o6}["b00001"] == base[0]
+
     print("test_business_overrides: OK")
 
 

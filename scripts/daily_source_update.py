@@ -635,6 +635,14 @@ def main():
 
     records = load_json("data/businesses/records.json", {"records": []})["records"]
     contributions = load_json("data/businesses/contributions.json", {"records": []})["records"]
+    # Admin-deactivated/deleted businesses are absent from records.json but
+    # still exist: their pre-override snapshots count as existing, so the
+    # daily update never re-proposes an activity Yusuf switched off.
+    ov_state = load_json("data/businesses/overrides-applied.json", {}) or {}
+    known_ids = {r.get("id") for r in records} | {r.get("id") for r in contributions}
+    for bid, original in (ov_state.get("originals") or {}).items():
+        if original and bid not in known_ids:
+            records.append(original)
 
     note = None
     if args.existing_requests:

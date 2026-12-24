@@ -18,7 +18,7 @@ Modes:
   mark          after verify-live succeeds, set Supabase status='تم النشر'
                 (+ published_* columns when the migration has been applied).
 
-Admin overrides (edit/delete of published businesses, migration 007):
+Admin overrides (edit/delete/activate/deactivate, migration 007):
   sync also fetches public.business_overrides and applies them after the
   contributions merge, so an admin edit/delete survives OSM rebuilds.
   The pre-override record is snapshotted in
@@ -27,7 +27,12 @@ Admin overrides (edit/delete of published businesses, migration 007):
   current set — so removing an override row restores the original
   business exactly. Edited records keep their original sources and
   verification_status (an admin edit is not source verification); an
-  «تعديل إداري» source entry with the date is appended.
+  «تعديل إداري» source entry with the date is appended. An edit override
+  with fields.active=false deactivates the business: it is removed from
+  all public outputs exactly like delete, but the decision (and any edit
+  fields saved with it) stays in the override row, so reactivating
+  (active=true) or removing the row brings it back. No schema change:
+  active lives in the fields jsonb.
 
 Secrets come from the environment only (SUPABASE_URL,
 SUPABASE_SERVICE_ROLE_KEY) and are expected in GitHub Actions repo secrets.
@@ -380,7 +385,7 @@ def fetch_approved():
 # --- admin overrides (edit/delete published businesses) -------------------
 
 OVERRIDE_FIELDS = {"name_ar", "category_slug", "subcategory_slug", "specialty",
-                   "description", "working_hours", "contact", "location"}
+                   "description", "working_hours", "contact", "location", "active"}
 OVERRIDE_CONTACT = {"phone", "website", "facebook"}
 OVERRIDE_LOCATION = {"area_type", "village_id", "address_text"}
 
@@ -416,6 +421,8 @@ def validate_override_fields(fields, ctx, record):
         return f"حقول غير مسموحة: {', '.join(sorted(unknown))}"
     if "name_ar" in fields and not str(fields["name_ar"] or "").strip():
         return "اسم النشاط فارغ"
+    if "active" in fields and not isinstance(fields["active"], bool):
+        return "حالة النشاط (active) يجب أن تكون true أو false"
     category = fields.get("category_slug", record.get("category_slug"))
     if category not in ctx.sectors:
         return f"قطاع غير معروف: {category or '(فارغ)'}"
@@ -526,9 +533,21 @@ def apply_overrides(records, overrides, ctx, state):
             applied.append({"business_id": bid, "action": "edit", "status": "rejected",
                             "reason": error, "name_ar": record.get("name_ar")})
             continue
+        if fields.get("active") is False:
+            # Deactivated: removed from public outputs like delete, but the
+            # override row (with any edit fields) and the snapshot remain,
+            # so reactivation/restore brings it back exactly.
+            del by_id[bid]
+            applied.append({"business_id": bid, "action": "edit", "status": "applied",
+                            "active": False,
+                            "name_ar": fields.get("name_ar") or record.get("name_ar"),
+                            "category_slug": fields.get("category_slug")
+                            or record.get("category_slug")})
+            continue
         edited = apply_edit(copy.deepcopy(record), fields, ctx, ov)
         by_id[bid] = edited
         applied.append({"business_id": bid, "action": "edit", "status": "applied",
+                        "active": True,
                         "name_ar": edited.get("name_ar"),
                         "category_slug": edited.get("category_slug")})
     # Preserve directory order: original order first, restored/new at end by id.
@@ -675,16 +694,16 @@ def cmd_verify_live(args):
                 failures.append(f"{r['id']}: غير موجود في sitemap")
         for o in override_checks:
             bid = o["business_id"]
-            if o["action"] == "delete":
+            if o["action"] == "delete" or o.get("active") is False:
                 try:
                     status, _ = fetch_text(f"{BASE_URL}/business/{bid}/")
-                    failures.append(f"{bid}: صفحة المحذوف ما زالت حية ({status})")
+                    failures.append(f"{bid}: صفحة المحذوف/غير النشط ما زالت حية ({status})")
                 except Exception:
                     pass  # 404/gone is the expected outcome
                 if bid in search_index:
-                    failures.append(f"{bid}: المحذوف ما زال في فهرس البحث")
+                    failures.append(f"{bid}: المحذوف/غير النشط ما زال في فهرس البحث")
                 if f"/business/{bid}/" in sitemap:
-                    failures.append(f"{bid}: المحذوف ما زال في sitemap")
+                    failures.append(f"{bid}: المحذوف/غير النشط ما زال في sitemap")
             else:
                 try:
                     status, page = fetch_text(f"{BASE_URL}/business/{bid}/")
