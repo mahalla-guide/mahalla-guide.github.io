@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2744
+  "record_count": 2746
  },
  "records": [
   {
@@ -21955,6 +21955,22 @@
    "parent": "الصيانة والحرف",
    "status": "PUBLISHED",
    "href": "business/b90001/"
+  },
+  {
+   "name": "ابو خاطر لتجاره الخيش والبلاستيك واكياس السيلاج",
+   "norm": "ابوخاطرلتجارهالخيشوالبلاستيكواكياسالسيلاج",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90002/"
+  },
+  {
+   "name": "حسين عوض لخدمات ال ڤودافون كاش",
+   "norm": "حسينعوضلخدماتالڤودافونكاش",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90003/"
   }
  ]
 }

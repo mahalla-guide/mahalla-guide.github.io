@@ -49,6 +49,96 @@
       "data_extracted_at": "2026-12-24",
       "last_reviewed": "2026-12-24",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90002",
+      "slug": "b90002",
+      "name_ar": "ابو خاطر لتجاره الخيش والبلاستيك واكياس السيلاج",
+      "name_en": null,
+      "name_popular": null,
+      "description": "يوجد لدينا جميع انواع الشكاير",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشاه الامراء امام مدرسه السرايا",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/share/1Cyz1Pkg9c/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261211-ACE1E",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-24"
+        }
+      ],
+      "contribution_id": "MG-20261211-ACE1E",
+      "data_extracted_at": "2026-12-11",
+      "last_reviewed": "2026-12-24",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90003",
+      "slug": "b90003",
+      "name_ar": "حسين عوض لخدمات ال ڤودافون كاش",
+      "name_en": null,
+      "name_popular": null,
+      "description": "خدمات ڤودافون كاش بالإضافة لخدمات فور وأمان وفواتير الدفع المسبق كالكهرباء والمياه ورسوم الجامعات بوليصة التأمين الخ الخ",
+      "category_slug": "financial-services",
+      "subcategory_slug": null,
+      "specialty": "خدمات ڤودافون كاش",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشية الأمراء ـ المدخل الرئيسي للقرية",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01061818180",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261211-97716",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-24"
+        }
+      ],
+      "contribution_id": "MG-20261211-97716",
+      "data_extracted_at": "2026-12-11",
+      "last_reviewed": "2026-12-24",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }
