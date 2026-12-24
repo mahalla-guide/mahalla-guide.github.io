@@ -1,7 +1,9 @@
-// publish-trigger: instant dispatch of the publish-bridge workflow.
+// publish-trigger: admin control dispatch (publish + daily update + status).
 //
 // Called by the admin dashboard right after a request is approved
-// (status = 'معتمد للنشر') or an admin edit/delete override is saved.
+// (status = 'معتمد للنشر'), an admin edit/delete/active override is saved,
+// or the admin clicks a control button («التحكم والنشر»). Body action:
+//   publish (default, back-compatible) | daily_update | daily_dry_run | status
 // Verifies server-side that the caller is the admin (Supabase Auth JWT +
 // ADMIN_EMAIL), confirms an approved request or a recent business
 // override exists, then triggers GitHub Actions workflow_dispatch for
@@ -12,7 +14,11 @@
 // 5-minute scheduled workflow run publishes as a safety net.
 
 const GITHUB_REPO = "mahalla-guide/mahalla-guide.github.io";
-const WORKFLOW_FILE = "publish-bridge.yml";
+const WORKFLOWS: Record<string, { file: string; dryRun: string }> = {
+  publish: { file: "publish-bridge.yml", dryRun: "false" },
+  daily_update: { file: "daily-source-update.yml", dryRun: "false" },
+  daily_dry_run: { file: "daily-source-update.yml", dryRun: "true" },
+};
 const APPROVED = "معتمد للنشر";
 const ALLOWED_ORIGINS = new Set([
   "https://www.daleelelmahalla.com",
@@ -36,6 +42,36 @@ function json(req: Request, status: number, body: unknown): Response {
     status,
     headers: { ...corsHeaders(req), "Content-Type": "application/json" },
   });
+}
+
+function ghHeaders(token: string): Record<string, string> {
+  return {
+    Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "mahalla-guide publish-trigger",
+  };
+}
+
+async function latestRun(token: string, file: string) {
+  const res = await fetch(
+    `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${file}/runs?per_page=1`,
+    { headers: ghHeaders(token) },
+  ).catch(() => null);
+  if (!res || !res.ok) return null;
+  const data = await res.json().catch(() => null);
+  const run = data?.workflow_runs?.[0];
+  if (!run) return null;
+  return {
+    name: run.name ?? file,
+    status: run.status ?? null,
+    conclusion: run.conclusion ?? null,
+    created_at: run.created_at ?? null,
+    updated_at: run.updated_at ?? null,
+    event: run.event ?? null,
+    html_url: run.html_url ?? null,
+    run_number: run.run_number ?? null,
+  };
 }
 
 Deno.serve(async (req: Request) => {
@@ -73,7 +109,20 @@ Deno.serve(async (req: Request) => {
     return json(req, 403, { ok: false, error: "forbidden" });
   }
 
-  // 2) Confirm there is actually work waiting — an approved request or a
+  const body = await req.clone().json().catch(() => null);
+  const action = String(body?.action ?? "publish");
+  if (action === "status") {
+    const [publish, daily] = await Promise.all([
+      latestRun(githubToken, WORKFLOWS.publish.file),
+      latestRun(githubToken, WORKFLOWS.daily_update.file),
+    ]);
+    return json(req, 200, { ok: true, publish, daily });
+  }
+  const wf = WORKFLOWS[action];
+  if (!wf) return json(req, 400, { ok: false, error: "unknown_action" });
+
+  // 2) For automatic publish triggers, confirm there is actually work
+  //    waiting — an approved request or a
   //    recent admin edit/delete override — so this endpoint cannot be
   //    used to spam workflow runs.
   const headers: Record<string, string> = { apikey: serviceKey };
@@ -95,12 +144,14 @@ Deno.serve(async (req: Request) => {
     return json(req, 502, { ok: false, error: "pending_check_failed" });
   }
   const pending = await pendingRes.json().catch(() => []);
-  let hasWork = Array.isArray(pending) && pending.length > 0;
+  // Explicit admin control clicks and daily-update runs execute on
+  // selection — the caller is already verified as the admin above.
+  let hasWork = action !== "publish" || body?.source === "admin-control" ||
+    (Array.isArray(pending) && pending.length > 0);
   if (!hasWork) {
     // Restoring a business deletes its override row, so no recent row
     // remains to detect. The caller is already verified as the admin
     // above, so an explicit admin-override dispatch is sufficient.
-    const body = await req.clone().json().catch(() => null);
     if (body?.source === "admin-override") hasWork = true;
   }
   if (!hasWork) {
@@ -125,19 +176,13 @@ Deno.serve(async (req: Request) => {
     return json(req, 200, { ok: true, dispatched: false, reason: "none_approved" });
   }
 
-  // 3) Dispatch the publish-bridge workflow on main.
+  // 3) Dispatch the chosen workflow on main.
   const dispatchRes = await fetch(
-    `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
+    `https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${wf.file}/dispatches`,
     {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${githubToken}`,
-        Accept: "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json",
-        "User-Agent": "mahalla-guide publish-trigger",
-      },
-      body: JSON.stringify({ ref: "main", inputs: { dry_run: "false" } }),
+      headers: { ...ghHeaders(githubToken), "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { dry_run: wf.dryRun } }),
     },
   );
   if (dispatchRes.status !== 204) {
@@ -146,5 +191,5 @@ Deno.serve(async (req: Request) => {
     return json(req, 502, { ok: false, error: "dispatch_failed" });
   }
 
-  return json(req, 200, { ok: true, dispatched: true });
+  return json(req, 200, { ok: true, dispatched: true, action });
 });

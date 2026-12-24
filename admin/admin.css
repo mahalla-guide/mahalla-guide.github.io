@@ -167,3 +167,10 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
 .ov-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;margin-inline-start:6px;background:var(--soft);color:var(--warn)}
 .ov-badge.del{color:var(--bad)}
 .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* control panel */
+.ctl-status{margin-top:12px;font-size:14px}
+.ctl-status .run-state{font-weight:700}
+.ctl-status .ok{color:var(--pri,#104638)}
+.ctl-status .bad{color:var(--bad,#b3261e)}
+.ctl-status .run{color:var(--warn,#9a6a00)}
