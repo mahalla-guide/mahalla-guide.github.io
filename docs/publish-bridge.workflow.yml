@@ -80,7 +80,7 @@ jobs:
           python3 scripts/build_pages.py
           python3 scripts/build_add.py
 
-      - name: Validate (gate: failure means no commit, no status change)
+      - name: Validate (gate - failure means no commit, no status change)
         if: steps.changes.outputs.changed == 'true'
         run: python3 tests/validate.py
 
