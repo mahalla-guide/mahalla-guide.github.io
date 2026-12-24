@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261225-2">
+<link rel="stylesheet" href="admin.css?v=20261225-3">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261225-2" defer></script>
+<script src="admin.js?v=20261225-3" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -41,6 +41,7 @@
       <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/></svg>الرئيسية</a>
       <a href="#/requests" data-nav="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>طلبات الإضافة <span id="nav-count" class="nbadge" hidden></span></a>
       <a href="#/businesses" data-nav="businesses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>الأنشطة المنشورة</a>
+      <a href="#/import" data-nav="import" id="nav-import" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>استيراد الأنشطة</a>
       <a href="#/control" data-nav="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>التحكم والنشر</a>
       <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>القطاعات</a>
       <a href="#/locations" data-nav="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>المدن والقرى</a>
@@ -198,6 +199,35 @@
     </div>
   </div>
   <p id="ctl-msg" class="msg" role="status"></p>
+</section>
+
+<section id="view-import" hidden aria-labelledby="h-import">
+  <div class="page-head"><h1 id="h-import">استيراد الأنشطة</h1><span class="pill">للمالك والمحرر</span></div>
+  <p class="mute">نزّل القالب المخصص واملأه (حتى 500 نشاط في الملف)، ثم ارفعه هنا. ستظهر معاينة بكل صف: السليم قابل للاختيار، والمكرر أو الناقص معلَّم بسبب واضح ولن يُدخل. الاستيراد يدخل الصفوف المختارة كطلبات «جديد» في «طلبات الإضافة» لمراجعتك واعتمادك — لا نشر مباشر.</p>
+  <div class="card">
+    <h2>1) القالب المخصص</h2>
+    <p class="mute small">ملف إكسل بعناوين عربية وقوائم منسدلة للقطاع والمنطقة وموافقة النشر، وورقة تعليمات وورقتا مرجع للقطاعات والقرى. احذف صف المثال قبل الرفع.</p>
+    <div class="actions">
+      <button class="btn pri" id="imp-template" type="button">تنزيل قالب إكسل (.xlsx)</button>
+      <a class="btn" href="import-template.csv" download>تنزيل قالب CSV</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2) رفع الملف المعبأ</h2>
+    <div class="field"><label for="imp-file">ملف إكسل أو CSV (.xlsx / .csv)</label>
+    <input id="imp-file" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></div>
+    <p id="imp-msg" class="msg" role="status"></p>
+    <div id="imp-summary" class="mute" role="status"></div>
+    <div class="table-wrap" id="imp-wrap" hidden><table class="rt"><thead><tr>
+      <th><input type="checkbox" id="imp-all" aria-label="اختيار كل الصفوف السليمة"></th>
+      <th>الصف</th><th>اسم النشاط</th><th>القطاع</th><th>المنطقة</th><th>الهاتف</th><th>الحالة</th>
+    </tr></thead><tbody id="imp-rows"></tbody></table></div>
+    <div class="actions" id="imp-actions" hidden>
+      <button class="btn pri" id="imp-run" type="button">استيراد الصفوف السليمة المختارة</button>
+      <span class="mute small" id="imp-count"></span>
+    </div>
+    <div id="imp-result" role="status"></div>
+  </div>
 </section>
 
 <section id="view-categories" hidden aria-labelledby="h-categories">
