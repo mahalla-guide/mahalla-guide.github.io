@@ -29,7 +29,7 @@ Conflicts (address vs chosen area, specialty vs sector, local-unit/other area,
 possible duplicate) hold that one request with a reason in the report; they
 never silently reclassify and never block the rest of the batch.
 """
-import argparse, datetime, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+import argparse, datetime, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
@@ -263,11 +263,17 @@ def supabase_env():
 
 def supabase_request(method, path, body=None):
     url, key = supabase_env()
+    headers = {"apikey": key, "Content-Type": "application/json",
+               "Prefer": "return=minimal"}
+    # New Supabase secret keys (sb_secret_...) are not JWTs: sending one as a
+    # Bearer token makes PostgREST reject writes with 403 even though reads
+    # via the apikey header succeed. Legacy service_role JWTs need both.
+    if not key.startswith("sb_"):
+        headers["Authorization"] = f"Bearer {key}"
     req = urllib.request.Request(
         url + path, method=method,
         data=json.dumps(body).encode("utf-8") if body is not None else None,
-        headers={"apikey": key, "Authorization": f"Bearer {key}",
-                 "Content-Type": "application/json", "Prefer": "return=minimal"})
+        headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read().decode("utf-8")
         return resp.status, json.loads(raw) if raw else None
@@ -407,7 +413,13 @@ def cmd_mark(args):
         q = urllib.parse.urlencode({"request_no": f"eq.{request_no}", "status": f"eq.{APPROVED}"})
         try:
             supabase_request("PATCH", f"/rest/v1/requests?{q}", body)
-        except Exception:
+        except urllib.error.HTTPError as ex:
+            detail = ex.read().decode("utf-8", "replace")[:300]
+            if ex.code not in (400, 404):
+                # e.g. 401/403: key type/permissions problem, not a missing
+                # column. Surface it instead of masking it with a retry.
+                print(f"{request_no}: فشل تحديث الحالة HTTP {ex.code}: {detail}")
+                raise
             # Migration 004 may not be applied yet: update status only.
             supabase_request("PATCH", f"/rest/v1/requests?{q}", {"status": PUBLISHED})
             print(f"{request_no}: حُدّثت الحالة فقط (أعمدة published_* غير موجودة بعد — طبّق migration 004)")
