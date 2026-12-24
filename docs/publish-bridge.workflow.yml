@@ -3,7 +3,8 @@
 # create workflow files (403 Resource not accessible by integration).
 name: Publish bridge (approved requests)
 
-# Approved in the admin dashboard -> contributions layer -> rebuild -> validate
+# Approved in the admin dashboard -> instant dispatch (Edge Function) or
+# 5-minute schedule safety net -> contributions layer -> rebuild -> validate
 # -> commit to main (GitHub Pages deploys) -> live check -> mark "تم النشر".
 # Secrets required (repo Settings > Secrets and variables > Actions):
 #   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
@@ -12,7 +13,7 @@ name: Publish bridge (approved requests)
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
