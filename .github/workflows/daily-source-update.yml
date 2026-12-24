@@ -1,0 +1,78 @@
+# INSTALL: this file must be created at .github/workflows/daily-source-update.yml
+# It lives in docs/ because the GitHub integration used to author this repo cannot
+# create workflow files. In the GitHub web UI: Add file > Create new file, name it
+name: Daily source update (OpenStreetMap proposals)
+
+# Once a day, re-fetch OpenStreetMap candidates and compare them with
+# the published catalogue. Genuinely new candidates are inserted into
+# public.requests as status "جديد" / source "daily_osm" review proposals
+# (capped per run). Nothing is ever published automatically — Yusuf reviews each
+# admin dashboard. Existing places are never edited or removed by this job:
+# Changed/missing upstream entries are listed in the run summary for review
+# only; published and closed places are left untouched.
+# Secrets required (repo Settings > Secrets and variables > Actions):
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  (already set for publish bridge)
+# Without them the job exits cleanly and reports that it skipped.
+# See docs/DAILY_UPDATE.md.
+#
+# Activation note: install this file, run it once manually with
+# dry_run=true and check the summary, then let the schedule take over.
+# The first real (scheduled) run is the next day after activation
+# (03:17 UTC); do not trigger a real run on activation night.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only, insert no proposals"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-source-update
+  cancel-in-progress: false
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Daily source update skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set in repo secrets. Nothing was changed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Offline tests
+        if: steps.secrets.outputs.configured == 'true'
+        run: python3 tests/test_daily_source_update.py
+
+      - name: Fetch OSM, compare, insert review proposals
+        if: steps.secrets.outputs.configured == 'true'
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/daily_source_update.py --dry-run \
+              --report /tmp/daily-report.json --summary /tmp/daily-summary.md
+          else
+            python3 scripts/daily_source_update.py \
+              --report /tmp/daily-report.json --summary /tmp/daily-summary.md
+          fi
+          cat /tmp/daily-summary.md >> "$GITHUB_STEP_SUMMARY" || true
