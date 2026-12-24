@@ -263,11 +263,16 @@ def supabase_env():
 
 def supabase_request(method, path, body=None):
     url, key = supabase_env()
+    headers = {"apikey": key, "Content-Type": "application/json",
+               "Prefer": "return=minimal"}
+    # New-style sb_secret_ keys are not JWTs: sending them as Bearer makes
+    # PostgREST reject writes with 403. Legacy service_role JWTs need it.
+    if not key.startswith("sb_"):
+        headers["Authorization"] = f"Bearer {key}"
     req = urllib.request.Request(
         url + path, method=method,
         data=json.dumps(body).encode("utf-8") if body is not None else None,
-        headers={"apikey": key, "Authorization": f"Bearer {key}",
-                 "Content-Type": "application/json", "Prefer": "return=minimal"})
+        headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         raw = resp.read().decode("utf-8")
         return resp.status, json.loads(raw) if raw else None
