@@ -233,6 +233,7 @@ $('bulk-apply').addEventListener('click',function(){
       var got=r.data||[];got.forEach(function(u){var i=rows.findIndex(function(x){return x.id===u.id});if(i>=0)rows[i]=Object.assign({},rows[i],u)});
       if(got.length!==ids.length)toast('تم تحديث '+num(got.length)+' من '+num(ids.length)+'، والباقي بلا صلاحية','bad');else toast('تم تحديث '+num(got.length)+' طلب');
       R.sel={};renderRows();
+      if(st==='معتمد للنشر'&&got.length)triggerPublish().then(publishNotice);
     }).catch(function(){b.disabled=false;toast('تعذر الاتصال. حاول مرة أخرى.','bad')})});
 });
 $('r-search').addEventListener('input',debounce(function(){R.q=this.value.trim();R.page=1;renderRows()},120));
@@ -245,6 +246,22 @@ function pager(id,total,page,per,cb){
   p.appendChild(b('السابق',page-1,page<=1));
   p.appendChild(el('span','pg','صفحة '+num(page)+' من '+num(pages)+' ('+num(total)+' نتيجة)'));
   p.appendChild(b('التالي',page+1,page>=pages));
+}
+
+
+/* instant publish: after approval, ask the Edge Function to dispatch the
+   publish-bridge workflow now. Failure never fails the approval itself:
+   the 5-minute scheduled run is the safety net. No keys live in the browser;
+   the function verifies the admin JWT server-side. */
+function triggerPublish(){
+  if(!sb||!sb.functions||!sb.functions.invoke)return Promise.resolve(false);
+  return sb.functions.invoke('publish-trigger',{body:{source:'admin-approval'}})
+    .then(function(r){return !(r&&r.error)})
+    .catch(function(){return false});
+}
+function publishNotice(started){
+  if(started)toast('تم الاعتماد وبدأ النشر فوراً — سيظهر النشاط بعد البناء والفحص الحي (دقائق)');
+  else toast('تم الاعتماد — تعذر الإطلاق الفوري، وسيُنشر في التشغيل المجدول خلال 5 دقائق','bad');
 }
 
 /* request detail */
@@ -296,7 +313,9 @@ function save(){
       if(!r.data||r.data.length===0){b.disabled=false;setMsg('d-msg','لم يُحفظ التغيير: لا يملك هذا الحساب صلاحية المراجعة.');toast('لم يُحفظ التغيير','bad');return}
       var u=r.data[0],i=rows.findIndex(function(x){return x.id===u.id});
       if(i>=0)rows[i]=Object.assign({},rows[i],u);current=rows[i]||current;
-      openDetail(current);setMsg('d-msg','تم الحفظ.',true);toast('تم حفظ المراجعة');
+      openDetail(current);setMsg('d-msg','تم الحفظ.',true);
+      if(st==='معتمد للنشر'){setMsg('d-msg','تم الاعتماد، جارٍ بدء النشر فوراً…',true);triggerPublish().then(function(started){publishNotice(started);setMsg('d-msg',started?'بدأ النشر فوراً — سيظهر النشاط بعد البناء والفحص الحي (دقائق).':'تم الاعتماد — سيُنشر في التشغيل المجدول خلال 5 دقائق.',true)});}
+      else toast('تم حفظ المراجعة');
     }).catch(function(){b.disabled=false;b.textContent='حفظ';setMsg('d-msg','تعذر الاتصال. حاول مرة أخرى.');toast('تعذر الاتصال','bad')})});
 }
 
