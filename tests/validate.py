@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Automated checks (PHASE 14, v1): data integrity + internal link crawl + duplicate detection.
 Run: python3 tests/validate.py — exits non-zero on any failure."""
-import json, os, re, sys, unicodedata
+import html as _html, json, os, re, sys, unicodedata
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 fails = []
@@ -85,6 +85,24 @@ for base, _, files in os.walk(ROOT):
 check(len(html_files) >= 75, f"expected >=75 html pages, found {len(html_files)}")
 
 ALLOWED_EXT = re.compile(r"^https?://(www\.daleelelmahalla\.com|www\.openstreetmap\.org|openstreetmap\.org|overturemaps\.org|unpkg\.com|tile\.openstreetmap\.org|www\.wikidata\.org|gharbeia\.gov\.eg|ar\.wikipedia\.org|www\.alamiria\.com|openadmindata\.org|www\.google\.com/maps/search/|schema\.org|wa\.me/|www\.facebook\.com/sharer|t\.me/share|twitter\.com/intent|x\.com/intent)")
+# Business contact links (website/facebook/whatsapp) are declared record data:
+# allow exactly the http/https URLs stored in records.json contact fields
+# (plus wa.me/<digits> derived from a stored whatsapp number), nothing else.
+CONTACT_URLS = set()
+try:
+    for _r in json.load(open(os.path.join(ROOT, "data/businesses/records.json"), encoding="utf-8"))["records"]:
+        _c = _r.get("contact") or {}
+        for _k in ("website", "facebook", "whatsapp"):
+            _v = _c.get(_k)
+            if isinstance(_v, str) and re.match(r"^https?://[^/\s]+", _v.strip()):
+                CONTACT_URLS.add(_v.strip())
+        _wa = re.sub(r"\D", "", str(_c.get("whatsapp") or ""))
+        if _wa:
+            if _wa.startswith("00"): _wa = _wa[2:]
+            if len(_wa) == 11 and _wa.startswith("01"): _wa = "20" + _wa[1:]
+            CONTACT_URLS.add(f"https://wa.me/{_wa}")
+except Exception:
+    pass
 for hf in html_files:
     # 404.html uses root-absolute links (correct on GitHub Pages at any depth); skip it in the file-path crawl
     if os.path.basename(hf) == "404.html":
@@ -93,7 +111,7 @@ for hf in html_files:
     for m in re.finditer(r'(?:href|src)="([^"#]+)"', txt):
         url = m.group(1)
         if url.startswith(("http://", "https://")):
-            check(bool(ALLOWED_EXT.match(url)), f"{os.path.relpath(hf, ROOT)}: unexpected external {url[:60]}")
+            check(bool(ALLOWED_EXT.match(url)) or _html.unescape(url) in CONTACT_URLS, f"{os.path.relpath(hf, ROOT)}: unexpected external {url[:60]}")
             continue
         if url.startswith(("mailto:", "tel:", "javascript:")):
             continue
