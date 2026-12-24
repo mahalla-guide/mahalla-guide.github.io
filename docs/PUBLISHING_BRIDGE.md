@@ -6,8 +6,10 @@
 بيانات الموقع ويُعاد البناء. هذا الجسر يؤتمت تلك الخطوة اليدوية بضمان فحص.
 
 ## كيف يعمل
-1. GitHub Actions (`.github/workflows/publish-bridge.yml`) يعمل كل ساعة، أو يدوياً
-   من تبويب Actions مع خيار `dry_run` للمعاينة فقط.
+1. GitHub Actions يعمل كل ساعة، أو يدوياً من تبويب Actions مع خيار `dry_run`
+   للمعاينة فقط. ملف الـ workflow مرفق كقالب في `docs/publish-bridge.workflow.yml`
+   لأن تكامل Muse على GitHub لا يستطيع إنشاء ملفات workflows؛ انسخه مرة واحدة
+   إلى `.github/workflows/publish-bridge.yml` لتفعيله.
 2. `scripts/publish_bridge.py sync` يجلب الطلبات «معتمد للنشر» من Supabase
    ويحوّل كل طلب إلى سجل نشاط بمخطط `data/schema/business.schema.json`:
    - معرف ثابت في النطاق المحجوز `b90001+` (لا يصطدم بإعادة ترقيم OSM)،
