@@ -119,7 +119,7 @@
 </section>
 
 <section id="view-businesses" hidden aria-labelledby="h-businesses">
-  <div class="page-head"><h1 id="h-businesses">الأنشطة المنشورة</h1><span class="pill">عرض فقط</span><button id="b-export-open" class="btn pri" type="button" hidden>تصدير البيانات</button></div>
+  <div class="page-head"><h1 id="h-businesses">الأنشطة المنشورة</h1><span class="pill">تعديل وحذف</span><button id="b-export-open" class="btn pri" type="button" hidden>تصدير البيانات</button></div>
   <dialog id="b-export" aria-labelledby="b-export-title">
     <form method="dialog">
       <h2 id="b-export-title">تصدير بيانات الأنشطة</h2>
@@ -130,7 +130,7 @@
       <div class="business-export-actions"><button type="submit" class="btn">إغلاق</button><button id="b-export-download" class="btn pri" type="button" disabled>تنزيل</button></div>
     </form>
   </dialog>
-  <p class="mute">بيانات الدليل العامة كما في الموقع. التعديل يتم في ملفات البيانات ثم النشر، وليس من هذه الصفحة.</p>
+  <p class="mute">التعديل أو الحذف من هنا يُحفظ كطبقة إدارية فوق بيانات المصدر ويُطبَّق عند النشر (دقائق)، من غير مساس بالبيانات الأصلية — ويمكن التراجع عنه بزر «استرجاع الأصل».</p>
   <div class="toolbar">
     <div class="field grow"><label for="b-search">بحث</label><input id="b-search" type="search" placeholder="اسم النشاط أو الهاتف"></div>
     <div class="field"><label for="b-cat">القطاع</label><select id="b-cat"></select></div>
@@ -140,9 +140,41 @@
   </div>
   <p id="b-msg" class="msg" role="status"></p>
   <div id="b-skel" class="skel" hidden><i></i><i></i><i></i><i></i></div>
-  <div class="table-wrap"><table class="rt"><thead><tr><th>النشاط</th><th>القطاع</th><th>المنطقة</th><th>الهاتف</th><th>التحقق</th><th><span class="sr">فتح</span></th></tr></thead><tbody id="b-rows"></tbody></table></div>
+  <div class="table-wrap"><table class="rt"><thead><tr><th>النشاط</th><th>القطاع</th><th>المنطقة</th><th>الهاتف</th><th>التحقق</th><th><span class="sr">إجراءات</span></th></tr></thead><tbody id="b-rows"></tbody></table></div>
   <div id="b-empty" class="empty" hidden></div>
   <div id="b-pager" class="pager"></div>
+  <div id="biz-deleted" hidden>
+    <h2 class="sec-t">أنشطة محذوفة إدارياً</h2>
+    <p class="mute small">هذه الأنشطة أُزيلت من الموقع بقرار إداري، وبياناتها الأصلية محفوظة. الاسترجاع يعيدها كما كانت بعد النشر.</p>
+    <div id="biz-deleted-list"></div>
+  </div>
+  <dialog id="biz-edit" class="dlg wide" aria-labelledby="be-title">
+    <form id="be-form" novalidate>
+      <h2 id="be-title">تعديل نشاط</h2>
+      <div class="field"><label for="be-name">اسم النشاط *</label><input id="be-name" required maxlength="160"></div>
+      <div class="field"><label for="be-cat">القطاع *</label><select id="be-cat" required></select></div>
+      <div class="field"><label for="be-specialty">التخصص</label><input id="be-specialty" maxlength="120"></div>
+      <div class="field"><label for="be-area">المنطقة *</label><select id="be-area" required></select></div>
+      <div class="field"><label for="be-address">العنوان بالتفصيل</label><input id="be-address" maxlength="240"></div>
+      <div class="field"><label for="be-phone">رقم الهاتف</label><input id="be-phone" dir="ltr" inputmode="tel" maxlength="24"></div>
+      <div class="field"><label for="be-desc">وصف مختصر</label><textarea id="be-desc" rows="3" maxlength="600"></textarea></div>
+      <div class="field"><label for="be-website">الموقع الإلكتروني</label><input id="be-website" dir="ltr" inputmode="url" maxlength="240" placeholder="https://"></div>
+      <div class="field"><label for="be-facebook">صفحة فيسبوك</label><input id="be-facebook" dir="ltr" inputmode="url" maxlength="240" placeholder="https://facebook.com/"></div>
+      <div class="field"><label for="be-hours">مواعيد العمل</label><input id="be-hours" maxlength="120"></div>
+      <p id="be-msg" class="msg" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn pri" id="be-save">حفظ ونشر التعديل</button><button type="button" class="btn" id="be-cancel">إلغاء</button></div>
+    </form>
+  </dialog>
+  <dialog id="biz-delete" class="dlg" aria-labelledby="bd-title">
+    <form id="bd-form" novalidate>
+      <h2 id="bd-title">حذف نشاط من الموقع</h2>
+      <p>سيُزال <strong id="bd-name"></strong> من الموقع والبحث وخريطة الموقع بعد النشر (دقائق). البيانات الأصلية محفوظة ويمكن الاسترجاع في أي وقت من قائمة «أنشطة محذوفة إدارياً».</p>
+      <div class="field"><label for="bd-reason">سبب الحذف (اختياري، داخلي)</label><input id="bd-reason" maxlength="240"></div>
+      <div class="field"><label for="bd-confirm">للتأكيد اكتب اسم النشاط كما هو</label><input id="bd-confirm" autocomplete="off"></div>
+      <p id="bd-msg" class="msg" role="alert"></p>
+      <div class="actions"><button type="submit" class="btn danger" id="bd-save">حذف ونشر</button><button type="button" class="btn" id="bd-cancel">إلغاء</button></div>
+    </form>
+  </dialog>
 </section>
 
 <section id="view-categories" hidden aria-labelledby="h-categories">
@@ -179,8 +211,8 @@
   <div class="card"><h2>الحساب</h2><p>الحساب الحالي: <strong id="s-email" dir="ltr"></strong></p><p class="mute">حساب إدارة واحد فقط، والتسجيل العام مغلق. تغيير كلمة المرور من لوحة Supabase.</p></div>
   <div class="card"><h2>حدود هذه اللوحة</h2><ul class="plain">
     <li>تغيير حالة الطلبات وكتابة الملاحظات يحفظ في قاعدة البيانات مباشرة.</li>
-    <li>الأنشطة والقطاعات والقرى للعرض فقط، لأن الدليل ملفات ثابتة تُحدَّث بالنشر وليس بقاعدة بيانات.</li>
-    <li>اعتماد طلب لا ينشره؛ نقل النشاط إلى البيانات خطوة يدوية (docs/MAINTENANCE.md).</li>
+    <li>الأنشطة المنشورة يمكن تعديلها أو حذفها من صفحة «الأنشطة المنشورة»؛ يُحفظ القرار كطبقة إدارية ويُطبَّق عند النشر، والاسترجاع يعيد الأصل. القطاعات والقرى للعرض فقط.</li>
+    <li>اعتماد طلب يبدأ النشر فوراً عبر جسر النشر، ويظهر بعد البناء والفحص الحي (دقائق).</li>
     <li>لا يوجد حذف للطلبات من اللوحة عمداً؛ الرفض يحفظ السجل.</li>
     <li>مشروع Supabase المجاني قد يتوقف بعد أسبوع بلا نشاط، ويُستأنف من لوحته.</li>
   </ul></div>
