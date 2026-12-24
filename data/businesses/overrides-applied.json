@@ -49,6 +49,30 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2026-12-24T21:16:14.26+00:00"
+    },
+    {
+      "business_id": "b90004",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+20 10 66349087",
+          "website": null,
+          "facebook": null
+        },
+        "name_ar": "جمعية أهل الخير بمنشأة الأمراء",
+        "location": {
+          "area_type": "village",
+          "village_id": "v041",
+          "address_text": "منشأة الأمراء، وحدة محلة حسن، مركز المحلة الكبرى"
+        },
+        "specialty": "الجمعيات الأهلية",
+        "description": "جمعية أهلية محلية مقيدة برقم 1057 منذ 2007، تعمل في المساعدات الاجتماعية والأنشطة الصحية ورعاية الطفولة والأمومة وتمكين المرأة والحج والعمرة.",
+        "category_slug": "public-services",
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat@gmail.com",
+      "updated_at": "2026-12-24T23:25:07.737+00:00"
     }
   ],
   "originals": {
@@ -189,6 +213,51 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
       "confidence_level": "medium"
+    },
+    "b90004": {
+      "id": "b90004",
+      "slug": "b90004",
+      "name_ar": "جمعية أهل الخير بمنشأة الأمراء",
+      "name_en": null,
+      "name_popular": null,
+      "description": "جمعية أهلية محلية مقيدة برقم 1057 منذ 2007، تعمل في المساعدات الاجتماعية والأنشطة الصحية ورعاية الطفولة والأمومة وتمكين المرأة والحج والعمرة.",
+      "category_slug": "public-services",
+      "subcategory_slug": "ngos",
+      "specialty": "الجمعيات الأهلية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشأة الأمراء، وحدة محلة حسن، مركز المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: سجل وزارة التضامن الاجتماعي (moss.gov.eg) + أدلة أعمال منشورة — طلب MG-20261224-B0968",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-24"
+        }
+      ],
+      "contribution_id": "MG-20261224-B0968",
+      "data_extracted_at": "2026-12-24",
+      "last_reviewed": "2026-12-24",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   }
 }

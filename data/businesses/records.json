@@ -178845,7 +178845,7 @@
         "google_maps_url": null
       },
       "contact": {
-        "phone": null,
+        "phone": "+20 10 66349087",
         "whatsapp": null,
         "website": null,
         "facebook": null
@@ -178859,12 +178859,22 @@
           "url": "https://www.daleelelmahalla.com/add/",
           "license": null,
           "source_last_modified": "2026-12-24"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2026-12-24"
         }
       ],
       "contribution_id": "MG-20261224-B0968",
       "data_extracted_at": "2026-12-24",
       "last_reviewed": "2026-12-24",
-      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2026-12-24"
+      }
     }
   ]
 }
