@@ -8,6 +8,7 @@ var sb=null,rows=[],current=null,view='',loaded=false,businessExport=null;
 var R={filter:-1,q:'',sort:'new',page:1,sel:{}};
 var B={q:'',cat:'',area:'',ver:'',sort:'name',page:1};
 var dir=null,dirP=null,dirOK=false,VMAP={};
+var OV={},ovLoaded=false,ovError=false,beCurrent=null,bdCurrent=null;
 function loadForms(){fetch('../data/forms.json').then(function(r){return r.json()}).then(function(f){(f.add||[]).forEach(function(x){if(x.options){var m={};x.options.forEach(function(o){m[o.v]=o.t});VMAP[x.label.replace(/\s*\*$/,'')]=m}});if(view==='detail'&&current&&!dirty())openDetail(current);else if(view==='requests')renderRows()}).catch(function(){})}
 function vlabel(k,v){var m=VMAP[k];return m&&m[v]?m[v]:v}
 var $=function(id){return document.getElementById(id)};
@@ -97,7 +98,7 @@ function route(){
   document.title=names[v]+' | دليل المحلة الكبرى';
   if(businessExport)businessExport.route(v==='businesses');
   if(v==='overview')renderOverview();if(v==='requests')renderRows();
-  if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(renderBiz);if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
+  if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(function(){loadOverrides(renderBiz)});if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
   closeMenu();$('main').focus({preventScroll:true});window.scrollTo(0,0);
 }
 function setCrumbs(c){var n=$('crumbs');n.innerHTML='';c.forEach(function(x,i){
@@ -253,9 +254,9 @@ function pager(id,total,page,per,cb){
    publish-bridge workflow now. Failure never fails the approval itself:
    the 5-minute scheduled run is the safety net. No keys live in the browser;
    the function verifies the admin JWT server-side. */
-function triggerPublish(){
+function triggerPublish(src){
   if(!sb||!sb.functions||!sb.functions.invoke)return Promise.resolve(false);
-  return sb.functions.invoke('publish-trigger',{body:{source:'admin-approval'}})
+  return sb.functions.invoke('publish-trigger',{body:{source:src||'admin-approval'}})
     .then(function(r){return !(r&&r.error)})
     .catch(function(){return false});
 }
@@ -339,7 +340,7 @@ function ensureDir(cb){
   dirP.then(function(){['b-skel'].forEach(function(i){$(i).hidden=true});if(!dirOK)toast('تعذر تحميل بيانات الدليل العامة','bad');cb()});
 }
 
-/* businesses (read-only) */
+/* businesses (admin edit/delete via overrides layer) */
 function fillSelect(id,opts,val){var s=$(id);if(s.options.length)return;opts.forEach(function(o){var e=el('option',null,o[1]);e.value=o[0];s.appendChild(e)});s.value=val||''}
 function renderBiz(){
   if(!dirOK){$('b-rows').innerHTML='';$('b-empty').hidden=false;$('b-empty').innerHTML='<strong>تعذر تحميل بيانات الدليل</strong><p>حدّث الصفحة وحاول مرة أخرى.</p>';return}
@@ -358,13 +359,131 @@ function renderBiz(){
   var pages=Math.max(1,Math.ceil(l.length/BPER));if(B.page>pages)B.page=pages;
   var tb=$('b-rows');tb.innerHTML='';
   l.slice((B.page-1)*BPER,B.page*BPER).forEach(function(r){var tr=el('tr');
-    var ph=(r.contact||{}).phone||'';
-    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||'—')+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+(r.verification_status==='PUBLISHED'?'منشور ومؤكد':'غير مؤكد')+'</span></td><td data-label=""><a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a></td>';
+    var ph=(r.contact||{}).phone||'',ov=OV[r.id];
+    var badge=ov?(ov.action==='delete'?'<span class="ov-badge del">محذوف — بانتظار النشر</span>':'<span class="ov-badge">معدّل إدارياً</span>'):'';
+    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||'—')+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+(r.verification_status==='PUBLISHED'?'منشور ومؤكد':'غير مؤكد')+'</span></td><td data-label="إجراءات"><span class="row-actions"><a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a></span></td>';
+    var act=tr.querySelector('.row-actions');
+    function abtn(label,fn){var b=el('button','btn sm',label);b.type='button';b.disabled=ovError;b.addEventListener('click',function(){fn(r)});act.appendChild(b);return b}
+    abtn('تعديل',openBizEdit);
+    if(ov)abtn('استرجاع الأصل',restoreBiz);else abtn('حذف',openBizDelete);
     tb.appendChild(tr)});
+  renderDeleted();
   var em=$('b-empty');em.hidden=l.length>0;if(!l.length)em.innerHTML='<strong>لا توجد أنشطة مطابقة</strong><p>غيّر البحث أو الفلاتر.</p>';
   $('b-msg').textContent=num(l.length)+' من '+num(dir.recs.length)+' نشاط';
   pager('b-pager',l.length,B.page,BPER,function(p){B.page=p;renderBiz()});
 }
+
+/* admin overrides: edit/delete published businesses. Decisions are stored
+   in Supabase business_overrides (RLS: admin only) and applied by the
+   publish bridge on every run; removing the row restores the original. */
+function loadOverrides(cb){
+  if(ovLoaded){cb();return}
+  if(!sb){cb();return}
+  sb.from('business_overrides').select('business_id,action,fields,note,updated_at')
+    .then(function(r){
+      ovLoaded=true;
+      if(r.error){ovError=true;toast('تعذر تحميل قرارات التعديل/الحذف — قد تكون هجرة 007 غير مطبقة بعد','bad')}
+      else{(r.data||[]).forEach(function(o){OV[o.business_id]=o})}
+      cb();
+    }).catch(function(){ovLoaded=true;ovError=true;cb()});
+}
+function renderDeleted(){
+  var box=$('biz-deleted'),list=$('biz-deleted-list');if(!box||!dirOK)return;
+  var inDir={};dir.recs.forEach(function(r){inDir[r.id]=1});
+  var gone=Object.keys(OV).filter(function(id){return OV[id].action==='delete'&&!inDir[id]});
+  box.hidden=!gone.length;list.innerHTML='';
+  gone.sort().forEach(function(id){var o=OV[id];
+    var row=el('div','li');
+    var nm=(o.fields&&o.fields.name_ar)||id;
+    row.innerHTML='<span class="li-t">'+esc(nm)+'<span class="ov-badge del">محذوف إدارياً</span></span><span class="li-m"><span class="mute small ltr">'+esc(id)+'</span></span>';
+    var b=el('button','btn sm','استرجاع الأصل');b.type='button';
+    b.addEventListener('click',function(){restoreBiz({id:id,name_ar:nm})});
+    row.querySelector('.li-m').appendChild(b);list.appendChild(row)});
+}
+function ovNotice(started,what){
+  if(started)toast(what+' — بدأ النشر فوراً وسيظهر أثره بعد البناء والفحص الحي (دقائق)');
+  else toast(what+' — سيُطبَّق في التشغيل المجدول خلال 5 دقائق','bad');
+}
+function saveOverride(row,what,done){
+  row.updated_at=new Date().toISOString();
+  var em=$('who').textContent;if(em)row.updated_by=em;
+  sb.from('business_overrides').upsert(row,{onConflict:'business_id'}).select()
+    .then(function(r){
+      if(r.error){toast('تعذر الحفظ: '+(r.error.message||'خطأ'),'bad');if(done)done(false);return}
+      OV[row.business_id]=row;renderBiz();
+      triggerPublish('admin-override').then(function(s){ovNotice(s,what)});
+      if(done)done(true);
+    }).catch(function(){toast('تعذر الاتصال. حاول مرة أخرى.','bad');if(done)done(false)});
+}
+function openBizEdit(r){
+  beCurrent=r;var ov=OV[r.id],f=(ov&&ov.action==='edit'&&ov.fields)||{};
+  var cat=$('be-cat');cat.innerHTML='';
+  dir.cats.forEach(function(c){var o=el('option',null,c.name_ar);o.value=c.slug;cat.appendChild(o)});
+  var area=$('be-area');area.innerHTML='';
+  var oc=el('option',null,'مدينة المحلة الكبرى');oc.value='city-mahalla';area.appendChild(oc);
+  dir.villages.slice().sort(function(a,b){return a.name_ar.localeCompare(b.name_ar,'ar')})
+    .forEach(function(v){var o=el('option',null,'قرية '+v.name_ar);o.value=v.id;area.appendChild(o)});
+  var loc=f.location||{},con=f.contact||{};
+  $('be-name').value=f.name_ar||r.name_ar||'';
+  cat.value=f.category_slug||r.category_slug||'';
+  $('be-specialty').value=f.specialty!=null?f.specialty:(r.specialty||'');
+  area.value=loc.area_type==='village'?loc.village_id:(loc.area_type==='city'?'city-mahalla':(r._vid||'city-mahalla'));
+  $('be-address').value=loc.address_text!=null?loc.address_text:((r.location||{}).address_text||'');
+  $('be-phone').value=con.phone!=null?con.phone:((r.contact||{}).phone||'');
+  $('be-desc').value=f.description!=null?f.description:(r.description||'');
+  $('be-website').value=con.website!=null?con.website:((r.contact||{}).website||'');
+  $('be-facebook').value=con.facebook!=null?con.facebook:((r.contact||{}).facebook||'');
+  $('be-hours').value=f.working_hours!=null?f.working_hours:(r.working_hours||'');
+  setMsg('be-msg','');
+  var d=$('biz-edit');if(d.showModal)d.showModal();$('be-name').focus();
+}
+$('be-cancel').addEventListener('click',function(){$('biz-edit').close()});
+$('be-form').addEventListener('submit',function(ev){
+  ev.preventDefault();if(!beCurrent)return;
+  var name=$('be-name').value.trim(),cat=$('be-cat').value,area=$('be-area').value;
+  if(!name||!cat||!area){setMsg('be-msg','الاسم والقطاع والمنطقة حقول إلزامية.');return}
+  var web=$('be-website').value.trim(),fb=$('be-facebook').value.trim();
+  if((web&&!/^https?:\/\//.test(web))||(fb&&!/^https?:\/\//.test(fb))){
+    setMsg('be-msg','روابط الموقع وفيسبوك يجب أن تبدأ بـ https://');return}
+  var fields={name_ar:name,category_slug:cat,
+    specialty:$('be-specialty').value.trim()||null,
+    description:$('be-desc').value.trim()||null,
+    working_hours:$('be-hours').value.trim()||null,
+    contact:{phone:$('be-phone').value.trim()||null,website:web||null,facebook:fb||null},
+    location:area==='city-mahalla'
+      ?{area_type:'city',village_id:null,address_text:$('be-address').value.trim()||null}
+      :{area_type:'village',village_id:area,address_text:$('be-address').value.trim()||null}};
+  var b=$('be-save');b.disabled=true;
+  saveOverride({business_id:beCurrent.id,action:'edit',fields:fields,note:null},
+    'حُفظ تعديل «'+name+'»',function(ok){b.disabled=false;if(ok)$('biz-edit').close()});
+});
+function openBizDelete(r){
+  bdCurrent=r;$('bd-name').textContent=r.name_ar;
+  $('bd-reason').value='';$('bd-confirm').value='';setMsg('bd-msg','');
+  var d=$('biz-delete');if(d.showModal)d.showModal();$('bd-confirm').focus();
+}
+$('bd-cancel').addEventListener('click',function(){$('biz-delete').close()});
+$('bd-form').addEventListener('submit',function(ev){
+  ev.preventDefault();if(!bdCurrent)return;
+  if($('bd-confirm').value.trim()!==String(bdCurrent.name_ar||'').trim()){
+    setMsg('bd-msg','اكتب اسم النشاط كما هو للتأكيد.');return}
+  var b=$('bd-save');b.disabled=true;
+  saveOverride({business_id:bdCurrent.id,action:'delete',
+      fields:{name_ar:bdCurrent.name_ar},note:$('bd-reason').value.trim()||null},
+    'حُذف «'+bdCurrent.name_ar+'» إدارياً',
+    function(ok){b.disabled=false;if(ok)$('biz-delete').close()});
+});
+function restoreBiz(r){
+  confirmBox('استرجاع الأصل','سيُلغى قرار التعديل/الحذف عن «'+r.name_ar+'» ويعود النشاط كما كان في المصدر بعد النشر. هل تتابع؟','استرجاع')
+  .then(function(ok){if(!ok)return;
+    sb.from('business_overrides').delete().eq('business_id',r.id).select()
+      .then(function(x){
+        if(x.error){toast('تعذر الاسترجاع: '+(x.error.message||'خطأ'),'bad');return}
+        delete OV[r.id];renderBiz();
+        triggerPublish('admin-override').then(function(s){ovNotice(s,'أُلغي القرار عن «'+r.name_ar+'»')});
+      }).catch(function(){toast('تعذر الاتصال. حاول مرة أخرى.','bad')})});
+}
+
 $('b-search').addEventListener('input',debounce(function(){B.q=this.value.trim();B.page=1;renderBiz()},150));
 ['cat','area','ver','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
 

@@ -18,6 +18,17 @@ Modes:
   mark          after verify-live succeeds, set Supabase status='تم النشر'
                 (+ published_* columns when the migration has been applied).
 
+Admin overrides (edit/delete of published businesses, migration 007):
+  sync also fetches public.business_overrides and applies them after the
+  contributions merge, so an admin edit/delete survives OSM rebuilds.
+  The pre-override record is snapshotted in
+  data/businesses/overrides-applied.json; each run first reverts the
+  previously applied overrides from those snapshots, then applies the
+  current set — so removing an override row restores the original
+  business exactly. Edited records keep their original sources and
+  verification_status (an admin edit is not source verification); an
+  «تعديل إداري» source entry with the date is appended.
+
 Secrets come from the environment only (SUPABASE_URL,
 SUPABASE_SERVICE_ROLE_KEY) and are expected in GitHub Actions repo secrets.
 Without them, sync/mark exit 0 with a clear notice and change nothing, so a
@@ -29,7 +40,7 @@ Conflicts (address vs chosen area, specialty vs sector, local-unit/other area,
 possible duplicate) hold that one request with a reason in the report; they
 never silently reclassify and never block the rest of the batch.
 """
-import argparse, datetime, json, math, os, re, sys, unicodedata, urllib.parse, urllib.request
+import argparse, copy, datetime, json, math, os, re, sys, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
@@ -311,19 +322,26 @@ def load_contributions():
     return d
 
 
-def merge_into_records(contributions):
-    data = load_json("data/businesses/records.json", {"metadata": {}, "records": []})
+def merge_contributions_into(data, contributions):
     records = data.get("records", [])
     contrib_ids = {r["contribution_id"] for r in contributions["records"]}
     kept = [r for r in records
             if r.get("contribution_id") not in contrib_ids
             and not (re.fullmatch(r"b9\d{4}", r.get("id") or "") and r.get("contribution_id"))]
-    merged = kept + sorted(contributions["records"], key=lambda r: r["id"])
-    data["records"] = merged
+    data["records"] = kept + sorted(contributions["records"], key=lambda r: r["id"])
+    return data
+
+
+def save_records(data):
     if isinstance(data.get("metadata"), dict) and "record_count" in data["metadata"]:
-        data["metadata"]["record_count"] = len(merged)
+        data["metadata"]["record_count"] = len(data["records"])
     save_json("data/businesses/records.json", data)
-    return len(merged)
+    return len(data["records"])
+
+
+def merge_into_records(contributions):
+    data = load_json("data/businesses/records.json", {"metadata": {}, "records": []})
+    return save_records(merge_contributions_into(data, contributions))
 
 
 def supabase_env():
@@ -359,8 +377,170 @@ def fetch_approved():
     return rows or []
 
 
+# --- admin overrides (edit/delete published businesses) -------------------
+
+OVERRIDE_FIELDS = {"name_ar", "category_slug", "subcategory_slug", "specialty",
+                   "description", "working_hours", "contact", "location"}
+OVERRIDE_CONTACT = {"phone", "website", "facebook"}
+OVERRIDE_LOCATION = {"area_type", "village_id", "address_text"}
+
+
+def overrides_state_path():
+    return "data/businesses/overrides-applied.json"
+
+
+def load_overrides_state():
+    d = load_json(overrides_state_path(), None)
+    if not d:
+        return {"overrides": [], "originals": {}}
+    d.setdefault("overrides", [])
+    d.setdefault("originals", {})
+    return d
+
+
+def fetch_overrides():
+    q = urllib.parse.urlencode({
+        "select": "business_id,action,fields,note,updated_by,updated_at",
+        "order": "business_id.asc",
+    })
+    _, rows = supabase_request("GET", f"/rest/v1/business_overrides?{q}")
+    return rows or []
+
+
+def validate_override_fields(fields, ctx, record):
+    """Return error string or None. Whitelist only; never trust the row."""
+    if not isinstance(fields, dict):
+        return "fields ليست كائناً"
+    unknown = set(fields) - OVERRIDE_FIELDS
+    if unknown:
+        return f"حقول غير مسموحة: {', '.join(sorted(unknown))}"
+    if "name_ar" in fields and not str(fields["name_ar"] or "").strip():
+        return "اسم النشاط فارغ"
+    category = fields.get("category_slug", record.get("category_slug"))
+    if category not in ctx.sectors:
+        return f"قطاع غير معروف: {category or '(فارغ)'}"
+    sub = fields.get("subcategory_slug")
+    if sub:
+        if sub not in ctx.sub_sector:
+            return f"تصنيف فرعي غير معروف: {sub}"
+        if ctx.sub_sector[sub] != category:
+            return "التصنيف الفرعي لا يتبع القطاع المختار"
+    contact = fields.get("contact") or {}
+    if not isinstance(contact, dict) or set(contact) - OVERRIDE_CONTACT:
+        return "حقول تواصل غير مسموحة"
+    for k in ("website", "facebook"):
+        v = contact.get(k)
+        if v and not re.match(r"https?://", str(v)):
+            return f"رابط غير صالح: {k}"
+    loc = fields.get("location") or {}
+    if not isinstance(loc, dict) or set(loc) - OVERRIDE_LOCATION:
+        return "حقول موقع غير مسموحة"
+    if loc:
+        area = loc.get("area_type")
+        if area not in ("city", "village"):
+            return f"نوع منطقة غير معروف: {area or '(فارغ)'}"
+        if area == "village" and loc.get("village_id") not in ctx.villages:
+            return f"قرية غير معروفة: {loc.get('village_id') or '(فارغة)'}"
+    return None
+
+
+def apply_edit(record, fields, ctx, override):
+    for k in ("name_ar", "category_slug", "specialty", "description", "working_hours"):
+        if k in fields:
+            v = fields[k]
+            record[k] = str(v).strip() if isinstance(v, str) and v.strip() else (v or None)
+    if "subcategory_slug" in fields:
+        record["subcategory_slug"] = fields["subcategory_slug"] or None
+    elif record.get("subcategory_slug") and \
+            ctx.sub_sector.get(record["subcategory_slug"]) != record.get("category_slug"):
+        record["subcategory_slug"] = None  # sector changed: old sub no longer fits
+    if not record.get("subcategory_slug") and record.get("specialty"):
+        ns = norm(record["specialty"])
+        for slug, sub_name in ctx.sub_names.items():
+            nn = norm(sub_name)
+            if len(nn) >= 4 and (nn in ns or ns in nn) and ctx.sub_sector[slug] == record.get("category_slug"):
+                record["subcategory_slug"] = slug
+                break
+    contact = fields.get("contact") or {}
+    if contact:
+        record.setdefault("contact", {})
+        for k, v in contact.items():
+            record["contact"][k] = str(v).strip() if isinstance(v, str) and v.strip() else None
+    loc = fields.get("location") or {}
+    if loc:
+        record.setdefault("location", {})
+        record["location"]["area_type"] = loc["area_type"]
+        if loc["area_type"] == "village":
+            vid = loc["village_id"]
+            record["location"]["village_id"] = vid
+            record["location"]["local_unit_id"] = ctx.unit_id_by_name.get(
+                norm(ctx.villages[vid].get("local_unit") or ""))
+        else:
+            record["location"]["village_id"] = None
+            record["location"]["local_unit_id"] = None
+        if "address_text" in loc:
+            v = loc["address_text"]
+            record["location"]["address_text"] = str(v).strip() if isinstance(v, str) and v.strip() else None
+    today = date_part(override.get("updated_at"), datetime.date.today().isoformat())
+    record["last_reviewed"] = today
+    record["admin_override"] = {"action": "edit", "updated_at": today}
+    sources = record.setdefault("sources", [])
+    marker = {"name": "تعديل إداري من لوحة تحكم الدليل", "url": f"{BASE_URL}/admin/",
+              "license": None, "source_last_modified": today}
+    if not any(s.get("name") == marker["name"] and s.get("source_last_modified") == today
+               for s in sources if isinstance(s, dict)):
+        sources.append(marker)
+    return record
+
+
+def apply_overrides(records, overrides, ctx, state):
+    """Revert previously applied overrides from snapshots, then apply the
+    current set. Returns (records, applied_report, new_state). Idempotent:
+    running twice with the same overrides yields identical records."""
+    by_id = {r["id"]: r for r in records}
+    for bid, original in (state.get("originals") or {}).items():
+        by_id.pop(bid, None)
+        if original:
+            by_id[bid] = copy.deepcopy(original)
+    applied, originals = [], {}
+    for ov in sorted(overrides or [], key=lambda o: o.get("business_id") or ""):
+        bid, action = ov.get("business_id"), ov.get("action")
+        record = by_id.get(bid)
+        if action not in ("edit", "delete") or not bid:
+            applied.append({"business_id": bid, "action": action, "status": "rejected",
+                            "reason": "إجراء غير معروف"})
+            continue
+        if record is None:
+            applied.append({"business_id": bid, "action": action, "status": "skipped",
+                            "reason": "النشاط غير موجود في البيانات"})
+            continue
+        originals[bid] = copy.deepcopy(record)
+        if action == "delete":
+            del by_id[bid]
+            applied.append({"business_id": bid, "action": "delete", "status": "applied",
+                            "name_ar": record.get("name_ar")})
+            continue
+        fields = ov.get("fields") or {}
+        error = validate_override_fields(fields, ctx, record)
+        if error:
+            applied.append({"business_id": bid, "action": "edit", "status": "rejected",
+                            "reason": error, "name_ar": record.get("name_ar")})
+            continue
+        edited = apply_edit(copy.deepcopy(record), fields, ctx, ov)
+        by_id[bid] = edited
+        applied.append({"business_id": bid, "action": "edit", "status": "applied",
+                        "name_ar": edited.get("name_ar"),
+                        "category_slug": edited.get("category_slug")})
+    # Preserve directory order: original order first, restored/new at end by id.
+    order = {r["id"]: i for i, r in enumerate(records)}
+    out = sorted(by_id.values(), key=lambda r: (order.get(r["id"], len(order)), r["id"]))
+    new_state = {"overrides": overrides or [], "originals": originals}
+    return out, applied, new_state
+
+
 def cmd_sync(args):
-    report = {"mode": "sync", "skipped": False, "published_candidates": [], "held": [], "unchanged": []}
+    report = {"mode": "sync", "skipped": False, "published_candidates": [], "held": [],
+              "unchanged": [], "overrides_applied": []}
     if args.input:
         with open(args.input, encoding="utf-8") as f:
             requests = json.load(f)
@@ -398,9 +578,31 @@ def cmd_sync(args):
                  "url": f"{BASE_URL}/business/{record['id']}/"})
 
     contributions["records"] = sorted(by_request.values(), key=lambda r: r["id"])
+
+    # Admin overrides: fetch current set; if the table is not applied yet
+    # (migration 007 pending) keep re-applying the last known set instead
+    # of failing the whole publish run.
+    state = load_overrides_state()
+    if getattr(args, "overrides_input", None):
+        with open(args.overrides_input, encoding="utf-8") as f:
+            overrides = json.load(f)
+    elif args.input:
+        overrides = state["overrides"]
+    else:
+        try:
+            overrides = fetch_overrides()
+        except Exception as ex:
+            overrides = state["overrides"]
+            report["overrides_note"] = f"تعذر جلب التجاوزات ({ex}) — أُعيد تطبيق آخر مجموعة معروفة"
+    data = load_json("data/businesses/records.json", {"metadata": {}, "records": []})
+    data = merge_contributions_into(data, contributions)
+    data["records"], report["overrides_applied"], new_state = apply_overrides(
+        data["records"], overrides, ctx, state)
+
     if not args.dry_run:
         save_json(contributions_path(), contributions)
-        report["records_total"] = merge_into_records(contributions)
+        save_json(overrides_state_path(), new_state)
+        report["records_total"] = save_records(data)
     write_report(args, report)
     print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in report.items()},
                      ensure_ascii=False))
@@ -411,9 +613,16 @@ def cmd_sync(args):
 
 def cmd_merge(args):
     contributions = load_contributions()
-    total = merge_into_records(contributions)
-    print(json.dumps({"contributions": len(contributions["records"]), "records_total": total},
-                     ensure_ascii=False))
+    state = load_overrides_state()
+    data = load_json("data/businesses/records.json", {"metadata": {}, "records": []})
+    data = merge_contributions_into(data, contributions)
+    data["records"], applied, new_state = apply_overrides(
+        data["records"], state["overrides"], Context(), state)
+    save_json(overrides_state_path(), new_state)
+    total = save_records(data)
+    print(json.dumps({"contributions": len(contributions["records"]),
+                      "overrides": len([a for a in applied if a["status"] == "applied"]),
+                      "records_total": total}, ensure_ascii=False))
     return 0
 
 
@@ -427,13 +636,19 @@ def cmd_verify_live(args):
     import time
     contributions = load_contributions()
     targets = contributions["records"]
+    override_checks = []
     if args.report and os.path.exists(args.report):
         with open(args.report, encoding="utf-8") as f:
-            cand = {c["business_id"] for c in json.load(f).get("published_candidates", [])}
+            rep = json.load(f)
+        cand = {c["business_id"] for c in rep.get("published_candidates", [])}
         if cand:
             targets = [r for r in targets if r["id"] in cand]
-    if not targets:
-        print("لا مساهمات للفحص الحي")
+        else:
+            targets = []
+        override_checks = [o for o in rep.get("overrides_applied", [])
+                           if o.get("status") == "applied"]
+    if not targets and not override_checks:
+        print("لا مساهمات أو تجاوزات للفحص الحي")
         return 0
     failures = []
     for attempt in range(1, args.retries + 1):
@@ -458,8 +673,27 @@ def cmd_verify_live(args):
                 failures.append(f"{r['id']}: غير موجود في فهرس البحث")
             if f"/business/{r['id']}/" not in sitemap:
                 failures.append(f"{r['id']}: غير موجود في sitemap")
+        for o in override_checks:
+            bid = o["business_id"]
+            if o["action"] == "delete":
+                try:
+                    status, _ = fetch_text(f"{BASE_URL}/business/{bid}/")
+                    failures.append(f"{bid}: صفحة المحذوف ما زالت حية ({status})")
+                except Exception:
+                    pass  # 404/gone is the expected outcome
+                if bid in search_index:
+                    failures.append(f"{bid}: المحذوف ما زال في فهرس البحث")
+                if f"/business/{bid}/" in sitemap:
+                    failures.append(f"{bid}: المحذوف ما زال في sitemap")
+            else:
+                try:
+                    status, page = fetch_text(f"{BASE_URL}/business/{bid}/")
+                    if status != 200 or (o.get("name_ar") and o["name_ar"] not in page):
+                        failures.append(f"{bid}: صفحة المعدّل لا تحمل الاسم الجديد")
+                except Exception as ex:
+                    failures.append(f"{bid}: {ex}")
         if not failures:
-            print(f"الفحص الحي نجح لـ {len(targets)} نشاطاً")
+            print(f"الفحص الحي نجح لـ {len(targets)} نشاطاً و{len(override_checks)} تجاوزاً")
             return 0
         print(f"محاولة {attempt}: " + "؛ ".join(failures))
         if attempt < args.retries:
@@ -502,6 +736,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="mode", required=True)
     s = sub.add_parser("sync"); s.add_argument("--input"); s.add_argument("--report")
+    s.add_argument("--overrides-input")
     s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_sync)
     m = sub.add_parser("merge"); m.set_defaults(fn=cmd_merge)
     v = sub.add_parser("verify-live"); v.add_argument("--report")

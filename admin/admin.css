@@ -159,3 +159,11 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
 #b-export{inline-size:min(30rem,calc(100% - 2rem));max-block-size:calc(100dvh - 2rem);box-sizing:border-box;overflow:auto;border:1px solid var(--line,#d2dfd8);border-radius:14px;padding:1.15rem;background:var(--card,#fff);color:inherit;box-shadow:0 16px 54px #142c2540}
 #b-export .field{margin-block:.7rem} #b-export select{inline-size:100%}
 .business-export-actions{display:flex;justify-content:flex-end;gap:.55rem;flex-wrap:wrap}
+
+/* business edit/delete */
+.dlg.wide{max-width:560px;max-height:92vh;overflow:auto}
+.dlg .field{margin-bottom:4px}.dlg .field input,.dlg .field select{width:100%}
+.btn.danger{background:var(--bad,#b3261e);color:#fff;border-color:transparent}
+.ov-badge{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;margin-inline-start:6px;background:var(--soft);color:var(--warn)}
+.ov-badge.del{color:var(--bad)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}

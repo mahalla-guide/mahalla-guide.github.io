@@ -1,9 +1,10 @@
 // publish-trigger: instant dispatch of the publish-bridge workflow.
 //
 // Called by the admin dashboard right after a request is approved
-// (status = 'معتمد للنشر'). Verifies server-side that the caller is the
-// admin (Supabase Auth JWT + ADMIN_EMAIL), confirms at least one approved
-// request exists, then triggers GitHub Actions workflow_dispatch for
+// (status = 'معتمد للنشر') or an admin edit/delete override is saved.
+// Verifies server-side that the caller is the admin (Supabase Auth JWT +
+// ADMIN_EMAIL), confirms an approved request or a recent business
+// override exists, then triggers GitHub Actions workflow_dispatch for
 // publish-bridge.yml on main. The GitHub token lives only in Edge Function
 // secrets (GITHUB_DISPATCH_TOKEN); nothing secret reaches the browser.
 //
@@ -72,19 +73,20 @@ Deno.serve(async (req: Request) => {
     return json(req, 403, { ok: false, error: "forbidden" });
   }
 
-  // 2) Confirm there is actually an approved request waiting, so this
-  //    endpoint cannot be used to spam workflow runs.
-  const q = new URLSearchParams({
-    status: `eq.${APPROVED}`,
-    select: "request_no",
-    limit: "1",
-  });
+  // 2) Confirm there is actually work waiting — an approved request or a
+  //    recent admin edit/delete override — so this endpoint cannot be
+  //    used to spam workflow runs.
   const headers: Record<string, string> = { apikey: serviceKey };
   // New sb_secret_ keys are not JWTs; only legacy service_role JWTs go in
   // the Authorization header (same rule as scripts/publish_bridge.py).
   if (!serviceKey.startsWith("sb_")) {
     headers.Authorization = `Bearer ${serviceKey}`;
   }
+  const q = new URLSearchParams({
+    status: `eq.${APPROVED}`,
+    select: "request_no",
+    limit: "1",
+  });
   const pendingRes = await fetch(`${supabaseUrl}/rest/v1/requests?${q}`, {
     headers,
   });
@@ -93,7 +95,33 @@ Deno.serve(async (req: Request) => {
     return json(req, 502, { ok: false, error: "pending_check_failed" });
   }
   const pending = await pendingRes.json().catch(() => []);
-  if (!Array.isArray(pending) || pending.length === 0) {
+  let hasWork = Array.isArray(pending) && pending.length > 0;
+  if (!hasWork) {
+    // Restoring a business deletes its override row, so no recent row
+    // remains to detect. The caller is already verified as the admin
+    // above, so an explicit admin-override dispatch is sufficient.
+    const body = await req.clone().json().catch(() => null);
+    if (body?.source === "admin-override") hasWork = true;
+  }
+  if (!hasWork) {
+    // Override-only change (edit/delete/restore). A missing table
+    // (migration 007 not applied yet) simply means no override work.
+    const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const oq = new URLSearchParams({
+      updated_at: `gte.${since}`,
+      select: "business_id",
+      limit: "1",
+    });
+    const ovRes = await fetch(
+      `${supabaseUrl}/rest/v1/business_overrides?${oq}`,
+      { headers },
+    ).catch(() => null);
+    if (ovRes && ovRes.ok) {
+      const ov = await ovRes.json().catch(() => []);
+      hasWork = Array.isArray(ov) && ov.length > 0;
+    }
+  }
+  if (!hasWork) {
     return json(req, 200, { ok: true, dispatched: false, reason: "none_approved" });
   }
 
