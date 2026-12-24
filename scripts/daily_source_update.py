@@ -13,9 +13,20 @@ approved request.
 Existing OSM records that changed (name/phone/kind) or stopped appearing in
 the extract are reported only; published data is never auto-edited.
 
-Dedupe, in order: same OSM element already in the directory; an existing
-request (any status) already carrying that OSM element id; normalized name
-matching an existing record (reported as possible duplicate, not inserted).
+Anti-duplication (Yusuf's rule: never propose the same activity twice).
+A POI is skipped, with a reported reason, when ANY condition matches:
+already_in_directory (same OSM element published), already_proposed (an
+existing request in any status carries that OSM element id), duplicate_name
+(normalized name matches a directory record OR an existing request),
+duplicate_phone (normalized phone matches a directory record or an existing
+request), duplicate_nearby (within 150 m of a directory record / existing
+request / earlier candidate in this run AND the name is similar). Proximity
+alone never blocks: two distinct mosques 105 m apart in Ezbet Barakat must
+both be proposable, so the nearby rule requires name similarity too.
+Candidates accepted earlier in the same run join every index, so one run
+cannot propose the same activity twice either. A database partial unique
+index (migration 006) is the final guarantee against races/retries; a
+unique-violation on insert is treated as already_proposed, not a crash.
 
 Proposals per run are capped (default 20, deterministic element order) so
 the dashboard is never flooded; the remainder is counted in the report and
@@ -44,6 +55,15 @@ DEFAULT_CAP = 20
 NEW_STATUS = "جديد"
 SOURCE = "daily_osm"
 OSM_ELEMENT_KEY = "معرف عنصر OpenStreetMap"
+COORDS_KEY = "إحداثيات"
+NEARBY_M = 150.0
+PHONE_KEYS = ("رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone")
+# Generic words that do not distinguish one activity from another; a nearby
+# name match must share at least one token outside this set.
+_GENERIC_RAW = ("مسجد المسجد صيدلية مطعم كافيه مقهى محل سوبر ماركت مدرسة مستشفى "
+                "عيادة محطة بنزين وقود ورشة مكتب شركة مركز سنتر عزبة قرية الكبير "
+                "الكبرى الجديدة الجديد الأهلي العام").split()
+
 
 # Sector mapping replicated from scripts/build_businesses.py KIND_MAP (that
 # script runs its whole build on import, so it cannot be imported here).
@@ -95,6 +115,60 @@ def norm(s):
 
 def digits(s):
     return re.sub(r"\D", "", str(s or ""))
+
+
+def phone_key(s):
+    """Normalize an Egyptian phone for comparison: +20/0020/0 prefixes and
+    spacing must not hide that two writings are the same number."""
+    d = digits(s)
+    if d.startswith("0020"):
+        d = d[4:]
+    elif d.startswith("20") and len(d) > 10:
+        d = d[2:]
+    return d.lstrip("0")
+
+
+def name_tokens(s):
+    return {norm(w) for w in re.split(r"[\s\-_،,./()]+", str(s or "")) if norm(w)}
+
+
+GENERIC_TOKENS = {norm(w) for w in _GENERIC_RAW}
+
+
+def similar_name(a, b):
+    """Strong name similarity for the nearby rule: containment of the
+    normalized names, or token overlap >= 0.6 sharing a distinctive token.
+    «المسجد الكبير بعزبة بركات» vs «مسجد عزبة محمد بركات» is NOT similar
+    (only the place token is shared), so distinct nearby mosques pass."""
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    if min(len(na), len(nb)) >= 6 and (na in nb or nb in na):
+        return True
+    ta, tb = name_tokens(a), name_tokens(b)
+    if not ta or not tb:
+        return False
+    shared = ta & tb
+    if not (shared - GENERIC_TOKENS):
+        return False
+    return len(shared) / len(ta | tb) >= 0.6
+
+
+def parse_coords(value):
+    """Payload «إحداثيات» is "lat,lon"; tolerate dict/list forms too."""
+    try:
+        if isinstance(value, dict):
+            return float(value["lat"]), float(value["lon"])
+        if isinstance(value, (list, tuple)) and len(value) == 2:
+            return float(value[0]), float(value[1])
+        parts = str(value or "").replace(";", ",").split(",")
+        if len(parts) == 2:
+            return float(parts[0]), float(parts[1])
+    except (TypeError, ValueError, KeyError):
+        pass
+    return None
 
 
 def load_json(rel, default=None):
@@ -246,6 +320,7 @@ def proposal_payload(poi, anchor, dist_km, sub_names, today):
         OSM_ELEMENT_KEY: poi["element"],
         "رابط OpenStreetMap": osm_url,
         "تاريخ الاستخراج": today,
+        COORDS_KEY: f"{poi['lat']:.7f},{poi['lon']:.7f}",
         "إسناد المنطقة": (f"تلقائي بأقرب نقطة موسومة ({anchor[0]}، {dist_km:.1f} كم) "
                           "— يحتاج تأكيداً قبل الاعتماد"),
     }
@@ -274,31 +349,83 @@ def request_no_for(element, today):
     return f"MG-{today.replace('-', '')}-{suffix}"
 
 
+def _request_name(req):
+    payload = req.get("payload") or {}
+    return (req.get("business_name") or payload.get("اسم النشاط") or "").strip()
+
+
+def _request_phone(req):
+    payload = req.get("payload") or {}
+    for k in PHONE_KEYS:
+        if payload.get(k):
+            return payload[k]
+    return None
+
+
 def classify(pois, records, contributions, existing_requests, anchor_list,
              cap, today, sub_names=None):
     """Compare fetched POIs with the directory. Pure/offline-testable.
 
-    Returns (report, proposals) where proposals are request rows to insert
-    (already capped); report counts everything, including the remainder."""
+    Anti-duplication: a POI matching ANY of already_in_directory /
+    already_proposed / duplicate_name / duplicate_phone / duplicate_nearby
+    is skipped with that reason in report["duplicates"]; it is never
+    inserted. Accepted candidates join the indexes immediately, so the
+    same activity cannot be proposed twice within one run either.
+    Returns (report, proposals); proposals are capped request rows."""
     sub_names = sub_names if sub_names is not None else subcategory_names()
     directory = list(records) + list(contributions)
     by_element = {r["osm_element"]: r for r in directory if r.get("osm_element")}
-    by_name = {}
+
+    # Indexes over directory records AND existing requests (any status:
+    # a rejected proposal must not come back under a new element either).
+    name_index, phone_index, geo_index = {}, {}, []
+
+    def index_entry(name, phone, coords, ref, kind=None, sub=None):
+        if name and norm(name):
+            name_index.setdefault(norm(name), ref)
+        pk = phone_key(phone)
+        if pk:
+            phone_index.setdefault(pk, ref)
+        if coords:
+            geo_index.append({"name": name, "lat": coords[0], "lon": coords[1],
+                              "ref": ref, "kind": kind, "sub": sub})
+
     for r in directory:
-        by_name.setdefault(norm(r.get("name_ar")), r)
+        coords = parse_coords((r.get("location") or {}).get("coordinates"))
+        index_entry(r.get("name_ar"), (r.get("contact") or {}).get("phone"),
+                    coords, {"type": "directory", "id": r.get("id"),
+                             "name": r.get("name_ar")},
+                    kind=r.get("osm_kind"), sub=r.get("subcategory_slug"))
     proposed_elements = {}
     for req in existing_requests or []:
-        el = (req.get("payload") or {}).get(OSM_ELEMENT_KEY)
+        payload = req.get("payload") or {}
+        el = payload.get(OSM_ELEMENT_KEY)
         if el:
             proposed_elements[el] = req
+        index_entry(_request_name(req), _request_phone(req),
+                    parse_coords(payload.get(COORDS_KEY)),
+                    {"type": "request", "id": req.get("request_no"),
+                     "name": _request_name(req)})
 
     report = {
         "fetched": len(pois), "in_scope": 0, "out_of_scope": 0,
         "already_in_directory": 0, "already_proposed": 0,
-        "possible_duplicates": [], "new_candidates": 0,
+        "duplicates": [], "possible_duplicates": [], "new_candidates": 0,
         "proposals": [], "remainder_over_cap": 0,
         "changed": [], "missing_from_extract": [],
     }
+
+    def skip_duplicate(poi, reason, ref, distance_m=None):
+        entry = {"element": poi["element"], "name": poi["name"],
+                 "reason": reason, "matches_type": ref.get("type"),
+                 "matches_id": ref.get("id"), "matches_name": ref.get("name")}
+        if distance_m is not None:
+            entry["distance_m"] = round(distance_m)
+        report["duplicates"].append(entry)
+        # Back-compat: name duplicates were reported under this key.
+        if reason == "duplicate_name":
+            report["possible_duplicates"].append(entry)
+
     candidates = []
     seen_elements = set()
     for poi in pois:
@@ -312,8 +439,7 @@ def classify(pois, records, contributions, existing_requests, anchor_list,
             changes = {}
             if norm(existing.get("name_ar")) != norm(poi["name"]):
                 changes["name"] = {"directory": existing.get("name_ar"), "osm": poi["name"]}
-            old_phone = digits((existing.get("contact") or {}).get("phone"))
-            if digits(poi["phone"]) != old_phone:
+            if phone_key(poi["phone"]) != phone_key((existing.get("contact") or {}).get("phone")):
                 changes["phone"] = {"directory": (existing.get("contact") or {}).get("phone"),
                                     "osm": poi["phone"]}
             if existing.get("osm_kind") and existing["osm_kind"] != poi["kind"]:
@@ -329,13 +455,29 @@ def classify(pois, records, contributions, existing_requests, anchor_list,
         if poi["element"] in proposed_elements:
             report["already_proposed"] += 1
             continue
-        dup = by_name.get(norm(poi["name"]))
-        if dup:
-            report["possible_duplicates"].append(
-                {"element": poi["element"], "name": poi["name"],
-                 "matches_id": dup.get("id"), "matches_name": dup.get("name_ar")})
+        ref = name_index.get(norm(poi["name"]))
+        if ref:
+            skip_duplicate(poi, "duplicate_name", ref)
+            continue
+        pk = phone_key(poi["phone"])
+        if pk and pk in phone_index:
+            skip_duplicate(poi, "duplicate_phone", phone_index[pk])
+            continue
+        nearby = None
+        for g in geo_index:
+            d_m = hav(poi["lat"], poi["lon"], g["lat"], g["lon"]) * 1000
+            if d_m <= NEARBY_M and similar_name(poi["name"], g["name"]):
+                nearby = (g, d_m)
+                break
+        if nearby:
+            skip_duplicate(poi, "duplicate_nearby", nearby[0]["ref"], nearby[1])
             continue
         candidates.append((poi, anchor, dist))
+        # Join the indexes now: no second proposal of this activity in-run.
+        sector, sub = KIND_MAP[poi["kind"]]
+        index_entry(poi["name"], poi["phone"], (poi["lat"], poi["lon"]),
+                    {"type": "candidate", "id": poi["element"], "name": poi["name"]},
+                    kind=poi["kind"], sub=sub)
 
     # Existing OSM records that no longer appear: report only, never delete.
     for element, r in sorted(by_element.items()):
@@ -388,7 +530,7 @@ def supabase_request(method, path, body=None):
 
 def fetch_existing_requests():
     q = urllib.parse.urlencode({
-        "select": "request_no,status,source,payload",
+        "select": "request_no,business_name,status,source,payload",
         "order": "created_at.asc",
         "limit": "5000",
     })
@@ -396,15 +538,36 @@ def fetch_existing_requests():
     return rows or []
 
 
+def _is_unique_violation(ex):
+    """PostgREST surfaces a Postgres unique violation as HTTP 409 with
+    code 23505 in the body. Migration 006 makes a duplicate daily_osm
+    element impossible in the database; that outcome means the activity
+    was already proposed (race/retry), so skip it instead of failing."""
+    body = ""
+    if isinstance(ex, urllib.error.HTTPError):
+        if ex.code == 409:
+            return True
+        try:
+            body = ex.read().decode("utf-8", "replace")
+        except Exception:
+            body = ""
+    return "23505" in (body + str(ex)) or "duplicate key" in (body + str(ex)).lower()
+
+
 def insert_proposals(proposals):
-    inserted, errors = [], []
+    inserted, errors, skipped = [], [], []
     for row in proposals:
         try:
             supabase_request("POST", "/rest/v1/requests", row)
             inserted.append(row["request_no"])
         except Exception as ex:
-            errors.append({"request_no": row["request_no"], "error": str(ex)})
-    return inserted, errors
+            if _is_unique_violation(ex):
+                skipped.append({"request_no": row["request_no"],
+                                "element": (row.get("payload") or {}).get(OSM_ELEMENT_KEY),
+                                "reason": "already_proposed"})
+            else:
+                errors.append({"request_no": row["request_no"], "error": str(ex)})
+    return inserted, errors, skipped
 
 
 def markdown_summary(report):
@@ -415,7 +578,10 @@ def markdown_summary(report):
         f"- داخل النطاق: {report['in_scope']}، خارج النطاق (>6 كم): {report['out_of_scope']}",
         f"- موجودة أصلاً في الدليل: {report['already_in_directory']}",
         f"- مقترحة من قبل (أي حالة): {report['already_proposed']}",
-        f"- تكرارات محتملة بالاسم (لم تُدخل): {len(report['possible_duplicates'])}",
+        f"- تكرارات مُنعت (لم تُدخل): {len(report.get('duplicates', []))} "
+        f"(اسم: {sum(1 for d in report.get('duplicates', []) if d['reason'] == 'duplicate_name')}، "
+        f"هاتف: {sum(1 for d in report.get('duplicates', []) if d['reason'] == 'duplicate_phone')}، "
+        f"قرب+تشابه اسم: {sum(1 for d in report.get('duplicates', []) if d['reason'] == 'duplicate_nearby')})",
         f"- مرشحات جديدة: {report['new_candidates']}",
         f"- مقترحات هذا التشغيل: {len(report['proposals'])}"
         + (f" (تجريبي — لم تُدخل)" if report.get("dry_run") else f"، أُدخلت: {len(report.get('inserted', []))}"),
@@ -496,9 +662,10 @@ def main():
         report["inserted"] = []
         report["note"] = "أسرار Supabase غير مضبوطة — لم تُدخل مقترحات"
     else:
-        inserted, errors = insert_proposals(proposals)
+        inserted, errors, skipped = insert_proposals(proposals)
         report["inserted"] = inserted
         report["insert_errors"] = errors
+        report["insert_skipped_already_proposed"] = skipped
         if errors:
             exit_code = 1
 

@@ -4,7 +4,11 @@
 Run: python3 tests/test_daily_source_update.py
 Covers: new POI proposal payload, already-in-directory, already-proposed,
 name duplicate, unmapped/unnamed skipped, out-of-scope, changed record
-(report only), missing-from-extract (report only), and the per-run cap.
+(report only), missing-from-extract (report only), the per-run cap, and
+the anti-duplication conditions: duplicate name vs an existing request,
+duplicate phone (format-insensitive), nearby+similar-name, in-run
+duplicates, unique-violation handling, and the two distinct Barakat
+mosques (105 m apart, same kind) NOT blocking each other.
 """
 import importlib.util, os, sys
 
@@ -112,11 +116,97 @@ def main():
     # request numbers are deterministic per element+day
     assert dsu.request_no_for("node/1", "2026-12-25") == pharm["request_no"]
 
+    anti_duplication()
+    unique_violation()
     print("test_daily_source_update: OK "
           f"(fetched={report['fetched']} new={report['new_candidates']} "
           f"dup={len(report['possible_duplicates'])} changed={len(report['changed'])} "
           f"missing={len(report['missing_from_extract'])})")
     return 0
+
+
+def anti_duplication():
+    # --- duplicate by name vs an existing request (any status/source) ---
+    pois, _ = dsu.parse_overpass({"elements": [
+        el("node", 10, 30.9700, 31.1650, name="ورشة الحاج محمود", amenity="cafe"),
+        # duplicate by phone vs directory, different writing of the number
+        el("node", 11, 30.9750, 31.1700, name="صيدلية الشفاء", amenity="pharmacy",
+           phone="+20 100 123 4567"),
+        # duplicate by phone vs an existing request
+        el("node", 12, 30.9760, 31.1710, name="مطعم جديد", amenity="restaurant",
+           phone="0020 111 222 3333"),
+        # nearby (about 60 m) + similar name vs a directory record
+        el("node", 13, 30.9705, 31.1655, name="صيدلية النور الجديدة", amenity="pharmacy"),
+        # in-run duplicate: same activity as node/14 under another element
+        el("node", 14, 30.9800, 31.1800, name="كافيه الياسمين", amenity="cafe"),
+        el("node", 15, 30.9802, 31.1802, name="كافيه الياسمين", amenity="cafe"),
+        # the two Barakat mosques: 105 m apart, same kind, distinct names.
+        # Real coordinates from the 2026-12-24 dry-run; both must propose.
+        el("node", 11962805678, 31.181059, 31.1743179,
+           name="المسجد الكبير بعزبة بركات", amenity="place_of_worship"),
+        el("node", 11962830672, 31.1816863, 31.1734858,
+           name="مسجد عزبة محمد بركات", amenity="place_of_worship"),
+    ]})
+    anchors = ANCHORS + [("أبو النجاة", 31.1800, 31.1750, "village", "v051")]
+    records = [
+        {"id": "b02000", "name_ar": "صيدليه الشفاء الاصليه",
+         "contact": {"phone": "01001234567"}},
+        {"id": "b02001", "name_ar": "صيدلية النور", "subcategory_slug": "pharmacies",
+         "contact": {"phone": None},
+         "location": {"coordinates": {"lat": 30.9700, "lon": 31.1650}}},
+    ]
+    requests = [
+        {"request_no": "MG-20261201-AAAAA", "business_name": "ورشة الحاج محمود",
+         "status": "جديد", "source": "web", "payload": {"اسم النشاط": "ورشة الحاج محمود"}},
+        {"request_no": "MG-20261201-BBBBB", "business_name": "مطعم قديم",
+         "status": "قيد المراجعة", "source": "web",
+         "payload": {"اسم النشاط": "مطعم قديم", "رقم هاتف النشاط": "01112223333"}},
+    ]
+    report, proposals = dsu.classify(pois, records, [], requests,
+                                     anchors, 20, "2026-12-25", SUB_NAMES)
+    reasons = {d["element"]: d["reason"] for d in report["duplicates"]}
+    assert reasons == {"node/10": "duplicate_name",
+                       "node/11": "duplicate_phone",
+                       "node/12": "duplicate_phone",
+                       "node/13": "duplicate_nearby",
+                       "node/15": "duplicate_name"}, reasons
+    proposed = {p["payload"][dsu.OSM_ELEMENT_KEY] for p in proposals}
+    assert proposed == {"node/14", "node/11962805678", "node/11962830672"}, proposed
+    # coordinates ride along in the payload for later dedupe/approval checks
+    mosque = [p for p in proposals
+              if p["payload"][dsu.OSM_ELEMENT_KEY] == "node/11962805678"][0]
+    assert mosque["payload"][dsu.COORDS_KEY] == "31.1810590,31.1743179"
+    # name similarity tuning: Barakat pair not similar, variants are
+    assert not dsu.similar_name("المسجد الكبير بعزبة بركات", "مسجد عزبة محمد بركات")
+    assert dsu.similar_name("صيدلية النور الجديدة", "صيدلية النور")
+    assert dsu.phone_key("+20 100 123 4567") == dsu.phone_key("01001234567")
+    print("anti-duplication: OK (name/phone/nearby/in-run blocked; "
+          "Barakat mosques both proposed)")
+
+
+def unique_violation():
+    import urllib.error
+    calls = []
+
+    def fake_request(method, path, body=None):
+        calls.append(body["request_no"])
+        if body["request_no"].endswith("DUP"):
+            raise urllib.error.HTTPError(path, 409, "Conflict", {}, None)
+        return 201, None
+
+    original = dsu.supabase_request
+    dsu.supabase_request = fake_request
+    try:
+        rows = [{"request_no": "MG-20261225-OK111", "payload": {}},
+                {"request_no": "MG-20261225-DUP", "payload": {dsu.OSM_ELEMENT_KEY: "node/1"}}]
+        inserted, errors, skipped = dsu.insert_proposals(rows)
+    finally:
+        dsu.supabase_request = original
+    assert inserted == ["MG-20261225-OK111"], inserted
+    assert errors == [], errors
+    assert skipped == [{"request_no": "MG-20261225-DUP", "element": "node/1",
+                        "reason": "already_proposed"}], skipped
+    print("unique-violation handling: OK (409 treated as already proposed)")
 
 
 if __name__ == "__main__":
