@@ -1,94 +1,120 @@
-# Publish bridge — lets the assistant publish content updates to main
-# without any secret or token stored in this repository.
+# INSTALL: copy this file to .github/workflows/publish-bridge.yml
+# (GitHub web UI: Add file -> Create new file -> paste -> Commit).
+# It needs two repository secrets (Settings -> Secrets -> Actions):
+#   SUPABASE_URL               = https://<project-ref>.supabase.co
+#   SUPABASE_SERVICE_ROLE_KEY  = the service_role key (server-only)
 #
-# How it works:
-# 1. The assistant opens an issue titled "publish: <short description>"
-#    whose body contains one or more file blocks:
+# Publish bridge: every 10 minutes (and on manual run), fetch APPROVED
+# requests from Supabase and apply them to main. This is how the owner
+# publishes from the admin panel without any GitHub token in the browser:
+# the panel only writes a row (status=approved) to publish_requests;
+# this workflow (built-in GITHUB_TOKEN) does the commit.
 #
-#    ```file:path/relative/to/repo.json
-#    <full new file content>
-#    ```
-#
-# 2. This workflow (running with the built-in GITHUB_TOKEN) writes those
-#    files and commits them to main, then closes the issue with the
-#    commit link.
-#
-# Security: only issues opened by the repository owner are processed.
-# File paths are restricted to data/, images/ and articles/.
+# Request format: { files: [{path, content}, ...], message: "..." }
+# Paths are restricted to data/, images/, articles/.
 
 name: Publish bridge
 
 on:
-  issues:
-    types: [opened]
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
-  issues: write
+
+concurrency:
+  group: publish-bridge
+  cancel-in-progress: false
 
 jobs:
   publish:
-    if: >
-      startsWith(github.event.issue.title, 'publish:') &&
-      github.event.issue.user.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Apply file blocks from issue body
+      - name: Fetch and apply approved requests
         env:
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           python3 - <<'PY'
-          import os, re, sys, pathlib
+          import json, os, pathlib, sys, urllib.request
 
-          body = os.environ.get('ISSUE_BODY') or ''
-          pattern = re.compile(r'```file:([^\n`]+)\n(.*?)\n```', re.S)
-          blocks = pattern.findall(body)
-          if not blocks:
-              print('No file blocks found')
-              sys.exit(1)
+          base = os.environ['SUPABASE_URL'].rstrip('/')
+          key = os.environ['SUPABASE_SERVICE_ROLE_KEY']
+          headers = {
+              'apikey': key,
+              'Authorization': f'Bearer {key}',
+              'Content-Type': 'application/json',
+          }
+
+          def req(method, path, body=None):
+              r = urllib.request.Request(base + path, method=method, headers=headers,
+                                         data=json.dumps(body).encode() if body is not None else None)
+              with urllib.request.urlopen(r) as resp:
+                  raw = resp.read().decode()
+                  return json.loads(raw) if raw else None
+
+          rows = req('GET', '/rest/v1/publish_requests?status=eq.approved&order=created_at.asc&select=id,files,message')
+          print(f'{len(rows)} approved request(s)')
+          pathlib.Path('.publish-meta.json').write_text(json.dumps({'ids': [], 'messages': []}))
+          if not rows:
+              sys.exit(0)
+
           allowed = ('data/', 'images/', 'articles/')
-          written = []
-          for raw_path, content in blocks:
-              path = raw_path.strip().lstrip('/')
-              if '..' in path.split('/') or not path.startswith(allowed):
-                  print(f'Rejected path: {path}')
-                  sys.exit(1)
-              target = pathlib.Path(path)
-              target.parent.mkdir(parents=True, exist_ok=True)
-              target.write_text(content + '\n', encoding='utf-8')
-              written.append(path)
-          pathlib.Path('.publish-files.txt').write_text('\n'.join(written), encoding='utf-8')
-          print('Wrote:', written)
+          done, messages = [], []
+          for row in rows:
+              try:
+                  for f in row['files']:
+                      path = str(f['path']).strip().lstrip('/')
+                      if '..' in path.split('/') or not path.startswith(allowed):
+                          raise ValueError(f'rejected path: {path}')
+                      target = pathlib.Path(path)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_text(str(f['content']), encoding='utf-8')
+                  done.append(row['id'])
+                  if row.get('message'):
+                      messages.append(row['message'])
+              except Exception as e:
+                  print(f"request {row['id']} failed: {e}")
+                  req('PATCH', f"/rest/v1/publish_requests?id=eq.{row['id']}",
+                      {'status': 'failed', 'error': str(e)[:500]})
+          pathlib.Path('.publish-meta.json').write_text(json.dumps({'ids': done, 'messages': messages}))
+          print('applied:', done)
           PY
 
       - name: Commit and push
-        env:
-          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
+          if [ ! -s .publish-meta.json ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          while IFS= read -r f; do git add -- "$f"; done < .publish-files.txt
-          rm -f .publish-files.txt
+          git add data images articles 2>/dev/null || true
           if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_ENV"
+            echo "No file changes to commit"
           else
-            git commit -m "${ISSUE_TITLE#publish: }"
+            MSG=$(python3 -c "import json; m=json.load(open('.publish-meta.json'))['messages']; print(m[0] if m else 'Publish approved content')")
+            git commit -m "$MSG"
             git push
-            echo "changed=true" >> "$GITHUB_ENV"
-            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
-      - name: Report back and close issue
+      - name: Mark requests published
         env:
-          GH_TOKEN: ${{ github.token }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          if [ "$changed" = "true" ]; then
-            msg="Published in commit $sha — the site will update in a minute or two."
-          else
-            msg="No changes were needed (files already up to date)."
-          fi
-          gh issue comment ${{ github.event.issue.number }} --body "$msg"
-          gh issue close ${{ github.event.issue.number }}
+          python3 - <<'PY'
+          import json, os, urllib.request
+          meta = json.load(open('.publish-meta.json'))
+          base = os.environ['SUPABASE_URL'].rstrip('/')
+          key = os.environ['SUPABASE_SERVICE_ROLE_KEY']
+          for rid in meta['ids']:
+              body = json.dumps({'status': 'published', 'commit_sha': os.environ.get('sha', '')}).encode()
+              r = urllib.request.Request(f"{base}/rest/v1/publish_requests?id=eq.{rid}", method='PATCH',
+                  headers={'apikey': key, 'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'},
+                  data=body)
+              urllib.request.urlopen(r).read()
+          print('marked published:', meta['ids'])
+          PY
+          rm -f .publish-meta.json
