@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2746
+  "record_count": 2744
  },
  "records": [
   {
@@ -1779,14 +1779,6 @@
    "parent": "المناسبات والترفيه",
    "status": "UNVERIFIED",
    "href": "business/b00014/"
-  },
-  {
-   "name": "سوبر ماركت اولاد رجب",
-   "norm": "سوبرماركتاولادرجب",
-   "type": "business",
-   "parent": "التجارة والتسوق",
-   "status": "UNVERIFIED",
-   "href": "business/b00015/"
   },
   {
    "name": "بنزينة الكموني",
@@ -4795,14 +4787,6 @@
    "parent": "التجارة والتسوق",
    "status": "UNVERIFIED",
    "href": "business/b00396/"
-  },
-  {
-   "name": "اولاد رجب",
-   "norm": "اولادرجب",
-   "type": "business",
-   "parent": "التجارة والتسوق",
-   "status": "UNVERIFIED",
-   "href": "business/b00397/"
   },
   {
    "name": "قطنيات المحله فرع المحله الكبرى المشحمه",

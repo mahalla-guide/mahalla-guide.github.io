@@ -1,4 +1,194 @@
 {
-  "overrides": [],
-  "originals": {}
+  "overrides": [
+    {
+      "business_id": "b00015",
+      "action": "edit",
+      "fields": {
+        "active": false,
+        "contact": {
+          "phone": null,
+          "website": null,
+          "facebook": null
+        },
+        "name_ar": "سوبر ماركت اولاد رجب",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-24T21:14:01.726+00:00"
+    },
+    {
+      "business_id": "b00397",
+      "action": "edit",
+      "fields": {
+        "active": false,
+        "contact": {
+          "phone": "+20402219965",
+          "website": "http://www.awladragab.com/",
+          "facebook": "https://www.facebook.com/358583984687299"
+        },
+        "name_ar": "اولاد رجب",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-24T21:16:14.26+00:00"
+    }
+  ],
+  "originals": {
+    "b00015": {
+      "id": "b00015",
+      "slug": "b00015",
+      "name_ar": "سوبر ماركت اولاد رجب",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "supermarket",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.978841,
+          "lon": 31.177109,
+          "source": "OpenStreetMap (node/4518020290)",
+          "precision": "دقيقة على مستوى المبنى/النقطة في OSM"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/node/4518020290",
+          "extract": "Geofabrik Egypt extract 2026-12-09 (ODbL), via OSM",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": "node/4518020290",
+      "osm_kind": "shop=supermarket",
+      "area_assignment": {
+        "method": "nearest_anchor_by_distance",
+        "anchor": "مدينة المحلة الكبرى",
+        "distance_km": 1.73,
+        "note": "إسناد المنطقة تلقائي بأقرب نقطة موسومة (مدينة المحلة الكبرى، 1.7 كم) — يحتاج تأكيداً"
+      },
+      "verification_level": 3,
+      "source_name": "OpenStreetMap",
+      "source_url": "https://www.openstreetmap.org/node/4518020290",
+      "source_record_id": "node/4518020290",
+      "license": "ODbL-1.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً.",
+      "confidence_level": "low"
+    },
+    "b00397": {
+      "id": "b00397",
+      "slug": "b00397",
+      "name_ar": "اولاد رجب",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "grocery",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "ميدان المشحمة",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.978696,
+          "lon": 31.177115,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+20402219965",
+        "whatsapp": null,
+        "website": "http://www.awladragab.com/",
+        "facebook": "https://www.facebook.com/358583984687299"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "5dfde611-f661-40b4-8c09-9fe7667e2d0e",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "5dfde611-f661-40b4-8c09-9fe7667e2d0e",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.72,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "5dfde611-f661-40b4-8c09-9fe7667e2d0e",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    }
+  }
 }
