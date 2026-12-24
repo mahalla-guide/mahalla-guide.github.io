@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2744
+  "record_count": 2745
  },
  "records": [
   {
@@ -21955,6 +21955,14 @@
    "parent": "الخدمات المالية",
    "status": "PUBLISHED",
    "href": "business/b90003/"
+  },
+  {
+   "name": "جمعية أهل الخير بمنشأة الأمراء",
+   "norm": "جمعيهاهلالخيربمنشاهالامراء",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90004/"
   }
  ]
 }

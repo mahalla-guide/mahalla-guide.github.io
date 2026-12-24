@@ -139,6 +139,51 @@
       "data_extracted_at": "2026-12-11",
       "last_reviewed": "2026-12-24",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90004",
+      "slug": "b90004",
+      "name_ar": "جمعية أهل الخير بمنشأة الأمراء",
+      "name_en": null,
+      "name_popular": null,
+      "description": "جمعية أهلية محلية مقيدة برقم 1057 منذ 2007، تعمل في المساعدات الاجتماعية والأنشطة الصحية ورعاية الطفولة والأمومة وتمكين المرأة والحج والعمرة.",
+      "category_slug": "public-services",
+      "subcategory_slug": "ngos",
+      "specialty": "الجمعيات الأهلية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشأة الأمراء، وحدة محلة حسن، مركز المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: سجل وزارة التضامن الاجتماعي (moss.gov.eg) + أدلة أعمال منشورة — طلب MG-20261224-B0968",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-24"
+        }
+      ],
+      "contribution_id": "MG-20261224-B0968",
+      "data_extracted_at": "2026-12-24",
+      "last_reviewed": "2026-12-24",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }
