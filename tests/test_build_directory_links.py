@@ -12,8 +12,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def rec(bid, contact):
     return {"id": bid, "slug": bid, "name_ar": "نشاط " + bid, "name_en": None,
             "category_slug": "trade-shopping", "subcategory_slug": None,
+            "specialty": "تخصص تجريبي", "description": "وصف <b>النشاط</b>\nسطر ثانٍ",
+            "working_hours": "يومياً 9-5", "services": ["خدمة أولى", "خدمة ثانية"],
             "location": {"area_type": "city", "village_id": None,
-                         "district_id": None, "coordinates": None},
+                         "district_id": None, "coordinates": None,
+                         "address_text": "شارع تجريبي 1"},
             "contact": contact, "verification_status": "PUBLISHED"}
 
 
@@ -50,6 +53,10 @@ def main():
         assert "واتساب" in page and 'href="https://wa.me/201012345678"' in page
         assert '"sameAs"' in page and "facebook.com/share/1Cyz1Pkg9c" in page
         assert 'target="_blank" rel="noopener noreferrer"' in page
+        for txt in ("التخصص", "تخصص تجريبي", "العنوان بالتفصيل", "شارع تجريبي 1",
+                    "نبذة عن النشاط", "وصف &lt;b&gt;النشاط&lt;/b&gt;", "سطر ثانٍ",
+                    "مواعيد العمل", "يومياً 9-5", "الخدمات", "خدمة أولى"):
+            assert txt in page, txt
 
         bad = open(os.path.join(tmp, "business/b00001/index.html"), encoding="utf-8").read()
         assert "javascript:" not in bad and "notaurl" not in bad

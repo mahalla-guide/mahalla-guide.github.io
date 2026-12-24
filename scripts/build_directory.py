@@ -158,12 +158,16 @@ for r in B:
         if v: kv_rows.append(f"<tr><td><b>{k}</b></td><td>{v}</td></tr>")
     kvrow("الاسم", e(r["name_ar"]))
     kvrow("الاسم بالإنجليزية", e(r["name_en"]) if r.get("name_en") else None)
+    kvrow("الاسم الشائع", e(r["name_popular"]) if r.get("name_popular") else None)
     kvrow("القطاع", e(SECTORNAMES.get(r["category_slug"], r["category_slug"])))
     kvrow("التصنيف الفرعي", e(SUBNAMES.get(r["subcategory_slug"], "")) if r.get("subcategory_slug") else None)
+    kvrow("التخصص", e(r["specialty"]) if r.get("specialty") else None)
     if loc["area_type"] == "village" and loc["village_id"] and loc["village_id"] in VIL:
         kvrow("المنطقة", f'<a href="../../village/{loc["village_id"]}/">{e(VIL[loc["village_id"]]["name_ar"])}</a>')
     else:
         kvrow("المنطقة", "مدينة المحلة الكبرى")
+    kvrow("العنوان بالتفصيل", e(loc["address_text"]) if loc.get("address_text") else None)
+    kvrow("الحي / الشارع", e(" — ".join(x for x in (loc.get("neighborhood"), loc.get("street")) if x)) or None)
     contact = r.get("contact") or {}
     kvrow("الهاتف", e(contact["phone"]) if contact.get("phone") else None)
     wa = whatsapp_url(contact.get("whatsapp"))
@@ -175,19 +179,35 @@ for r in B:
     facebook = safe_url(contact.get("facebook"))
     if facebook:
         kvrow("صفحة فيسبوك", ext_link(facebook, "زيارة صفحة فيسبوك"))
+    kvrow("مواعيد العمل", e(r["working_hours"]) if r.get("working_hours") else None)
+    services = [str(s).strip() for s in (r.get("services") or []) if str(s).strip()]
+    if services:
+        kvrow("الخدمات", "<ul>" + "".join(f"<li>{e(s)}</li>" for s in services) + "</ul>")
+    gmaps = safe_url(loc.get("google_maps_url"))
+    if gmaps:
+        kvrow("الموقع على خرائط جوجل", ext_link(gmaps, "فتح في خرائط جوجل"))
     if loc.get("coordinates"):
         c = loc["coordinates"]
         kvrow("الإحداثيات", f'<span dir="ltr">{c["lat"]}, {c["lon"]}</span> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={c["lat"]},{c["lon"]}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a>')
     p3 = head(f'{r["name_ar"]} | {SECTORNAMES.get(r["category_slug"],"")} في المحلة الكبرى',
-              f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}.', 2, f'business/{r["id"]}/')
+              (r.get("description") or f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}.')[:300], 2, f'business/{r["id"]}/')
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
     p3 += f'<h1>{e(r["name_ar"])}</h1></div></section>'
-    p3 += f'<div class="wrap body"><div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
+    p3 += '<div class="wrap body">'
+    if r.get("description"):
+        paras = "".join(f"<p>{e(par)}</p>" for par in str(r["description"]).split("\n") if par.strip())
+        p3 += f'<section class="biz-desc"><h2>نبذة عن النشاط</h2>{paras}</section>'
+    p3 += f'<div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
     same_as = [u for u in (website, facebook) if u]
     ld = {"@context": "https://schema.org", "@type": "LocalBusiness",
           "name": r["name_ar"], "url": f"{BASE_URL}/business/{r['id']}/"}
     if contact.get("phone"):
         ld["telephone"] = contact["phone"]
+    if r.get("description"):
+        ld["description"] = r["description"]
+    if loc.get("address_text"):
+        ld["address"] = {"@type": "PostalAddress", "streetAddress": loc["address_text"],
+                         "addressLocality": "المحلة الكبرى", "addressCountry": "EG"}
     if same_as:
         ld["sameAs"] = same_as
     p3 += ('<script type="application/ld+json">'
