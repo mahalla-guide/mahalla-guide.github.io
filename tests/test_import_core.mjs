@@ -1,0 +1,86 @@
+// Offline tests for admin/import-core.mjs — run: node tests/test_import_core.mjs
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert';
+import { parseCSV, parseXLSX, validateImport, phoneKey, normName }
+  from '../admin/import-core.mjs';
+
+const cats = JSON.parse(readFileSync('data/categories/categories.json')).records;
+const villages = JSON.parse(readFileSync('data/geography/villages.json')).records;
+const directory = [
+  { id: 'b00002', name_ar: 'صيدلية د/أسماء عبيد', contact: { phone: '01012345678' }, location: { village_id: null } },
+];
+const requests = [
+  { request_no: 'MG-1', business_name: 'محل قائم', status: 'مرفوض',
+    payload: { 'اسم النشاط': 'محل قائم', 'رقم هاتف النشاط': '+201098765432' } },
+];
+const ctx = { cats, villages, directory, requests };
+const H = ['اسم النشاط*', 'القطاع*', 'التخصص*', 'المنطقة*', 'العنوان بالتفصيل*',
+  'وصف مختصر*', 'رقم هاتف النشاط*', 'موافقة نشر الهاتف*', 'الموقع أو فيسبوك',
+  'مواعيد العمل', 'مصدر البيانات*', 'ملاحظات'];
+const good = ['مخبز الشروق', 'المطاعم والأغذية', 'المخابز', 'بلقينا',
+  'شارع الجمهورية بجوار المدرسة', 'مخبز ينتج الخبز البلدي والحلويات الشرقية يومياً لأهالي القرية',
+  '01055554444', 'نعم', '', 'يومياً 6 صباحاً – 10 مساءً', 'زيارة ميدانية', ''];
+
+// phone normalization: +20 / 0020 / 0 are the same number
+assert.equal(phoneKey('+20 101 234 5678'), phoneKey('01012345678'));
+assert.equal(phoneKey('00201012345678'), phoneKey('01012345678'));
+assert.equal(normName('صيدلية النُّور'), normName('صيدليه النور'));
+
+// valid row maps sector/area names to slugs/ids
+let r = validateImport([H, good], ctx);
+assert.equal(r.fatal, null); assert.equal(r.valid, 1);
+assert.equal(r.rows[0].payload['القطاع'], 'food-restaurants');
+assert.equal(r.rows[0].payload['المنطقة'], 'v016'); // بلقينا
+assert.equal(r.rows[0].payload['مواعيد العمل'], 'يومياً 6 صباحاً – 10 مساءً');
+
+// slug + village id + free specialty -> أخرى + اكتب التخصص
+const free = [...good]; free[0] = 'ورشة الحدادة الحديثة'; free[1] = 'maintenance-crafts';
+free[2] = 'تشكيل معادن بالليزر'; free[3] = 'v041'; free[6] = '01155554444';
+r = validateImport([H, free], ctx);
+assert.equal(r.valid, 1);
+assert.equal(r.rows[0].payload['التخصص'], 'أخرى');
+assert.equal(r.rows[0].payload['اكتب التخصص'], 'تشكيل معادن بالليزر');
+
+// duplicates: directory name, directory phone (other format), request name,
+// request phone, within-file name and phone
+const dupDirName = [...good]; dupDirName[0] = 'صيدلية د/اسماء عبيد'; dupDirName[6] = '01255554444';
+const dupDirPhone = [...good]; dupDirPhone[0] = 'نشاط آخر تماماً'; dupDirPhone[6] = '+201012345678';
+const dupReq = [...good]; dupReq[0] = 'محل قائم'; dupReq[6] = '01555554444';
+const dupReqPhone = [...good]; dupReqPhone[0] = 'نشاط ثالث'; dupReqPhone[6] = '01098765432';
+r = validateImport([H, good, [...good], dupDirName, dupDirPhone, dupReq, dupReqPhone], ctx);
+assert.equal(r.valid, 1);
+assert.equal(r.duplicates, 5, JSON.stringify(r.rows.map(x => x.dupReasons)));
+
+// validation errors: short description, bad consent, unknown sector/area,
+// specialty of another sector, missing source, javascript: URL
+const bad = [...good]; bad[0] = 'نشاط ناقص'; bad[5] = 'قصير'; bad[7] = 'ربما';
+bad[1] = 'قطاع وهمي'; bad[3] = 'مكان وهمي'; bad[10] = ''; bad[8] = 'javascript:alert(1)';
+r = validateImport([H, bad], ctx);
+assert.equal(r.invalid, 1); assert.ok(r.rows[0].errors.length >= 5);
+const cross = [...good]; cross[2] = 'الصيدليات'; // health specialty under food
+r = validateImport([H, cross], ctx);
+assert.equal(r.invalid, 1); assert.match(r.rows[0].errors.join(), /يتبع قطاع/);
+
+// missing mandatory header + row cap are fatal, nothing imported
+r = validateImport([H.slice(0, 5), good.slice(0, 5)], ctx);
+assert.match(r.fatal, /أعمدة إلزامية مفقودة/);
+r = validateImport([H, ...Array.from({ length: 501 }, () => good)], ctx);
+assert.match(r.fatal, /الحد الأقصى 500/);
+
+// CSV: BOM + semicolon delimiter (Arabic Excel) + quoted field
+const csv = '\uFEFF' + H.join(';') + '\n' +
+  good.map(v => v.includes(';') || v.includes(',') ? '"' + v + '"' : v).join(';');
+r = validateImport(parseCSV(csv), ctx);
+assert.equal(r.valid, 1, JSON.stringify(r));
+
+// XLSX: the committed custom template parses; example row is valid
+const buf = readFileSync('admin/import-template.xlsx');
+const table = await parseXLSX(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+assert.equal(table[0][0], 'اسم النشاط*');
+r = validateImport(table, { cats, villages, directory: [], requests: [] });
+assert.equal(r.fatal, null);
+assert.equal(r.rows.length, 1);
+assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
+assert.equal(r.rows[0].payload['القطاع'], 'health-medical');
+
+console.log('test_import_core: all passed');

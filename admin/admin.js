@@ -28,9 +28,11 @@ function loadRole(){
 }
 function applyRole(){
   $('nav-users').hidden=!isOwner();
+  $('nav-import').hidden=!canEdit();
   var sr=$('s-role');if(sr)sr.textContent='الدور: '+(ROLE_AR[myRole]||myRole);
   [].forEach.call(document.querySelectorAll('.ctl-btn'),function(b){b.disabled=!canEdit()});
   if(view==='users'&&!isOwner())go('#/overview');
+  if(view==='import'&&!canEdit())go('#/overview');
   if(view==='requests')renderRows();
   if(view==='businesses')renderBiz();
   if(view==='detail'&&current)openDetail(current);
@@ -112,7 +114,7 @@ window.addEventListener('hashchange',function(){
 function route(){
   var h=location.hash.replace(/^#\/?/,'').split('/'),v=h[0]||'overview';
   lastHash=location.hash;
-  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',control:'التحكم والنشر',users:'المستخدمون والصلاحيات',categories:'القطاعات',locations:'المدن والقرى',notifications:'الإشعارات والمراقبة',settings:'الإعدادات والمساعدة'};
+  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',control:'التحكم والنشر',import:'استيراد الأنشطة',users:'المستخدمون والصلاحيات',categories:'القطاعات',locations:'المدن والقرى',notifications:'الإشعارات والمراقبة',settings:'الإعدادات والمساعدة'};
   if(!names[v])v='overview';
   var crumbs=[['الرئيسية','#/overview']];
   if(v==='requests'&&h[1]){var r=findReq(decodeURIComponent(h[1]));
@@ -124,14 +126,14 @@ function route(){
   document.title=names[v]+' | دليل المحلة الكبرى';
   if(businessExport)businessExport.route(v==='businesses');
   if(v==='overview')renderOverview();if(v==='requests')renderRows();
-  if(v==='users'){if(!isOwner()){go('#/overview');return}renderUsers()} if(v==='control')renderControl();if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(function(){loadOverrides(renderBiz)});if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
+  if(v==='users'){if(!isOwner()){go('#/overview');return}renderUsers()} if(v==='import'){if(!canEdit()){go('#/overview');return}renderImport()} if(v==='control')renderControl();if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(function(){loadOverrides(renderBiz)});if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
   closeMenu();$('main').focus({preventScroll:true});window.scrollTo(0,0);
 }
 function setCrumbs(c){var n=$('crumbs');n.innerHTML='';c.forEach(function(x,i){
   var last=i===c.length-1;
   if(x[1]&&!last){var a=el('a',null,x[0]);a.href=x[1];n.appendChild(a)}else{var s=el('span',last?'cur':null,x[0]);if(last)s.setAttribute('aria-current','page');n.appendChild(s)}
   if(!last)n.appendChild(el('span','sep','›'))})}
-function showView(v){['overview','requests','detail','businesses','control','users','categories','locations','notifications','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
+function showView(v){['overview','requests','detail','businesses','control','import','users','categories','locations','notifications','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
   var navk=v==='detail'?'requests':v;
   [].forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===navk)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 function findReq(no){return rows.filter(function(r){return r.request_no===no})[0]}
@@ -787,6 +789,124 @@ $('u-add').addEventListener('submit',function(ev){
     if(d&&d.ok){$('u-email').value='';toast('أُرسلت دعوة إلى '+email+' بدور '+ROLE_AR[role]);
       setMsg('u-msg','أُرسلت الدعوة — سيضع المستخدم كلمة مروره من رابط البريد.',true);renderUsers()}
     else setMsg('u-msg',userErr(d));
+  });
+});
+
+/* Excel import («استيراد الأنشطة», owner/editor): template download, upload,
+   preview with per-row validation + duplicate flags, then chosen valid rows
+   go to RPC import_requests (migration 009) which re-validates server-side
+   and inserts them as جديد requests — never direct publishing. Parsing and
+   validation live in import-core.mjs (unit-tested, no external library). */
+var impCore=null,impResult=null,impSel={};
+function renderImport(){
+  if(!impCore)import('./import-core.mjs?v=20261225-3').then(function(m){impCore=m})
+    .catch(function(){setMsg('imp-msg','تعذر تحميل وحدة الاستيراد. حدّث الصفحة.')});
+}
+function impAreaLabel(a){
+  if(a==='city-mahalla')return 'مدينة المحلة الكبرى';
+  var v=dir&&dir.villages.filter(function(x){return x.id===a})[0];
+  return v?v.name_ar:a;
+}
+function impCount(){
+  var n=Object.keys(impSel).length;
+  $('imp-count').textContent=n?('المختار للاستيراد: '+num(n)+' صف'):'';
+  $('imp-run').disabled=!n;
+}
+function impPreview(res){
+  impResult=res;impSel={};
+  var tb=$('imp-rows');tb.innerHTML='';
+  $('imp-result').innerHTML='';
+  if(res.fatal){
+    $('imp-wrap').hidden=true;$('imp-actions').hidden=true;
+    $('imp-summary').textContent='';setMsg('imp-msg',res.fatal);return;
+  }
+  setMsg('imp-msg','');
+  $('imp-summary').textContent='المعاينة: '+num(res.rows.length)+' صف — سليم '+num(res.valid)+
+    '، مكرر '+num(res.duplicates)+'، به أخطاء '+num(res.invalid)+
+    '. المكرر والخاطئ لن يُدخل.';
+  res.rows.forEach(function(r){
+    var tr=el('tr');
+    var state=r.ok?'<span class="run-state ok">سليم ✓</span>'
+      :'<span class="run-state bad">'+esc(r.errors.concat(r.dupReasons).join('؛ '))+'</span>';
+    tr.innerHTML='<td class="chk"><input type="checkbox" aria-label="اختيار الصف '+r.rowNum+'"'+
+      (r.ok?' checked':' disabled')+'></td>'+
+      '<td data-label="الصف">'+num(r.rowNum)+'</td>'+
+      '<td data-label="اسم النشاط" class="nm">'+esc(r.raw.name||'—')+'</td>'+
+      '<td data-label="القطاع">'+esc(r.payload?catName(r.payload['القطاع']):(r.raw.sector||'—'))+'</td>'+
+      '<td data-label="المنطقة">'+esc(r.payload?impAreaLabel(r.payload['المنطقة']):(r.raw.area||'—'))+'</td>'+
+      '<td data-label="الهاتف" class="ltr">'+esc(r.raw.phone||'—')+'</td>'+
+      '<td data-label="الحالة">'+state+'</td>';
+    var chk=tr.querySelector('input');
+    if(r.ok)impSel[r.rowNum]=r;
+    chk.addEventListener('change',function(){
+      if(chk.checked)impSel[r.rowNum]=r;else delete impSel[r.rowNum];impCount()});
+    tb.appendChild(tr);
+  });
+  $('imp-wrap').hidden=false;$('imp-actions').hidden=false;
+  $('imp-all').checked=res.valid>0;impCount();
+}
+$('imp-all').addEventListener('change',function(){
+  if(!impResult)return;
+  impSel={};
+  if(this.checked)impResult.rows.forEach(function(r){if(r.ok)impSel[r.rowNum]=r});
+  [].forEach.call($('imp-rows').querySelectorAll('input[type=checkbox]'),function(c,i){
+    var r=impResult.rows[i];c.checked=!!(r&&r.ok&&impSel[r.rowNum])});
+  impCount();
+});
+$('imp-file').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(!canEdit()){setMsg('imp-msg','الاستيراد للمالك والمحرر فقط.');return}
+  setMsg('imp-msg','جارٍ قراءة الملف وفحصه…',true);
+  var isCsv=/\.csv$/i.test(f.name);
+  var read=isCsv?f.text():f.arrayBuffer();
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261225-3'),
+               read,
+               new Promise(function(res){ensureDir(res)})])
+  .then(function(a){
+    impCore=a[0];
+    if(!dirOK)throw new Error('تعذر تحميل بيانات الدليل للمقارنة ومنع التكرار. حدّث الصفحة وحاول مرة أخرى.');
+    return (isCsv?Promise.resolve(impCore.parseCSV(a[1])):impCore.parseXLSX(a[1]))
+      .then(function(table){
+        impPreview(impCore.validateImport(table,{
+          cats:dir.cats,villages:dir.villages,directory:dir.recs,requests:rows}));
+      });
+  }).catch(function(e){
+    setMsg('imp-msg','تعذر قراءة الملف: '+((e&&e.message)||'صيغة غير مدعومة')+
+      ' — تأكد أنه ملف القالب .xlsx أو .csv.');
+  });
+});
+$('imp-run').addEventListener('click',function(){
+  var chosen=Object.keys(impSel).map(function(k){return impSel[k]})
+    .sort(function(a,b){return a.rowNum-b.rowNum});
+  if(!chosen.length)return;
+  confirmBox('استيراد '+num(chosen.length)+' نشاط',
+    'ستُدخل الصفوف المختارة كطلبات «جديد» في «طلبات الإضافة» لمراجعتك واعتمادك، ولن تُنشر مباشرة. هل تتابع؟',
+    'استيراد الآن').then(function(ok){
+    if(!ok)return;
+    var b=$('imp-run');b.disabled=true;b.textContent='جارٍ الاستيراد…';
+    var batch='IMP-'+new Date().toISOString().slice(0,19).replace(/[-:T]/g,'');
+    sb.rpc('import_requests',{p_rows:chosen.map(function(r){return r.payload}),p_batch:batch})
+    .then(function(r){
+      b.textContent='استيراد الصفوف السليمة المختارة';
+      if(r.error){
+        b.disabled=false;
+        setMsg('imp-msg','تعذر الاستيراد: '+(r.error.message||'خطأ')+
+          (/import_requests|function|schema cache/i.test(r.error.message||'')
+            ?' — قد تكون هجرة 009 غير مطبقة بعد.':''));
+        return;
+      }
+      var d=r.data||{},res=d.results||[];
+      var failed=res.filter(function(x){return !x.ok});
+      $('imp-result').innerHTML='<p class="msg ok">تم استيراد '+num(d.inserted||0)+
+        ' نشاط كطلبات «جديد» (دفعة '+esc(d.batch||batch)+') — راجعها واعتمدها من «طلبات الإضافة».</p>'+
+        (failed.length?'<p class="msg bad">رفض الخادم '+num(failed.length)+' صف: '+
+          failed.map(function(x){return esc(x.name)+' ('+esc(x.error)+')'}).join('؛ ')+'</p>':'');
+      toast('تم الاستيراد: '+num(d.inserted||0)+' طلب جديد');
+      impSel={};impCount();loadRequests();
+    }).catch(function(){
+      b.disabled=false;b.textContent='استيراد الصفوف السليمة المختارة';
+      setMsg('imp-msg','تعذر الاتصال. حاول مرة أخرى.');
+    });
   });
 });
 

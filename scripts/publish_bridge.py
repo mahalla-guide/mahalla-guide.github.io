@@ -64,6 +64,8 @@ KEYS = {
     "description": ["وصف مختصر للنشاط", "الوصف", "description"],
     "phone": ["رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone"],
     "website": ["الموقع أو صفحة فيسبوك (اختياري)", "الموقع أو صفحة فيسبوك", "website", "facebook"],
+    "working_hours": ["مواعيد العمل", "working_hours"],
+    "data_source": ["مصدر البيانات", "data_source"],
     "consent_phone": ["موافقة نشر رقم الهاتف",
                       "أوافق على نشر رقم هاتف النشاط في الدليل بعد المراجعة (اختياري)",
                       "consent_publish_phone", "publish_phone"],
@@ -296,11 +298,15 @@ def convert(req, ctx, existing, taken_ids):
         "specialty": specialty or None,
         "location": loc,
         "contact": contact,
-        "working_hours": None,
+        "working_hours": pick(payload, "working_hours") or None,
         "services": [],
         "verification_status": "PUBLISHED",
         "sources": [{
-            "name": f"مساهمة صاحب النشاط عبر نموذج الدليل — طلب {request_no}",
+            # Excel-imported rows declare their own source (mandatory in the
+            # template/RPC); never mislabel them as owner form submissions.
+            "name": (f"استيراد إكسل من لوحة التحكم — المصدر المعلن: {pick(payload, 'data_source')} — طلب {request_no}"
+                     if req.get("source") == "excel_import" and pick(payload, "data_source")
+                     else f"مساهمة صاحب النشاط عبر نموذج الدليل — طلب {request_no}"),
             "url": f"{BASE_URL}/add/",
             "license": None,
             "source_last_modified": date_part(req.get("reviewed_at"), today),
