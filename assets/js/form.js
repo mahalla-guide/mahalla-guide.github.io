@@ -1,30 +1,46 @@
 (function(){'use strict';
 var d=document,root=d.getElementById('intake');if(!root)return;
-var S={send:'إرسال الطلب',sending:'جارٍ الإرسال…',req:'هذا الحقل مطلوب',url:'أدخل رابطاً صحيحاً يبدأ بـ http:// أو https://',tel:'أدخل رقم هاتف صحيحاً',min:function(n){return 'الحد الأدنى '+n+' أحرف'},fix:'صحّح الحقول المحددة ثم أعد المحاولة.',ok:'تم استلام طلبك',oklead:'شكراً لك. وصل طلبك إلى القائم على الدليل وهو الآن قيد المراجعة.',statusLbl:'حالة الطلب',pending:'قيد المراجعة',refLbl:'رقم الطلب',copy:'نسخ الرقم',copied:'تم النسخ',keep:'احتفظ برقم الطلب لأي استفسار لاحق عنه.',nextT:'ماذا يحدث الآن؟',steps:['تصل بيانات نشاطك إلى القائم على الدليل.','يراجعها ويتحقق منها يدوياً قبل أي إدراج.','يُعتمد النشاط أو يُطلب استكمال بياناته أو يُرفض، ولا يُنشر أي نشاط تلقائياً.'],fail:'نعتذر، خدمة استقبال الطلبات غير متاحة مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.',mailLate:'تم استلام طلبك بنجاح، وهو قيد المراجعة. قد يتأخر إشعار التأكيد بسبب مشكلة مؤقتة في خدمة البريد.',wait:'انتظر قليلاً قبل إرسال طلب آخر.',off:'استقبال الطلبات غير مفعّل بعد في هذا الدليل، فلم يُرسل شيء. حاول لاحقاً.',cfg:'تعذر تحميل إعدادات النموذج.',pick:'اختر',again:'إرسال طلب آخر',home:'العودة إلى الرئيسية'};
+var S={send:'إرسال الطلب',sending:'جارٍ الإرسال…',req:'هذا الحقل مطلوب',url:'أدخل رابطاً صحيحاً يبدأ بـ http:// أو https://',tel:'أدخل رقم هاتف صحيحاً',min:function(n){return 'الحد الأدنى '+n+' أحرف'},fix:'صحّح الحقول المحددة ثم أعد المحاولة.',ok:'تم استلام طلبك',oklead:'شكراً لك. وصل طلبك إلى القائم على الدليل وهو الآن قيد المراجعة.',statusLbl:'حالة الطلب',pending:'قيد المراجعة',refLbl:'رقم الطلب',copy:'نسخ الرقم',copied:'تم النسخ',keep:'احتفظ برقم الطلب لأي استفسار لاحق عنه.',nextT:'ماذا يحدث الآن؟',steps:['تصل بيانات نشاطك إلى القائم على الدليل.','يراجعها ويتحقق منها يدوياً قبل أي إدراج.','يُعتمد النشاط أو يُطلب استكمال بياناته أو يُرفض، ولا يُنشر أي نشاط تلقائياً.'],fail:'نعتذر، خدمة استقبال الطلبات غير متاحة مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.',mailLate:'تم استلام طلبك بنجاح، وهو قيد المراجعة. قد يتأخر إشعار التأكيد بسبب مشكلة مؤقتة في خدمة البريد.',wait:'انتظر قليلاً قبل إرسال طلب آخر.',off:'استقبال الطلبات غير مفعّل بعد في هذا الدليل، فلم يُرسل شيء. حاول لاحقاً.',cfg:'تعذر تحميل إعدادات النموذج.',pick:'اختر',reqNote:'الحقول المعلّمة بـ * إلزامية، ولن يُرسل الطلب قبل اكتمالها.',pickFirst:'اختر القطاع أولاً',contact:'أدخل هاتفاً أو بريداً صحيحاً',again:'إرسال طلب آخر',home:'العودة إلى الرئيسية'};
 function el(t,a,c){var e=d.createElement(t);if(a)for(var k in a){if(k==='text')e.textContent=a[k];else e.setAttribute(k,a[k])}(c||[]).forEach(function(x){e.appendChild(x)});return e}
 Promise.all([fetch('../data/settings.json').then(function(r){return r.json()}),fetch('../data/forms.json').then(function(r){return r.json()})]).then(function(a){init(a[0].intake||{},a[1].add)}).catch(function(){root.appendChild(el('p',{'class':'notice',role:'alert',text:S.cfg}))});
 function init(cfg,fields){
  var form=el('form',{novalidate:''}),C={},W={},pendingRef=null,pendingTime=null;
+ form.appendChild(el('p',{text:S.reqNote,style:'font-size:14px;margin-bottom:16px'}));
  var honey=el('input',{type:'text',name:'_honey',tabindex:'-1',autocomplete:'off','aria-hidden':'true',style:'position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0'});form.appendChild(honey);
  fields.forEach(function(f){
   var w=el('div',{style:'margin-bottom:16px'}),id='fld-'+f.name,c;
   if(f.type==='checkbox'){c=el('input',{type:'checkbox',id:id,style:'width:auto;min-height:0;margin-inline-end:8px'});w.appendChild(el('label',{'for':id,style:'display:flex;align-items:flex-start'},[c,el('span',{text:f.label+(f.required?' *':'')})]));}
   else{w.appendChild(el('label',{'for':id,text:f.label+(f.required?' *':''),style:'display:block;font-size:14px;margin-bottom:2px'}));
    if(f.type==='textarea')c=el('textarea',{id:id,rows:'4',style:'width:100%;font:inherit;border:1px solid var(--line);border-radius:4px;padding:9px 10px;background:var(--bg);color:var(--ink)'});
-   else if(f.type==='select'){c=el('select',{id:id});c.appendChild(el('option',{value:'',text:S.pick}));f.options.forEach(function(o){c.appendChild(el('option',{value:o.v,text:o.t}))})}
+   else if(f.type==='select'){c=el('select',{id:id});c.appendChild(el('option',{value:'',text:f.depends_on?S.pickFirst:S.pick}));(f.options||[]).forEach(function(o){c.appendChild(el('option',{value:o.v,text:o.t}))})}
    else{c=el('input',{id:id,type:f.type==='tel'?'tel':f.type==='url'?'url':'text'});if(f.type!=='text')c.setAttribute('dir','ltr')}
    if(f.max)c.setAttribute('maxlength',f.max);w.appendChild(c);
    if(f.help)w.appendChild(el('div',{text:f.help,style:'font-size:12px;color:var(--mute)'}));}
   w.appendChild(el('div',{'class':'err',role:'alert',style:'color:var(--bad);font-size:13px'}));
   C[f.name]=c;W[f.name]=w;form.appendChild(w)});
+ fields.forEach(function(f){if(f.required)C[f.name].setAttribute('aria-required','true')});
+ function refreshDeps(){fields.forEach(function(f){
+   if(f.depends_on&&f.options_by){var parent=C[f.depends_on].value,cur=C[f.name].value;
+     while(C[f.name].options.length)C[f.name].remove(0);
+     C[f.name].appendChild(el('option',{value:'',text:parent?S.pick:S.pickFirst}));
+     (f.options_by[parent]||[]).forEach(function(o){C[f.name].appendChild(el('option',{value:o.v,text:o.t}))});
+     C[f.name].value=[].some.call(C[f.name].options,function(o){return o.value===cur})?cur:'';}
+   if(f.required_if){var on=C[f.required_if.field].value===f.required_if.value;
+     W[f.name].style.display=on?'':'none';if(!on){C[f.name].value='';err(f,'')}
+     C[f.name].setAttribute('aria-required',on?'true':'false');}})}
+ fields.forEach(function(f){C[f.name].addEventListener('change',function(){refreshDeps();err(f,check(f))});
+   C[f.name].addEventListener('blur',function(){err(f,check(f))})});
  function val(f){var c=C[f.name];return f.type==='checkbox'?(c.checked?'نعم':''):c.value.trim()}
- function check(f){var v=val(f);if(f.required&&!v)return S.req;if(!v)return '';
+ function isReq(f){return f.required||(f.required_if&&C[f.required_if.field].value===f.required_if.value)}
+ function check(f){var v=val(f);if(isReq(f)&&!v)return f.error||S.req;if(!v)return '';
   if(f.type==='url'&&!/^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v))return S.url;
-  if(f.type==='tel'&&!/^\+?[\d\s\-()]{7,20}$/.test(v))return S.tel;
-  if(f.min&&v.length<f.min)return S.min(f.min);return ''}
+  if(f.type==='tel'&&!/^\+?[\d\s\-()]{7,20}$/.test(v))return f.error||S.tel;
+  if(f.name==='submitter_contact'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)&&!/^\+?[\d\s\-()]{7,20}$/.test(v))return f.error||S.contact;
+  if(f.min&&v.length<f.min)return f.error||S.min(f.min);return ''}
  function err(f,m){W[f.name].querySelector('.err').textContent=m;if(m)C[f.name].setAttribute('aria-invalid','true');else C[f.name].removeAttribute('aria-invalid')}
  var st=el('div',{role:'status','aria-live':'polite'}),btn=el('button',{'class':'btn pri',type:'submit',text:S.send});
  form.appendChild(btn);form.appendChild(st);root.appendChild(form);
+ refreshDeps();
  function endpoint(){if(cfg.provider==='supabase'&&cfg.supabase_url&&cfg.supabase_anon_key)return cfg.supabase_url.replace(/\/$/,'')+'/rest/v1/rpc/submit_request';if(cfg.provider==='formsubmit'&&cfg.receiver_email)return (cfg.endpoint_template||'').replace('{email}',encodeURIComponent(cfg.receiver_email));if(cfg.provider==='test'&&cfg.endpoint)return cfg.endpoint;return ''}
  form.addEventListener('submit',function(ev){ev.preventDefault();st.textContent='';st.className='';
   var first=null,bad=0;fields.forEach(function(f){var m=check(f);err(f,m);if(m){bad++;if(!first)first=C[f.name]}});

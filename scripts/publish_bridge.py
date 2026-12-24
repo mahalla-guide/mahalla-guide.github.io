@@ -46,9 +46,10 @@ KEYS = {
     "location": ["المنطقة", "location", "area"],
     "address": ["العنوان بالتفصيل", "العنوان", "address"],
     "description": ["وصف مختصر للنشاط", "الوصف", "description"],
-    "phone": ["رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone"],
+    "phone": ["رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone"],
     "website": ["الموقع أو صفحة فيسبوك (اختياري)", "الموقع أو صفحة فيسبوك", "website", "facebook"],
-    "consent_phone": ["أوافق على نشر رقم هاتف النشاط في الدليل بعد المراجعة (اختياري)",
+    "consent_phone": ["موافقة نشر رقم الهاتف",
+                      "أوافق على نشر رقم هاتف النشاط في الدليل بعد المراجعة (اختياري)",
                       "consent_publish_phone", "publish_phone"],
 }
 
@@ -118,6 +119,8 @@ def convert(req, ctx, existing, taken_ids):
     name = pick(payload, "name") or str(req.get("business_name") or "").strip()
     category = pick(payload, "category")
     specialty = pick(payload, "specialty")
+    if specialty == "أخرى":
+        specialty = str(payload.get("اكتب التخصص") or "").strip()
     location = pick(payload, "location")
     address = pick(payload, "address")
     description = pick(payload, "description")
