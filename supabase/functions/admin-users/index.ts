@@ -133,15 +133,17 @@ Deno.serve(async (req: Request) => {
       return json(req, 400, { ok: false, error: "invalid_email_or_role" });
     }
     // Invite via Supabase Auth Admin API: sends an email; the invitee sets
-    // their own password. redirect_to lands them on the dashboard.
-    const inviteRes = await fetch(`${supabaseUrl}/auth/v1/invite`, {
+    // their own password. GoTrue reads redirect_to from the QUERY STRING
+    // (a body field is ignored and the link falls back to the project's
+    // Site URL), so it must go in the URL. The target must also be in the
+    // project's Redirect URLs allowlist, and Site URL should be the site.
+    const inviteUrl = `${supabaseUrl}/auth/v1/invite?redirect_to=${
+      encodeURIComponent("https://www.daleelelmahalla.com/admin/")
+    }`;
+    const inviteRes = await fetch(inviteUrl, {
       method: "POST",
       headers: svc,
-      body: JSON.stringify({
-        email,
-        data: { admin_role: newRole },
-        redirect_to: "https://www.daleelelmahalla.com/admin/",
-      }),
+      body: JSON.stringify({ email, data: { admin_role: newRole } }),
     });
     const invited = await inviteRes.json().catch(() => null);
     if (!inviteRes.ok || !invited?.id) {

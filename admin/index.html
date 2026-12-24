@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261225-3">
+<link rel="stylesheet" href="admin.css?v=20261225-4">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261225-3" defer></script>
+<script src="admin.js?v=20261225-4" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -30,6 +30,22 @@
       <div class="pw"><input id="login-pass" type="password" required autocomplete="current-password" dir="ltr" aria-describedby="login-msg"><button type="button" class="btn sm" id="pw-toggle" aria-pressed="false">إظهار</button></div>
       <button type="submit" class="btn pri" id="btn-login">دخول</button>
       <p id="login-msg" class="msg" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section id="view-setpass" class="login-page" hidden>
+  <div class="card login">
+    <div class="login-brand"><img class="brand-mark" src="../assets/images/logo-mark.webp" width="34" height="34" alt="شعار دليل المحلة الكبرى"><span>دليل المحلة الكبرى</span></div>
+    <h1>تعيين كلمة المرور</h1>
+    <p class="mute">أهلاً بك في لوحة إدارة الدليل. عيّن كلمة مرور لحسابك للمتابعة.</p>
+    <form id="form-setpass" novalidate>
+      <label for="setpass-pass">كلمة المرور الجديدة</label>
+      <input id="setpass-pass" type="password" required minlength="8" autocomplete="new-password" dir="ltr" aria-describedby="setpass-msg">
+      <label for="setpass-pass2">تأكيد كلمة المرور</label>
+      <input id="setpass-pass2" type="password" required minlength="8" autocomplete="new-password" dir="ltr" aria-describedby="setpass-msg">
+      <button type="submit" class="btn pri" id="btn-setpass">حفظ والدخول إلى اللوحة</button>
+      <p id="setpass-msg" class="msg" role="alert"></p>
     </form>
   </div>
 </section>
