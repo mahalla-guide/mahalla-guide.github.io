@@ -41,6 +41,7 @@
       <a href="#/overview" data-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z"/></svg>الرئيسية</a>
       <a href="#/requests" data-nav="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>طلبات الإضافة <span id="nav-count" class="nbadge" hidden></span></a>
       <a href="#/businesses" data-nav="businesses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>الأنشطة المنشورة</a>
+      <a href="#/control" data-nav="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>التحكم والنشر</a>
       <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>القطاعات</a>
       <a href="#/locations" data-nav="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>المدن والقرى</a>
       <a href="#/notifications" data-nav="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0"/></svg>الإشعارات والمراقبة <span id="nav-alert" class="n" hidden>!</span></a>
@@ -176,6 +177,26 @@
       <div class="actions"><button type="submit" class="btn danger" id="bd-save">حذف ونشر</button><button type="button" class="btn" id="bd-cancel">إلغاء</button></div>
     </form>
   </dialog>
+</section>
+
+
+<section id="view-control" hidden aria-labelledby="h-control">
+  <div class="page-head"><h1 id="h-control">التحكم والنشر</h1><button class="btn sm" id="ctl-refresh" type="button">تحديث الحالة</button></div>
+  <p class="mute">كل زر ينفّذ فوراً بمجرد الضغط عليه، من غير أي خطوات في GitHub أو Supabase. النشر يظهر على الموقع بعد البناء والفحص الحي (دقائق)، ومقترحات التحديث اليومي تصل إلى «طلبات الإضافة» للمراجعة والاعتماد، مع إشعار بالبريد.</p>
+  <div class="grid2">
+    <div class="card"><h2>النشر</h2>
+      <p class="mute small">ينشر كل المعتمد والتعديلات والحذف والإيقاف المعلّقة الآن.</p>
+      <button class="btn pri ctl-btn" id="ctl-publish" type="button">نشر الآن</button>
+      <div id="ctl-publish-status" class="ctl-status" role="status"></div>
+    </div>
+    <div class="card"><h2>التحديث اليومي من المصادر</h2>
+      <p class="mute small">يجلب الأنشطة الجديدة من OpenStreetMap كمقترحات مراجعة (بدون نشر تلقائي، وبدون تكرار).</p>
+      <div class="actions"><button class="btn pri ctl-btn" id="ctl-daily" type="button">تشغيل التحديث اليومي الآن</button>
+      <button class="btn ctl-btn" id="ctl-daily-dry" type="button">تجربة بدون إدخال</button></div>
+      <div id="ctl-daily-status" class="ctl-status" role="status"></div>
+    </div>
+  </div>
+  <p id="ctl-msg" class="msg" role="status"></p>
 </section>
 
 <section id="view-categories" hidden aria-labelledby="h-categories">
