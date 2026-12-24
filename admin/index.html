@@ -119,7 +119,7 @@
 </section>
 
 <section id="view-businesses" hidden aria-labelledby="h-businesses">
-  <div class="page-head"><h1 id="h-businesses">الأنشطة المنشورة</h1><span class="pill">تعديل وحذف</span><button id="b-export-open" class="btn pri" type="button" hidden>تصدير البيانات</button></div>
+  <div class="page-head"><h1 id="h-businesses">الأنشطة المنشورة</h1><span class="pill">تعديل وحذف وتفعيل</span><button id="b-export-open" class="btn pri" type="button" hidden>تصدير البيانات</button></div>
   <dialog id="b-export" aria-labelledby="b-export-title">
     <form method="dialog">
       <h2 id="b-export-title">تصدير بيانات الأنشطة</h2>
@@ -130,12 +130,13 @@
       <div class="business-export-actions"><button type="submit" class="btn">إغلاق</button><button id="b-export-download" class="btn pri" type="button" disabled>تنزيل</button></div>
     </form>
   </dialog>
-  <p class="mute">التعديل أو الحذف من هنا يُحفظ كطبقة إدارية فوق بيانات المصدر ويُطبَّق عند النشر (دقائق)، من غير مساس بالبيانات الأصلية — ويمكن التراجع عنه بزر «استرجاع الأصل».</p>
+  <p class="mute">التعديل أو الحذف أو الإيقاف من هنا يُحفظ كطبقة إدارية فوق بيانات المصدر ويُطبَّق عند النشر (دقائق)، من غير مساس بالبيانات الأصلية — ويمكن التراجع عنه بزر «استرجاع الأصل». النشاط غير النشط يختفي من الموقع ويبقى ظاهراً هنا للتفعيل.</p>
   <div class="toolbar">
     <div class="field grow"><label for="b-search">بحث</label><input id="b-search" type="search" placeholder="اسم النشاط أو الهاتف"></div>
     <div class="field"><label for="b-cat">القطاع</label><select id="b-cat"></select></div>
     <div class="field"><label for="b-area">المنطقة</label><select id="b-area"></select></div>
     <div class="field"><label for="b-ver">حالة التحقق</label><select id="b-ver"><option value="">الكل</option><option value="PUBLISHED">منشور ومؤكد</option><option value="UNVERIFIED">غير مؤكد</option></select></div>
+    <div class="field"><label for="b-act">حالة النشاط</label><select id="b-act"><option value="">الكل</option><option value="active">نشط</option><option value="inactive">غير نشط</option></select></div>
     <div class="field"><label for="b-sort">الترتيب</label><select id="b-sort"><option value="name">الاسم</option><option value="cat">القطاع</option><option value="area">المنطقة</option></select></div>
   </div>
   <p id="b-msg" class="msg" role="status"></p>

@@ -6,7 +6,7 @@ var CONFIRM_STATUS=['مرفوض','تم النشر'];
 var PER=20,BPER=25;
 var sb=null,rows=[],current=null,view='',loaded=false,businessExport=null;
 var R={filter:-1,q:'',sort:'new',page:1,sel:{}};
-var B={q:'',cat:'',area:'',ver:'',sort:'name',page:1};
+var B={q:'',cat:'',area:'',ver:'',act:'',sort:'name',page:1};
 var dir=null,dirP=null,dirOK=false,VMAP={};
 var OV={},ovLoaded=false,ovError=false,beCurrent=null,bdCurrent=null;
 function loadForms(){fetch('../data/forms.json').then(function(r){return r.json()}).then(function(f){(f.add||[]).forEach(function(x){if(x.options){var m={};x.options.forEach(function(o){m[o.v]=o.t});VMAP[x.label.replace(/\s*\*$/,'')]=m}});if(view==='detail'&&current&&!dirty())openDetail(current);else if(view==='requests')renderRows()}).catch(function(){})}
@@ -340,7 +340,7 @@ function ensureDir(cb){
   dirP.then(function(){['b-skel'].forEach(function(i){$(i).hidden=true});if(!dirOK)toast('تعذر تحميل بيانات الدليل العامة','bad');cb()});
 }
 
-/* businesses (admin edit/delete via overrides layer) */
+/* businesses (admin edit/delete/activate via overrides layer) */
 function fillSelect(id,opts,val){var s=$(id);if(s.options.length)return;opts.forEach(function(o){var e=el('option',null,o[1]);e.value=o[0];s.appendChild(e)});s.value=val||''}
 function renderBiz(){
   if(!dirOK){$('b-rows').innerHTML='';$('b-empty').hidden=false;$('b-empty').innerHTML='<strong>تعذر تحميل بيانات الدليل</strong><p>حدّث الصفحة وحاول مرة أخرى.</p>';return}
@@ -349,8 +349,10 @@ function renderBiz(){
   fillSelect('b-area',[['','كل المناطق']].concat(Object.keys(areas).sort(function(a,b){return a.localeCompare(b,'ar')}).map(function(a){return [a,a]})),B.area);
   $('b-cat').value=B.cat;
   var q=norm(B.q);
-  var l=dir.recs.filter(function(r){
+  var all=dir.recs.concat(inactiveRecs());
+  var l=all.filter(function(r){
     if(B.cat&&r.category_slug!==B.cat)return false;if(B.area&&r._area!==B.area)return false;if(B.ver&&r.verification_status!==B.ver)return false;
+    if(B.act==='active'&&isInactive(r))return false;if(B.act==='inactive'&&!isInactive(r))return false;
     return !q||r._n.indexOf(q)>=0});
   l.sort(function(a,b){
     if(B.sort==='cat')return catName(a.category_slug).localeCompare(catName(b.category_slug),'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
@@ -359,23 +361,66 @@ function renderBiz(){
   var pages=Math.max(1,Math.ceil(l.length/BPER));if(B.page>pages)B.page=pages;
   var tb=$('b-rows');tb.innerHTML='';
   l.slice((B.page-1)*BPER,B.page*BPER).forEach(function(r){var tr=el('tr');
-    var ph=(r.contact||{}).phone||'',ov=OV[r.id];
-    var badge=ov?(ov.action==='delete'?'<span class="ov-badge del">محذوف — بانتظار النشر</span>':'<span class="ov-badge">معدّل إدارياً</span>'):'';
-    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||'—')+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+(r.verification_status==='PUBLISHED'?'منشور ومؤكد':'غير مؤكد')+'</span></td><td data-label="إجراءات"><span class="row-actions"><a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a></span></td>';
+    var ph=(r.contact||{}).phone||'',ov=OV[r.id],inact=isInactive(r);
+    var badge=ov?(ov.action==='delete'?'<span class="ov-badge del">محذوف — بانتظار النشر</span>':(inact?'<span class="ov-badge del">غير نشط</span>':'<span class="ov-badge">معدّل إدارياً</span>')):'';
+    var ver=r.verification_status?(r.verification_status==='PUBLISHED'?'منشور ومؤكد':'غير مؤكد'):'—';
+    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||'—')+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+ver+'</span></td><td data-label="إجراءات"><span class="row-actions">'+(inact?'':'<a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a>')+'</span></td>';
     var act=tr.querySelector('.row-actions');
     function abtn(label,fn){var b=el('button','btn sm',label);b.type='button';b.disabled=ovError;b.addEventListener('click',function(){fn(r)});act.appendChild(b);return b}
     abtn('تعديل',openBizEdit);
+    if(inact)abtn('تفعيل',function(x){toggleBizActive(x,true)});
+    else if(!ov||ov.action!=='delete')abtn('إيقاف',function(x){toggleBizActive(x,false)});
     if(ov)abtn('استرجاع الأصل',restoreBiz);else abtn('حذف',openBizDelete);
     tb.appendChild(tr)});
   renderDeleted();
   var em=$('b-empty');em.hidden=l.length>0;if(!l.length)em.innerHTML='<strong>لا توجد أنشطة مطابقة</strong><p>غيّر البحث أو الفلاتر.</p>';
-  $('b-msg').textContent=num(l.length)+' من '+num(dir.recs.length)+' نشاط';
+  $('b-msg').textContent=num(l.length)+' من '+num(all.length)+' نشاط';
   pager('b-pager',l.length,B.page,BPER,function(p){B.page=p;renderBiz()});
 }
 
 /* admin overrides: edit/delete published businesses. Decisions are stored
    in Supabase business_overrides (RLS: admin only) and applied by the
    publish bridge on every run; removing the row restores the original. */
+function isInactive(r){var ov=OV[r.id];return !!(ov&&ov.action==='edit'&&ov.fields&&ov.fields.active===false)}
+/* Inactive businesses are removed from public records.json, so rebuild
+   their admin rows from the override fields saved at deactivation. */
+function inactiveRecs(){
+  var inDir={};dir.recs.forEach(function(r){inDir[r.id]=1});
+  return Object.keys(OV).filter(function(id){return !inDir[id]&&OV[id].action==='edit'&&OV[id].fields&&OV[id].fields.active===false})
+    .map(function(id){var f=OV[id].fields,loc=f.location||{},con=f.contact||{};
+      var vil=loc.area_type==='village'?dir.villages.filter(function(v){return v.id===loc.village_id})[0]:null;
+      return {id:id,slug:id,name_ar:f.name_ar||id,category_slug:f.category_slug||'',
+        specialty:f.specialty||null,description:f.description||null,working_hours:f.working_hours||null,
+        verification_status:null,_inactive:true,_vid:vil?vil.id:'',
+        _area:vil?vil.name_ar:'مدينة المحلة الكبرى',
+        _n:norm((f.name_ar||id)+' '+(con.phone||'')),
+        contact:{phone:con.phone||null,website:con.website||null,facebook:con.facebook||null},
+        location:{area_type:loc.area_type||'city',village_id:loc.village_id||null,address_text:loc.address_text||null}}});
+}
+/* Full current edit fields for a row (record + existing override), so
+   toggling active never loses earlier edits. */
+function currentBizFields(r){
+  var ov=OV[r.id],f=(ov&&ov.action==='edit'&&ov.fields)||{},loc=f.location||{},con=f.contact||{};
+  var area=loc.area_type==='village'?loc.village_id:(loc.area_type==='city'?'city-mahalla':(r._vid||'city-mahalla'));
+  return {name_ar:f.name_ar||r.name_ar,category_slug:f.category_slug||r.category_slug,
+    specialty:f.specialty!=null?f.specialty:(r.specialty||null),
+    description:f.description!=null?f.description:(r.description||null),
+    working_hours:f.working_hours!=null?f.working_hours:(r.working_hours||null),
+    contact:{phone:con.phone!=null?con.phone:((r.contact||{}).phone||null),
+             website:con.website!=null?con.website:((r.contact||{}).website||null),
+             facebook:con.facebook!=null?con.facebook:((r.contact||{}).facebook||null)},
+    location:area==='city-mahalla'
+      ?{area_type:'city',village_id:null,address_text:loc.address_text!=null?loc.address_text:((r.location||{}).address_text||null)}
+      :{area_type:'village',village_id:area,address_text:loc.address_text!=null?loc.address_text:((r.location||{}).address_text||null)}};
+}
+function toggleBizActive(r,activate){
+  var fields=currentBizFields(r);fields.active=activate;
+  var doSave=function(){saveOverride({business_id:r.id,action:'edit',fields:fields,note:(OV[r.id]||{}).note||null},
+    activate?('فُعّل «'+r.name_ar+'»'):('أُوقف «'+r.name_ar+'»'))};
+  if(activate){doSave();return}
+  confirmBox('إيقاف نشاط','سيُزال «'+r.name_ar+'» من الموقع والبحث وخريطة الموقع بعد النشر (دقائق)، ويبقى ظاهراً هنا بشارة «غير نشط» ويمكن تفعيله في أي وقت. هل تتابع؟','إيقاف النشاط')
+    .then(function(ok){if(ok)doSave()});
+}
 function loadOverrides(cb){
   if(ovLoaded){cb();return}
   if(!sb){cb();return}
@@ -453,8 +498,9 @@ $('be-form').addEventListener('submit',function(ev){
     location:area==='city-mahalla'
       ?{area_type:'city',village_id:null,address_text:$('be-address').value.trim()||null}
       :{area_type:'village',village_id:area,address_text:$('be-address').value.trim()||null}};
+  if(isInactive(beCurrent))fields.active=false; /* editing keeps it inactive */
   var b=$('be-save');b.disabled=true;
-  saveOverride({business_id:beCurrent.id,action:'edit',fields:fields,note:null},
+  saveOverride({business_id:beCurrent.id,action:'edit',fields:fields,note:(OV[beCurrent.id]||{}).note||null},
     'حُفظ تعديل «'+name+'»',function(ok){b.disabled=false;if(ok)$('biz-edit').close()});
 });
 function openBizDelete(r){
@@ -485,7 +531,7 @@ function restoreBiz(r){
 }
 
 $('b-search').addEventListener('input',debounce(function(){B.q=this.value.trim();B.page=1;renderBiz()},150));
-['cat','area','ver','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
+['cat','area','ver','act','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
 
 /* categories */
 function renderCats(){
