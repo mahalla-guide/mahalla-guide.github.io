@@ -1,0 +1,516 @@
+# -*- coding: utf-8 -*-
+"""Daily source update: OpenStreetMap -> review proposals in Supabase.
+
+Once a day this fetches named POIs from OpenStreetMap (Overpass API) for the
+Mahalla El-Kubra area, compares them with the published directory
+(data/businesses/records.json + contributions), and inserts genuinely NEW
+POIs into Supabase public.requests as status='جديد', source='daily_osm'.
+Nothing is published automatically: a proposal only reaches the site if the
+admin approves it in the dashboard, after which the existing publish bridge
+(scripts/publish_bridge.py) publishes and live-verifies it like any other
+approved request.
+
+Existing OSM records that changed (name/phone/kind) or stopped appearing in
+the extract are reported only; published data is never auto-edited.
+
+Dedupe, in order: same OSM element already in the directory; an existing
+request (any status) already carrying that OSM element id; normalized name
+matching an existing record (reported as possible duplicate, not inserted).
+
+Proposals per run are capped (default 20, deterministic element order) so
+the dashboard is never flooded; the remainder is counted in the report and
+picked up by later runs (already-proposed elements are deduped).
+
+Secrets come from the environment only (SUPABASE_URL,
+SUPABASE_SERVICE_ROLE_KEY), same handling as publish_bridge.py. Without
+them a real run exits 0 with a notice and changes nothing. --dry-run
+fetches, compares and reports without inserting (and without needing
+secrets, though request-level dedupe is then skipped and noted).
+
+A failed Overpass fetch exits non-zero and inserts nothing: partial data
+must never become proposals. See docs/DAILY_UPDATE.md.
+"""
+import argparse, datetime, hashlib, json, math, os, re, sys, time
+import unicodedata, urllib.error, urllib.parse, urllib.request
+
+ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OVERPASS_URL = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+USER_AGENT = "mahalla-guide daily-source-update (https://www.daleelelmahalla.com; contact via site)"
+CITY_ANCHOR = ("مدينة المحلة الكبرى", 30.9685, 31.1636, "city", None)
+MAX_DISTANCE_KM = 6.0          # same scope rule as scripts/build_businesses.py
+BBOX_MARGIN_LAT = 0.07         # ~7.8 km around the outermost anchors
+BBOX_MARGIN_LON = 0.08
+DEFAULT_CAP = 20
+NEW_STATUS = "جديد"
+SOURCE = "daily_osm"
+OSM_ELEMENT_KEY = "معرف عنصر OpenStreetMap"
+
+# Sector mapping replicated from scripts/build_businesses.py KIND_MAP (that
+# script runs its whole build on import, so it cannot be imported here).
+# Keep the two in sync: osm kind -> (sector_slug, subcategory_slug or None).
+KIND_MAP = {
+ "amenity=pharmacy": ("health-medical", "pharmacies"),
+ "amenity=restaurant": ("food-restaurants", "restaurants"),
+ "amenity=fast_food": ("food-restaurants", "fast-food"),
+ "amenity=cafe": ("food-restaurants", "cafes"),
+ "amenity=place_of_worship": ("public-services", "worship"),
+ "amenity=fuel": ("automotive-transport", None),
+ "amenity=hospital": ("health-medical", "hospitals"),
+ "amenity=clinic": ("health-medical", "clinics"),
+ "amenity=school": ("education", None),
+ "amenity=bank": ("financial-services", "banks"),
+ "amenity=community_centre": ("public-services", "community-centers"),
+ "amenity=grave_yard": ("public-services", None),
+ "amenity=cinema": ("events-entertainment", "entertainment-venues"),
+ "amenity=casino": ("events-entertainment", None),
+ "shop=supermarket": ("trade-shopping", "supermarket"),
+ "shop=clothes": ("trade-shopping", "clothing"),
+ "shop=bakery": ("food-restaurants", "bakeries"),
+ "shop=confectionery": ("food-restaurants", "desserts"),
+ "shop=houseware": ("trade-shopping", "home-supplies"),
+ "shop=electronics": ("trade-shopping", "electronics"),
+ "shop=department_store": ("trade-shopping", None),
+ "shop=wine": ("trade-shopping", None),
+ "shop=jewelry": ("trade-shopping", "gold-jewelry"),
+ "office=telecommunication": ("professional-services", None),
+ "office=company": ("professional-services", None),
+ "office=government": ("public-services", "government-offices"),
+ "leisure=fitness_centre": ("events-entertainment", "clubs"),
+ "leisure=sports_centre": ("events-entertainment", "clubs"),
+ "tourism=hostel": ("events-entertainment", None),
+ "tourism=guest_house": ("events-entertainment", None),
+ "tourism=artwork": ("events-entertainment", None),
+}
+KIND_KEYS = ("amenity", "shop", "office", "leisure", "tourism")
+
+
+def norm(s):
+    """Same normalization as publish_bridge.norm (Arabic-insensitive compare)."""
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    for a, b in [("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ة", "ه"), ("ؤ", "و"), ("ئ", "ي")]:
+        s = s.replace(a, b)
+    return re.sub(r"[\s\-_،,./()]+", "", s.lower())
+
+
+def digits(s):
+    return re.sub(r"\D", "", str(s or ""))
+
+
+def load_json(rel, default=None):
+    p = os.path.join(ROOT, rel)
+    if not os.path.exists(p):
+        return default
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def hav(a, b, c, d):
+    R = 6371.0
+    p1, p2 = math.radians(a), math.radians(c)
+    dp, dl = math.radians(c - a), math.radians(d - b)
+    x = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(x))
+
+
+def anchors():
+    villages = load_json("data/geography/villages.json", {"records": []})["records"]
+    out = [(v["name_ar"], v["coordinates"]["lat"], v["coordinates"]["lon"], "village", v["id"])
+           for v in villages if v.get("coordinates")]
+    out.append(CITY_ANCHOR)
+    return out
+
+
+def bbox(anchor_list):
+    lats = [a[1] for a in anchor_list]
+    lons = [a[2] for a in anchor_list]
+    return (min(lats) - BBOX_MARGIN_LAT, min(lons) - BBOX_MARGIN_LON,
+            max(lats) + BBOX_MARGIN_LAT, max(lons) + BBOX_MARGIN_LON)
+
+
+def overpass_query(bb):
+    south, west, north, east = bb
+    parts = []
+    for key in KIND_KEYS:
+        values = sorted({k.split("=", 1)[1] for k in KIND_MAP if k.startswith(key + "=")})
+        regex = "^(" + "|".join(values) + ")$"
+        parts.append(f'nwr["name"]["{key}"~"{regex}"]({south},{west},{north},{east});')
+    return "[out:json][timeout:120];\n(\n" + "\n".join(parts) + "\n);\nout center tags;"
+
+
+def fetch_overpass(bb):
+    """Single Overpass query; one retry with backoff on 429/504.
+
+    Raises RuntimeError on failure so the caller exits non-zero without
+    inserting anything from partial data."""
+    data = urllib.parse.urlencode({"data": overpass_query(bb)}).encode("utf-8")
+    last = None
+    for attempt in (1, 2):
+        req = urllib.request.Request(
+            OVERPASS_URL, data=data, method="POST",
+            headers={"User-Agent": USER_AGENT,
+                     "Content-Type": "application/x-www-form-urlencoded"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as ex:
+            last = f"Overpass HTTP {ex.code}"
+            if ex.code in (429, 504) and attempt == 1:
+                time.sleep(30)
+                continue
+            raise RuntimeError(last) from ex
+        except Exception as ex:  # network, timeout, bad JSON
+            last = f"Overpass fetch failed: {ex}"
+            if attempt == 1:
+                time.sleep(15)
+                continue
+            raise RuntimeError(last) from ex
+    raise RuntimeError(last or "Overpass fetch failed")
+
+
+def poi_kind(tags):
+    for key in KIND_KEYS:
+        kind = f"{key}={tags.get(key)}"
+        if kind in KIND_MAP:
+            return kind
+    return None
+
+
+def parse_overpass(data):
+    """Overpass JSON -> POI dicts (named, mapped kind, with coordinates)."""
+    pois, skipped = [], {"unnamed": 0, "unmapped": 0, "no_coords": 0}
+    for el in data.get("elements", []):
+        tags = el.get("tags") or {}
+        name = (tags.get("name:ar") or tags.get("name") or "").strip()
+        if not name:
+            skipped["unnamed"] += 1
+            continue
+        kind = poi_kind(tags)
+        if not kind:
+            skipped["unmapped"] += 1
+            continue
+        lat = el.get("lat", (el.get("center") or {}).get("lat"))
+        lon = el.get("lon", (el.get("center") or {}).get("lon"))
+        if lat is None or lon is None:
+            skipped["no_coords"] += 1
+            continue
+        pois.append({
+            "element": f"{el.get('type')}/{el.get('id')}",
+            "name": name,
+            "kind": kind,
+            "lat": lat, "lon": lon,
+            "phone": (tags.get("phone") or tags.get("contact:phone") or "").strip() or None,
+            "website": (tags.get("website") or tags.get("contact:website") or "").strip() or None,
+            "tags": tags,
+        })
+    # Deterministic order so the per-run cap is stable across runs.
+    pois.sort(key=lambda p: (p["element"].split("/")[0],
+                             int(p["element"].split("/")[1]) if p["element"].split("/")[1].isdigit() else 0))
+    return pois, skipped
+
+
+def nearest_anchor(poi, anchor_list):
+    best = min(anchor_list, key=lambda a: hav(poi["lat"], poi["lon"], a[1], a[2]))
+    return best, hav(poi["lat"], poi["lon"], best[1], best[2])
+
+
+def subcategory_names():
+    cats = load_json("data/categories/categories.json", {"records": []})["records"]
+    return {x["slug"]: x["name_ar"] for c in cats for x in c.get("subcategories", [])}
+
+
+def address_text(poi, anchor):
+    tags = poi["tags"]
+    parts = [tags.get(k, "").strip() for k in
+             ("addr:housenumber", "addr:street", "addr:suburb", "addr:city")]
+    parts = [p for p in parts if p]
+    if parts:
+        return "، ".join(parts)
+    # No address in OSM: say so honestly instead of inventing one. The
+    # reviewer confirms the real address before approval.
+    area = "مدينة المحلة الكبرى" if anchor[3] == "city" else f"قرية {anchor[0]}"
+    return f"{area} (لا عنوان مفصل في OpenStreetMap — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)"
+
+
+def proposal_payload(poi, anchor, dist_km, sub_names, today):
+    sector, sub = KIND_MAP[poi["kind"]]
+    osm_url = f"https://www.openstreetmap.org/{poi['element']}"
+    payload = {
+        "اسم النشاط": poi["name"],
+        "القطاع": sector,
+        "المنطقة": "city-mahalla" if anchor[3] == "city" else anchor[4],
+        "العنوان بالتفصيل": address_text(poi, anchor),
+        "وصف مختصر للنشاط": ("نشاط مسجل في OpenStreetMap — مقترح تحديث يومي بانتظار المراجعة. "
+                               f"المصدر: {osm_url}"),
+        "مصدر البيانات": f"OpenStreetMap ({poi['kind']})",
+        OSM_ELEMENT_KEY: poi["element"],
+        "رابط OpenStreetMap": osm_url,
+        "تاريخ الاستخراج": today,
+        "إسناد المنطقة": (f"تلقائي بأقرب نقطة موسومة ({anchor[0]}، {dist_km:.1f} كم) "
+                          "— يحتاج تأكيداً قبل الاعتماد"),
+    }
+    if sub and sub in sub_names:
+        payload["التخصص"] = sub_names[sub]
+    else:
+        payload["التخصص"] = "أخرى"
+        payload["اكتب التخصص"] = f"تصنيف OpenStreetMap: {poi['kind']}"
+    if poi["phone"]:
+        payload["رقم هاتف النشاط"] = poi["phone"]
+        # The number is already public in OSM (ODbL); the reviewer can flip
+        # this to «لا» in the dashboard before approving.
+        payload["موافقة نشر رقم الهاتف"] = "نعم"
+        payload["ملاحظة مصدر الهاتف"] = ("الرقم منشور أصلاً في OpenStreetMap (بيانات عامة)؛ "
+                                          "راجعه وغيّر موافقة النشر إلى «لا» إن لزم قبل الاعتماد")
+    else:
+        payload["موافقة نشر رقم الهاتف"] = "لا"
+    if poi["website"] and re.match(r"https?://", poi["website"]):
+        payload["الموقع أو صفحة فيسبوك"] = poi["website"]
+    return payload
+
+
+def request_no_for(element, today):
+    digest = hashlib.md5(element.encode("utf-8")).hexdigest().upper()
+    suffix = re.sub(r"[^A-Z0-9]", "", digest)[:5]
+    return f"MG-{today.replace('-', '')}-{suffix}"
+
+
+def classify(pois, records, contributions, existing_requests, anchor_list,
+             cap, today, sub_names=None):
+    """Compare fetched POIs with the directory. Pure/offline-testable.
+
+    Returns (report, proposals) where proposals are request rows to insert
+    (already capped); report counts everything, including the remainder."""
+    sub_names = sub_names if sub_names is not None else subcategory_names()
+    directory = list(records) + list(contributions)
+    by_element = {r["osm_element"]: r for r in directory if r.get("osm_element")}
+    by_name = {}
+    for r in directory:
+        by_name.setdefault(norm(r.get("name_ar")), r)
+    proposed_elements = {}
+    for req in existing_requests or []:
+        el = (req.get("payload") or {}).get(OSM_ELEMENT_KEY)
+        if el:
+            proposed_elements[el] = req
+
+    report = {
+        "fetched": len(pois), "in_scope": 0, "out_of_scope": 0,
+        "already_in_directory": 0, "already_proposed": 0,
+        "possible_duplicates": [], "new_candidates": 0,
+        "proposals": [], "remainder_over_cap": 0,
+        "changed": [], "missing_from_extract": [],
+    }
+    candidates = []
+    seen_elements = set()
+    for poi in pois:
+        if poi["element"] in seen_elements:
+            continue
+        seen_elements.add(poi["element"])
+        anchor, dist = nearest_anchor(poi, anchor_list)
+        existing = by_element.get(poi["element"])
+        if existing:
+            report["already_in_directory"] += 1
+            changes = {}
+            if norm(existing.get("name_ar")) != norm(poi["name"]):
+                changes["name"] = {"directory": existing.get("name_ar"), "osm": poi["name"]}
+            old_phone = digits((existing.get("contact") or {}).get("phone"))
+            if digits(poi["phone"]) != old_phone:
+                changes["phone"] = {"directory": (existing.get("contact") or {}).get("phone"),
+                                    "osm": poi["phone"]}
+            if existing.get("osm_kind") and existing["osm_kind"] != poi["kind"]:
+                changes["kind"] = {"directory": existing["osm_kind"], "osm": poi["kind"]}
+            if changes:
+                report["changed"].append({"id": existing.get("id"), "element": poi["element"],
+                                           "name_ar": existing.get("name_ar"), "changes": changes})
+            continue
+        if dist > MAX_DISTANCE_KM:
+            report["out_of_scope"] += 1
+            continue
+        report["in_scope"] += 1
+        if poi["element"] in proposed_elements:
+            report["already_proposed"] += 1
+            continue
+        dup = by_name.get(norm(poi["name"]))
+        if dup:
+            report["possible_duplicates"].append(
+                {"element": poi["element"], "name": poi["name"],
+                 "matches_id": dup.get("id"), "matches_name": dup.get("name_ar")})
+            continue
+        candidates.append((poi, anchor, dist))
+
+    # Existing OSM records that no longer appear: report only, never delete.
+    for element, r in sorted(by_element.items()):
+        if element not in seen_elements:
+            report["missing_from_extract"].append(
+                {"id": r.get("id"), "element": element, "name_ar": r.get("name_ar")})
+
+    report["new_candidates"] = len(candidates)
+    proposals = []
+    for poi, anchor, dist in candidates[:cap]:
+        row = {
+            "request_no": request_no_for(poi["element"], today),
+            "business_name": poi["name"],
+            "status": NEW_STATUS,
+            "source": SOURCE,
+            "payload": proposal_payload(poi, anchor, dist, sub_names, today),
+        }
+        proposals.append(row)
+        report["proposals"].append({"request_no": row["request_no"],
+                                     "element": poi["element"], "name": poi["name"],
+                                     "area": row["payload"]["المنطقة"]})
+    report["remainder_over_cap"] = max(0, len(candidates) - cap)
+    return report, proposals
+
+
+# --- Supabase (same secret handling as publish_bridge.py) -------------------
+
+def supabase_env():
+    url = (os.environ.get("SUPABASE_URL") or "").rstrip("/")
+    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or ""
+    return url, key
+
+
+def supabase_request(method, path, body=None):
+    url, key = supabase_env()
+    headers = {"apikey": key, "Content-Type": "application/json",
+               "Prefer": "return=minimal"}
+    # New-style sb_secret_ keys are not JWTs: sending them as Bearer makes
+    # PostgREST reject writes with 403. Legacy service_role JWTs need it.
+    if not key.startswith("sb_"):
+        headers["Authorization"] = f"Bearer {key}"
+    req = urllib.request.Request(
+        url + path, method=method,
+        data=json.dumps(body).encode("utf-8") if body is not None else None,
+        headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        raw = resp.read().decode("utf-8")
+        return resp.status, json.loads(raw) if raw else None
+
+
+def fetch_existing_requests():
+    q = urllib.parse.urlencode({
+        "select": "request_no,status,source,payload",
+        "order": "created_at.asc",
+        "limit": "5000",
+    })
+    _, rows = supabase_request("GET", f"/rest/v1/requests?{q}")
+    return rows or []
+
+
+def insert_proposals(proposals):
+    inserted, errors = [], []
+    for row in proposals:
+        try:
+            supabase_request("POST", "/rest/v1/requests", row)
+            inserted.append(row["request_no"])
+        except Exception as ex:
+            errors.append({"request_no": row["request_no"], "error": str(ex)})
+    return inserted, errors
+
+
+def markdown_summary(report):
+    lines = [
+        "## التحديث اليومي من OpenStreetMap",
+        "",
+        f"- عناصر جُلبت (مسماة ومصنفة): {report['fetched']}",
+        f"- داخل النطاق: {report['in_scope']}، خارج النطاق (>6 كم): {report['out_of_scope']}",
+        f"- موجودة أصلاً في الدليل: {report['already_in_directory']}",
+        f"- مقترحة من قبل (أي حالة): {report['already_proposed']}",
+        f"- تكرارات محتملة بالاسم (لم تُدخل): {len(report['possible_duplicates'])}",
+        f"- مرشحات جديدة: {report['new_candidates']}",
+        f"- مقترحات هذا التشغيل: {len(report['proposals'])}"
+        + (f" (تجريبي — لم تُدخل)" if report.get("dry_run") else f"، أُدخلت: {len(report.get('inserted', []))}"),
+        f"- متبقٍ فوق الحد اليومي: {report['remainder_over_cap']}",
+        f"- سجلات OSM قائمة تغيّرت (تقرير فقط): {len(report['changed'])}",
+        f"- سجلات OSM لم تظهر في الاستخراج (تقرير فقط): {len(report['missing_from_extract'])}",
+    ]
+    if report.get("note"):
+        lines += ["", report["note"]]
+    if report["proposals"]:
+        lines += ["", "### المقترحات", ""]
+        lines += [f"- {p['name']} ({p['element']}) — {p['area']} — {p['request_no']}"
+                  for p in report["proposals"]]
+    if report["changed"]:
+        lines += ["", "### تغيّرات في سجلات قائمة (لا تعديل تلقائي)", ""]
+        lines += [f"- {c['id']} {c['name_ar']}: {json.dumps(c['changes'], ensure_ascii=False)}"
+                  for c in report["changed"][:50]]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--dry-run", action="store_true",
+                    help="fetch + compare + report, insert nothing")
+    ap.add_argument("--input", help="Overpass JSON file instead of fetching (offline/testing)")
+    ap.add_argument("--existing-requests",
+                    help="JSON file of existing requests instead of fetching from Supabase")
+    ap.add_argument("--max-proposals", type=int, default=DEFAULT_CAP)
+    ap.add_argument("--report", help="write JSON report to this path")
+    ap.add_argument("--summary", help="write Markdown summary to this path")
+    args = ap.parse_args()
+    today = datetime.date.today().isoformat()
+    url, key = supabase_env()
+    have_secrets = bool(url and key)
+
+    if not args.dry_run and not have_secrets and not args.input:
+        print("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY غير مضبوطة — لا تغيير")
+        return 0
+
+    anchor_list = anchors()
+    if args.input:
+        with open(args.input, encoding="utf-8") as f:
+            data = json.load(f)
+    else:
+        try:
+            data = fetch_overpass(bbox(anchor_list))
+        except RuntimeError as ex:
+            print(f"فشل جلب OpenStreetMap: {ex} — لم يُدخل شيء", file=sys.stderr)
+            return 1
+    pois, skipped = parse_overpass(data)
+
+    records = load_json("data/businesses/records.json", {"records": []})["records"]
+    contributions = load_json("data/businesses/contributions.json", {"records": []})["records"]
+
+    note = None
+    if args.existing_requests:
+        with open(args.existing_requests, encoding="utf-8") as f:
+            existing_requests = json.load(f)
+    elif have_secrets:
+        existing_requests = fetch_existing_requests()
+    else:
+        existing_requests = []
+        note = ("ملاحظة: أسرار Supabase غير مضبوطة، فتخطّينا فحص الطلبات القائمة؛ "
+                "أعداد «مقترحة من قبل» قد تكون أقل من الحقيقة في هذا التشغيل التجريبي.")
+
+    report, proposals = classify(pois, records, contributions, existing_requests,
+                                 anchor_list, args.max_proposals, today)
+    report["skipped_unmapped_or_unnamed"] = skipped
+    report["dry_run"] = bool(args.dry_run)
+    report["date"] = today
+    if note:
+        report["note"] = note
+
+    exit_code = 0
+    if args.dry_run:
+        report["inserted"] = []
+    elif not have_secrets:
+        report["inserted"] = []
+        report["note"] = "أسرار Supabase غير مضبوطة — لم تُدخل مقترحات"
+    else:
+        inserted, errors = insert_proposals(proposals)
+        report["inserted"] = inserted
+        report["insert_errors"] = errors
+        if errors:
+            exit_code = 1
+
+    print(markdown_summary(report))
+    if args.report:
+        with open(args.report, "w", encoding="utf-8") as f:
+            json.dump(report, f, ensure_ascii=False, indent=2)
+    if args.summary:
+        with open(args.summary, "w", encoding="utf-8") as f:
+            f.write(markdown_summary(report))
+    return exit_code
+
+
+if __name__ == "__main__":
+    sys.exit(main())
