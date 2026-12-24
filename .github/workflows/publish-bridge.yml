@@ -1,0 +1,94 @@
+# Publish bridge — lets the assistant publish content updates to main
+# without any secret or token stored in this repository.
+#
+# How it works:
+# 1. The assistant opens an issue titled "publish: <short description>"
+#    whose body contains one or more file blocks:
+#
+#    ```file:path/relative/to/repo.json
+#    <full new file content>
+#    ```
+#
+# 2. This workflow (running with the built-in GITHUB_TOKEN) writes those
+#    files and commits them to main, then closes the issue with the
+#    commit link.
+#
+# Security: only issues opened by the repository owner are processed.
+# File paths are restricted to data/, images/ and articles/.
+
+name: Publish bridge
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: >
+      startsWith(github.event.issue.title, 'publish:') &&
+      github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply file blocks from issue body
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, pathlib
+
+          body = os.environ.get('ISSUE_BODY') or ''
+          pattern = re.compile(r'```file:([^\n`]+)\n(.*?)\n```', re.S)
+          blocks = pattern.findall(body)
+          if not blocks:
+              print('No file blocks found')
+              sys.exit(1)
+          allowed = ('data/', 'images/', 'articles/')
+          written = []
+          for raw_path, content in blocks:
+              path = raw_path.strip().lstrip('/')
+              if '..' in path.split('/') or not path.startswith(allowed):
+                  print(f'Rejected path: {path}')
+                  sys.exit(1)
+              target = pathlib.Path(path)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_text(content + '\n', encoding='utf-8')
+              written.append(path)
+          pathlib.Path('.publish-files.txt').write_text('\n'.join(written), encoding='utf-8')
+          print('Wrote:', written)
+          PY
+
+      - name: Commit and push
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while IFS= read -r f; do git add -- "$f"; done < .publish-files.txt
+          rm -f .publish-files.txt
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_ENV"
+          else
+            git commit -m "${ISSUE_TITLE#publish: }"
+            git push
+            echo "changed=true" >> "$GITHUB_ENV"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Report back and close issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$changed" = "true" ]; then
+            msg="Published in commit $sha — the site will update in a minute or two."
+          else
+            msg="No changes were needed (files already up to date)."
+          fi
+          gh issue comment ${{ github.event.issue.number }} --body "$msg"
+          gh issue close ${{ github.event.issue.number }}
