@@ -29,7 +29,7 @@ Conflicts (address vs chosen area, specialty vs sector, local-unit/other area,
 possible duplicate) hold that one request with a reason in the report; they
 never silently reclassify and never block the rest of the batch.
 """
-import argparse, datetime, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+import argparse, datetime, json, math, os, re, sys, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
@@ -64,6 +64,63 @@ def norm(s):
 
 def digits(s):
     return re.sub(r"\D", "", str(s or ""))
+
+
+def phone_key(s):
+    """Same normalization as daily_source_update.phone_key: +20/0020/0
+    writings of one Egyptian number must compare equal, otherwise a
+    daily_osm proposal could slip past the duplicate guard on format."""
+    d = digits(s)
+    if d.startswith("0020"):
+        d = d[4:]
+    elif d.startswith("20") and len(d) > 10:
+        d = d[2:]
+    return d.lstrip("0")
+
+
+_GENERIC_RAW = ("مسجد المسجد صيدلية مطعم كافيه مقهى محل سوبر ماركت مدرسة مستشفى "
+                "عيادة محطة بنزين وقود ورشة مكتب شركة مركز سنتر عزبة قرية الكبير "
+                "الكبرى الجديدة الجديد الأهلي العام").split()
+GENERIC_TOKENS = {norm(w) for w in _GENERIC_RAW}
+
+
+def similar_name(a, b):
+    """Mirror of daily_source_update.similar_name (nearby-duplicate rule)."""
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    if min(len(na), len(nb)) >= 6 and (na in nb or nb in na):
+        return True
+    ta = {norm(w) for w in re.split(r"[\s\-_،,./()]+", str(a or "")) if norm(w)}
+    tb = {norm(w) for w in re.split(r"[\s\-_،,./()]+", str(b or "")) if norm(w)}
+    if not ta or not tb:
+        return False
+    shared = ta & tb
+    if not (shared - GENERIC_TOKENS):
+        return False
+    return len(shared) / len(ta | tb) >= 0.6
+
+
+def parse_coords(value):
+    try:
+        if isinstance(value, dict):
+            return float(value["lat"]), float(value["lon"])
+        parts = str(value or "").replace(";", ",").split(",")
+        if len(parts) == 2:
+            return float(parts[0]), float(parts[1])
+    except (TypeError, ValueError, KeyError):
+        pass
+    return None
+
+
+def haversine_m(a, b, c, d):
+    R = 6371000.0
+    p1, p2 = math.radians(a), math.radians(c)
+    dp, dl = math.radians(c - a), math.radians(d - b)
+    x = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * R * math.asin(math.sqrt(x))
 
 
 def load_json(rel, default=None):
@@ -171,15 +228,26 @@ def convert(req, ctx, existing, taken_ids):
         return None, f"منطقة غير معروفة: {location or '(فارغة)'}"
 
     # Duplicate guard against the published directory and other contributions.
-    nname, nphone = norm(name), digits(phone)
+    # Phone comparison is format-insensitive (+20/0020/0), and a proposal
+    # carrying coordinates (daily_osm «إحداثيات») is also held when a
+    # similarly-named record sits within 150 m — proximity alone never
+    # blocks, so distinct nearby activities (e.g. two mosques) still pass.
+    nname, nphone = norm(name), phone_key(phone)
+    coords = parse_coords(payload.get("إحداثيات"))
     for r in existing:
         if r.get("contribution_id") == request_no:
             continue
         if norm(r.get("name_ar")) == nname:
             return None, f"تكرار محتمل: اسم مطابق لسجل قائم {r.get('id')}"
-        rphone = digits((r.get("contact") or {}).get("phone"))
+        rphone = phone_key((r.get("contact") or {}).get("phone"))
         if nphone and rphone and nphone == rphone:
             return None, f"تكرار محتمل: رقم هاتف مطابق لسجل قائم {r.get('id')}"
+        if coords:
+            rc = parse_coords((r.get("location") or {}).get("coordinates"))
+            if rc and haversine_m(coords[0], coords[1], rc[0], rc[1]) <= 150 \
+                    and similar_name(name, r.get("name_ar")):
+                return None, (f"تكرار محتمل: اسم مشابه لسجل قائم {r.get('id')} "
+                              "على بعد أقل من 150 متراً")
 
     contact = {"phone": phone if (phone and consent) else None,
                "whatsapp": None, "website": None, "facebook": None}
