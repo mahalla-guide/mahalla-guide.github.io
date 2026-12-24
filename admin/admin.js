@@ -1,4 +1,17 @@
 (function(){'use strict';
+/* Invite/recovery landing: Supabase email links return here with the
+   session in the URL hash (#access_token=...&type=invite|recovery), which
+   collides with the SPA hash router. Capture it before routing; the
+   supabase client (detectSessionInUrl) consumes the tokens, then we show
+   «تعيين كلمة المرور» instead of the dashboard. */
+var AUTH_LANDING=(function(){
+  var h=location.hash.replace(/^#/,'');
+  if(h.indexOf('access_token=')<0&&h.indexOf('error=')<0)return null;
+  var q={};h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});
+  if(q.type==='invite'||q.type==='recovery'||q.error)return q;
+  return null;
+})();
+function cleanAuthHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 var STATUSES=['جديد','قيد المراجعة','يحتاج استكمال','مرفوض','معتمد للنشر','تم النشر'];
 var OPEN=[0,1,2];
 var SKIP_KEYS=['رقم الطلب','نوع الطلب','الصفحة','وقت الإرسال','أقر بأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها واعتمادها'];
@@ -69,18 +82,24 @@ function init(){
   $('pw-toggle').addEventListener('click',function(){var i=$('login-pass'),s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'إخفاء':'إظهار';this.setAttribute('aria-pressed',s)});
   fetch('config.json').then(function(r){return r.json()}).then(function(cfg){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
-    sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key);
+    sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
     return (cfg.business_export_enabled===true?import('./business-export.mjs').then(function(m){
       businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
-      if(r.data&&r.data.session){enter(r.data.session)}else{showLogin()}
+      var session=r.data&&r.data.session;
+      if(AUTH_LANDING){
+        cleanAuthHash();
+        if(session&&(AUTH_LANDING.type==='invite'||AUTH_LANDING.type==='recovery')){showSetPass(session);return}
+        showLogin();setMsg('login-msg','رابط الدعوة غير صالح أو منتهي الصلاحية. اطلب من المالك إرسال دعوة جديدة.');return;
+      }
+      if(session){enter(session)}else{showLogin()}
     });
   }).catch(function(e){if(window.console)console.error('admin init',e);showLogin();setMsg('login-msg','تعذر تحميل الإعدادات. تحقق من الاتصال.')});
 }
-function showLogin(){$('app').hidden=true;$('view-login').hidden=false;document.title='تسجيل الدخول | دليل المحلة الكبرى';setTimeout(function(){$('login-email').focus()},50)}
+function showLogin(){$('app').hidden=true;$('view-setpass').hidden=true;$('view-login').hidden=false;document.title='تسجيل الدخول | دليل المحلة الكبرى';setTimeout(function(){$('login-email').focus()},50)}
 function enter(session){
-  $('view-login').hidden=true;$('app').hidden=false;
+  $('view-login').hidden=true;$('view-setpass').hidden=true;$('app').hidden=false;
   var em=(session&&session.user&&session.user.email)||'';myEmail=em;$('who').textContent=em;$('s-email').textContent=em||'—';
   route();loadRequests();loadForms();loadRole();
 }
@@ -95,6 +114,28 @@ $('form-login').addEventListener('submit',function(ev){
     $('login-pass').value='';if(!location.hash)location.hash='#/overview';enter(r.data&&r.data.session);
   }).catch(function(){b.disabled=false;b.textContent='دخول';setMsg('login-msg','تعذر الاتصال. حاول مرة أخرى.')});
 });
+
+var pendingSession=null;
+function showSetPass(session){
+  pendingSession=session;
+  $('app').hidden=true;$('view-login').hidden=true;$('view-setpass').hidden=false;
+  document.title='تعيين كلمة المرور | دليل المحلة الكبرى';
+  setTimeout(function(){$('setpass-pass').focus()},50);
+}
+$('form-setpass').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var p1=$('setpass-pass').value,p2=$('setpass-pass2').value;
+  if(p1.length<8){setMsg('setpass-msg','كلمة المرور يجب ألا تقل عن 8 أحرف.');return}
+  if(p1!==p2){setMsg('setpass-msg','كلمتا المرور غير متطابقتين.');return}
+  var b=$('btn-setpass');b.disabled=true;b.textContent='جارٍ الحفظ…';setMsg('setpass-msg','');
+  sb.auth.updateUser({password:p1}).then(function(r){
+    b.disabled=false;b.textContent='حفظ والدخول إلى اللوحة';
+    if(r.error){setMsg('setpass-msg','تعذر حفظ كلمة المرور. قد يكون رابط الدعوة منتهياً؛ اطلب دعوة جديدة.');return}
+    $('setpass-pass').value='';$('setpass-pass2').value='';
+    AUTH_LANDING=null;location.hash='#/overview';
+    sb.auth.getSession().then(function(s2){enter((s2.data&&s2.data.session)||pendingSession);toast('تم تعيين كلمة المرور، أهلاً بك')});
+  }).catch(function(){b.disabled=false;b.textContent='حفظ والدخول إلى اللوحة';setMsg('setpass-msg','تعذر الاتصال. حاول مرة أخرى.')});
+});
 $('btn-logout').addEventListener('click',function(){guard().then(function(ok){if(ok&&sb)sb.auth.signOut()})});
 
 /* unsaved guard */
@@ -106,6 +147,7 @@ window.addEventListener('beforeunload',function(e){if(dirty()){e.preventDefault(
 var lastHash='';
 function go(h){location.hash=h}
 window.addEventListener('hashchange',function(){
+  if(location.hash.indexOf('access_token=')>=0)return;
   if(location.hash===lastHash)return;
   var nh=location.hash;
   if(dirty()){location.hash=lastHash;guard().then(function(ok){if(ok){current=null;location.hash=nh}});return}
