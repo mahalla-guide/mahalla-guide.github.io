@@ -86,7 +86,7 @@ window.addEventListener('hashchange',function(){
 function route(){
   var h=location.hash.replace(/^#\/?/,'').split('/'),v=h[0]||'overview';
   lastHash=location.hash;
-  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',categories:'القطاعات',locations:'المدن والقرى',notifications:'الإشعارات والمراقبة',settings:'الإعدادات والمساعدة'};
+  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',control:'التحكم والنشر',categories:'القطاعات',locations:'المدن والقرى',notifications:'الإشعارات والمراقبة',settings:'الإعدادات والمساعدة'};
   if(!names[v])v='overview';
   var crumbs=[['الرئيسية','#/overview']];
   if(v==='requests'&&h[1]){var r=findReq(decodeURIComponent(h[1]));
@@ -98,14 +98,14 @@ function route(){
   document.title=names[v]+' | دليل المحلة الكبرى';
   if(businessExport)businessExport.route(v==='businesses');
   if(v==='overview')renderOverview();if(v==='requests')renderRows();
-  if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(function(){loadOverrides(renderBiz)});if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
+  if(v==='control')renderControl();if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(function(){loadOverrides(renderBiz)});if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
   closeMenu();$('main').focus({preventScroll:true});window.scrollTo(0,0);
 }
 function setCrumbs(c){var n=$('crumbs');n.innerHTML='';c.forEach(function(x,i){
   var last=i===c.length-1;
   if(x[1]&&!last){var a=el('a',null,x[0]);a.href=x[1];n.appendChild(a)}else{var s=el('span',last?'cur':null,x[0]);if(last)s.setAttribute('aria-current','page');n.appendChild(s)}
   if(!last)n.appendChild(el('span','sep','›'))})}
-function showView(v){['overview','requests','detail','businesses','categories','locations','notifications','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
+function showView(v){['overview','requests','detail','businesses','control','categories','locations','notifications','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
   var navk=v==='detail'?'requests':v;
   [].forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===navk)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 function findReq(no){return rows.filter(function(r){return r.request_no===no})[0]}
@@ -254,12 +254,72 @@ function pager(id,total,page,per,cb){
    publish-bridge workflow now. Failure never fails the approval itself:
    the 5-minute scheduled run is the safety net. No keys live in the browser;
    the function verifies the admin JWT server-side. */
-function triggerPublish(src){
-  if(!sb||!sb.functions||!sb.functions.invoke)return Promise.resolve(false);
-  return sb.functions.invoke('publish-trigger',{body:{source:src||'admin-approval'}})
-    .then(function(r){return !(r&&r.error)})
-    .catch(function(){return false});
+function invokeControl(body){
+  if(!sb||!sb.functions||!sb.functions.invoke)return Promise.resolve(null);
+  return sb.functions.invoke('publish-trigger',{body:body})
+    .then(function(r){return (r&&!r.error)?(r.data||{ok:true}):null})
+    .catch(function(){return null});
 }
+function triggerPublish(src){
+  return invokeControl({action:'publish',source:src||'admin-approval'})
+    .then(function(d){return !!(d&&d.ok&&d.dispatched!==false)});
+}
+
+/* control panel: choosing executes immediately */
+var ctlPoll=null,ctlBusy=false;
+function runState(run){
+  if(!run)return '<span class="run-state">لا تشغيل بعد</span>';
+  var st=run.status==='completed'
+    ?(run.conclusion==='success'?'<span class="run-state ok">نجح ✓</span>':'<span class="run-state bad">فشل ✗</span>')
+    :'<span class="run-state run">جارٍ التنفيذ…</span>';
+  var link=run.html_url?' · <a href="'+esc(run.html_url)+'" target="_blank" rel="noopener">تفاصيل التشغيل</a>':'';
+  return st+'<div class="mute small">آخر تشغيل: '+esc(fdate(run.created_at))+(run.event==='schedule'?' (مجدول)':'')+link+'</div>';
+}
+function renderControlStatus(d){
+  $('ctl-publish-status').innerHTML=runState(d&&d.publish);
+  $('ctl-daily-status').innerHTML=runState(d&&d.daily);
+}
+function loadControlStatus(){
+  return invokeControl({action:'status'}).then(function(d){
+    if(d&&d.ok){renderControlStatus(d);return d}
+    setMsg('ctl-msg','تعذر جلب حالة التشغيل — قد تحتاج دالة التحكم إلى إعادة نشر بعد التحديث.');
+    return null;
+  });
+}
+function pollControl(){
+  if(ctlPoll)clearInterval(ctlPoll);
+  var tries=0;
+  ctlPoll=setInterval(function(){
+    tries++;
+    loadControlStatus().then(function(d){
+      var running=d&&[d.publish,d.daily].some(function(r){return r&&r.status!=='completed'});
+      if(!running||tries>=20){clearInterval(ctlPoll);ctlPoll=null;
+        if(d&&tries<20)setMsg('ctl-msg','اكتمل التنفيذ — راجع الحالة أعلاه، والمقترحات الجديدة في «طلبات الإضافة».',true);}
+    });
+  },15000);
+}
+function controlAction(action,label){
+  if(ctlBusy)return;ctlBusy=true;
+  var btns=document.querySelectorAll('.ctl-btn');
+  [].forEach.call(btns,function(b){b.disabled=true});
+  setMsg('ctl-msg','بدأ التنفيذ: '+label+'…',true);
+  invokeControl({action:action,source:'admin-control'}).then(function(d){
+    ctlBusy=false;[].forEach.call(btns,function(b){b.disabled=false});
+    if(d&&d.ok&&d.dispatched){
+      toast('بدأ التنفيذ: '+label);
+      setMsg('ctl-msg','بدأ التنفيذ: '+label+' — الحالة تتحدث تلقائياً هنا.',true);
+      setTimeout(loadControlStatus,4000);pollControl();
+    }else{
+      setMsg('ctl-msg','تعذر بدء التنفيذ. الجدولة التلقائية ما زالت تعمل (النشر كل 5 دقائق، والتحديث اليومي صباحاً).');
+      toast('تعذر بدء التنفيذ','bad');
+    }
+  });
+}
+function renderControl(){loadControlStatus()}
+$('ctl-publish').addEventListener('click',function(){controlAction('publish','نشر الآن')});
+$('ctl-daily').addEventListener('click',function(){controlAction('daily_update','التحديث اليومي')});
+$('ctl-daily-dry').addEventListener('click',function(){controlAction('daily_dry_run','تجربة التحديث اليومي بدون إدخال')});
+$('ctl-refresh').addEventListener('click',function(){loadControlStatus().then(function(d){if(d)toast('تم تحديث الحالة')})});
 function publishNotice(started){
   if(started)toast('تم الاعتماد وبدأ النشر فوراً — سيظهر النشاط بعد البناء والفحص الحي (دقائق)');
   else toast('تم الاعتماد — تعذر الإطلاق الفوري، وسيُنشر في التشغيل المجدول خلال 5 دقائق','bad');
