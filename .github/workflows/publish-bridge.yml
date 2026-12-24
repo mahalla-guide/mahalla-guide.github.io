@@ -1,0 +1,98 @@
+# Publish bridge (approved requests)
+# Applies owner-approved publish requests from Supabase to this repo.
+# See docs/PUBLISHING.md — requires repo secrets SUPABASE_URL and
+# SUPABASE_SERVICE_ROLE_KEY. Never commit those values.
+name: Publish bridge
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-bridge
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply approved publish requests
+        id: apply
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, sys, urllib.request
+
+          base = os.environ['SUPABASE_URL'].rstrip('/')
+          key = os.environ['SUPABASE_SERVICE_ROLE_KEY']
+          headers = {'apikey': key, 'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'}
+
+          def req(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              r = urllib.request.Request(base + path, data=data, headers=headers, method=method)
+              with urllib.request.urlopen(r) as resp:
+                  text = resp.read().decode()
+                  return json.loads(text) if text else None
+
+          rows = req('GET', '/rest/v1/publish_requests?status=eq.approved&order=created_at.asc&select=id,files,message')
+          print(f'{len(rows)} approved request(s)')
+          allowed = ('data/', 'images/', 'articles/')
+          applied, messages = [], []
+          for row in rows:
+              try:
+                  for f in row['files']:
+                      path = str(f['path']).strip().lstrip('/')
+                      if '..' in path.split('/') or not path.startswith(allowed):
+                          raise ValueError(f'rejected path: {path}')
+                      target = pathlib.Path(path)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      target.write_text(str(f['content']), encoding='utf-8')
+                  applied.append(row['id'])
+                  if row.get('message'):
+                      messages.append(row['message'])
+              except Exception as e:
+                  print(f"request {row['id']} failed: {e}")
+                  req('PATCH', f"/rest/v1/publish_requests?id=eq.{row['id']}", {'status': 'failed', 'error': str(e)[:500]})
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f"ids={','.join(map(str, applied))}\n")
+              out.write(f"message={messages[0] if messages else 'Publish approved content'}\n")
+          PY
+
+      - name: Commit and push
+        if: steps.apply.outputs.ids != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data images articles
+          if git diff --cached --quiet; then
+            echo "No file changes"
+          else
+            git commit -m "${{ steps.apply.outputs.message }}"
+            git push
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Mark requests published
+        if: steps.apply.outputs.ids != ''
+        env:
+          IDS: ${{ steps.apply.outputs.ids }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          base = os.environ['SUPABASE_URL'].rstrip('/')
+          key = os.environ['SUPABASE_SERVICE_ROLE_KEY']
+          headers = {'apikey': key, 'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'}
+          for rid in os.environ['IDS'].split(','):
+              body = json.dumps({'status': 'published', 'commit_sha': os.environ.get('sha', '')}).encode()
+              r = urllib.request.Request(f"{base}/rest/v1/publish_requests?id=eq.{rid}", data=body, headers=headers, method='PATCH')
+              urllib.request.urlopen(r).read()
+          print('marked published:', os.environ['IDS'])
+          PY
