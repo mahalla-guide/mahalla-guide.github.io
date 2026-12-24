@@ -29,7 +29,7 @@ Conflicts (address vs chosen area, specialty vs sector, local-unit/other area,
 possible duplicate) hold that one request with a reason in the report; they
 never silently reclassify and never block the rest of the batch.
 """
-import argparse, datetime, json, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
+import argparse, datetime, json, os, re, sys, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
@@ -265,9 +265,8 @@ def supabase_request(method, path, body=None):
     url, key = supabase_env()
     headers = {"apikey": key, "Content-Type": "application/json",
                "Prefer": "return=minimal"}
-    # New Supabase secret keys (sb_secret_...) are not JWTs: sending one as a
-    # Bearer token makes PostgREST reject writes with 403 even though reads
-    # via the apikey header succeed. Legacy service_role JWTs need both.
+    # New-style sb_secret_ keys are not JWTs: sending them as Bearer makes
+    # PostgREST reject writes with 403. Legacy service_role JWTs need it.
     if not key.startswith("sb_"):
         headers["Authorization"] = f"Bearer {key}"
     req = urllib.request.Request(
@@ -413,13 +412,7 @@ def cmd_mark(args):
         q = urllib.parse.urlencode({"request_no": f"eq.{request_no}", "status": f"eq.{APPROVED}"})
         try:
             supabase_request("PATCH", f"/rest/v1/requests?{q}", body)
-        except urllib.error.HTTPError as ex:
-            detail = ex.read().decode("utf-8", "replace")[:300]
-            if ex.code not in (400, 404):
-                # e.g. 401/403: key type/permissions problem, not a missing
-                # column. Surface it instead of masking it with a retry.
-                print(f"{request_no}: فشل تحديث الحالة HTTP {ex.code}: {detail}")
-                raise
+        except Exception:
             # Migration 004 may not be applied yet: update status only.
             supabase_request("PATCH", f"/rest/v1/requests?{q}", {"status": PUBLISHED})
             print(f"{request_no}: حُدّثت الحالة فقط (أعمدة published_* غير موجودة بعد — طبّق migration 004)")
