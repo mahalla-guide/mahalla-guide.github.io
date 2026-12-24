@@ -1,7 +1,7 @@
 // Offline tests for admin/import-core.mjs — run: node tests/test_import_core.mjs
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert';
-import { parseCSV, parseXLSX, validateImport, phoneKey, normName }
+import { parseCSV, parseXLSX, validateImport, phoneKey, normName, buildTemplateXLSX }
   from '../admin/import-core.mjs';
 
 const cats = JSON.parse(readFileSync('data/categories/categories.json')).records;
@@ -82,5 +82,12 @@ assert.equal(r.fatal, null);
 assert.equal(r.rows.length, 1);
 assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
 assert.equal(r.rows[0].payload['القطاع'], 'health-medical');
+
+// Client-generated template round-trips through the parser.
+const gen = buildTemplateXLSX(cats, villages);
+const genTable = await parseXLSX(gen.buffer.slice(gen.byteOffset, gen.byteOffset + gen.byteLength));
+assert.equal(genTable[0][0], 'اسم النشاط*');
+r = validateImport(genTable, { cats, villages, directory: [], requests: [] });
+assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
 
 console.log('test_import_core: all passed');

@@ -845,6 +845,24 @@ function impPreview(res){
   $('imp-wrap').hidden=false;$('imp-actions').hidden=false;
   $('imp-all').checked=res.valid>0;impCount();
 }
+$('imp-template').addEventListener('click',function(){
+  var b=this;b.disabled=true;
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261225-3'),
+               new Promise(function(res){ensureDir(res)})])
+  .then(function(a){
+    impCore=a[0];
+    if(!dirOK)throw new Error('dir');
+    var bytes=impCore.buildTemplateXLSX(dir.cats,dir.villages);
+    var url=URL.createObjectURL(new Blob([bytes],
+      {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    var link=document.createElement('a');
+    link.href=url;link.download='daleel-import-template.xlsx';
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    toast('تم تنزيل القالب المخصص');
+  }).catch(function(){setMsg('imp-msg','تعذر تجهيز القالب. حدّث الصفحة وحاول مرة أخرى.')})
+  .then(function(){b.disabled=false});
+});
 $('imp-all').addEventListener('change',function(){
   if(!impResult)return;
   impSel={};

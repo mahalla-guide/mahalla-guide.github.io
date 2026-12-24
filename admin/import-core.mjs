@@ -379,3 +379,117 @@ export function validateImport(table, ctx) {
   }
   return result;
 }
+
+/* ---------- custom template generation (client-side .xlsx) ----------
+   The template is built in the browser from the live sector/village
+   data, so it can never go stale and no binary file lives in the repo.
+   Minimal OOXML with inline strings + dropdown validations, zipped with
+   stored (uncompressed) entries — Excel/LibreOffice open it natively,
+   and parseXLSX above reads it back (round-trip tested). */
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (const b of bytes) c = CRC_TABLE[(c ^ b) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files) { // [{name, text}] -> Uint8Array
+  const enc = new TextEncoder(), chunks = [], central = [];
+  let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true);
+    local.setUint16(6, 0x0800, true); // UTF-8 names
+    local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true); local.setUint32(22, data.length, true);
+    local.setUint16(26, name.length, true);
+    chunks.push(new Uint8Array(local.buffer), name, data);
+    const cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true); cen.setUint16(8, 0x0800, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true); cen.setUint32(24, data.length, true);
+    cen.setUint16(28, name.length, true); cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), name);
+    offset += 30 + name.length + data.length;
+  }
+  const cenSize = central.reduce((n, c) => n + c.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cenSize, true); end.setUint32(16, offset, true);
+  const all = [...chunks, ...central, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(all.reduce((n, c) => n + c.length, 0));
+  let p = 0; for (const c of all) { out.set(c, p); p += c.length; }
+  return out;
+}
+const xesc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function sheetXml(rows, validations = '') {
+  const colName = i => { let s = ''; i++; while (i) { s = String.fromCharCode(65 + (i - 1) % 26) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const body = rows.map((row, r) =>
+    `<row r="${r + 1}">` + row.map((v, c) =>
+      `<c r="${colName(c)}${r + 1}" t="inlineStr"><is><t xml:space="preserve">${xesc(v)}</t></is></c>`
+    ).join('') + '</row>').join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews><sheetData>${body}</sheetData>${validations}</worksheet>`;
+}
+
+export function buildTemplateXLSX(cats, villages) {
+  const headers = COLUMNS.map(c => c.header + (c.required ? '*' : ''));
+  const example = ['مثال — احذف هذا الصف: صيدلية النور', 'الصحة والطب', 'الصيدليات',
+    'مدينة المحلة الكبرى', 'شارع البحر، بجوار مستشفى المحلة العام',
+    'صيدلية تخدم أهالي المنطقة وتوفر الأدوية ومستلزمات العناية اليومية.',
+    '01000000000', 'نعم', 'https://www.facebook.com/example',
+    'يومياً 9 صباحاً – 11 مساءً', 'زيارة ميدانية', ''];
+  const areas = ['مدينة المحلة الكبرى', ...villages.map(v => v.name_ar).sort()];
+  const dv = (range, list) =>
+    `<dataValidation type="list" allowBlank="1" sqref="${range}"><formula1>"${xesc(list.join(','))}"</formula1></dataValidation>`;
+  const validations = `<dataValidations count="3">` +
+    dv('B2:B501', cats.map(c => c.name_ar)) +
+    dv('D2:D501', areas) + dv('H2:H501', ['نعم', 'لا']) + '</dataValidations>';
+  const instructions = [
+    ['قالب استيراد الأنشطة — دليل المحلة الكبرى'], [],
+    ['1) املأ ورقة «الأنشطة» فقط، صفاً لكل نشاط، واحذف صف المثال (الصف الثاني) قبل الرفع.'],
+    ['2) الأعمدة المعلّمة بـ * إلزامية، ومنها مصدر البيانات وموافقة نشر الهاتف (نعم/لا).'],
+    ['3) القطاع والمنطقة من القوائم المنسدلة أو كما في ورقتي «القطاعات» و«القرى» (يقبل الرمز أيضاً).'],
+    ['4) التخصص من تخصصات القطاع أو تخصص حر يُسجَّل كما هو. المنطقة مدينة أو قرية محددة فقط.'],
+    ['5) وصف مختصر 20 حرفاً على الأقل، ورقم الهاتف كاملاً بصفره الأول.'],
+    ['6) الحد الأقصى 500 صف. المعاينة في اللوحة تعلّم المكرر والخاطئ، والاستيراد يدخل السليم كطلبات للمراجعة — لا نشر مباشر.'],
+    ['7) لا تغيّر أسماء الأعمدة في الصف الأول ولا ترتيبها.'],
+  ];
+  const sectors = [['القطاع', 'الرمز', 'التخصصات'],
+    ...cats.map(c => [c.name_ar, c.slug, (c.subcategories || []).map(s => s.name_ar).join('، ')])];
+  const vil = [['المنطقة', 'الرمز', 'الوحدة المحلية'],
+    ['مدينة المحلة الكبرى', 'city-mahalla', '—'],
+    ...[...villages].sort((a, b) => a.name_ar.localeCompare(b.name_ar, 'ar'))
+      .map(v => [v.name_ar, v.id, v.local_unit || ''])];
+  const sheets = [
+    { name: 'الأنشطة', xml: sheetXml([headers, example], validations) },
+    { name: 'تعليمات', xml: sheetXml(instructions) },
+    { name: 'القطاعات', xml: sheetXml(sectors) },
+    { name: 'القرى', xml: sheetXml(vil) },
+  ];
+  const wbSheets = sheets.map((s, i) =>
+    `<sheet name="${xesc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('');
+  const wbRels = sheets.map((s, i) =>
+    `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('');
+  const overrides = sheets.map((s, i) =>
+    `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('');
+  return zipStore([
+    { name: '[Content_Types].xml', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${overrides}</Types>` },
+    { name: '_rels/.rels', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${wbSheets}</sheets></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', text: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${wbRels}</Relationships>` },
+    ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, text: s.xml })),
+  ]);
+}
