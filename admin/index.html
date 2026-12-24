@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261225-1">
+<link rel="stylesheet" href="admin.css?v=20261225-2">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261225-1" defer></script>
+<script src="admin.js?v=20261225-2" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -45,6 +45,7 @@
       <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>القطاعات</a>
       <a href="#/locations" data-nav="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>المدن والقرى</a>
       <a href="#/notifications" data-nav="notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 0 0 4 0"/></svg>الإشعارات والمراقبة <span id="nav-alert" class="n" hidden>!</span></a>
+      <a href="#/users" data-nav="users" id="nav-users" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6.4M17.8 15.3c2 .7 3.2 2.2 3.7 4.7"/></svg>المستخدمون والصلاحيات</a>
       <a href="#/settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 .6-1.5-1.2L15 4h-4l-.5 2.4L9 7.6 7 7 5 11l2 1v1l-2 1 2 4 2-.6 1.5 1.2L11 20h4l.5-2.4 1.5-1.2 2 .6 2-4-2-1z"/></svg>الإعدادات والمساعدة</a>
     </nav>
     <div class="side-foot"><a href="../" target="_blank" rel="noopener">فتح الموقع العام</a></div>
@@ -228,9 +229,27 @@
   <div id="n-empty" class="empty" hidden><strong>لا إشعارات</strong></div>
 </section>
 
+<section id="view-users" hidden aria-labelledby="h-users">
+  <div class="page-head"><h1 id="h-users">المستخدمون والصلاحيات</h1><button class="btn sm" id="u-refresh" type="button">تحديث</button></div>
+  <p class="mute">إضافة مستخدم ترسل له دعوة بالبريد ليضع كلمة مروره بنفسه. الأدوار: <strong>المالك</strong> كل شيء وإدارة المستخدمين، <strong>المحرر</strong> اعتماد الطلبات وتعديل الأنشطة والنشر، <strong>المراجع</strong> مراجعة الطلبات دون اعتماد للنشر، <strong>المشاهد</strong> قراءة فقط. كل اختيار ينفّذ فوراً.</p>
+  <form id="u-add" class="card" novalidate>
+    <h2>إضافة مستخدم</h2>
+    <div class="toolbar">
+      <div class="field grow"><label for="u-email">البريد الإلكتروني</label><input id="u-email" type="email" dir="ltr" required autocomplete="off" placeholder="name@example.com"></div>
+      <div class="field"><label for="u-role">الدور</label><select id="u-role">
+        <option value="editor">محرر</option><option value="reviewer">مراجع</option>
+        <option value="viewer">مشاهد</option><option value="owner">مالك</option></select></div>
+      <button type="submit" class="btn pri" id="u-add-btn">إرسال دعوة</button>
+    </div>
+    <p id="u-msg" class="msg" role="status"></p>
+  </form>
+  <div class="table-wrap"><table class="rt"><thead><tr><th>البريد</th><th>الدور</th><th>الحالة</th><th>أُضيف</th><th><span class="sr">إجراءات</span></th></tr></thead><tbody id="u-rows"></tbody></table></div>
+  <div id="u-empty" class="empty" hidden></div>
+</section>
+
 <section id="view-settings" hidden aria-labelledby="h-settings">
   <div class="page-head"><h1 id="h-settings">الإعدادات والمساعدة</h1></div>
-  <div class="card"><h2>الحساب</h2><p>الحساب الحالي: <strong id="s-email" dir="ltr"></strong></p><p class="mute">حساب إدارة واحد فقط، والتسجيل العام مغلق. تغيير كلمة المرور من لوحة Supabase.</p></div>
+  <div class="card"><h2>الحساب</h2><p>الحساب الحالي: <strong id="s-email" dir="ltr"></strong> <span id="s-role" class="pill"></span></p><p class="mute">التسجيل العام مغلق؛ الدخول بدعوة من المالك فقط من قسم «المستخدمون والصلاحيات». تغيير كلمة المرور من رابط الدعوة أو لوحة Supabase.</p></div>
   <div class="card"><h2>حدود هذه اللوحة</h2><ul class="plain">
     <li>تغيير حالة الطلبات وكتابة الملاحظات يحفظ في قاعدة البيانات مباشرة.</li>
     <li>الأنشطة المنشورة يمكن تعديلها أو حذفها من صفحة «الأنشطة المنشورة»؛ يُحفظ القرار كطبقة إدارية ويُطبَّق عند النشر، والاسترجاع يعيد الأصل. القطاعات والقرى للعرض فقط.</li>

@@ -4,8 +4,10 @@
 // (status = 'معتمد للنشر'), an admin edit/delete/active override is saved,
 // or the admin clicks a control button («التحكم والنشر»). Body action:
 //   publish (default, back-compatible) | daily_update | daily_dry_run | status
-// Verifies server-side that the caller is the admin (Supabase Auth JWT +
-// ADMIN_EMAIL), confirms an approved request or a recent business
+// Verifies server-side that the caller has an admin role (Supabase Auth
+// JWT + admin_users role; legacy ADMIN_EMAIL counts as owner): publish /
+// daily actions need owner or editor, status any active role. Confirms an
+// approved request or a recent business
 // override exists, then triggers GitHub Actions workflow_dispatch for
 // publish-bridge.yml on main. The GitHub token lives only in Edge Function
 // secrets (GITHUB_DISPATCH_TOKEN); nothing secret reaches the browser.
@@ -105,12 +107,39 @@ Deno.serve(async (req: Request) => {
   }
   const user = await userRes.json().catch(() => null);
   const email = String(user?.email ?? "").toLowerCase();
-  if (!email || email !== adminEmail) {
+  const userId = String(user?.id ?? "");
+  if (!email || !userId) {
+    return json(req, 403, { ok: false, error: "forbidden" });
+  }
+  // Role lookup (migration 008): legacy owner email, else active row.
+  let callerRole: string | null = email === adminEmail ? "owner" : null;
+  if (!callerRole) {
+    const rq = new URLSearchParams({
+      user_id: `eq.${userId}`, is_active: "eq.true", select: "role", limit: "1",
+    });
+    const roleHeaders: Record<string, string> = { apikey: serviceKey };
+    if (!serviceKey.startsWith("sb_")) {
+      roleHeaders.Authorization = `Bearer ${serviceKey}`;
+    }
+    const roleRes = await fetch(`${supabaseUrl}/rest/v1/admin_users?${rq}`, {
+      headers: roleHeaders,
+    }).catch(() => null);
+    if (roleRes && roleRes.ok) {
+      const rows = await roleRes.json().catch(() => []);
+      if (Array.isArray(rows) && rows[0]?.role) callerRole = String(rows[0].role);
+    }
+  }
+  if (!callerRole) {
     return json(req, 403, { ok: false, error: "forbidden" });
   }
 
   const body = await req.clone().json().catch(() => null);
   const action = String(body?.action ?? "publish");
+  // Publishing/daily execution is owner/editor only; status is read-only
+  // for every active role.
+  if (action !== "status" && callerRole !== "owner" && callerRole !== "editor") {
+    return json(req, 403, { ok: false, error: "forbidden_role" });
+  }
   if (action === "status") {
     const [publish, daily] = await Promise.all([
       latestRun(githubToken, WORKFLOWS.publish.file),
