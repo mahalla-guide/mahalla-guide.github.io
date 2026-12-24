@@ -1,0 +1,112 @@
+# INSTALL: copy this file to .github/workflows/publish-bridge.yml
+# It lives in docs/ because the Muse GitHub App integration cannot
+# create workflow files (403 Resource not accessible by integration).
+name: Publish bridge (approved requests)
+
+# Approved in the admin dashboard -> contributions layer -> rebuild -> validate
+# -> commit to main (GitHub Pages deploys) -> live check -> mark "تم النشر".
+# Secrets required (repo Settings > Secrets and variables > Actions):
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+# Without them the job exits green with a notice and changes nothing.
+# See docs/PUBLISHING_BRIDGE.md.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only, no writes"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-bridge
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Publish bridge skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY are not set in repo secrets. Nothing was changed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync approved requests into contributions layer
+        if: steps.secrets.outputs.configured == 'true'
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 scripts/publish_bridge.py sync --dry-run --report /tmp/publish-report.json
+          else
+            python3 scripts/publish_bridge.py sync --report /tmp/publish-report.json
+          fi
+          cat /tmp/publish-report.json >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Detect changes
+        id: changes
+        if: steps.secrets.outputs.configured == 'true' && inputs.dry_run != true
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No approved requests to publish." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Rebuild directory, home/search, geography pages, add page
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python3 scripts/build_directory.py
+          python3 scripts/build_site.py
+          python3 scripts/build_pages.py
+          python3 scripts/build_add.py
+
+      - name: Validate (gate: failure means no commit, no status change)
+        if: steps.changes.outputs.changed == 'true'
+        run: python3 tests/validate.py
+
+      - name: Commit and push
+        id: push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "mahalla-guide publish bridge"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "publish: approved community submissions via bridge"
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Verify live (business page, category, search index, sitemap)
+        id: verify
+        if: steps.push.outputs.sha != ''
+        run: python3 scripts/publish_bridge.py verify-live --report /tmp/publish-report.json --retries 10 --delay 30
+
+      - name: Roll back if live verification failed
+        if: failure() && steps.push.outputs.sha != ''
+        run: |
+          git revert --no-edit "${{ steps.push.outputs.sha }}"
+          git push
+          echo "Live verification failed; publish commit reverted. Requests stay approved, not marked published." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Mark requests as published in Supabase
+        if: steps.verify.outcome == 'success'
+        run: python3 scripts/publish_bridge.py mark
