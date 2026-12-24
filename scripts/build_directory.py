@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Build business directory pages: /categories/, /category/<sector>/, /business/<id>/.
 Every record shows its source + status; missing fields are hidden, never filled."""
-import json, os, html, importlib.util, sys, shutil
+import json, os, html, importlib.util, sys, shutil, re
+from urllib.parse import urlparse
 
 from brand_identity import brand_html
 
@@ -24,6 +25,33 @@ for s in CATS:
     SECTORNAMES[s["slug"]] = s["name_ar"]
     for x in s.get("subcategories", []):
         SUBNAMES[x["slug"]] = x["name_ar"]
+
+
+def safe_url(v):
+    """Only http/https URLs with a host may be rendered as links."""
+    if not v or not isinstance(v, str):
+        return None
+    v = v.strip()
+    u = urlparse(v)
+    if u.scheme not in ("http", "https") or not u.netloc:
+        return None
+    return v
+
+def ext_link(url, label):
+    return (f'<a href="{e(url, quote=True)}" target="_blank" '
+            f'rel="noopener noreferrer">{e(label)}</a>')
+
+def whatsapp_url(v):
+    if not v:
+        return None
+    if isinstance(v, str) and safe_url(v):
+        return v.strip()
+    digits = re.sub(r"\D", "", str(v))
+    if digits.startswith("00"):
+        digits = digits[2:]
+    if len(digits) == 11 and digits.startswith("01"):
+        digits = "20" + digits[1:]
+    return f"https://wa.me/{digits}" if 10 <= len(digits) <= 15 else None
 
 BADGE = {"UNVERIFIED": '<span class="badge s">مصدر مفتوح — غير مؤكد رسمياً</span>',
          "PUBLISHED": '<span class="badge v">منشور بمصدر معلن</span>',
@@ -136,7 +164,17 @@ for r in B:
         kvrow("المنطقة", f'<a href="../../village/{loc["village_id"]}/">{e(VIL[loc["village_id"]]["name_ar"])}</a>')
     else:
         kvrow("المنطقة", "مدينة المحلة الكبرى")
-    kvrow("الهاتف", e(r["contact"]["phone"]) if r["contact"]["phone"] else None)
+    contact = r.get("contact") or {}
+    kvrow("الهاتف", e(contact["phone"]) if contact.get("phone") else None)
+    wa = whatsapp_url(contact.get("whatsapp"))
+    if wa:
+        kvrow("واتساب", ext_link(wa, "مراسلة واتساب"))
+    website = safe_url(contact.get("website"))
+    if website:
+        kvrow("الموقع الإلكتروني", ext_link(website, "زيارة الموقع الإلكتروني"))
+    facebook = safe_url(contact.get("facebook"))
+    if facebook:
+        kvrow("صفحة فيسبوك", ext_link(facebook, "زيارة صفحة فيسبوك"))
     if loc.get("coordinates"):
         c = loc["coordinates"]
         kvrow("الإحداثيات", f'<span dir="ltr">{c["lat"]}, {c["lon"]}</span> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={c["lat"]},{c["lon"]}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a>')
@@ -145,6 +183,16 @@ for r in B:
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
     p3 += f'<h1>{e(r["name_ar"])}</h1></div></section>'
     p3 += f'<div class="wrap body"><div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
+    same_as = [u for u in (website, facebook) if u]
+    ld = {"@context": "https://schema.org", "@type": "LocalBusiness",
+          "name": r["name_ar"], "url": f"{BASE_URL}/business/{r['id']}/"}
+    if contact.get("phone"):
+        ld["telephone"] = contact["phone"]
+    if same_as:
+        ld["sameAs"] = same_as
+    p3 += ('<script type="application/ld+json">'
+           + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
+           + '</script>')
     p3 += '</div>' + foot(2)
     write(f'business/{r["id"]}/index.html', p3)
     urls.append(f'/business/{r["id"]}/')
