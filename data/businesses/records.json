@@ -178829,7 +178829,7 @@
         "google_maps_url": null
       },
       "contact": {
-        "phone": "0 102 797 0417",
+        "phone": "01027970417",
         "whatsapp": null,
         "website": null,
         "facebook": null
@@ -178843,12 +178843,22 @@
           "url": "https://www.daleelelmahalla.com/add/",
           "license": null,
           "source_last_modified": "2026-12-25"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2026-12-25"
         }
       ],
       "contribution_id": "MG-20261225-7EJ55",
       "data_extracted_at": "2026-12-25",
       "last_reviewed": "2026-12-25",
-      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2026-12-25"
+      }
     }
   ]
 }
