@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2746
+  "record_count": 2745
  },
  "records": [
   {
@@ -1923,14 +1923,6 @@
    "parent": "الخدمات المهنية",
    "status": "UNVERIFIED",
    "href": "business/b00033/"
-  },
-  {
-   "name": "مصنع ام احمد وعبدالله للملابس بالمحلة",
-   "norm": "مصنعاماحمدوعبداللهللملابسبالمحله",
-   "type": "business",
-   "parent": "مصانع المحلة الكبرى",
-   "status": "UNVERIFIED",
-   "href": "business/b00034/"
   },
   {
    "name": "ملابس حريمى اشرف المحلة",

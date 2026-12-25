@@ -26,6 +26,31 @@
       "updated_at": "2026-12-24T21:14:01.726+00:00"
     },
     {
+      "business_id": "b00034",
+      "action": "edit",
+      "fields": {
+        "active": false,
+        "contact": {
+          "phone": null,
+          "website": null,
+          "facebook": null
+        },
+        "name_ar": "مصنع ام احمد وعبدالله للملابس بالمحلة",
+        "location": {
+          "area_type": "village",
+          "village_id": "v049",
+          "address_text": null
+        },
+        "specialty": null,
+        "description": null,
+        "category_slug": "industry-factories",
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat@gmail.com",
+      "updated_at": "2026-12-25T03:19:10.078+00:00"
+    },
+    {
       "business_id": "b00397",
       "action": "edit",
       "fields": {
@@ -142,6 +167,77 @@
       "imported_at": "2026-12-09",
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً.",
+      "confidence_level": "low"
+    },
+    "b00034": {
+      "id": "b00034",
+      "slug": "b00034",
+      "name_ar": "مصنع ام احمد وعبدالله للملابس بالمحلة",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "industry-factories",
+      "subcategory_slug": "garments",
+      "specialty": null,
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v049",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.967636,
+          "lon": 31.238327,
+          "source": "OpenStreetMap (node/7840198885)",
+          "precision": "دقيقة على مستوى المبنى/النقطة في OSM"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/node/7840198885",
+          "extract": "Geofabrik Egypt extract 2026-12-09 (ODbL), via OSM",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": "node/7840198885",
+      "osm_kind": "shop=wine",
+      "area_assignment": {
+        "method": "nearest_anchor_by_distance",
+        "anchor": "القصيرية",
+        "distance_km": 3.82,
+        "note": "إسناد المنطقة تلقائي بأقرب نقطة موسومة (القصيرية، 3.8 كم) — يحتاج تأكيداً"
+      },
+      "previous_category_slug": "trade-shopping",
+      "previous_subcategory_slug": null,
+      "classification_basis": "name",
+      "verification_level": 3,
+      "source_name": "OpenStreetMap",
+      "source_url": "https://www.openstreetmap.org/node/7840198885",
+      "source_record_id": "node/7840198885",
+      "license": "ODbL-1.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً. التصنيف كمصنع مبني على الاسم فقط، لم يُتحقق من الإنتاج أو التشغيل الفعلي.",
       "confidence_level": "low"
     },
     "b00397": {
