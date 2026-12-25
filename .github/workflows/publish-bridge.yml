@@ -3,7 +3,8 @@
 # create workflow files (403 Resource not accessible by integration).
 name: Publish bridge (approved requests)
 
-# Approved in the admin dashboard -> contributions layer -> rebuild -> validate
+# Approved in the admin dashboard -> instant dispatch (Edge Function) or
+# 5-minute schedule safety net -> contributions layer -> rebuild -> validate
 # -> commit to main (GitHub Pages deploys) -> live check -> mark "تم النشر".
 # Secrets required (repo Settings > Secrets and variables > Actions):
 #   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
@@ -61,24 +62,28 @@ jobs:
           fi
           cat /tmp/publish-report.json >> "$GITHUB_STEP_SUMMARY" || true
 
-      - name: Detect changes
-        id: changes
-        if: steps.secrets.outputs.configured == 'true' && inputs.dry_run != true
-        run: |
-          if git diff --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No approved requests to publish." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
+      # Always rebuild BEFORE detecting changes: template/nav changes merged
+      # to main must deploy even when no request was approved (otherwise new
+      # pages like /contact/ stay 404 until the next approval). Rebuild is
+      # deterministic, so an unchanged tree still yields changed=false.
       - name: Rebuild directory, home/search, geography pages, add page
-        if: steps.changes.outputs.changed == 'true'
+        if: steps.secrets.outputs.configured == 'true' && inputs.dry_run != true
         run: |
           python3 scripts/build_directory.py
           python3 scripts/build_site.py
           python3 scripts/build_pages.py
           python3 scripts/build_add.py
+
+      - name: Detect changes
+        id: changes
+        if: steps.secrets.outputs.configured == 'true' && inputs.dry_run != true
+        run: |
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No approved requests and no generated changes." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Validate (gate - failure means no commit, no status change)
         if: steps.changes.outputs.changed == 'true'
