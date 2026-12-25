@@ -30,10 +30,13 @@ def main():
             rec("b90002", {"phone": None, "whatsapp": "01012345678",
                            "website": "https://example.com/shop?a=1&b=2",
                            "facebook": "https://www.facebook.com/share/1Cyz1Pkg9c/"}),
-            rec("b00001", {"phone": "01000000000", "whatsapp": None,
+            rec("b00001", {"phone": "+20 402232654", "whatsapp": None,
                            "website": "javascript:alert(1)",
                            "facebook": "notaurl"}),
         ]
+        records[1]["name_en"] = "Al Ghnam School"
+        records[1]["location"].update(address_text="Al Ghnam St 1", neighborhood="Al Ghnam", street=None)
+        records[1]["location"]["coordinates"] = {"lat": 30.974585, "lon": 31.171607}
         json.dump({"records": records},
                   open(os.path.join(tmp, "data/businesses/records.json"), "w", encoding="utf-8"),
                   ensure_ascii=False)
@@ -61,6 +64,10 @@ def main():
         bad = open(os.path.join(tmp, "business/b00001/index.html"), encoding="utf-8").read()
         assert "javascript:" not in bad and "notaurl" not in bad
         assert "صفحة فيسبوك" not in bad and "الموقع الإلكتروني" not in bad
+        assert '<a class="ltr" dir="ltr" href="tel:+20402232654">+20 402232654</a>' in bad
+        assert '<bdi class="ltr" dir="ltr">Al Ghnam School</bdi>' in bad
+        assert '<bdi>Al Ghnam</bdi>' in bad
+        assert '<bdi class="ltr" dir="ltr">30.974585, 31.171607</bdi>' in bad
         print("OK test_build_directory_links")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
