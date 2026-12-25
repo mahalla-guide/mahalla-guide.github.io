@@ -47,7 +47,7 @@ function applyRole(){
   if(view==='users'&&!isOwner())go('#/overview');
   if(view==='import'&&!canEdit())go('#/overview');
   if(view==='requests')renderRows();
-  if(view==='businesses')renderBiz();
+  if(view==='businesses'){renderBiz();if(businessExport)businessExport.route(true)}
   if(view==='detail'&&current)openDetail(current);
 }
 function loadForms(){fetch('../data/forms.json').then(function(r){return r.json()}).then(function(f){(f.add||[]).forEach(function(x){if(x.options){var m={};x.options.forEach(function(o){m[o.v]=o.t});VMAP[x.label.replace(/\s*\*$/,'')]=m}});if(view==='detail'&&current&&!dirty())openDetail(current);else if(view==='requests')renderRows()}).catch(function(){})}
@@ -85,7 +85,7 @@ function init(){
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
     return (cfg.business_export_enabled===true?import('./business-export.mjs').then(function(m){
-      businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}}});
+      businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}},canExport:function(){return canEdit()}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       var session=r.data&&r.data.session;
       if(AUTH_LANDING){
