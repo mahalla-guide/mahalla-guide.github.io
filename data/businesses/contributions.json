@@ -184,6 +184,51 @@
       "data_extracted_at": "2026-12-24",
       "last_reviewed": "2026-12-24",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90005",
+      "slug": "b90005",
+      "name_ar": "مضرب أرز وطحن غلال - السيد عبدربه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مضرب أرز وطحن غلال، بنوفر خدمات ضرب الأرز وطحن الغلال بأعلى جودة وعناية، مع الحرص على نظافة الشغل والحفاظ على جودة المحصول. هدفنا نكسب ثقة أهل بلدنا ورضا كل زبون، ونسعد بخدمتكم في أي وقت.",
+      "category_slug": "professional-services",
+      "subcategory_slug": null,
+      "specialty": "مضرب أرز وطحن غلال",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشية الآمراء بجوار مدرسة السرايا بمنشية الآمراء",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "0 102 797 0417",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261225-7EJ55",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-25"
+        }
+      ],
+      "contribution_id": "MG-20261225-7EJ55",
+      "data_extracted_at": "2026-12-25",
+      "last_reviewed": "2026-12-25",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }
