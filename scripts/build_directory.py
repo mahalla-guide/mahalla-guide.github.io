@@ -37,6 +37,19 @@ def safe_url(v):
         return None
     return v
 
+def ltr(v):
+    """Isolate Latin/digit text (phone, coords, English names) from RTL bidi."""
+    return f'<bdi class="ltr" dir="ltr">{e(str(v))}</bdi>'
+
+def phone_link(v):
+    disp = str(v).strip()
+    href = re.sub(r"[^+0-9]", "", disp)
+    if href.startswith("00"):
+        href = "+" + href[2:]
+    if not re.fullmatch(r"\+?\d{7,15}", href):
+        return ltr(disp)
+    return f'<a class="ltr" dir="ltr" href="tel:{e(href, quote=True)}">{e(disp)}</a>'
+
 def ext_link(url, label):
     return (f'<a href="{e(url, quote=True)}" target="_blank" '
             f'rel="noopener noreferrer">{e(label)}</a>')
@@ -157,7 +170,7 @@ for r in B:
     def kvrow(k, v):
         if v: kv_rows.append(f"<tr><td><b>{k}</b></td><td>{v}</td></tr>")
     kvrow("الاسم", e(r["name_ar"]))
-    kvrow("الاسم بالإنجليزية", e(r["name_en"]) if r.get("name_en") else None)
+    kvrow("الاسم بالإنجليزية", ltr(r["name_en"]) if r.get("name_en") else None)
     kvrow("الاسم الشائع", e(r["name_popular"]) if r.get("name_popular") else None)
     kvrow("القطاع", e(SECTORNAMES.get(r["category_slug"], r["category_slug"])))
     kvrow("التصنيف الفرعي", e(SUBNAMES.get(r["subcategory_slug"], "")) if r.get("subcategory_slug") else None)
@@ -166,10 +179,10 @@ for r in B:
         kvrow("المنطقة", f'<a href="../../village/{loc["village_id"]}/">{e(VIL[loc["village_id"]]["name_ar"])}</a>')
     else:
         kvrow("المنطقة", "مدينة المحلة الكبرى")
-    kvrow("العنوان بالتفصيل", e(loc["address_text"]) if loc.get("address_text") else None)
-    kvrow("الحي / الشارع", e(" — ".join(x for x in (loc.get("neighborhood"), loc.get("street")) if x)) or None)
+    kvrow("العنوان بالتفصيل", f"<bdi>{e(loc['address_text'])}</bdi>" if loc.get("address_text") else None)
+    kvrow("الحي / الشارع", (f"<bdi>{e(' — '.join(x for x in (loc.get('neighborhood'), loc.get('street')) if x))}</bdi>") if (loc.get("neighborhood") or loc.get("street")) else None)
     contact = r.get("contact") or {}
-    kvrow("الهاتف", e(contact["phone"]) if contact.get("phone") else None)
+    kvrow("الهاتف", phone_link(contact["phone"]) if contact.get("phone") else None)
     wa = whatsapp_url(contact.get("whatsapp"))
     if wa:
         kvrow("واتساب", ext_link(wa, "مراسلة واتساب"))
@@ -188,7 +201,7 @@ for r in B:
         kvrow("الموقع على خرائط جوجل", ext_link(gmaps, "فتح في خرائط جوجل"))
     if loc.get("coordinates"):
         c = loc["coordinates"]
-        kvrow("الإحداثيات", f'<span dir="ltr">{c["lat"]}, {c["lon"]}</span> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={c["lat"]},{c["lon"]}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a>')
+        kvrow("الإحداثيات", f'<bdi class="ltr" dir="ltr">{c["lat"]}, {c["lon"]}</bdi> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={c["lat"]},{c["lon"]}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a>')
     p3 = head(f'{r["name_ar"]} | {SECTORNAMES.get(r["category_slug"],"")} في المحلة الكبرى',
               (r.get("description") or f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}.')[:300], 2, f'business/{r["id"]}/')
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)

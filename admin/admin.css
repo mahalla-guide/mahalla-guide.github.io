@@ -93,7 +93,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
 .rt tbody tr:last-child td{border-bottom:0}
 .rt tbody tr:hover{background:var(--soft)}
 #rows tr{cursor:pointer}.rt tr.sel{background:#e8f3ee}[data-theme=dark] .rt tr.sel{background:#1d3a31}
-.rt td.ltr{direction:ltr;text-align:end;white-space:nowrap}
+.rt td.ltr{direction:ltr;unicode-bidi:isolate;text-align:end;white-space:nowrap}
 .rt td.nm{font-weight:600}
 .rt .chk{width:44px;text-align:center;padding-inline:8px}.rt .chk input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--pri)}
 .st{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;border:1px solid var(--line);white-space:nowrap}
@@ -114,7 +114,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
 .fields{display:grid;grid-template-columns:170px 1fr;gap:0;margin:0;font-size:15px}
 .fields dt,.fields dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
 .fields dt{color:var(--mute);font-weight:600}.fields dd{word-break:break-word}
-.fields dd.ltr{direction:ltr;text-align:end}
+.fields dd.ltr{direction:ltr;unicode-bidi:isolate;text-align:end}
 .card select{width:100%}
 .actions{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
 .plain{margin:0;padding-inline-start:20px}.plain li{margin:6px 0}
@@ -144,7 +144,7 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
   .rt tr{background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:6px 12px}
   .rt td{display:flex;justify-content:space-between;gap:12px;border:0;padding:6px 0;text-align:end!important}
   .rt td::before{content:attr(data-label);color:var(--mute);font-size:13px;font-weight:600;text-align:start;flex:none}
-  .rt td[data-label=""]::before{content:none}.rt td.ltr{direction:rtl}
+  .rt td[data-label=""]::before{content:none}.rt td.ltr{direction:ltr;unicode-bidi:isolate}
   .rt td.chk{width:auto;justify-content:flex-start}
   .rt td.nm{font-size:16px}
   #r-all{display:none}
@@ -174,3 +174,5 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px}
 .ctl-status .ok{color:var(--pri,#104638)}
 .ctl-status .bad{color:var(--bad,#b3261e)}
 .ctl-status .run{color:var(--warn,#9a6a00)}
+
+.ltr{unicode-bidi:isolate}

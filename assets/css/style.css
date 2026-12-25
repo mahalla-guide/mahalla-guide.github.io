@@ -227,3 +227,6 @@ main{min-height:50vh}
 .share-go,.share-copy{width:100%;justify-content:center}
 .share-plat{flex:1 1 40%;justify-content:center}
 }
+
+/* bidi isolation: phones, coordinates, Latin names/URLs inside RTL pages */
+.ltr{direction:ltr;unicode-bidi:isolate}
