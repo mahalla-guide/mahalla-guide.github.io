@@ -88,7 +88,7 @@ def kv(rows):
 def sources_html(srcs, docs):
     out = []
     for s in srcs:
-        out.append(f'<a href="{e(s)}" rel="noopener">{e(s)}</a>')
+        out.append(f'<a class="ltr" dir="ltr" href="{e(s)}" rel="noopener">{e(s)}</a>')
     if docs:
         out.append(" — ".join(e(d) for d in docs))
     return "<br>".join(out)
@@ -142,7 +142,7 @@ for v in villages:
         ("النوع", {"main_village": "قرية رئيسية (مقر وحدة محلية)", "dependent_village": "قرية تابعة", "village": "قرية"}.get(v["type"])),
         ("الوحدة المحلية", f'<a href="../../local-unit/{u["id"]}/">{e(unit_name)}</a>' if u else (e(unit_name) if unit_name else None)),
         ("المركز", "المحلة الكبرى"), ("المحافظة", "الغربية"),
-        ("الإحداثيات", (f'<span dir="ltr">{coords["lat"]:.5f}, {coords["lon"]:.5f}</span> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={coords["lat"]:.5f},{coords["lon"]:.5f}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a><br>{e(coords.get("precision",""))} (<a href="{e(coords.get("url",""))}" rel="noopener">سجل Wikidata</a>)' if coords else "غير متوفرة — يُعرض الموقع النصي فقط ولا تُخترع إحداثيات")),
+        ("الإحداثيات", (f'<bdi class="ltr" dir="ltr">{coords["lat"]:.5f}, {coords["lon"]:.5f}</bdi> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={coords["lat"]:.5f},{coords["lon"]:.5f}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a><br>{e(coords.get("precision",""))} (<a href="{e(coords.get("url",""))}" rel="noopener">سجل Wikidata</a>)' if coords else "غير متوفرة — يُعرض الموقع النصي فقط ولا تُخترع إحداثيات")),
         ("المصادر", sources_html(v.get("sources", []), v.get("source_documents", []))),
     ]) + "</div><div>"
     if hs:
