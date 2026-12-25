@@ -58,7 +58,7 @@ def head(title, desc, depth, path=""):
 <header class="hdr"><div class="wrap">
 <a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a>
+<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}contact/">تواصل معنا</a>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>
@@ -68,7 +68,7 @@ def head(title, desc, depth, path=""):
 def foot(depth):
     base = "../" * depth
     return f"""</main>
-<footer class="ftr"><div class="wrap"><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><p><a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>
 """
@@ -354,3 +354,27 @@ for u_ in urls:
 xml.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml) + "\n")
 print("browse added; urls:", len(urls))
+
+# ---------- /contact/ ----------
+contact = head("تواصل معنا | دليل المحلة الكبرى",
+    "تواصل مع دليل المحلة الكبرى بالبريد الإلكتروني لتصحيح بيانات نشاط أو طلب حذفها أو الاستفسار عن الدليل.", 1, "contact/")
+contact += '''<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../">الرئيسية</a></li><li>تواصل معنا</li></ol>
+<h1>تواصل معنا</h1><p>يسعدنا سماعك بخصوص دليل المحلة الكبرى.</p></div></section>
+<div class="wrap body prose">
+<h2>البريد الإلكتروني</h2>
+<p><a class="btn pri" href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p>
+<h2>إضافة نشاط جديد</h2>
+<p>لإضافة نشاطك إلى الدليل استخدم <a href="../add/">صفحة أضف نشاطك</a>؛ يصل الطلب للمراجعة ولا يُنشر قبل اعتماده.</p>
+<h2>تصحيح بيانات أو طلب حذف</h2>
+<p>إذا وجدت بيانات غير صحيحة عن نشاطك، أو أردت تعديلها أو حذفها من الدليل، راسلنا بالبريد واذكر اسم النشاط ورابط صفحته في الدليل والتصحيح المطلوب، وما يثبت صلتك بالنشاط إن أمكن. تُراجع الطلبات قبل تنفيذ أي تغيير.</p>
+<h2>متى يصلك الرد؟</h2>
+<p>نراجع الرسائل والطلبات تباعاً، وقد يستغرق الرد بعض الوقت بحسب حجم الطلبات. إذا كان طلبك تصحيحاً عاجلاً لبيانات خاطئة، اذكر ذلك في عنوان الرسالة.</p>
+</div>'''
+contact += foot(1)
+write("contact/index.html", contact)
+sp = os.path.join(ROOT, "sitemap.xml"); s = open(sp, encoding="utf-8").read()
+u = f"{BASE_URL}/contact/"
+if u not in s:
+    s = s.replace("</urlset>", f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>")
+    open(sp, "w", encoding="utf-8").write(s)
+print("contact page built")
