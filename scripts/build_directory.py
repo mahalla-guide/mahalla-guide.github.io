@@ -92,7 +92,7 @@ def head(title, desc, depth, path=""):
 <header class="hdr"><div class="wrap">
 <a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}categories/">الأنشطة</a>
+<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}categories/">الأنشطة</a><a href="{base}contact/">تواصل معنا</a>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>
@@ -103,7 +103,7 @@ def foot(depth):
     base = "../" * depth
     return f"""</main>
 <footer class="ftr"><div class="wrap">
-<p>دليل المحلة الكبرى — بيانات بمصادر معلنة. <a href="{base}">الرئيسية</a></p>
+<p>دليل المحلة الكبرى — بيانات بمصادر معلنة. <a href="{base}">الرئيسية</a> · <a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p>
 </div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>"""

@@ -181,6 +181,7 @@ page = f"""<!DOCTYPE html>
 <a href="add/">أضف نشاطك</a>
 <a href="categories/">الأنشطة</a>
 <a href="#about">عن الدليل</a>
+<a href="contact/">تواصل معنا</a>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>
@@ -260,7 +261,7 @@ page = f"""<!DOCTYPE html>
 <div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية موثقة المصادر، بلا تقييمات ولا مراجعات.</p></div>
 <div><h3>الأقسام</h3><ul><li><a href="#city">المدينة والمركز</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
 <a href="browse/">تصفح وفلترة</a>
-<a href="add/">أضف نشاطك</a></li></ul></div>
+<a href="add/">أضف نشاطك</a></li><li><a href="contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></li></ul></div>
 <div><h3>المصادر</h3><ul><li>محافظة الغربية (gharbeia.gov.eg)</li><li>الوقائع المصرية — قرارات 959/2024 و214/2025 و546/2025</li><li>Wikidata (CC0)</li></ul></div>
 </div>
 <div class="base"><span>© 2026 دليل المحلة الكبرى</span></div>

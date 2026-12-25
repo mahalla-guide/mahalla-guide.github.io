@@ -22,7 +22,7 @@ page = f"""<!DOCTYPE html>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="../">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="../">الرئيسية</a><a href="../villages/">القرى</a><a href="../local-units/">الوحدات</a><a href="../hamlets/">العزب</a><a href="../map/">الخريطة</a><a href="../browse/">تصفح وفلترة</a><a href="../add/" aria-current="page">أضف نشاطك</a>
+<a href="../">الرئيسية</a><a href="../villages/">القرى</a><a href="../local-units/">الوحدات</a><a href="../hamlets/">العزب</a><a href="../map/">الخريطة</a><a href="../browse/">تصفح وفلترة</a><a href="../add/" aria-current="page">أضف نشاطك</a><a href="../contact/">تواصل معنا</a>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>
@@ -42,7 +42,7 @@ page = f"""<!DOCTYPE html>
 <li>بيانات التواصل معك تبقى عند المراجع ولا تُعرض.</li></ul></aside>
 </div></div>
 </main>
-<footer class="ftr"><div class="wrap"><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><p><a href="../contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="../assets/js/main.js" defer></script><script src="../assets/js/form.js" defer></script>
 </body></html>
 """
