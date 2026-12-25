@@ -178859,6 +178859,96 @@
         "action": "edit",
         "updated_at": "2026-12-25"
       }
+    },
+    {
+      "id": "b90006",
+      "slug": "b90006",
+      "name_ar": "مسجد عزبة محمد بركات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في OpenStreetMap — مقترح تحديث يومي بانتظار المراجعة. المصدر: https://www.openstreetmap.org/node/11962830672",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v051",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع ال عطاالله",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261225-2F1C4",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-25"
+        }
+      ],
+      "contribution_id": "MG-20261225-2F1C4",
+      "data_extracted_at": "2026-12-25",
+      "last_reviewed": "2026-12-25",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90007",
+      "slug": "b90007",
+      "name_ar": "المسجد الكبير بعزبة بركات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في OpenStreetMap — مقترح تحديث يومي بانتظار المراجعة. المصدر: https://www.openstreetmap.org/node/11962805678",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v051",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية أبو النجاة (لا عنوان مفصل في OpenStreetMap — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261225-EE018",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-25"
+        }
+      ],
+      "contribution_id": "MG-20261225-EE018",
+      "data_extracted_at": "2026-12-25",
+      "last_reviewed": "2026-12-25",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

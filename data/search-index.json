@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2745
+  "record_count": 2747
  },
  "records": [
   {
@@ -21963,6 +21963,22 @@
    "parent": "الخدمات المهنية",
    "status": "PUBLISHED",
    "href": "business/b90005/"
+  },
+  {
+   "name": "مسجد عزبة محمد بركات",
+   "norm": "مسجدعزبهمحمدبركات",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90006/"
+  },
+  {
+   "name": "المسجد الكبير بعزبة بركات",
+   "norm": "المسجدالكبيربعزبهبركات",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90007/"
   }
  ]
 }
