@@ -1,7 +1,7 @@
 import { csv,json,xlsx,filename } from './business-export-formats.mjs';
 const types={csv:'text/csv;charset=utf-8',json:'application/json;charset=utf-8',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
 const number=new Intl.NumberFormat('ar-EG-u-nu-latn');
-export function mount({sb,base,filters}){
+export function mount({sb,base,filters,canExport}){
  const find=id=>document.getElementById(id),button=find('b-export-open'),dialog=find('b-export'),scope=find('b-export-scope'),format=find('b-export-format'),msg=find('b-export-count'),download=find('b-export-download');
  const url=new URL('/functions/v1/business-export',base);
  if(url.protocol!=='https:')throw Error('HTTPS required');
@@ -26,8 +26,13 @@ export function mount({sb,base,filters}){
  }
  async function route(isBusiness){
   if(!isBusiness){clear();return;}
-  const seq=++check;button.hidden=true;
-  try{const r=await call('access');if(seq===check&&r.authorized===true)button.hidden=false;}catch{/* fail closed */}
+  const seq=++check;
+  // Visibility follows the admin role (owner/editor); the function still
+  // authorizes every preview/download server-side. Previously the button
+  // stayed hidden unless the access call succeeded, so any function
+  // outage silently removed export for the owner.
+  button.hidden=!(canExport&&canExport());
+  try{const r=await call('access');if(seq===check&&r.authorized!==true)button.hidden=true;}catch{/* keep role-based visibility; errors surface on use */}
  }
  button.addEventListener('click',()=>{scope.value='all';format.value='xlsx';dialog.showModal();preview();});
  scope.addEventListener('change',()=>preview());
