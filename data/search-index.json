@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-09",
-  "record_count": 2747
+  "record_count": 2748
  },
  "records": [
   {
@@ -21979,6 +21979,14 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90007/"
+  },
+  {
+   "name": "معرض الريان لتجاره الأدوات المنزليه والاجهزه الكهربائية",
+   "norm": "معرضالريانلتجارهالادواتالمنزليهوالاجهزهالكهرباييه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90008/"
   }
  ]
 }

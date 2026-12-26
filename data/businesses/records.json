@@ -178949,6 +178949,51 @@
       "data_extracted_at": "2026-12-25",
       "last_reviewed": "2026-12-25",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90008",
+      "slug": "b90008",
+      "name_ar": "معرض الريان لتجاره الأدوات المنزليه والاجهزه الكهربائية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "متخصصون في كل احتياجات المطبخ الحديث وكل مايلزم جهاز العروسه من أدوات منزليه واجهزه كهربائيه..... الخ",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "home-supplies",
+      "specialty": "الأدوات المنزلية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v006",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشأه الأمراء بمحلة حسن مقابل الوحده المحليه",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01061715607",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261226-HFQ1V",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-26"
+        }
+      ],
+      "contribution_id": "MG-20261226-HFQ1V",
+      "data_extracted_at": "2026-12-26",
+      "last_reviewed": "2026-12-26",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }
