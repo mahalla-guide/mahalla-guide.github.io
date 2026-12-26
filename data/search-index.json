@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2748
+  "record_count": 2749
  },
  "records": [
   {
@@ -21987,6 +21987,14 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90008/"
+  },
+  {
+   "name": "بيت مال المسلمين بمنشأة الأمراء",
+   "norm": "بيتمالالمسلمينبمنشاهالامراء",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90009/"
   }
  ]
 }
