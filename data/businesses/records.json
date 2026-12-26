@@ -179025,7 +179025,7 @@
         "google_maps_url": null
       },
       "contact": {
-        "phone": null,
+        "phone": "+201007939958",
         "whatsapp": null,
         "website": null,
         "facebook": "https://www.facebook.com/share/1N1pqjGFJd/"
@@ -179048,7 +179048,7 @@
         }
       ],
       "contribution_id": "MG-20261226-BDE64",
-      "phone_consent": false,
+      "phone_consent": true,
       "data_extracted_at": "2026-12-26",
       "last_reviewed": "2026-12-26",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
