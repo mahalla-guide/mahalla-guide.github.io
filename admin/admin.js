@@ -861,7 +861,9 @@ function invokeUsers(body){
 function userErr(d){
   var m={cannot_modify_self:'لا يمكنك إزالة أو تعطيل أو تخفيض حسابك بنفسك.',
     last_owner:'لا يمكن إزالة آخر مالك نشط.',invite_failed:'تعذر إرسال الدعوة — تحقق من البريد أو أنه مسجل أصلاً.',
-    invalid_email_or_role:'بريد أو دور غير صالح.',forbidden:'هذا القسم للمالك فقط.'};
+    invalid_email_or_role:'بريد أو دور غير صالح.',forbidden:'هذا القسم للمالك فقط.',
+    reset_failed:'تعذر إرسال رابط كلمة المرور — قد يكون تجاوز حد الإرسال، حاول بعد قليل.',
+    user_not_found:'المستخدم غير موجود في القائمة.'};
   return (d&&m[d.error])||'تعذر تنفيذ الإجراء. قد تحتاج دالة إدارة المستخدمين إلى نشر بعد التحديث.';
 }
 function renderUsers(){
@@ -911,6 +913,17 @@ function renderUsers(){
             else{db.disabled=self;toast(userErr(x),'bad')}})});
       });
       act.appendChild(db);
+      var rb=el('button','btn sm','رابط كلمة المرور');rb.type='button';
+      rb.title='إرسال رابط تعيين/تغيير كلمة المرور بالبريد إلى '+u.email;
+      rb.addEventListener('click',function(){
+        confirmBox('إرسال رابط كلمة المرور','سيصل '+u.email+' بريد فيه رابط لتعيين كلمة مرور جديدة بنفسه. هل تتابع؟','إرسال الرابط').then(function(ok){
+          if(!ok)return;rb.disabled=true;
+          invokeUsers({action:'reset_password',user_id:u.user_id}).then(function(x){
+            rb.disabled=false;
+            if(x&&x.ok)toast('أُرسل رابط تعيين كلمة المرور إلى '+u.email);
+            else toast(userErr(x),'bad')})});
+      });
+      act.appendChild(rb);
       tb.appendChild(tr);
     });
   });
@@ -927,6 +940,22 @@ $('u-add').addEventListener('submit',function(ev){
       setMsg('u-msg','أُرسلت الدعوة — سيضع المستخدم كلمة مروره من رابط البريد.',true);renderUsers()}
     else setMsg('u-msg',userErr(d));
   });
+});
+/* own password: set/change directly for the signed-in account only.
+   Other users get a recovery email (reset_password) and set their own. */
+$('u-pass').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var p1=$('u-pass1').value,p2=$('u-pass2').value;
+  if(p1.length<8){setMsg('u-pass-msg','كلمة المرور يجب ألا تقل عن 8 أحرف.');return}
+  if(p1!==p2){setMsg('u-pass-msg','كلمتا المرور غير متطابقتين.');return}
+  var b=$('u-pass-btn');b.disabled=true;b.textContent='جارٍ الحفظ…';setMsg('u-pass-msg','');
+  sb.auth.updateUser({password:p1}).then(function(r){
+    b.disabled=false;b.textContent='حفظ كلمة المرور';
+    if(r.error){setMsg('u-pass-msg','تعذر حفظ كلمة المرور. سجّل الدخول من جديد وحاول مرة أخرى.');return}
+    $('u-pass1').value='';$('u-pass2').value='';
+    setMsg('u-pass-msg','تم تعيين كلمة المرور لحسابك الحالي.',true);
+    toast('تم تعيين كلمة المرور');
+  }).catch(function(){b.disabled=false;b.textContent='حفظ كلمة المرور';setMsg('u-pass-msg','تعذر الاتصال. حاول مرة أخرى.')});
 });
 
 /* Excel import («استيراد الأنشطة», owner/editor): template download, upload,

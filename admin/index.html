@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261225-7">
+<link rel="stylesheet" href="admin.css?v=20261226-1">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261225-7" defer></script>
+<script src="admin.js?v=20261226-1" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -307,13 +307,23 @@
     </div>
     <p id="u-msg" class="msg" role="status"></p>
   </form>
+  <form id="u-pass" class="card" novalidate>
+    <h2>تعيين / تغيير كلمة مروري</h2>
+    <p class="mute">تعيّن كلمة مرور حسابك الحالي مباشرة. ولأي مستخدم آخر استخدم زر «رابط كلمة المرور» بجانبه لإرسال رابط تعيين بالبريد — لا تُعرض كلمات مرور الآخرين ولا تُعيَّن من هنا.</p>
+    <div class="toolbar">
+      <div class="field grow"><label for="u-pass1">كلمة المرور الجديدة</label><input id="u-pass1" type="password" dir="ltr" autocomplete="new-password" minlength="8"></div>
+      <div class="field grow"><label for="u-pass2">تأكيد كلمة المرور</label><input id="u-pass2" type="password" dir="ltr" autocomplete="new-password" minlength="8"></div>
+      <button type="submit" class="btn pri" id="u-pass-btn">حفظ كلمة المرور</button>
+    </div>
+    <p id="u-pass-msg" class="msg" role="status"></p>
+  </form>
   <div class="table-wrap"><table class="rt"><thead><tr><th>البريد</th><th>الدور</th><th>الحالة</th><th>أُضيف</th><th><span class="sr">إجراءات</span></th></tr></thead><tbody id="u-rows"></tbody></table></div>
   <div id="u-empty" class="empty" hidden></div>
 </section>
 
 <section id="view-settings" hidden aria-labelledby="h-settings">
   <div class="page-head"><h1 id="h-settings">الإعدادات والمساعدة</h1></div>
-  <div class="card"><h2>الحساب</h2><p>الحساب الحالي: <strong id="s-email" dir="ltr"></strong> <span id="s-role" class="pill"></span></p><p class="mute">التسجيل العام مغلق؛ الدخول بدعوة من المالك فقط من قسم «المستخدمون والصلاحيات». تغيير كلمة المرور من رابط الدعوة أو لوحة Supabase.</p></div>
+  <div class="card"><h2>الحساب</h2><p>الحساب الحالي: <strong id="s-email" dir="ltr"></strong> <span id="s-role" class="pill"></span></p><p class="mute">التسجيل العام مغلق؛ الدخول بدعوة من المالك فقط من قسم «المستخدمون والصلاحيات». تعيين/تغيير كلمة المرور من قسم «المستخدمون والصلاحيات».</p></div>
   <div class="card"><h2>حدود هذه اللوحة</h2><ul class="plain">
     <li>تغيير حالة الطلبات وكتابة الملاحظات يحفظ في قاعدة البيانات مباشرة.</li>
     <li>الأنشطة المنشورة يمكن تعديلها أو حذفها من صفحة «الأنشطة المنشورة»؛ يُحفظ القرار كطبقة إدارية ويُطبَّق عند النشر، والاسترجاع يعيد الأصل. القطاعات والقرى للعرض فقط.</li>
