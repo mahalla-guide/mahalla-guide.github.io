@@ -73,7 +73,7 @@ KEYS = {
     "website": ["الموقع أو صفحة فيسبوك (اختياري)", "الموقع أو صفحة فيسبوك", "website", "facebook"],
     "working_hours": ["مواعيد العمل", "working_hours"],
     "data_source": ["مصدر البيانات", "data_source"],
-    "consent_phone": ["موافقة نشر رقم الهاتف",
+    "consent_phone": ["موافقة نشر رقم الهاتف", "موافقة نشر الهاتف",
                       "أوافق على نشر رقم هاتف النشاط في الدليل بعد المراجعة (اختياري)",
                       "consent_publish_phone", "publish_phone"],
 }
@@ -194,6 +194,18 @@ class Context:
         self.place_names += [(norm(u["name_ar"]), u["name_ar"]) for u in self.units.values()]
 
 
+def phone_consent(payload):
+    """Explicit consent only, fail-closed: any negative answer under any
+    label variant vetoes publishing, even if another variant says yes.
+    Submitter contact fields are never consulted here."""
+    values = [str(payload[k]).strip() for k in KEYS["consent_phone"]
+              if payload.get(k) is not None and str(payload[k]).strip() != ""]
+    negatives = ("لا", "no", "false", "False", "0")
+    if any(v in negatives or v.startswith("لا") for v in values):
+        return False
+    return any(v in ("نعم", "true", "True", "1", "yes") for v in values)
+
+
 def convert(req, ctx, existing, taken_ids):
     """Return (record, None) or (None, hold_reason)."""
     payload = req.get("payload") or {}
@@ -207,7 +219,7 @@ def convert(req, ctx, existing, taken_ids):
     address = pick(payload, "address")
     description = pick(payload, "description")
     phone = pick(payload, "phone")
-    consent = pick(payload, "consent_phone") in ("نعم", "true", "True", "1", "yes")
+    consent = phone_consent(payload)
     website = pick(payload, "website")
 
     if not name:
@@ -319,6 +331,7 @@ def convert(req, ctx, existing, taken_ids):
             "source_last_modified": date_part(req.get("reviewed_at"), today),
         }],
         "contribution_id": request_no,
+        "phone_consent": consent,
         "data_extracted_at": date_part(req.get("created_at"), today),
         "last_reviewed": date_part(req.get("reviewed_at"), today),
         "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
@@ -558,6 +571,10 @@ def apply_overrides(records, overrides, ctx, state):
                             or record.get("category_slug")})
             continue
         edited = apply_edit(copy.deepcopy(record), fields, ctx, ov)
+        if edited.get("phone_consent") is False:
+            # Consent «لا» is binding: an admin edit cannot reintroduce
+            # the phone without an explicit consent change on the request.
+            edited.setdefault("contact", {})["phone"] = None
         by_id[bid] = edited
         applied.append({"business_id": bid, "action": "edit", "status": "applied",
                         "active": True,
