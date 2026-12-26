@@ -122,6 +122,30 @@
       "note": null,
       "updated_by": "yusuffezzat@gmail.com",
       "updated_at": "2026-12-25T04:07:16.666+00:00"
+    },
+    {
+      "business_id": "b90009",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201007939958",
+          "website": null,
+          "facebook": "https://www.facebook.com/share/1N1pqjGFJd/"
+        },
+        "name_ar": "بيت مال المسلمين بمنشأة الأمراء",
+        "location": {
+          "area_type": "village",
+          "village_id": "v041",
+          "address_text": "منشأة الأمراء، مركز المحلة الكبرى"
+        },
+        "specialty": "الجمعيات الأهلية",
+        "description": "بيت مال المسلمين بالقرية، يعمل في جمع وتوزيع الزكاة والصدقات على المستحقين.",
+        "category_slug": "public-services",
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat@gmail.com",
+      "updated_at": "2026-12-26T17:54:56.859+00:00"
     }
   ],
   "originals": {
@@ -422,6 +446,52 @@
       "contribution_id": "MG-20261225-7EJ55",
       "data_extracted_at": "2026-12-25",
       "last_reviewed": "2026-12-25",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90009": {
+      "id": "b90009",
+      "slug": "b90009",
+      "name_ar": "بيت مال المسلمين بمنشأة الأمراء",
+      "name_en": null,
+      "name_popular": null,
+      "description": "بيت مال المسلمين بالقرية، يعمل في جمع وتوزيع الزكاة والصدقات على المستحقين.",
+      "category_slug": "public-services",
+      "subcategory_slug": "ngos",
+      "specialty": "الجمعيات الأهلية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشأة الأمراء، مركز المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: مصادر محلية منشورة عن معالم القرية — طلب MG-20261226-BDE64",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-26"
+        }
+      ],
+      "contribution_id": "MG-20261226-BDE64",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-26",
+      "last_reviewed": "2026-12-26",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   }

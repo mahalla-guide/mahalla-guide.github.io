@@ -179028,7 +179028,7 @@
         "phone": null,
         "whatsapp": null,
         "website": null,
-        "facebook": null
+        "facebook": "https://www.facebook.com/share/1N1pqjGFJd/"
       },
       "working_hours": null,
       "services": [],
@@ -179039,13 +179039,23 @@
           "url": "https://www.daleelelmahalla.com/add/",
           "license": null,
           "source_last_modified": "2026-12-26"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2026-12-26"
         }
       ],
       "contribution_id": "MG-20261226-BDE64",
       "phone_consent": false,
       "data_extracted_at": "2026-12-26",
       "last_reviewed": "2026-12-26",
-      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2026-12-26"
+      }
     }
   ]
 }
