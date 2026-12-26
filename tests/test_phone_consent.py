@@ -53,15 +53,61 @@ def main():
     r = convert({**BASE, "موافقة نشر رقم الهاتف": "نعم"})
     assert r["contact"]["phone"] == "01000000000", r["contact"]
 
-    # Admin override cannot reintroduce phone when consent is «لا».
+    # Admin override cannot silently reintroduce phone when consent is
+    # «لا»: a legacy override without the toggle stays hidden.
     r = convert({**BASE, "موافقة نشر رقم الهاتف": "لا"})
     assert r["phone_consent"] is False
     ctx = pb.Context()
-    out, applied, _ = pb.apply_overrides(
+
+    def override(record, fields):
+        out, applied, _ = pb.apply_overrides(
+            [record], [{"business_id": record["id"], "action": "edit",
+                        "fields": fields}],
+            ctx, {"overrides": [], "originals": {}})
+        assert applied[0]["status"] == "applied", applied
+        return out[0]
+
+    out = override(r, {"contact": {"phone": "01000000000"}})
+    assert out["contact"]["phone"] is None, out["contact"]
+    assert out["phone_consent"] is False
+
+    # Admin authority: explicitly switching «إظهار رقم الهاتف للزوار»
+    # ON (fields.phone_consent True) publishes the admin-entered phone
+    # even though the submitter said «لا», and records the decision.
+    out = override(r, {"contact": {"phone": "01000000000"},
+                       "phone_consent": True})
+    assert out["contact"]["phone"] == "01000000000", out["contact"]
+    assert out["phone_consent"] is True
+
+    # Toggle OFF hides the phone even when consent was «نعم».
+    r_yes = convert({**BASE, "موافقة نشر رقم الهاتف": "نعم"})
+    out = override(r_yes, {"contact": {"phone": "01000000000"},
+                           "phone_consent": False})
+    assert out["contact"]["phone"] is None, out["contact"]
+    assert out["contact"]["whatsapp"] is None, out["contact"]
+    assert out["phone_consent"] is False
+
+    # Toggle ON with no phone entered publishes nothing.
+    out = override(r, {"contact": {"phone": None}, "phone_consent": True})
+    assert out["contact"]["phone"] is None, out["contact"]
+
+    # Legacy override on an already-public phone (consent «نعم», or a
+    # public-source record with no consent flag) keeps showing it.
+    out = override(r_yes, {"contact": {"phone": "01000000000"}})
+    assert out["contact"]["phone"] == "01000000000", out["contact"]
+    r_pub = convert({**BASE, "موافقة نشر رقم الهاتف": "نعم"})
+    del r_pub["phone_consent"]
+    out = override(r_pub, {"contact": {"phone": "01000000000"}})
+    assert out["contact"]["phone"] == "01000000000", out["contact"]
+
+    # Non-boolean toggle is rejected, never guessed.
+    out_list, applied, _ = pb.apply_overrides(
         [r], [{"business_id": r["id"], "action": "edit",
-               "fields": {"contact": {"phone": "01000000000"}}}],
+               "fields": {"contact": {"phone": "01000000000"},
+                          "phone_consent": "yes"}}],
         ctx, {"overrides": [], "originals": {}})
-    assert out[0]["contact"]["phone"] is None, out[0]["contact"]
+    assert applied[0]["status"] == "rejected", applied
+    assert out_list[0]["contact"]["phone"] is None, out_list[0]["contact"]
 
     print("phone consent tests passed")
 

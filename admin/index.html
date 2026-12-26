@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261226-1">
+<link rel="stylesheet" href="admin.css?v=20261226-2">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261226-1" defer></script>
+<script src="admin.js?v=20261226-2" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -176,7 +176,9 @@
       <div class="field"><label for="be-specialty">التخصص</label><input id="be-specialty" maxlength="120"></div>
       <div class="field"><label for="be-area">المنطقة *</label><select id="be-area" required></select></div>
       <div class="field"><label for="be-address">العنوان بالتفصيل</label><input id="be-address" maxlength="240"></div>
-      <div class="field"><label for="be-phone">رقم الهاتف</label><input id="be-phone" dir="ltr" inputmode="tel" maxlength="24"></div>
+      <div class="field"><label for="be-phone">رقم الهاتف</label><input id="be-phone" dir="ltr" inputmode="tel" maxlength="24">
+        <label class="check" for="be-phone-show"><input type="checkbox" id="be-phone-show"> إظهار رقم الهاتف للزوار</label>
+        <p class="mute small">لو المفتاح مقفول يبقى الرقم محفوظاً هنا ومخفياً عن الموقع. تشغيله وحفظ التعديل ينشر الرقم حتى لو كانت موافقة مقدّم الطلب الأصلية «لا» — فلا تشغّله إلا بموافقة صاحب النشاط.</p></div>
       <div class="field"><label for="be-desc">وصف مختصر</label><textarea id="be-desc" rows="3" maxlength="600"></textarea></div>
       <div class="field"><label for="be-website">الموقع الإلكتروني</label><input id="be-website" dir="ltr" inputmode="url" maxlength="240" placeholder="https://"></div>
       <div class="field"><label for="be-facebook">صفحة فيسبوك</label><input id="be-facebook" dir="ltr" inputmode="url" maxlength="240" placeholder="https://facebook.com/"></div>
