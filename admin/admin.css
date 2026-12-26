@@ -82,6 +82,9 @@ a.kpi:hover{border-color:var(--pri)}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
 .field{display:flex;flex-direction:column}.field label{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:600}
 .field.grow{flex:1;min-width:220px}.field input,.field select{width:100%}
+.field label.check{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--ink);cursor:pointer}
+.field label.check input{width:auto;min-height:auto;accent-color:var(--pri)}
+.field p.mute{margin:4px 0 0}
 .bulk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--pri);border-radius:8px;padding:8px 12px;margin-bottom:12px}
 .bulk select{min-height:36px;padding:4px 8px}
 

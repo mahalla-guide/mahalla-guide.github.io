@@ -411,7 +411,8 @@ def fetch_approved():
 # --- admin overrides (edit/delete published businesses) -------------------
 
 OVERRIDE_FIELDS = {"name_ar", "category_slug", "subcategory_slug", "specialty",
-                   "description", "working_hours", "contact", "location", "active"}
+                   "description", "working_hours", "contact", "location", "active",
+                   "phone_consent"}
 OVERRIDE_CONTACT = {"phone", "website", "facebook"}
 OVERRIDE_LOCATION = {"area_type", "village_id", "address_text"}
 
@@ -449,6 +450,8 @@ def validate_override_fields(fields, ctx, record):
         return "اسم النشاط فارغ"
     if "active" in fields and not isinstance(fields["active"], bool):
         return "حالة النشاط (active) يجب أن تكون true أو false"
+    if "phone_consent" in fields and not isinstance(fields["phone_consent"], bool):
+        return "إظهار الهاتف (phone_consent) يجب أن يكون true أو false"
     category = fields.get("category_slug", record.get("category_slug"))
     if category not in ctx.sectors:
         return f"قطاع غير معروف: {category or '(فارغ)'}"
@@ -571,10 +574,23 @@ def apply_overrides(records, overrides, ctx, state):
                             or record.get("category_slug")})
             continue
         edited = apply_edit(copy.deepcopy(record), fields, ctx, ov)
-        if edited.get("phone_consent") is False:
-            # Consent «لا» is binding: an admin edit cannot reintroduce
-            # the phone without an explicit consent change on the request.
+        # Phone visibility is tied to an explicit decision, never silent:
+        # - override phone_consent True (admin switched «إظهار رقم الهاتف
+        #   للزوار» ON in the edit form) publishes the override phone,
+        #   even when the original submission said «لا» — the toggle is
+        #   the explicit admin consent, recorded on the record.
+        # - override phone_consent False hides phone (and WhatsApp).
+        # - legacy overrides without the toggle keep the old rule:
+        #   submitter consent «لا» still vetoes the phone, while records
+        #   whose phone was already public (consent True or a public
+        #   source record) keep showing it.
+        if fields.get("phone_consent") is True:
+            edited["phone_consent"] = True
+        elif fields.get("phone_consent") is False or \
+                edited.get("phone_consent") is False:
+            edited["phone_consent"] = False
             edited.setdefault("contact", {})["phone"] = None
+            edited["contact"]["whatsapp"] = None
         by_id[bid] = edited
         applied.append({"business_id": bid, "action": "edit", "status": "applied",
                         "active": True,

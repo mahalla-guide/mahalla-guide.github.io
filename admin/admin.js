@@ -503,9 +503,10 @@ function renderBiz(){
   var tb=$('b-rows');tb.innerHTML='';
   l.slice((B.page-1)*BPER,B.page*BPER).forEach(function(r){var tr=el('tr');
     var ph=(r.contact||{}).phone||'',ov=OV[r.id],inact=isInactive(r);
+    var phHidden=!ph&&ov&&ov.action==='edit'&&ov.fields&&ov.fields.contact&&ov.fields.contact.phone;
     var badge=ov?(ov.action==='delete'?'<span class="ov-badge del">محذوف — بانتظار النشر</span>':(inact?'<span class="ov-badge del">غير نشط</span>':'<span class="ov-badge">معدّل إدارياً</span>')):'';
     var ver=r.verification_status?(r.verification_status==='PUBLISHED'?'منشور ومؤكد':'غير مؤكد'):'—';
-    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||'—')+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+ver+'</span></td><td data-label="إجراءات"><span class="row-actions">'+(inact?'':'<a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a>')+'</span></td>';
+    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||(phHidden?'مخفي عن الزوار':'—'))+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+ver+'</span></td><td data-label="إجراءات"><span class="row-actions">'+(inact?'':'<a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a>')+'</span></td>';
     var act=tr.querySelector('.row-actions');
     function abtn(label,fn){var b=el('button','btn sm',label);b.type='button';b.disabled=ovError;b.addEventListener('click',function(){fn(r)});act.appendChild(b);return b}
     if(canEdit()){
@@ -525,6 +526,16 @@ function renderBiz(){
    in Supabase business_overrides (RLS: admin only) and applied by the
    publish bridge on every run; removing the row restores the original. */
 function isInactive(r){var ov=OV[r.id];return !!(ov&&ov.action==='edit'&&ov.fields&&ov.fields.active===false)}
+/* «إظهار رقم الهاتف للزوار» default: an explicit saved toggle wins;
+   a legacy override that already carries a phone (added before the
+   toggle existed) prefills ON so one save publishes it; otherwise the
+   record's own consent decides (public-source phones stay shown). */
+function phoneShowDefault(r,f,con){
+  if(typeof f.phone_consent==='boolean')return f.phone_consent;
+  if(con.phone)return true;
+  if(r.phone_consent===false)return false;
+  return !!((r.contact||{}).phone);
+}
 /* Inactive businesses are removed from public records.json, so rebuild
    their admin rows from the override fields saved at deactivation. */
 function inactiveRecs(){
@@ -534,7 +545,7 @@ function inactiveRecs(){
       var vil=loc.area_type==='village'?dir.villages.filter(function(v){return v.id===loc.village_id})[0]:null;
       return {id:id,slug:id,name_ar:f.name_ar||id,category_slug:f.category_slug||'',
         specialty:f.specialty||null,description:f.description||null,working_hours:f.working_hours||null,
-        verification_status:null,_inactive:true,_vid:vil?vil.id:'',
+        verification_status:null,_inactive:true,_vid:vil?vil.id:'',phone_consent:f.phone_consent,
         _area:vil?vil.name_ar:'مدينة المحلة الكبرى',
         _n:norm((f.name_ar||id)+' '+(con.phone||'')),
         contact:{phone:con.phone||null,website:con.website||null,facebook:con.facebook||null},
@@ -546,6 +557,11 @@ function currentBizFields(r){
   var ov=OV[r.id],f=(ov&&ov.action==='edit'&&ov.fields)||{},loc=f.location||{},con=f.contact||{};
   var area=loc.area_type==='village'?loc.village_id:(loc.area_type==='city'?'city-mahalla':(r._vid||'city-mahalla'));
   return {name_ar:f.name_ar||r.name_ar,category_slug:f.category_slug||r.category_slug,
+    /* Preserve the phone-visibility decision across إيقاف/تفعيل without
+       silently consenting: only an already-saved toggle, or a phone that
+       is already public, stays ON. */
+    phone_consent:typeof f.phone_consent==='boolean'?f.phone_consent
+      :(r.phone_consent===false?false:!!((r.contact||{}).phone)),
     specialty:f.specialty!=null?f.specialty:(r.specialty||null),
     description:f.description!=null?f.description:(r.description||null),
     working_hours:f.working_hours!=null?f.working_hours:(r.working_hours||null),
@@ -618,6 +634,7 @@ function openBizEdit(r){
   area.value=loc.area_type==='village'?loc.village_id:(loc.area_type==='city'?'city-mahalla':(r._vid||'city-mahalla'));
   $('be-address').value=loc.address_text!=null?loc.address_text:((r.location||{}).address_text||'');
   $('be-phone').value=con.phone!=null?con.phone:((r.contact||{}).phone||'');
+  $('be-phone-show').checked=phoneShowDefault(r,f,con);
   $('be-desc').value=f.description!=null?f.description:(r.description||'');
   $('be-website').value=con.website!=null?con.website:((r.contact||{}).website||'');
   $('be-facebook').value=con.facebook!=null?con.facebook:((r.contact||{}).facebook||'');
@@ -634,6 +651,7 @@ $('be-form').addEventListener('submit',function(ev){
   if((web&&!/^https?:\/\//.test(web))||(fb&&!/^https?:\/\//.test(fb))){
     setMsg('be-msg','روابط الموقع وفيسبوك يجب أن تبدأ بـ https://');return}
   var fields={name_ar:name,category_slug:cat,
+    phone_consent:$('be-phone-show').checked,
     specialty:$('be-specialty').value.trim()||null,
     description:$('be-desc').value.trim()||null,
     working_hours:$('be-hours').value.trim()||null,
