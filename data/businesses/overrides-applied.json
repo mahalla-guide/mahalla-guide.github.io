@@ -82,7 +82,7 @@
         "contact": {
           "phone": "0 10 66349087",
           "website": null,
-          "facebook": null
+          "facebook": "https://www.facebook.com/113508861603291"
         },
         "name_ar": "جمعية أهل الخير بمنشأة الأمراء",
         "location": {
@@ -93,11 +93,12 @@
         "specialty": "الجمعيات الأهلية",
         "description": "جمعية أهلية محلية مقيدة برقم 1057 منذ 2007، تعمل في المساعدات الاجتماعية والأنشطة الصحية ورعاية الطفولة والأمومة وتمكين المرأة والحج والعمرة.",
         "category_slug": "public-services",
+        "phone_consent": true,
         "working_hours": null
       },
       "note": null,
-      "updated_by": "yusuffezzat@gmail.com",
-      "updated_at": "2026-12-24T23:27:39.644+00:00"
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-26T18:33:10.811+00:00"
     },
     {
       "business_id": "b90005",
