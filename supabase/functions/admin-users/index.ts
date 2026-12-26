@@ -2,6 +2,9 @@
 //
 // Actions (POST JSON): list | create {email, role} | set_role {user_id, role}
 //   | set_active {user_id, is_active} | delete {user_id}
+//   | reset_password {user_id} — sends that user a Supabase Auth recovery
+//     email so they set their own new password; the owner never sets or
+//     sees another user's password.
 // Caller must be an active owner (admin_users row) or the legacy owner
 // email (ADMIN_EMAIL secret) — verified server-side from the Supabase Auth
 // JWT. Creating a user sends a Supabase Auth invite email (the invitee sets
@@ -171,6 +174,37 @@ Deno.serve(async (req: Request) => {
       return json(req, 502, { ok: false, error: "role_save_failed" });
     }
     return json(req, 200, { ok: true, invited: email, role: newRole });
+  }
+
+  if (action === "reset_password") {
+    const targetId = String(body?.user_id ?? "");
+    if (!targetId) return json(req, 400, { ok: false, error: "missing_user_id" });
+    const users = await listUsers();
+    if (!Array.isArray(users)) {
+      return json(req, 502, { ok: false, error: "list_failed" });
+    }
+    // Only listed dashboard users may receive a reset link from here —
+    // never an arbitrary email supplied by the caller.
+    const target = users.find((u: { user_id: string }) => u.user_id === targetId);
+    if (!target?.email) {
+      return json(req, 404, { ok: false, error: "user_not_found" });
+    }
+    // Recovery email via GoTrue; redirect_to must be in the query string
+    // (same rule as invite) and in the project's Redirect URLs allowlist.
+    // The link lands on /admin/ where the SPA shows «تعيين كلمة المرور».
+    const recoverUrl = `${supabaseUrl}/auth/v1/recover?redirect_to=${
+      encodeURIComponent("https://www.daleelelmahalla.com/admin/")
+    }`;
+    const res = await fetch(recoverUrl, {
+      method: "POST",
+      headers: { apikey: anonKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: target.email }),
+    }).catch(() => null);
+    if (!res || !res.ok) {
+      console.error("admin-users: password reset failed", res?.status);
+      return json(req, 502, { ok: false, error: "reset_failed" });
+    }
+    return json(req, 200, { ok: true, sent_to: target.email });
   }
 
   if (action === "set_role" || action === "set_active" || action === "delete") {
