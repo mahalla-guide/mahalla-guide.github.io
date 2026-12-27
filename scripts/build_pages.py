@@ -38,7 +38,7 @@ def mark(status):
 LEGEND = ('<p class="legend">الأسماء المعروضة مؤكدة بقرارات رسمية. ما عليه علامة <span class="pend">قيد التحقق</span> '
           'مصدره ثانوي ولم يُؤكد رسمياً بعد.</p>')
 
-def head(title, desc, depth, path=""):
+def head(title, desc, depth, path="", noindex=False):
     base = "../" * depth
     canon = (f'<link rel="canonical" href="{BASE_URL}/{path}">\n<meta property="og:url" content="{BASE_URL}/{path}">' if path else "")
     return f"""<!DOCTYPE html>
@@ -47,7 +47,9 @@ def head(title, desc, depth, path=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="ar_AR">
+<meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
+{('<meta name="robots" content="noindex,follow">' if noindex else '')}
 <meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
 {canon}
 <meta property="og:image:width" content="1200">
@@ -94,6 +96,34 @@ def sources_html(srcs, docs):
     return "<br>".join(out)
 
 written = []
+def sitemap_entries():
+    """Honest lastmod: business/category from record dates; village from its newest
+    record; static pages omit lastmod. Empty villages + /browse/ excluded (noindex)."""
+    entries=[{"url":"/","lastmod":None}]
+    for w in written:
+        u="/"+w.replace("index.html","")
+        if u=="/browse/": continue
+        if u.startswith("/village/"):
+            vid=u.split("/")[2]; recs=BIZ_BY_VILLAGE.get(vid,[])
+            if not recs: continue
+            dates=[str(r.get(k))[:10] for r in recs for k in ("last_reviewed","imported_at") if r.get(k)]
+            entries.append({"url":u,"lastmod":max(dates) if dates else None})
+        else:
+            entries.append({"url":u,"lastmod":None})
+    du=os.path.join(ROOT,"data/businesses/directory_urls.json")
+    if os.path.exists(du):
+        for it in json.load(open(du,encoding="utf-8")):
+            entries.append(it if isinstance(it,dict) else {"url":it,"lastmod":None})
+    seen={}; 
+    for en in entries: seen[en["url"]]=en
+    return [seen[k] for k in sorted(seen)]
+def write_sitemap():
+    xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for en in sitemap_entries():
+        lm=f'<lastmod>{en["lastmod"]}</lastmod>' if en.get("lastmod") else ''
+        xml.append(f'  <url><loc>{BASE_URL}{en["url"]}</loc>{lm}</url>')
+    xml.append("</urlset>")
+    open(os.path.join(ROOT,"sitemap.xml"),"w",encoding="utf-8").write("\n".join(xml)+"\n")
 def write(rel, content):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -134,10 +164,18 @@ for v in villages:
           "containedInPlace": {"@type": "AdministrativeArea", "name": (unit_name or "") + "، مركز المحلة الكبرى، الغربية"}}
     if coords:
         ld["geo"] = {"@type": "GeoCoordinates", "latitude": coords["lat"], "longitude": coords["lon"]}
-    page = head(f'{v["name_ar"]} | {"قرية" if v["type"]!="main_village" else "قرية مقر وحدة"} في مركز المحلة الكبرى',
-                f'{v["name_ar"]}. الوحدة: {unit_name or "غير مسندة"}.', 2, f'village/{v["id"]}/')
+    _vb=BIZ_BY_VILLAGE.get(v["id"],[])
+    from collections import Counter as _VC
+    _cats=json.load(open(os.path.join(ROOT,"data/categories/categories.json"),encoding="utf-8"))["records"]
+    _cn={c["slug"]:c["name_ar"] for c in _cats}; _cc=_VC(r["category_slug"] for r in _vb)
+    _ctxt="، ".join(f"{_cn.get(k,k)} ({n})" for k,n in _cc.most_common(5))
+    _vintro=(f'{v["name_ar"]} قرية تابعة لوحدة {unit_name or "غير مسندة"} بمركز المحلة الكبرى، محافظة الغربية. '
+             f'يضم الدليل {len(_vb)} نشاطاً مسجلاً فيها' + (f'، منها {_ctxt}' if _ctxt else '') +
+             f'، و{len(hs)} عزبة تابعة موثقة. البيانات بمصادر معلنة وتُحدّث عند توفر مصادر جديدة.') if _vb else f'{v["name_ar"]} قرية بمركز المحلة الكبرى. لا أنشطة مسجلة فيها في الدليل بعد.'
+    page = head(f'أنشطة وخدمات {v["name_ar"]} – مركز المحلة الكبرى | دليل المحلة الكبرى' if _vb else f'{v["name_ar"]} | قرية في مركز المحلة الكبرى',
+                _vintro[:300], 2, f'village/{v["id"]}/', noindex=not _vb)
     page += '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), (v["name_ar"], "")], 2)
-    page += f'<h1>{e(v["name_ar"])}</h1></div></section>'
+    page += f'<h1>{e(v["name_ar"])}</h1><p>{e(_vintro)}</p></div></section>'
     page += '<div class="wrap body"><div class="two"><div>' + kv([
         ("النوع", {"main_village": "قرية رئيسية (مقر وحدة محلية)", "dependent_village": "قرية تابعة", "village": "قرية"}.get(v["type"])),
         ("الوحدة المحلية", f'<a href="../../local-unit/{u["id"]}/">{e(unit_name)}</a>' if u else (e(unit_name) if unit_name else None)),
@@ -156,7 +194,8 @@ for v in villages:
         page += f'<h2 class="prose">أنشطة مسجلة في {e(v["name_ar"])} ({len(vb)})</h2><ul class="vl one">' + "".join(
             f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in vb) + "</ul>"
         page += ''
-    page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' + foot(2)
+    _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":"القرى","item":BASE_URL+"/villages/"},{"@type":"ListItem","position":3,"name":v["name_ar"],"item":f'{BASE_URL}/village/{v["id"]}/'}]}
+    page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + foot(2)
     write(f'village/{v["id"]}/index.html', page)
 
 # ---------- /local-units/ + /local-unit/<id>/ ----------
@@ -200,14 +239,8 @@ write("hamlets/index.html", head("العزب المؤكدة رسمياً — م�
     f'<h1>العزب ({len(hamlets)} مؤكدة من 352)</h1><p>فقط العزب الواردة بالاسم في القرارين الرسميين 959/2024 و214/2025. لا ننسب عزبة لقرية بلا دليل، وبقية العزب الـ333 لم تُنشر أسماؤها في مصدر مفتوح وجدناه — الفجوة موثقة في تقرير الاكتمال.</p></div></section>' +
     '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>العزبة</b></td><td><b>القرية الأم</b></td><td><b>الوحدة</b></td><td><b>القرار</b></td></tr>' + hrows + "</table></div></div>" + foot(1))
 
-# ---------- sitemap (real pages only) ----------
-urls = ["/"] + ["/" + w.replace("index.html", "") for w in written]
-xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for u in urls:
-    xml.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>")
-xml.append("</urlset>")
-open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml) + "\n")
-print(json.dumps({"pages": len(written) + 1, "village_pages": len(villages), "unit_pages": len(units)}, ensure_ascii=False))
+write_sitemap()
+print(json.dumps({"pages": len(written)+1}, ensure_ascii=False))
 
 # ---------- /map/ dedicated page ----------
 city = load("data/geography/city.json")[0]
@@ -268,14 +301,8 @@ window.addEventListener("load", function () {{
 map_page += foot(1)
 write("map/index.html", map_page)
 
-# refresh sitemap with map page
-urls = ["/"] + ["/" + w.replace("index.html", "") for w in written]
-xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for u in urls:
-    xml.append(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>")
-xml.append("</urlset>")
-open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml) + "\n")
-print("map page added; total urls:", len(urls))
+write_sitemap()
+print("map page added")
 
 # ---------- /browse/ advanced filters (Phase 11) ----------
 def norm_ar(s):
@@ -320,7 +347,7 @@ if os.path.exists(biz_path):
     biz = [1]
 unit_opts2 = '<option value="مدينة المحلة الكبرى">مدينة المحلة الكبرى</option>' + "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
 sector_opts = "".join(f'<option value="{k}">{e(v)}</option>' for k,v in CATSLUGS.items()) if biz else ""
-bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، توفر الإحداثيات.", 1, "browse/")
+bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، توفر الإحداثيات.", 1, "browse/", noindex=True)
 bpage += '<section class="ph"><div class="wrap">' + crumbs([("تصفح وفلترة", "browse/"), ("البحث المتقدم", "")], 1)
 bpage += f'<h1>تصفح وفلترة</h1><p>{len(browse)} سجل مناطق موثق. فلاتر الأنشطة (التصنيف، الهاتف، واتساب) تعمل على سجلات الأنشطة المضافة من مصادر مفتوحة معلنة.</p></div></section>'
 biz_filters = ('''
@@ -345,15 +372,8 @@ bpage += f'''<div class="wrap body">
 <script src="../assets/js/browse.js" defer></script>'''
 bpage += foot(1)
 write("browse/index.html", bpage)
-urls = ["/"] + ["/" + w.replace("index.html", "") for w in written]
-if os.path.exists(os.path.join(ROOT, "data/businesses/directory_urls.json")):
-    urls += json.load(open(os.path.join(ROOT, "data/businesses/directory_urls.json"), encoding="utf-8"))
-xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for u_ in urls:
-    xml.append(f"  <url><loc>{BASE_URL}{u_}</loc><lastmod>{TODAY}</lastmod></url>")
-xml.append("</urlset>")
-open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml) + "\n")
-print("browse added; urls:", len(urls))
+write_sitemap()
+print("browse added (noindex, excluded from sitemap)")
 
 # ---------- /contact/ ----------
 contact = head("تواصل معنا | دليل المحلة الكبرى",
@@ -372,9 +392,5 @@ contact += '''<section class="ph"><div class="wrap"><ol class="crumbs"><li><a hr
 </div>'''
 contact += foot(1)
 write("contact/index.html", contact)
-sp = os.path.join(ROOT, "sitemap.xml"); s = open(sp, encoding="utf-8").read()
-u = f"{BASE_URL}/contact/"
-if u not in s:
-    s = s.replace("</urlset>", f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>")
-    open(sp, "w", encoding="utf-8").write(s)
+write_sitemap()
 print("contact page built")

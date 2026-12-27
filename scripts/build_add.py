@@ -14,7 +14,7 @@ page = f"""<!DOCTYPE html>
 <title>{T} | دليل المحلة الكبرى</title>
 <meta name="description" content="{D}">
 <link rel="canonical" href="{BASE_URL}/add/"><meta property="og:url" content="{BASE_URL}/add/">
-<meta property="og:type" content="website"><meta property="og:title" content="{T}"><meta property="og:description" content="{D}"><meta property="og:locale" content="ar_AR">
+<meta property="og:type" content="website"><meta property="og:title" content="{T}"><meta property="og:description" content="{D}"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head><body>

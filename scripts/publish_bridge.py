@@ -859,7 +859,9 @@ def cmd_verify_live(args):
                     failures.append(f"{v['id']}: صفحة القرية لا تحمل الاسم")
             except Exception as ex:
                 failures.append(f"{v['id']}: {ex}")
-            if f"/village/{v['id']}/" not in sitemap:
+            # Empty villages are intentionally noindex + out of sitemap (SEO);
+            # only require sitemap presence when the page is indexable.
+            if f"/village/{v['id']}/" not in sitemap and "noindex" not in page:
                 failures.append(f"{v['id']}: القرية غير موجودة في sitemap")
         for o in override_checks:
             bid = o["business_id"]

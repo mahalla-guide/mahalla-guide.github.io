@@ -72,7 +72,7 @@ BADGE = {"UNVERIFIED": '<span class="badge s">مصدر مفتوح — غير م�
          "PENDING": '<span class="badge s">قيد المراجعة</span>',
          "INCOMPLETE": '<span class="badge s">بيانات ناقصة</span>'}
 
-def head(title, desc, depth, path=""):
+def head(title, desc, depth, path="", noindex=False):
     base = "../" * depth
     canon = (f'<link rel="canonical" href="{BASE_URL}/{path}">\n<meta property="og:url" content="{BASE_URL}/{path}">' if path else "")
     return f"""<!DOCTYPE html>
@@ -81,7 +81,9 @@ def head(title, desc, depth, path=""):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="ar_AR">
+<meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
+{('<meta name="robots" content="noindex,follow">' if noindex else '')}
 <meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -129,6 +131,17 @@ def area_label(r):
     if d == "n002": return "المحلة الكبرى — حي ثانٍ"
     return "مدينة المحلة الكبرى"
 
+def rec_date(r):
+    for k in ("last_reviewed","imported_at","data_extracted_at"):
+        v=r.get(k)
+        if v and len(str(v))>=10: return str(v)[:10]
+    return None
+def breadcrumb_ld(items):
+    return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":i+1,"name":n,"item":BASE_URL+"/"+u} for i,(n,u) in enumerate(items)]}
+def ld_script(obj):
+    return '<script type="application/ld+json">'+json.dumps(obj,ensure_ascii=False).replace("</","<\\/")+'</script>'
+SCHEMA_TYPES={"restaurants":"Restaurant","cafes":"CafeOrCoffeeShop","fast-food":"FastFoodRestaurant","pharmacies":"Pharmacy","hospitals":"Hospital","clinics":"MedicalClinic","dental":"Dentist","labs":"MedicalClinic","clothing":"ClothingStore","grocery":"GroceryStore","supermarket":"GroceryStore","car-repair":"AutoRepair","car-dealers":"AutoDealer","banks":"BankOrCreditUnion","libraries":"Library","wedding-halls":"EventVenue","government-offices":"GovernmentOffice","public-schools":"School","institutes":"EducationalOrganization","nurseries":"Preschool","lawyers":"LegalService","clubs":"SportsActivityLocation"}
 # ---- /categories/ ----
 counts = {}
 for r in B: counts[r["category_slug"]] = counts.get(r["category_slug"], 0) + 1
@@ -145,12 +158,19 @@ page += '<div class="wrap body"><div class="units">' + "".join(cards) + "</div><
 write("categories/index.html", page)
 
 # ---- /category/<sector>/ ----
-urls = ["/categories/"]
+urls = [{"url":"/categories/","lastmod":max([d for d in map(rec_date,B) if d],default=None)}]
 for s in CATS:
     recs = [r for r in B if r["category_slug"] == s["slug"]]
-    p2 = head(f'{s["name_ar"]} — الأنشطة | دليل المحلة الكبرى', f'{len(recs)} سجل بمصدر معلن في قطاع {s["name_ar"]}.', 2, f'category/{s["slug"]}/')
+    from collections import Counter as _C
+    _areas=_C(area_label(r) for r in recs); _subs=_C(SUBNAMES.get(r["subcategory_slug"]) for r in recs if r.get("subcategory_slug"))
+    _top="، ".join(f"{a} ({n})" for a,n in _areas.most_common(5))
+    _subtxt="، ".join(x for x,_ in _subs.most_common(6))
+    _intro=(f'يضم هذا القسم {len(recs)} نشاطاً مسجلاً في {s["name_ar"]} بمدينة المحلة الكبرى وقراها بمحافظة الغربية، '
+            f'أكثرها في {_top}.' + (f' يشمل تصنيفات مثل {_subtxt}.' if _subtxt else '') +
+            ' كل سجل يعرض مصدره، ويظهر رقم الهاتف فقط عندما يكون منشوراً في المصدر أو بموافقة صاحبه.') if recs else 'لا سجلات موثقة في هذا القطاع بعد.'
+    p2 = head(f'{s["name_ar"]} في المحلة الكبرى | دليل المحلة الكبرى', _intro[:300], 2, f'category/{s["slug"]}/', noindex=not recs)
     p2 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (s["name_ar"], "")], 2)
-    p2 += f'<h1>{e(s["name_ar"])}</h1><p>{len(recs)} سجل بمصدر معلن.</p></div></section>'
+    p2 += f'<h1>{e(s["name_ar"])} في المحلة الكبرى</h1><p>{e(_intro)}</p></div></section>'
     if recs:
         rows = "".join(
             f'<tr><td><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></td>'
@@ -160,10 +180,17 @@ for s in CATS:
         p2 += '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>هاتف</b></td></tr>' + rows + "</table></div></div>" + foot(2)
     else:
         p2 += '<div class="wrap body"><p>لا سجلات موثقة في هذا القطاع بعد. تُضاف السجلات فقط من مصادر رسمية أو مفتوحة معلنة.</p></div>' + foot(2)
+    if recs:
+        _rel=[x for x in CATS if x["slug"]!=s["slug"] and counts.get(x["slug"])][:6]
+        p2=p2.replace("</main>", '<div class="wrap body"><h2 class="prose">قطاعات ذات صلة</h2><ul class="vl">'+"".join(f'<li><a href="../{x["slug"]}/">{e(x["name_ar"])}</a></li>' for x in _rel)+'</ul></div></main>')
+        _items=[{"@type":"ListItem","position":i+1,"name":r["name_ar"],"url":f"{BASE_URL}/business/{r['id']}/"} for i,r in enumerate(recs[:20])]
+        p2=p2.replace("</main>", ld_script(breadcrumb_ld([("الرئيسية",""),("الأنشطة","categories/"),(s["name_ar"],f'category/{s["slug"]}/')]))+ld_script({"@context":"https://schema.org","@type":"ItemList","name":s["name_ar"],"numberOfItems":len(recs),"itemListElement":_items})+"</main>")
+        urls.append({"url":f'/category/{s["slug"]}/',"lastmod":max([d for d in map(rec_date,recs) if d],default=None)})
     write(f'category/{s["slug"]}/index.html', p2)
-    urls.append(f'/category/{s["slug"]}/')
 
 # ---- /business/<id>/ ----
+from collections import Counter as _BC
+_TITLEKEYS=_BC((r["name_ar"],area_label(r)) for r in B)
 for r in B:
     loc = r["location"]
     kv_rows = []
@@ -202,17 +229,22 @@ for r in B:
     if loc.get("coordinates"):
         c = loc["coordinates"]
         kvrow("الإحداثيات", f'<bdi class="ltr" dir="ltr">{c["lat"]}, {c["lon"]}</bdi> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={c["lat"]},{c["lon"]}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a>')
-    p3 = head(f'{r["name_ar"]} | {SECTORNAMES.get(r["category_slug"],"")} في المحلة الكبرى',
-              (r.get("description") or f'{r["name_ar"]} — {SECTORNAMES.get(r["category_slug"],"")}.')[:300], 2, f'business/{r["id"]}/')
+    _area=area_label(r); _kind=r.get("specialty") or SUBNAMES.get(r.get("subcategory_slug")) or SECTORNAMES.get(r["category_slug"],"")
+    _addr=loc.get("address_text") or " — ".join(x for x in (loc.get("neighborhood"),loc.get("street")) if x)
+    _meta=(r.get("description") or (f'{r["name_ar"]} — {_kind} في {_area}، مركز المحلة الكبرى، محافظة الغربية.'
+      + (f' العنوان: {_addr}.' if _addr else '') + (' رقم الهاتف منشور في الصفحة.' if contact.get("phone") else '')
+      + (f' مصدر البيانات: {r["source_name"]}.' if r.get("source_name") else ' بيانات بمصدر معلن في الصفحة.')))[:300]
+    _dis=f' ({_addr})' if (_TITLEKEYS[(r["name_ar"],_area)]>1 and _addr) else (f' ({r["id"]})' if _TITLEKEYS[(r["name_ar"],_area)]>1 else '')
+    p3 = head(f'{r["name_ar"]}{_dis} في {_area} – {_kind} | دليل المحلة الكبرى', _meta, 2, f'business/{r["id"]}/')
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
-    p3 += f'<h1>{e(r["name_ar"])}</h1></div></section>'
+    p3 += f'<h1>{e(r["name_ar"])}</h1><p>{e(_meta)}</p></div></section>'
     p3 += '<div class="wrap body">'
     if r.get("description"):
         paras = "".join(f"<p>{e(par)}</p>" for par in str(r["description"]).split("\n") if par.strip())
         p3 += f'<section class="biz-desc"><h2>نبذة عن النشاط</h2>{paras}</section>'
     p3 += f'<div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
     same_as = [u for u in (website, facebook) if u]
-    ld = {"@context": "https://schema.org", "@type": "LocalBusiness",
+    ld = {"@context": "https://schema.org", "@type": SCHEMA_TYPES.get(r.get("subcategory_slug"),"LocalBusiness"),
           "name": r["name_ar"], "url": f"{BASE_URL}/business/{r['id']}/"}
     if contact.get("phone"):
         ld["telephone"] = contact["phone"]
@@ -223,12 +255,20 @@ for r in B:
                          "addressLocality": "المحلة الكبرى", "addressCountry": "EG"}
     if same_as:
         ld["sameAs"] = same_as
+    if loc.get("coordinates"):
+        ld["geo"]={"@type":"GeoCoordinates","latitude":loc["coordinates"]["lat"],"longitude":loc["coordinates"]["lon"]}
+    ld.setdefault("address",{"@type":"PostalAddress","addressLocality":_area,"addressRegion":"الغربية","addressCountry":"EG"})
+    if r.get("description"): ld["description"]=r["description"]
     p3 += ('<script type="application/ld+json">'
            + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
            + '</script>')
+    _sim=[x for x in B if x["id"]!=r["id"] and x["category_slug"]==r["category_slug"] and area_label(x)==_area][:6]
+    if _sim:
+        p3 += f'<h2 class="prose">أنشطة مشابهة في {e(_area)}</h2><ul class="vl">'+"".join(f'<li><a href="../{x["id"]}/">{e(x["name_ar"])}</a></li>' for x in _sim)+'</ul>'
+    p3 += ld_script(breadcrumb_ld([("الرئيسية",""),("الأنشطة","categories/"),(SECTORNAMES.get(r["category_slug"],""),f'category/{r["category_slug"]}/'),(r["name_ar"],f'business/{r["id"]}/')]))
     p3 += '</div>' + foot(2)
     write(f'business/{r["id"]}/index.html', p3)
-    urls.append(f'/business/{r["id"]}/')
+    urls.append({"url":f'/business/{r["id"]}/',"lastmod":rec_date(r)})
 
 json.dump(urls, open(os.path.join(ROOT,"data/businesses/directory_urls.json"),"w",encoding="utf-8"), ensure_ascii=False)
 print("directory pages:", len(urls), "| businesses:", len(B))
