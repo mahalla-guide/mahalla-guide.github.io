@@ -1,0 +1,69 @@
+# تحديث شهري من مصادر موثوقة أخرى (Overture Maps + Wikidata)
+#
+# نسخة للمراجعة: انسخ هذا الملف إلى .github/workflows/trusted-sources-update.yml
+# لتفعيله (إنشاء ملفات workflows يحتاج صلاحية workflow في التوكن).
+#
+# يبحث عن أماكن في Overture (ترخيص CDLA Permissive 2.0)
+# وWikidata (CC0) غير موجودة في الدليل، ويضيفها كمقترحات
+# بحالة «قيد المراجعة» (is_published=false) ليراجعها المشرف
+# من لوحة التحكم وينشر المناسب منها.
+#
+# يقرأ الأسرار من Settings → Secrets and variables → Actions:
+#   SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY
+# (نفس أسرار تحديث OSM الشهري)
+
+name: تحديث شهري من مصادر موثوقة
+
+on:
+  schedule:
+    # اليوم الثاني من كل شهر الساعة 03:17 بتوقيت UTC
+    # (بعد تحديث OSM في اليوم الأول حتى لا تتكرر الأماكن)
+    - cron: "17 3 2 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "تجربة فقط دون إدخال أي بيانات"
+        type: boolean
+        default: false
+      sources:
+        description: "المصادر (overture,wikidata أو أحدهما)"
+        type: string
+        default: "overture,wikidata"
+      limit:
+        description: "أقصى عدد مقترحات لكل مصدر"
+        type: string
+        default: "300"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trusted-sources-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: جلب الكود
+        uses: actions/checkout@v4
+
+      - name: تجهيز Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: تثبيت حزمة DuckDB لقراءة Overture
+        run: npm install --no-save @duckdb/node-api
+
+      - name: جلب المقترحات من Overture وWikidata
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          # في التشغيل المجدول تكون المدخلات فارغة فنستخدم الافتراضيات
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          SOURCES: ${{ inputs.sources || 'overture,wikidata' }}
+          LIMIT_PER_SOURCE: ${{ inputs.limit || '300' }}
+        run: node scripts/trusted-sources-update.mjs
