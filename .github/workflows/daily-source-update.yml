@@ -1,15 +1,15 @@
-# INSTALL: this file must be created at .github/workflows/daily-source-update.yml
-# It lives in docs/ because the GitHub integration used to author this repo cannot
-# create workflow files. In the GitHub web UI: Add file > Create new file, name it
+# INSTALL (Yusuf, one-time, ~1 minute): GitHub web UI -> this repo ->
+# Add file -> Create new file -> name it exactly:
+#   .github/workflows/daily-source-update.yml
 name: Daily source update (OpenStreetMap proposals)
 
-# Once a day: fetch OpenStreetMap candidates, compare them with the
-# published directory. New candidates are inserted into public.requests as
-# status "جديد" (mobile-carrying, conflict-free proposals auto-approved
-# «معتمد للنشر», Yusuf 2026-12-27) / source "daily_osm" review proposals
+# Once a day: fetch named POIs from OpenStreetMap, compare them with
+# the published directory, and insert genuinely new candidates into
+# public.requests as status "جديد" (mobile-carrying, conflict-free proposals auto-approved «معتمد للنشر», Yusuf 2026-12-27) / source "daily_osm" review proposals
 # (capped per run). Nothing is published from here: approval in the
-# admin dashboard sends a proposal through the publish bridge. Existing
-# places are never edited or removed by this job.
+# admin dashboard sends a proposal through the publish bridge.
+# Changed/missing existing OSM records are reported in the run summary
+# only; published data is never auto-edited or deleted.
 # Secrets required (repo Settings > Secrets and variables > Actions):
 #   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  (already set for publish bridge)
 # Without them the job exits cleanly and reports that it skipped.
