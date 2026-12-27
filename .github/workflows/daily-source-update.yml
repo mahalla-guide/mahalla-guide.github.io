@@ -1,6 +1,6 @@
-# INSTALL (Yusuf, one-time, ~1 minute): GitHub web UI -> this repo ->
-# Add file -> Create new file -> name it exactly:
-#   .github/workflows/daily-source-update.yml
+# INSTALL: copy this file to .github/workflows/daily-source-update.yml
+# It lives in docs/ because the Muse GitHub integration cannot
+# create workflow files (403 Resource not accessible by integration).
 name: Daily source update (OpenStreetMap proposals)
 
 # Once a day: fetch named POIs from OpenStreetMap, compare them with
