@@ -14724,6 +14724,742 @@
       "data_extracted_at": "2026-12-27",
       "last_reviewed": "2026-12-27",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90321",
+      "slug": "b90321",
+      "name_ar": "شركة المسيرى لاستيراد الاقمشة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شركة المسيرى لاستيراد الاقمشة — الملابس الجاهزة في بشبيش، العنوان: عناوين الشركة : الفرع الاول / طريق المحلة المنصورة الدائرى – أول طريق بشبيش - الفرع التانى / المحلة - الدائرى - شركة المسيرى لاستيراد الاقمشة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": "garments",
+      "specialty": "الملابس الجاهزة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v004",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "عناوين الشركة : الفرع الاول / طريق المحلة المنصورة الدائرى – أول طريق بشبيش - الفرع التانى / المحلة - الدائرى - شركة المسيرى لاستيراد الاقمشة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01111136638",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/elmeserygroup1/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/496/%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%B1%D9%89-%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF-%D8%A7%D9%84%D8%A7%D9%82%D9%85%D8%B4%D8%A9 — طلب MG-20261227-274C3",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-274C3",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90322",
+      "slug": "b90322",
+      "name_ar": "Apple",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Apple — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: شارع البحر. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع البحر",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01111199907",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/deltawyNet"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/15/Apple — طلب MG-20261227-3EA0F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-3EA0F",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90323",
+      "slug": "b90323",
+      "name_ar": "ماجيك",
+      "name_en": null,
+      "name_popular": null,
+      "description": "ماجيك — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: بنزايون بجوار سلامة للصرافة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "بنزايون بجوار سلامة للصرافة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01067030007",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/pages/%D9%85%D8%A7%D8%AC%D9%8A%D9%83-%D9%85%D8%A7%D8%B4%D8%A7%D8%A1-%D8%A7%D9%84%D9%84%D9%87/1523286257914335?ref=hl"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/19/%D9%85%D8%A7%D8%AC%D9%8A%D9%83 — طلب MG-20261227-5D996",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-5D996",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90324",
+      "slug": "b90324",
+      "name_ar": "ايلاف",
+      "name_en": null,
+      "name_popular": null,
+      "description": "ايلاف — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: شارع البحر بنزايون بجوار سينما المحلة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع البحر بنزايون بجوار سينما المحلة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01000004977",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ElafLapTop"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/13/%D8%A7%D9%8A%D9%84%D8%A7%D9%81 — طلب MG-20261227-8BB5E",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-8BB5E",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90325",
+      "slug": "b90325",
+      "name_ar": "واصل لخدمات التسويق",
+      "name_en": null,
+      "name_popular": null,
+      "description": "واصل لخدمات التسويق — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: المحلة الكبرى- بنزايون. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى- بنزايون",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01111183818",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/marketinservice"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/29/%D9%88%D8%A7%D8%B5%D9%84-%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82 — طلب MG-20261227-D58FF",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-D58FF",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90326",
+      "slug": "b90326",
+      "name_ar": "شبكة اخبار المحلة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شبكة اخبار المحلة — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: اول شكري. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "اول شكري",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01143935050",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/NEWS.MNN"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/164/%D8%B4%D8%A8%D9%83%D8%A9-%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9 — طلب MG-20261227-31C00",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-31C00",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90327",
+      "slug": "b90327",
+      "name_ar": "شركة دلتاوي للبرمجيات وتصميم المواقع",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شركة دلتاوي للبرمجيات وتصميم المواقع — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: المحلة الكبرى بنزايون شارع سينما جوهرة المحلة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى بنزايون شارع سينما جوهرة المحلة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01067439828",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/deltawynet"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/171/%D8%B4%D8%B1%D9%83%D8%A9-%D8%AF%D9%84%D8%AA%D8%A7%D9%88%D9%8A-%D9%84%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A7%D8%AA-%D9%88%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D8%B9 — طلب MG-20261227-DBD77",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-DBD77",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90328",
+      "slug": "b90328",
+      "name_ar": "موجة لخدمات الكمبيوتر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "موجة لخدمات الكمبيوتر — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: المنشيه الجديده - بجوار قاعة سحر. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المنشيه الجديده - بجوار قاعة سحر",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01003744177",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/mohamed.moga.39"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/33/%D9%85%D9%88%D8%AC%D8%A9-%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1 — طلب MG-20261227-6C204",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-6C204",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90329",
+      "slug": "b90329",
+      "name_ar": "تكنوميديا للانظمه الأمنيه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "تكنوميديا للانظمه الأمنيه — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: ش الجلاء بجوار مدرسة المعلمات. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ش الجلاء بجوار مدرسة المعلمات",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01067905903",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/http://www.facebook.com/tm.egy"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/112/%D8%AA%D9%83%D9%86%D9%88%D9%85%D9%8A%D8%AF%D9%8A%D8%A7-%D9%84%D9%84%D8%A7%D9%86%D8%B8%D9%85%D9%87-%D8%A7%D9%84%D8%A3%D9%85%D9%86%D9%8A%D9%87 — طلب MG-20261227-59BAE",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-59BAE",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90330",
+      "slug": "b90330",
+      "name_ar": "KaraM maged For A.D.V",
+      "name_en": null,
+      "name_popular": null,
+      "description": "KaraM maged For A.D.V — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: المحلة الكبرى بنزايون امام سينما جوهرة المحلة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى بنزايون امام سينما جوهرة المحلة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01062365556",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ds.max1?fref=ts"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/118/KaraM-maged-For-A.D.V — طلب MG-20261227-776BA",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-776BA",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90331",
+      "slug": "b90331",
+      "name_ar": "شركة دلتاوي للتصميم والجرافيك",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شركة دلتاوي للتصميم والجرافيك — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: المحلة الكبرى بنزايون شارع سينما جوهرة المحلة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى بنزايون شارع سينما جوهرة المحلة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01114366811",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/deltawyNet"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/172/%D8%B4%D8%B1%D9%83%D8%A9-%D8%AF%D9%84%D8%AA%D8%A7%D9%88%D9%8A-%D9%84%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%88%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D9%81%D9%8A%D9%83 — طلب MG-20261227-D9B56",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-D9B56",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90332",
+      "slug": "b90332",
+      "name_ar": "العلياء للصناعات النسيجية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "العلياء للصناعات النسيجية — الملابس الجاهزة في مدينة المحلة الكبرى، العنوان: خلف منطقة الشيخ الصناعية -المحلة الكبرى - الغربية. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": "garments",
+      "specialty": "الملابس الجاهزة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "خلف منطقة الشيخ الصناعية -المحلة الكبرى - الغربية",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01000042562",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Al-Aliaa-Textile-568223720198137"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/328/%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7%D8%A1-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%B3%D9%8A%D8%AC%D9%8A%D8%A9 — طلب MG-20261227-7D937",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-7D937",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90333",
+      "slug": "b90333",
+      "name_ar": "فيوتشر ميديا _ Future media",
+      "name_en": null,
+      "name_popular": null,
+      "description": "فيوتشر ميديا _ Future media — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: الشعبيه - خلف مدرسة المحله الثانويه بنات. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "الشعبيه - خلف مدرسة المحله الثانويه بنات",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01019126853",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D9%81%D9%8A%D9%88%D8%AA%D8%B4%D8%B1-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7-_-Future-media-463176004015682"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/349/%D9%81%D9%8A%D9%88%D8%AA%D8%B4%D8%B1-%D9%85%D9%8A%D8%AF%D9%8A%D8%A7-_-Future-media — طلب MG-20261227-ECDB0",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-ECDB0",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90334",
+      "slug": "b90334",
+      "name_ar": "سوبر ستار",
+      "name_en": null,
+      "name_popular": null,
+      "description": "سوبر ستار — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: سنتر اخوان خليل. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "سنتر اخوان خليل",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01008888620",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم جوال منشور بالمصدر: https://deltawy.net/page/22/%D8%B3%D9%88%D8%A8%D8%B1-%D8%B3%D8%AA%D8%A7%D8%B1 — طلب MG-20261227-75716",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-75716",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90335",
+      "slug": "b90335",
+      "name_ar": "اجمد واحد لخدمات الكمبيوتر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "اجمد واحد لخدمات الكمبيوتر — خدمات الكمبيوتر في محلة أبو علي القنطرة، العنوان: محله ابو علي بجوار مطعم الصباحي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "محله ابو علي بجوار مطعم الصباحي",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01221043392",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/agmad.wahad1"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم جوال منشور بالمصدر: https://deltawy.net/page/16/%D8%A7%D8%AC%D9%85%D8%AF-%D9%88%D8%A7%D8%AD%D8%AF-%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1 — طلب MG-20261227-8275C",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-8275C",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90336",
+      "slug": "b90336",
+      "name_ar": "فلاي ستار لاستيراد أجهزة وشاشات الكمبيوتر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "فلاي ستار لاستيراد أجهزة وشاشات الكمبيوتر — خدمات الكمبيوتر في مدينة المحلة الكبرى، العنوان: طريق كفر الشيخ أمام صيدلية ناجي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "it-services",
+      "specialty": "خدمات الكمبيوتر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "طريق كفر الشيخ أمام صيدلية ناجي",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01118420220",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم جوال منشور بالمصدر: https://deltawy.net/page/232/%D9%81%D9%84%D8%A7%D9%8A-%D8%B3%D8%AA%D8%A7%D8%B1-%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF-%D8%A3%D8%AC%D9%87%D8%B2%D8%A9-%D9%88%D8%B4%D8%A7%D8%B4%D8%A7%D8%AA-%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1 — طلب MG-20261227-A63A7",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-A63A7",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }
