@@ -15460,6 +15460,52 @@
       "data_extracted_at": "2026-12-27",
       "last_reviewed": "2026-12-27",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90337",
+      "slug": "b90337",
+      "name_ar": "عطور المحلة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عطور المحلة — الأدوات المنزلية في كفر حجازي، العنوان: الغربية المحلة الكبري معدية كفر حجازى. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "home-supplies",
+      "specialty": "الأدوات المنزلية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v063",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "الغربية المحلة الكبري معدية كفر حجازى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01032200171",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/1125/%D8%B9%D8%B7%D9%88%D8%B1-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9 — طلب MG-20261227-1D167",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-1D167",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

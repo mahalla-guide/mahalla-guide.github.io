@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3072
+  "record_count": 3073
  },
  "records": [
   {
@@ -24579,6 +24579,14 @@
    "parent": "الخدمات المهنية",
    "status": "PUBLISHED",
    "href": "business/b90336/"
+  },
+  {
+   "name": "عطور المحلة",
+   "norm": "عطورالمحله",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90337/"
   }
  ]
 }
