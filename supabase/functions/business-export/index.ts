@@ -8,7 +8,7 @@ function cors(req: Request): Record<string, string> {
   const o = req.headers.get("Origin") ?? "";
   return {
     "Access-Control-Allow-Origin": ALLOWED_ORIGINS.has(o) ? o : SITE,
-    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Headers": "authorization, x-client-info, x-supabase-api-version, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
   };
 }
