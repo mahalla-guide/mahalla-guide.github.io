@@ -157,7 +157,7 @@ page = f"""<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="دليل المحلة الكبرى">
 <meta property="og:description" content="المدينة والقرى والخدمات في مكان واحد — بيانات موثقة المصادر.">
-<meta property="og:locale" content="ar_AR">
+<meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{BASE_URL}/">
 <meta property="og:url" content="{BASE_URL}/">
 <meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
@@ -295,7 +295,7 @@ open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(brand_html(p
 open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write("User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: "+BASE_URL+"/sitemap.xml\n")
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    f"  <url><loc>{BASE_URL}/</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>\n")
+    f"  <url><loc>{{BASE_URL}}/</loc></url>\n</urlset>\n")
 json.dump(brand_manifest({"name": "دليل المحلة الكبرى", "short_name": "دليل المحلة", "lang": "ar", "dir": "rtl",
            "start_url": "./", "display": "standalone", "background_color": "#ffffff",
            "theme_color": "#123f34"}),
