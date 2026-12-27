@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2890
+  "record_count": 2944
  },
  "records": [
   {
@@ -23123,6 +23123,438 @@
    "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b90154/"
+  },
+  {
+   "name": "تن تن للبصريات",
+   "norm": "تنتنللبصريات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90155/"
+  },
+  {
+   "name": "Crossfit Gym",
+   "norm": "CrossfitGym",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90156/"
+  },
+  {
+   "name": "ديفا اتيليه",
+   "norm": "ديفااتيليه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90157/"
+  },
+  {
+   "name": "قطونيل ولانجرى وحريمى",
+   "norm": "قطونيلولانجريوحريمي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90158/"
+  },
+  {
+   "name": "Acs Furniture",
+   "norm": "AcsFurniture",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90159/"
+  },
+  {
+   "name": "اتيليه ستارز",
+   "norm": "اتيليهستارز",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90160/"
+  },
+  {
+   "name": "مركز د/لمياء الالفى للامراض الجلدية والتجميل",
+   "norm": "مركزد/لمياءالالفيللامراضالجلديهوالتجميل",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90161/"
+  },
+  {
+   "name": "سكوب سنتر للبصريات",
+   "norm": "سكوبسنترللبصريات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90162/"
+  },
+  {
+   "name": "الحي الايطالي للدهانات ومواد البناء",
+   "norm": "الحيالايطاليللدهاناتوموادالبناء",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90163/"
+  },
+  {
+   "name": "موسي للسيراميك",
+   "norm": "موسيللسيراميك",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90164/"
+  },
+  {
+   "name": "أبو عمر للملابس الحريمي",
+   "norm": "ابوعمرللملابسالحريمي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90165/"
+  },
+  {
+   "name": "د / أشرف السيد عباس جراحة",
+   "norm": "د/اشرفالسيدعباسجراحه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90166/"
+  },
+  {
+   "name": "الجنتل للبدل وملابس الرجالي",
+   "norm": "الجنتلللبدلوملابسالرجالي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90167/"
+  },
+  {
+   "name": "mlameh ladies fashion",
+   "norm": "mlamehladiesfashion",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90168/"
+  },
+  {
+   "name": "الخليل لملابس الشباب",
+   "norm": "الخليللملابسالشباب",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90169/"
+  },
+  {
+   "name": "etro casual wear",
+   "norm": "etrocasualwear",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90170/"
+  },
+  {
+   "name": "الأمين للتجارة إطارات",
+   "norm": "الامينللتجارهاطارات",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90171/"
+  },
+  {
+   "name": "شركة برايت ستار",
+   "norm": "شركهبرايتستار",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90172/"
+  },
+  {
+   "name": "ملك لملابس المحجبات",
+   "norm": "ملكلملابسالمحجبات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90173/"
+  },
+  {
+   "name": "Spar Market Egypt",
+   "norm": "SparMarketEgypt",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90174/"
+  },
+  {
+   "name": "دكتور رضا فتحى رضوان لطب وجراحة الفم",
+   "norm": "دكتوررضافتحيرضوانلطبوجراحهالفم",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90175/"
+  },
+  {
+   "name": "الفيروز ترافيل",
+   "norm": "الفيروزترافيل",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90176/"
+  },
+  {
+   "name": "الملوك للذهب الصيني",
+   "norm": "الملوكللذهبالصيني",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90177/"
+  },
+  {
+   "name": "Eslam mikeup",
+   "norm": "Eslammikeup",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90178/"
+  },
+  {
+   "name": "دكتورعيون محمد عبد الحليم -إستشاري طب وجراحة",
+   "norm": "دكتورعيونمحمدعبدالحليم-استشاريطبوجراحه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90179/"
+  },
+  {
+   "name": "اوركيدا للمفروشات",
+   "norm": "اوركيداللمفروشات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90180/"
+  },
+  {
+   "name": "العراقي لطب وتجميل الاسنان",
+   "norm": "العراقيلطبوتجميلالاسنان",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90181/"
+  },
+  {
+   "name": "بيوتي سنتر نسمه العطار",
+   "norm": "بيوتيسنترنسمهالعطار",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90182/"
+  },
+  {
+   "name": "Hotshop for all brands",
+   "norm": "Hotshopforallbrands",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90183/"
+  },
+  {
+   "name": "سنتر النجار لمفروشات",
+   "norm": "سنترالنجارلمفروشات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90184/"
+  },
+  {
+   "name": "الملوك S",
+   "norm": "الملوكS",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90185/"
+  },
+  {
+   "name": "نورا عزام",
+   "norm": "نوراعزام",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90186/"
+  },
+  {
+   "name": "Alyoussef",
+   "norm": "Alyoussef",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90187/"
+  },
+  {
+   "name": "Modern home for furniture",
+   "norm": "Modernhomeforfurniture",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90188/"
+  },
+  {
+   "name": "دكتور كمال ابراهيم مطاوع استشاري جراحه",
+   "norm": "دكتوركمالابراهيممطاوعاستشاريجراحه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90189/"
+  },
+  {
+   "name": "الكترونيات الطوخى",
+   "norm": "الكترونياتالطوخي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90190/"
+  },
+  {
+   "name": "MOOV",
+   "norm": "MOOV",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90191/"
+  },
+  {
+   "name": "جوهرة أبو حباجه",
+   "norm": "جوهرهابوحباجه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90192/"
+  },
+  {
+   "name": "عيادة الدكتور عمرو أبو الروس",
+   "norm": "عيادهالدكتورعمروابوالروس",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90193/"
+  },
+  {
+   "name": "كشري وصايه المحله",
+   "norm": "كشريوصايهالمحله",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90194/"
+  },
+  {
+   "name": "د.ابراهيم الكردي -استشاري العظام",
+   "norm": "د.ابراهيمالكردي-استشاريالعظام",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90195/"
+  },
+  {
+   "name": "عيادة د/ علاء البهى",
+   "norm": "عيادهد/علاءالبهي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90196/"
+  },
+  {
+   "name": "معمل د/أحمد منصور للتحاليل الطبيه",
+   "norm": "معملد/احمدمنصورللتحاليلالطبيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90197/"
+  },
+  {
+   "name": "معامل أبو العز",
+   "norm": "معاملابوالعز",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90198/"
+  },
+  {
+   "name": "Junior",
+   "norm": "Junior",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90199/"
+  },
+  {
+   "name": "Givil Elmahala",
+   "norm": "GivilElmahala",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90200/"
+  },
+  {
+   "name": "الدكتور احمد عبد الجواد الباطنة وطب الحالات",
+   "norm": "الدكتوراحمدعبدالجوادالباطنهوطبالحالات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90201/"
+  },
+  {
+   "name": "عيادة جراحة المخ والأعصاب والعمود الفقري د.",
+   "norm": "عيادهجراحهالمخوالاعصابوالعمودالفقريد.",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90202/"
+  },
+  {
+   "name": "مركز الجبالي للعلاج الطبيعي",
+   "norm": "مركزالجباليللعلاجالطبيعي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90203/"
+  },
+  {
+   "name": "شفا لاب",
+   "norm": "شفالاب",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90204/"
+  },
+  {
+   "name": "Etamn",
+   "norm": "Etamn",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90205/"
+  },
+  {
+   "name": "معامل دار التحاليل",
+   "norm": "معاملدارالتحاليل",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90206/"
+  },
+  {
+   "name": "Dr. Nermin Tharwat",
+   "norm": "Dr.NerminTharwat",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90207/"
+  },
+  {
+   "name": "عيادة د/سارة محرز للأمراض النفسية والعصبية",
+   "norm": "عيادهد/سارهمحرزللامراضالنفسيهوالعصبيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90208/"
   }
  ]
 }
