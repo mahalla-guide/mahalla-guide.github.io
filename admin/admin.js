@@ -19,7 +19,7 @@ var CONFIRM_STATUS=['مرفوض','تم النشر'];
 var PER=20,BPER=25;
 var sb=null,rows=[],current=null,view='',loaded=false,businessExport=null;
 var R={filter:-1,q:'',sort:'new',page:1,sel:{}};
-var B={q:'',cat:'',area:'',ver:'',act:'',sort:'name',page:1};
+var B={q:'',cat:'',area:'',ver:'',act:'',phone:'',sort:'name',page:1};
 var dir=null,dirP=null,dirOK=false,VMAP={};
 var OV={},ovLoaded=false,ovError=false,beCurrent=null,bdCurrent=null;
 /* roles (migration 008): owner/editor/reviewer/viewer. Server enforces;
@@ -534,6 +534,7 @@ function ensureDir(cb){
 
 /* businesses (admin edit/delete/activate via overrides layer) */
 function fillSelect(id,opts,val){var s=$(id);if(s.options.length)return;opts.forEach(function(o){var e=el('option',null,o[1]);e.value=o[0];s.appendChild(e)});s.value=val||''}
+function bizHasPhone(r){if(((r.contact||{}).phone||'').trim())return true;var ov=OV[r.id];return !!(ov&&ov.action==='edit'&&ov.fields&&ov.fields.contact&&(ov.fields.contact.phone||'').trim())}
 function renderBiz(){
   if(!dirOK){$('b-rows').innerHTML='';$('b-empty').hidden=false;$('b-empty').innerHTML='<strong>تعذر تحميل بيانات الدليل</strong><p>حدّث الصفحة وحاول مرة أخرى.</p>';return}
   fillSelect('b-cat',[['','كل القطاعات']].concat(dir.cats.map(function(c){return [c.slug,c.name_ar]})),B.cat);
@@ -542,9 +543,14 @@ function renderBiz(){
   $('b-cat').value=B.cat;
   var q=norm(B.q);
   var all=dir.recs.concat(inactiveRecs());
+  var nHas=all.filter(bizHasPhone).length;
+  $('b-phone').options[0].text='الكل ('+num(all.length)+')';
+  $('b-phone').options[1].text='له هاتف ('+num(nHas)+')';
+  $('b-phone').options[2].text='بدون هاتف ('+num(all.length-nHas)+')';
   var l=all.filter(function(r){
     if(B.cat&&r.category_slug!==B.cat)return false;if(B.area&&r._area!==B.area)return false;if(B.ver&&r.verification_status!==B.ver)return false;
     if(B.act==='active'&&isInactive(r))return false;if(B.act==='inactive'&&!isInactive(r))return false;
+    if(B.phone==='has'&&!bizHasPhone(r))return false;if(B.phone==='none'&&bizHasPhone(r))return false;
     return !q||r._n.indexOf(q)>=0});
   l.sort(function(a,b){
     if(B.sort==='cat')return catName(a.category_slug).localeCompare(catName(b.category_slug),'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
@@ -743,7 +749,7 @@ function restoreBiz(r){
 }
 
 $('b-search').addEventListener('input',debounce(function(){B.q=this.value.trim();B.page=1;renderBiz()},150));
-['cat','area','ver','act','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
+['cat','area','ver','act','phone','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
 
 /* categories */
 function renderCats(){
