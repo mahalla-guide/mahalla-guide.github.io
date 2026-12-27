@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2784
+  "record_count": 2783
  },
  "records": [
   {
@@ -20019,14 +20019,6 @@
    "parent": "الصحة والطب",
    "status": "UNVERIFIED",
    "href": "business/b02383/"
-  },
-  {
-   "name": "أبو عمر",
-   "norm": "ابوعمر",
-   "type": "business",
-   "parent": "المطاعم والأغذية",
-   "status": "UNVERIFIED",
-   "href": "business/b02384/"
   },
   {
    "name": "TEDxYouth Talaat Harb Secondary School",
