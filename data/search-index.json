@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2762
+  "record_count": 2786
  },
  "records": [
   {
@@ -22099,6 +22099,198 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90022/"
+  },
+  {
+   "name": "Alharairi Mosque",
+   "norm": "AlharairiMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90023/"
+  },
+  {
+   "name": "Mosque of Abu El Fadl Al Waziri",
+   "norm": "MosqueofAbuElFadlAlWaziri",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90024/"
+  },
+  {
+   "name": "El Najila Mosque",
+   "norm": "ElNajilaMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90025/"
+  },
+  {
+   "name": "مسجد أهل السنة والجماعة 1",
+   "norm": "مسجداهلالسنهوالجماعه1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90026/"
+  },
+  {
+   "name": "مسجد فاطمة الزهراء بالمحلة",
+   "norm": "مسجدفاطمهالزهراءبالمحله",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90027/"
+  },
+  {
+   "name": "El Shamy Massjed",
+   "norm": "ElShamyMassjed",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90028/"
+  },
+  {
+   "name": "Qadous Big Mosque",
+   "norm": "QadousBigMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90029/"
+  },
+  {
+   "name": "Shakeel Mosque",
+   "norm": "ShakeelMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90030/"
+  },
+  {
+   "name": "AbdulHai Khalil Massjed",
+   "norm": "AbdulHaiKhalilMassjed",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90031/"
+  },
+  {
+   "name": "Al-Hanafi mosque",
+   "norm": "Al-Hanafimosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90032/"
+  },
+  {
+   "name": "Al-Motawally Al-Trini Al-Kabeer mosque",
+   "norm": "Al-MotawallyAl-TriniAl-Kabeermosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90033/"
+  },
+  {
+   "name": "Elsheshtawy mosque",
+   "norm": "Elsheshtawymosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90034/"
+  },
+  {
+   "name": "Shubra Babil mosque",
+   "norm": "ShubraBabilmosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90035/"
+  },
+  {
+   "name": "Al-Salam Mosque 2",
+   "norm": "Al-SalamMosque2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90036/"
+  },
+  {
+   "name": "Al Ghufran Mosque",
+   "norm": "AlGhufranMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90037/"
+  },
+  {
+   "name": "Amro Ibn El'as Mosque",
+   "norm": "AmroIbnEl'asMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90038/"
+  },
+  {
+   "name": "Draini Mosque",
+   "norm": "DrainiMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90039/"
+  },
+  {
+   "name": "مسجد الحاج عبد الله عاصي",
+   "norm": "مسجدالحاجعبداللهعاصي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90040/"
+  },
+  {
+   "name": "Sidi Abdullah Mosque",
+   "norm": "SidiAbdullahMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90041/"
+  },
+  {
+   "name": "Madent Elomal Mosque",
+   "norm": "MadentElomalMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90042/"
+  },
+  {
+   "name": "المحلة الكبرى شارع ابوالفضل ميدان السويقه",
+   "norm": "المحلهالكبريشارعابوالفضلميدانالسويقه",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90043/"
+  },
+  {
+   "name": "مكتبة الصفا",
+   "norm": "مكتبهالصفا",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90044/"
+  },
+  {
+   "name": "عيادات د/شريف عامر اخصائي النساء والتوليد والحقن المجهري  Dr sherif Amer",
+   "norm": "عياداتد/شريفعامراخصاييالنساءوالتوليدوالحقنالمجهريDrsherifAmer",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90045/"
+  },
+  {
+   "name": "أوليفيا - Olivia textile",
+   "norm": "اوليفيا-Oliviatextile",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90046/"
   }
  ]
 }
