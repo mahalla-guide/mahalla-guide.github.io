@@ -1,18 +1,18 @@
 # INSTALL: copy this file to .github/workflows/daily-source-update.yml
-# It lives in docs/ because the Muse GitHub integration cannot
+# It lives in docs/ because the Muse GitHub App integration cannot
 # create workflow files (403 Resource not accessible by integration).
 name: Daily source update (OpenStreetMap proposals)
 
-# Once a day: fetch named POIs from OpenStreetMap, compare them with
-# the published directory, and insert genuinely new candidates into
+# Once a day: fetch named POIs from OpenStreetMap (Overpass), compare with
+# the published directory, and insert genuinely new ones into Supabase
 # public.requests as status "جديد" (mobile-carrying, conflict-free proposals auto-approved «معتمد للنشر», Yusuf 2026-12-27) / source "daily_osm" review proposals
-# (capped per run). Nothing is published from here: approval in the
-# admin dashboard sends a proposal through the publish bridge.
-# Changed/missing existing OSM records are reported in the run summary
-# only; published data is never auto-edited or deleted.
+# (capped per run). Nothing is published automatically: approval in the
+# admin dashboard sends a proposal through the existing publish bridge.
+# Changed/missing existing OSM records are reported in the step summary
+# only; published data is never auto-edited.
 # Secrets required (repo Settings > Secrets and variables > Actions):
 #   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  (already set for publish bridge)
-# Without them the job exits cleanly and reports that it skipped.
+# Without them the job exits green with a notice and changes nothing.
 # See docs/DAILY_UPDATE.md.
 #
 # Activation note: install this file, run it once manually with
