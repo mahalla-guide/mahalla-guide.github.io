@@ -7,10 +7,10 @@ name: Trusted sources update (Overture + Wikidata proposals)
 # candidates for Mahalla become review proposals in Supabase
 # public.requests (status "جديد" (mobile-carrying, conflict-free proposals auto-approved «معتمد للنشر», Yusuf 2026-12-27), source daily_overture / wikidata,
 # capped 20 per source per run, deduped by element/name/phone/proximity).
-# Nothing is published from here: approval in the admin dashboard sends
-# a proposal through the existing publish bridge, and inserting a
-# proposal emails info@daleelmahalla.com via the existing trigger. Auto-approved
-# proposals are published by the publish bridge (triggered below).
+# Mobile-carrying conflict-free proposals are auto-approved (Yusuf
+# 2026-12-27) and dispatched to the publish bridge; the rest wait for
+# admin approval. Inserting a
+# proposal emails info@daleelelmahalla.com via the existing trigger.
 # Secrets required (already set for publish bridge):
 #   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 # Activation: install this file, apply migration 011, redeploy
