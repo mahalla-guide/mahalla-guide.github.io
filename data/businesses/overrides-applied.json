@@ -76,6 +76,42 @@
       "updated_at": "2026-12-24T21:16:14.26+00:00"
     },
     {
+      "business_id": "b01546",
+      "action": "delete",
+      "fields": {
+        "name_ar": "إبراهيم الحنفي"
+      },
+      "note": "بيانات ناقصة",
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-27T13:36:46.342+00:00"
+    },
+    {
+      "business_id": "b01888",
+      "action": "edit",
+      "fields": {
+        "active": false,
+        "contact": {
+          "phone": null,
+          "website": null,
+          "facebook": "https://www.facebook.com/316853655658369"
+        },
+        "name_ar": "ابو سعده",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "specialty": null,
+        "description": null,
+        "category_slug": "food-restaurants",
+        "phone_consent": false,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-27T13:37:24.561+00:00"
+    },
+    {
       "business_id": "b90004",
       "action": "edit",
       "fields": {
@@ -359,6 +395,146 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
       "confidence_level": "medium"
+    },
+    "b01546": {
+      "id": "b01546",
+      "slug": "b01546",
+      "name_ar": "إبراهيم الحنفي",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": "ngos",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "22 شارع الحنفى ( الصاغة )",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.973557,
+          "lon": 31.166057,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/903563736348783"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "62aa1f4d-b859-45c6-83b9-532626853c03",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "62aa1f4d-b859-45c6-83b9-532626853c03",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 0.61,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "62aa1f4d-b859-45c6-83b9-532626853c03",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "low"
+    },
+    "b01888": {
+      "id": "b01888",
+      "slug": "b01888",
+      "name_ar": "ابو سعده",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "طريق كفر الشيخ",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.984248,
+          "lon": 31.162606,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/316853655658369"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "caad248d-5ab3-4d91-b6b9-f6f11da18a0d",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "caad248d-5ab3-4d91-b6b9-f6f11da18a0d",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 1.75,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "caad248d-5ab3-4d91-b6b9-f6f11da18a0d",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "low"
     },
     "b90004": {
       "id": "b90004",

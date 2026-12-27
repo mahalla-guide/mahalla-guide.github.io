@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2786
+  "record_count": 2784
  },
  "records": [
   {
@@ -13661,14 +13661,6 @@
    "href": "business/b01545/"
   },
   {
-   "name": "إبراهيم الحنفي",
-   "norm": "ابراهيمالحنفي",
-   "type": "business",
-   "parent": "الخدمات العامة",
-   "status": "UNVERIFIED",
-   "href": "business/b01546/"
-  },
-  {
    "name": "Berry Stara",
    "norm": "BerryStara",
    "type": "business",
@@ -16307,14 +16299,6 @@
    "parent": "المناسبات والترفيه",
    "status": "UNVERIFIED",
    "href": "business/b01887/"
-  },
-  {
-   "name": "ابو سعده",
-   "norm": "ابوسعده",
-   "type": "business",
-   "parent": "المطاعم والأغذية",
-   "status": "UNVERIFIED",
-   "href": "business/b01888/"
   },
   {
    "name": "مدرسة عمر زعفان الابتدائية إدارة غرب المحلة التعليمية",
