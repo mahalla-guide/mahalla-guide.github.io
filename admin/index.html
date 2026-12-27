@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="admin.css?v=20261226-2">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261226-2" defer></script>
+<script src="admin.js?v=20261227-1" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -214,6 +214,13 @@
       <div class="actions"><button class="btn pri ctl-btn" id="ctl-daily" type="button">تشغيل التحديث اليومي الآن</button>
       <button class="btn ctl-btn" id="ctl-daily-dry" type="button">تجربة بدون إدخال</button></div>
       <div id="ctl-daily-status" class="ctl-status" role="status"></div>
+    </div>
+    <div class="card"><h2>مصادر موثوقة أخرى (شهرياً)</h2>
+      <p class="mute small">Overture Maps وWikidata: أنشطة جديدة كمقترحات مراجعة (بدون نشر تلقائي، وبدون تكرار، حد 20 لكل مصدر). التشغيل المجدول شهرياً، والزر يشغّل فوراً.</p>
+      <div class="actions"><button class="btn pri ctl-btn" id="ctl-overture" type="button">فحص Overture الآن</button>
+      <button class="btn ctl-btn" id="ctl-overture-dry" type="button">تجربة Overture بدون إدخال</button>
+      <button class="btn ctl-btn" id="ctl-wikidata" type="button">فحص Wikidata الآن</button></div>
+      <div id="ctl-trusted-status" class="ctl-status" role="status"></div>
     </div>
   </div>
   <p id="ctl-msg" class="msg" role="status"></p>
