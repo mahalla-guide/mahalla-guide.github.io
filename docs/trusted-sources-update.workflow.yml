@@ -1,0 +1,77 @@
+# INSTALL: copy this file to .github/workflows/trusted-sources-update.yml
+# It lives in docs/ because the Muse GitHub App integration cannot
+# create workflow files (403 Resource not accessible by integration).
+name: Trusted sources update (Overture + Wikidata proposals)
+
+# Monthly: Overture Maps Places (monthly release) and Wikidata (CC0)
+# candidates for Mahalla become review proposals in Supabase
+# public.requests (status "جديد", source daily_overture / wikidata,
+# capped 20 per source per run, deduped by element/name/phone/proximity).
+# Nothing is published automatically; approval in the admin dashboard
+# sends a proposal through the existing publish bridge, and inserting a
+# proposal emails info@daleelelmahalla.com via the existing trigger.
+# Secrets required (already set for publish bridge):
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+# Activation: install this file, apply migration 011, redeploy
+# publish-trigger, run once manually with dry_run=true, check summary.
+
+on:
+  schedule:
+    - cron: "23 3 18 * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report only, insert no proposals"
+        type: boolean
+        default: true
+      source:
+        description: "Which source to check"
+        type: choice
+        options: [all, overture, wikidata]
+        default: all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: trusted-sources-update
+  cancel-in-progress: false
+
+jobs:
+  trusted-sources:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "### Trusted sources update skipped (secrets not set)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install DuckDB (Overture GeoParquet reads)
+        if: steps.secrets.outputs.configured == 'true'
+        run: pip install "duckdb>=1.0"
+      - name: Offline tests
+        if: steps.secrets.outputs.configured == 'true'
+        run: python3 tests/test_trusted_sources.py
+      - name: Overture Maps monthly check
+        if: steps.secrets.outputs.configured == 'true' && (inputs.source == 'all' || inputs.source == 'overture' || github.event_name == 'schedule')
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; else DRY=""; fi
+          python3 scripts/overture_update.py $DRY --report /tmp/overture-report.json --summary /tmp/overture-summary.md
+          cat /tmp/overture-summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Wikidata check
+        if: steps.secrets.outputs.configured == 'true' && (inputs.source == 'all' || inputs.source == 'wikidata' || github.event_name == 'schedule')
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; else DRY=""; fi
+          python3 scripts/wikidata_update.py $DRY --report /tmp/wikidata-report.json --summary /tmp/wikidata-summary.md
+          cat /tmp/wikidata-summary.md >> "$GITHUB_STEP_SUMMARY" || true

@@ -348,6 +348,7 @@ function runState(run){
 function renderControlStatus(d){
   $('ctl-publish-status').innerHTML=runState(d&&d.publish);
   $('ctl-daily-status').innerHTML=runState(d&&d.daily);
+  var ts=$('ctl-trusted-status');if(ts)ts.innerHTML=runState(d&&d.trusted);
 }
 function loadControlStatus(){
   return invokeControl({action:'status'}).then(function(d){
@@ -362,7 +363,7 @@ function pollControl(){
   ctlPoll=setInterval(function(){
     tries++;
     loadControlStatus().then(function(d){
-      var running=d&&[d.publish,d.daily].some(function(r){return r&&r.status!=='completed'});
+      var running=d&&[d.publish,d.daily,d.trusted].some(function(r){return r&&r.status!=='completed'});
       if(!running||tries>=20){clearInterval(ctlPoll);ctlPoll=null;
         if(d&&tries<20)setMsg('ctl-msg','اكتمل التنفيذ — راجع الحالة أعلاه، والمقترحات الجديدة في «طلبات الإضافة».',true);}
     });
@@ -389,6 +390,9 @@ function renderControl(){loadControlStatus()}
 $('ctl-publish').addEventListener('click',function(){controlAction('publish','نشر الآن')});
 $('ctl-daily').addEventListener('click',function(){controlAction('daily_update','التحديث اليومي')});
 $('ctl-daily-dry').addEventListener('click',function(){controlAction('daily_dry_run','تجربة التحديث اليومي بدون إدخال')});
+var co=$('ctl-overture');if(co)co.addEventListener('click',function(){controlAction('overture_update','فحص Overture')});
+var cod=$('ctl-overture-dry');if(cod)cod.addEventListener('click',function(){controlAction('overture_dry_run','تجربة Overture بدون إدخال')});
+var cw=$('ctl-wikidata');if(cw)cw.addEventListener('click',function(){controlAction('wikidata_update','فحص Wikidata')});
 $('ctl-refresh').addEventListener('click',function(){loadControlStatus().then(function(d){if(d)toast('تم تحديث الحالة')})});
 function publishNotice(started){
   if(started)toast('تم الاعتماد وبدأ النشر فوراً — سيظهر النشاط بعد البناء والفحص الحي (دقائق)');

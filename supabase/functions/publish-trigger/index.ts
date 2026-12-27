@@ -3,7 +3,8 @@
 // Called by the admin dashboard right after a request is approved
 // (status = 'معتمد للنشر'), an admin edit/delete/active override is saved,
 // or the admin clicks a control button («التحكم والنشر»). Body action:
-//   publish (default, back-compatible) | daily_update | daily_dry_run | status
+//   publish (default) | daily_update | daily_dry_run |
+//   overture_update | overture_dry_run | wikidata_update | status
 // Verifies server-side that the caller has an admin role (Supabase Auth
 // JWT + admin_users role; legacy ADMIN_EMAIL counts as owner): publish /
 // daily actions need owner or editor, status any active role. Confirms an
@@ -16,10 +17,13 @@
 // 5-minute scheduled workflow run publishes as a safety net.
 
 const GITHUB_REPO = "mahalla-guide/mahalla-guide.github.io";
-const WORKFLOWS: Record<string, { file: string; dryRun: string }> = {
-  publish: { file: "publish-bridge.yml", dryRun: "false" },
-  daily_update: { file: "daily-source-update.yml", dryRun: "false" },
-  daily_dry_run: { file: "daily-source-update.yml", dryRun: "true" },
+const WORKFLOWS: Record<string, { file: string; inputs: Record<string, string> }> = {
+  publish: { file: "publish-bridge.yml", inputs: { dry_run: "false" } },
+  daily_update: { file: "daily-source-update.yml", inputs: { dry_run: "false" } },
+  daily_dry_run: { file: "daily-source-update.yml", inputs: { dry_run: "true" } },
+  overture_update: { file: "trusted-sources-update.yml", inputs: { dry_run: "false", source: "overture" } },
+  overture_dry_run: { file: "trusted-sources-update.yml", inputs: { dry_run: "true", source: "overture" } },
+  wikidata_update: { file: "trusted-sources-update.yml", inputs: { dry_run: "false", source: "wikidata" } },
 };
 const APPROVED = "معتمد للنشر";
 const ALLOWED_ORIGINS = new Set([
@@ -141,11 +145,12 @@ Deno.serve(async (req: Request) => {
     return json(req, 403, { ok: false, error: "forbidden_role" });
   }
   if (action === "status") {
-    const [publish, daily] = await Promise.all([
+    const [publish, daily, trusted] = await Promise.all([
       latestRun(githubToken, WORKFLOWS.publish.file),
       latestRun(githubToken, WORKFLOWS.daily_update.file),
+      latestRun(githubToken, WORKFLOWS.overture_update.file),
     ]);
-    return json(req, 200, { ok: true, publish, daily });
+    return json(req, 200, { ok: true, publish, daily, trusted });
   }
   const wf = WORKFLOWS[action];
   if (!wf) return json(req, 400, { ok: false, error: "unknown_action" });
@@ -211,7 +216,7 @@ Deno.serve(async (req: Request) => {
     {
       method: "POST",
       headers: { ...ghHeaders(githubToken), "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: "main", inputs: { dry_run: wf.dryRun } }),
+      body: JSON.stringify({ ref: "main", inputs: wf.inputs }),
     },
   );
   if (dispatchRes.status !== 204) {
