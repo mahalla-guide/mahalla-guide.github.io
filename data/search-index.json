@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2944
+  "record_count": 3056
  },
  "records": [
   {
@@ -23555,6 +23555,902 @@
    "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b90208/"
+  },
+  {
+   "name": "نور الهدى",
+   "norm": "نورالهدي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90209/"
+  },
+  {
+   "name": "مكتب توثيق الشهر العقارى",
+   "norm": "مكتبتوثيقالشهرالعقاري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90210/"
+  },
+  {
+   "name": "الهنيدي للادوات الكهربائيه",
+   "norm": "الهنيديللادواتالكهرباييه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90211/"
+  },
+  {
+   "name": "بيت الاجهزة الكهربائيه",
+   "norm": "بيتالاجهزهالكهرباييه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90212/"
+  },
+  {
+   "name": "mobily for mobile services",
+   "norm": "mobilyformobileservices",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90213/"
+  },
+  {
+   "name": "كناريا جروب للاستيراد والتصدير",
+   "norm": "كنارياجروبللاستيرادوالتصدير",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90214/"
+  },
+  {
+   "name": "Dr / Mostafa Mohamed Aiad E.N.T Clinic \"",
+   "norm": "Dr/MostafaMohamedAiadE.N.TClinic\"",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90215/"
+  },
+  {
+   "name": "Dr.Khaled Dewan Imaging Center-مركز د خالد",
+   "norm": "Dr.KhaledDewanImagingCenter-مركزدخالد",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90216/"
+  },
+  {
+   "name": "ا.د. محمد فاروق الشريف استشاري القسطرة",
+   "norm": "ا.د.محمدفاروقالشريفاستشاريالقسطره",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90217/"
+  },
+  {
+   "name": "اقوى تشكيله للصيف مش هتلاقيها الا فى مكان",
+   "norm": "اقويتشكيلهللصيفمشهتلاقيهاالافيمكان",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90218/"
+  },
+  {
+   "name": "زهور زي الورد",
+   "norm": "زهورزيالورد",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90219/"
+  },
+  {
+   "name": "شركة عمام للتجارة و التوزيع Ammam tyre co",
+   "norm": "شركهعمامللتجارهوالتوزيعAmmamtyreco",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90220/"
+  },
+  {
+   "name": "السعدنى سنتر",
+   "norm": "السعدنيسنتر",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90221/"
+  },
+  {
+   "name": "PABLO",
+   "norm": "PABLO",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90222/"
+  },
+  {
+   "name": "د/ محمد عبد القادر",
+   "norm": "د/محمدعبدالقادر",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90223/"
+  },
+  {
+   "name": "دكتورة حنان زارع أخصائية التغذيه العلاجية",
+   "norm": "دكتورهحنانزارعاخصاييهالتغذيهالعلاجيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90224/"
+  },
+  {
+   "name": "عالم الاندية للملابس الرياضية",
+   "norm": "عالمالانديهللملابسالرياضيه",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90225/"
+  },
+  {
+   "name": "مراتب يانسن",
+   "norm": "مراتبيانسن",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90226/"
+  },
+  {
+   "name": "1- مستشفى حباظه التخصصى",
+   "norm": "1-مستشفيحباظهالتخصصي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90227/"
+  },
+  {
+   "name": "Baladiyat ElMahalla SC",
+   "norm": "BaladiyatElMahallaSC",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90228/"
+  },
+  {
+   "name": "Blue Gym & Spa",
+   "norm": "BlueGym&Spa",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90229/"
+  },
+  {
+   "name": "Blue Train Café",
+   "norm": "BlueTrainCafe",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90230/"
+  },
+  {
+   "name": "CAN CAN",
+   "norm": "CANCAN",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90231/"
+  },
+  {
+   "name": "CASA ROSA",
+   "norm": "CASAROSA",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90232/"
+  },
+  {
+   "name": "Dr. Fathy Elkashoury pharmacies",
+   "norm": "Dr.FathyElkashourypharmacies",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90233/"
+  },
+  {
+   "name": "Janna Travelco.",
+   "norm": "JannaTravelco.",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90234/"
+  },
+  {
+   "name": "Malak Zizo Beauty Center",
+   "norm": "MalakZizoBeautyCenter",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90235/"
+  },
+  {
+   "name": "OOPS",
+   "norm": "OOPS",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90236/"
+  },
+  {
+   "name": "Palm Crepe المحله",
+   "norm": "PalmCrepeالمحله",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90237/"
+  },
+  {
+   "name": "Ramy Gym & Spa",
+   "norm": "RamyGym&Spa",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90238/"
+  },
+  {
+   "name": "Twins coiffure",
+   "norm": "Twinscoiffure",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90239/"
+  },
+  {
+   "name": "relax female waer",
+   "norm": "relaxfemalewaer",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90240/"
+  },
+  {
+   "name": "أديب جورج إسحق رجل اعمال",
+   "norm": "اديبجورجاسحقرجلاعمال",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90241/"
+  },
+  {
+   "name": "ادارة الشئون الاجتماعية",
+   "norm": "ادارهالشيونالاجتماعيه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90242/"
+  },
+  {
+   "name": "ادارة المرور",
+   "norm": "ادارهالمرور",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90243/"
+  },
+  {
+   "name": "البطل كول للتبريد والتكيف",
+   "norm": "البطلكولللتبريدوالتكيف",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90244/"
+  },
+  {
+   "name": "الشركه المصريه الالمانيه لماكينات التصوير",
+   "norm": "الشركهالمصريهالالمانيهلماكيناتالتصوير",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90245/"
+  },
+  {
+   "name": "الصفحة الرسمية لنقابة اطباء الغربية",
+   "norm": "الصفحهالرسميهلنقابهاطباءالغربيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90246/"
+  },
+  {
+   "name": "القنصل لملابس الشباب",
+   "norm": "القنصللملابسالشباب",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90247/"
+  },
+  {
+   "name": "المصرية للاتصالات",
+   "norm": "المصريهللاتصالات",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90248/"
+  },
+  {
+   "name": "الوحدة المحلية",
+   "norm": "الوحدهالمحليه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90249/"
+  },
+  {
+   "name": "بلوسات للدش وفلاتر المياه",
+   "norm": "بلوساتللدشوفلاترالمياه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90250/"
+  },
+  {
+   "name": "بنك مصر",
+   "norm": "بنكمصر",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90251/"
+  },
+  {
+   "name": "جزارة جنة الطارق",
+   "norm": "جزارهجنهالطارق",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90252/"
+  },
+  {
+   "name": "جمعية الشيخ عبد السلام ابو الفضل",
+   "norm": "جمعيهالشيخعبدالسلامابوالفضل",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90253/"
+  },
+  {
+   "name": "جمعية رسالة الخيرية",
+   "norm": "جمعيهرسالهالخيريه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90254/"
+  },
+  {
+   "name": "حمدي شومان",
+   "norm": "حمديشومان",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90255/"
+  },
+  {
+   "name": "خيرة موتورز لتجارة السيارات",
+   "norm": "خيرهموتورزلتجارهالسيارات",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90256/"
+  },
+  {
+   "name": "مكتب هندسة الرى",
+   "norm": "مكتبهندسهالري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90257/"
+  },
+  {
+   "name": "منطقة بريد المحلة الكبرى",
+   "norm": "منطقهبريدالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90258/"
+  },
+  {
+   "name": "د/ علي النوساني أمراض الباطنة",
+   "norm": "د/عليالنوسانيامراضالباطنه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90259/"
+  },
+  {
+   "name": "دكتور محمد سيد زوين أخصائي أطفال",
+   "norm": "دكتورمحمدسيدزويناخصايياطفال",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90260/"
+  },
+  {
+   "name": "رئاسة حى المحلة الكبرى اول",
+   "norm": "رياسهحيالمحلهالكبرياول",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90261/"
+  },
+  {
+   "name": "رئاسة حى المحلة الكبرى ثانى",
+   "norm": "رياسهحيالمحلهالكبريثاني",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90262/"
+  },
+  {
+   "name": "ستاد غزل المحلة",
+   "norm": "ستادغزلالمحله",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90263/"
+  },
+  {
+   "name": "شركة جنة للسياحة",
+   "norm": "شركهجنهللسياحه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90264/"
+  },
+  {
+   "name": "شركة جنوب الدلتا لتوزيع الكهرباء",
+   "norm": "شركهجنوبالدلتالتوزيعالكهرباء",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90265/"
+  },
+  {
+   "name": "شركة سكاى كول لتتكييف وفلاتر المياه",
+   "norm": "شركهسكايكوللتتكييفوفلاترالمياه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90266/"
+  },
+  {
+   "name": "شركه النور للصرافه",
+   "norm": "شركهالنورللصرافه",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90267/"
+  },
+  {
+   "name": "صيدلية سحر أحمد أحمد زهرة",
+   "norm": "صيدليهسحراحمداحمدزهره",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90268/"
+  },
+  {
+   "name": "علي الدين فاشون",
+   "norm": "عليالدينفاشون",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90269/"
+  },
+  {
+   "name": "عيادة د/سامح الزيات لجراحات العيون والليزك",
+   "norm": "عيادهد/سامحالزياتلجراحاتالعيونوالليزك",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90270/"
+  },
+  {
+   "name": "قصر ثقافة",
+   "norm": "قصرثقافه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90271/"
+  },
+  {
+   "name": "كريستينا للعطور",
+   "norm": "كريستيناللعطور",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90272/"
+  },
+  {
+   "name": "كزانوفا للبدل",
+   "norm": "كزانوفاللبدل",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90273/"
+  },
+  {
+   "name": "مؤسسة أمة واحدة الخيرية",
+   "norm": "موسسهامهواحدهالخيريه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90274/"
+  },
+  {
+   "name": "مدارس العهد الحديث الخاصة",
+   "norm": "مدارسالعهدالحديثالخاصه",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90275/"
+  },
+  {
+   "name": "مركز قلب المحلة الكبري",
+   "norm": "مركزقلبالمحلهالكبري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90276/"
+  },
+  {
+   "name": "مستشفى البرنس التخصصى",
+   "norm": "مستشفيالبرنسالتخصصي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90277/"
+  },
+  {
+   "name": "مستشفى التكامل الصحى",
+   "norm": "مستشفيالتكاملالصحي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90278/"
+  },
+  {
+   "name": "مستشفى الجمعيه الخيريه للخدمات",
+   "norm": "مستشفيالجمعيهالخيريهللخدمات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90279/"
+  },
+  {
+   "name": "مستشفى الحكمة",
+   "norm": "مستشفيالحكمه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90280/"
+  },
+  {
+   "name": "مستشفى الحميات",
+   "norm": "مستشفيالحميات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90281/"
+  },
+  {
+   "name": "مستشفى الرمد",
+   "norm": "مستشفيالرمد",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90282/"
+  },
+  {
+   "name": "مستشفى الزهراء التخصصى",
+   "norm": "مستشفيالزهراءالتخصصي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90283/"
+  },
+  {
+   "name": "مستشفى السادس من اكتوبر لجراحه القلب و الصدر",
+   "norm": "مستشفيالسادسمناكتوبرلجراحهالقلبوالصدر",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90284/"
+  },
+  {
+   "name": "مستشفى سنبل التخصصى",
+   "norm": "مستشفيسنبلالتخصصي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90285/"
+  },
+  {
+   "name": "مطعم البغل",
+   "norm": "مطعمالبغل",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90286/"
+  },
+  {
+   "name": "مـطـعـم طــيــبــة للــمشـويـات",
+   "norm": "مـطـعـمطــيــبــهللــمشـويـات",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90287/"
+  },
+  {
+   "name": "مكة للتكييف ومعالجة المياه",
+   "norm": "مكهللتكييفومعالجهالمياه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90288/"
+  },
+  {
+   "name": "شركة الهداية للتبريد والتكييف",
+   "norm": "شركهالهدايهللتبريدوالتكييف",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90289/"
+  },
+  {
+   "name": "مكتب التأمينات الاجتماعية 1",
+   "norm": "مكتبالتاميناتالاجتماعيه1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90290/"
+  },
+  {
+   "name": "مكتب التأمينات الاجتماعية 3",
+   "norm": "مكتبالتاميناتالاجتماعيه3",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90291/"
+  },
+  {
+   "name": "مكتب التأهيل الاجتماعى للمعاقين",
+   "norm": "مكتبالتاهيلالاجتماعيللمعاقين",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90292/"
+  },
+  {
+   "name": "نادي الصيد الرياضي",
+   "norm": "ناديالصيدالرياضي",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90293/"
+  },
+  {
+   "name": "مكتب الجوازات",
+   "norm": "مكتبالجوازات",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90294/"
+  },
+  {
+   "name": "pour",
+   "norm": "pour",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90295/"
+  },
+  {
+   "name": "مكتب السلامة والصحة المهنية 2",
+   "norm": "مكتبالسلامهوالصحهالمهنيه2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90296/"
+  },
+  {
+   "name": "مكتب العمل 1",
+   "norm": "مكتبالعمل1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90297/"
+  },
+  {
+   "name": "مكتب بريد",
+   "norm": "مكتببريد",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90298/"
+  },
+  {
+   "name": "مكتب تموين",
+   "norm": "مكتبتموين",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90299/"
+  },
+  {
+   "name": "مطعم أبو دراع -Abo Draa Restaurant",
+   "norm": "مطعمابودراع-AboDraaRestaurant",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90300/"
+  },
+  {
+   "name": "اتيليه المتحجبه دريس",
+   "norm": "اتيليهالمتحجبهدريس",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90301/"
+  },
+  {
+   "name": "العالمية للبصريات",
+   "norm": "العالميهللبصريات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90302/"
+  },
+  {
+   "name": "المجد لاعمال التكيف وفلاتر المياه",
+   "norm": "المجدلاعمالالتكيفوفلاترالمياه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90303/"
+  },
+  {
+   "name": "جاليري دهب",
+   "norm": "جاليريدهب",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90304/"
+  },
+  {
+   "name": "سنتر ميلانو للملابس الجاهزه",
+   "norm": "سنترميلانوللملابسالجاهزه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90305/"
+  },
+  {
+   "name": "كنوز لجميع مستلزمات الستائر",
+   "norm": "كنوزلجميعمستلزماتالستاير",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90306/"
+  },
+  {
+   "name": "لطفي لملابس لتصدير",
+   "norm": "لطفيلملابسلتصدير",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90307/"
+  },
+  {
+   "name": "مؤسسة اولاد مسعد للاجهزة الكهربائية",
+   "norm": "موسسهاولادمسعدللاجهزهالكهرباييه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90308/"
+  },
+  {
+   "name": "مركز العالمية للدهانات والديكور",
+   "norm": "مركزالعالميهللدهاناتوالديكور",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90309/"
+  },
+  {
+   "name": "معمل ميكرولاب",
+   "norm": "معملميكرولاب",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90310/"
+  },
+  {
+   "name": "البهنسي لمواد التعبئه والتغليف",
+   "norm": "البهنسيلموادالتعبيهوالتغليف",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90311/"
+  },
+  {
+   "name": "وعــد العالميــة للسياحــة",
+   "norm": "وعــدالعالميــهللسياحــه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90312/"
+  },
+  {
+   "name": "دكتور رفيق رمضان",
+   "norm": "دكتوررفيقرمضان",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90313/"
+  },
+  {
+   "name": "الزفتاوى للتجاره والتوزيع",
+   "norm": "الزفتاويللتجارهوالتوزيع",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90314/"
+  },
+  {
+   "name": "الهيئة العامة للتنمية الصناعية",
+   "norm": "الهييهالعامهللتنميهالصناعيه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90315/"
+  },
+  {
+   "name": "جمعية الخير",
+   "norm": "جمعيهالخير",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90316/"
+  },
+  {
+   "name": "مكتب التأمينات الاجتماعية",
+   "norm": "مكتبالتاميناتالاجتماعيه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90317/"
+  },
+  {
+   "name": "قاعه الأحلام ، نادي المعلمين",
+   "norm": "قاعهالاحلام،ناديالمعلمين",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90318/"
+  },
+  {
+   "name": "الشافعي تعليم قيادة السيارات",
+   "norm": "الشافعيتعليمقيادهالسيارات",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90319/"
+  },
+  {
+   "name": "نادى الشمس",
+   "norm": "ناديالشمس",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90320/"
   }
  ]
 }
