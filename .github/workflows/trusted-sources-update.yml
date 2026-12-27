@@ -5,11 +5,12 @@ name: Trusted sources update (Overture + Wikidata proposals)
 
 # Monthly: Overture Maps Places (monthly release) and Wikidata (CC0)
 # candidates for Mahalla become review proposals in Supabase
-# public.requests (status "جديد", source daily_overture / wikidata,
+# public.requests (status "جديد" (mobile-carrying, conflict-free proposals auto-approved «معتمد للنشر», Yusuf 2026-12-27), source daily_overture / wikidata,
 # capped 20 per source per run, deduped by element/name/phone/proximity).
-# Nothing is published automatically; approval in the admin dashboard
-# sends a proposal through the existing publish bridge, and inserting a
-# proposal emails info@daleelmahalla.com via the existing trigger.
+# Nothing is published from here: approval in the admin dashboard sends
+# a proposal through the existing publish bridge, and inserting a
+# proposal emails info@daleelmahalla.com via the existing trigger. Auto-approved
+# proposals are published by the publish bridge (triggered below).
 # Secrets required (already set for publish bridge):
 #   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 # Activation: install this file, apply migration 011, redeploy
@@ -32,6 +33,7 @@ on:
 
 permissions:
   contents: read
+  actions: write  # dispatch publish-bridge for auto-approved proposals
 
 concurrency:
   group: trusted-sources-update
@@ -62,7 +64,7 @@ jobs:
         run: pip install "duckdb>=1.0"
       - name: Offline tests
         if: steps.secrets.outputs.configured == 'true'
-        run: python3 tests/test_trusted_sources.py
+        run: python3 tests/test_trusted_sources.py && python3 tests/test_auto_approve.py
       - name: Overture Maps monthly check
         if: steps.secrets.outputs.configured == 'true' && (inputs.source == 'all' || inputs.source == 'overture' || github.event_name == 'schedule')
         run: |
@@ -75,3 +77,9 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; else DRY=""; fi
           python3 scripts/wikidata_update.py $DRY --report /tmp/wikidata-report.json --summary /tmp/wikidata-summary.md
           cat /tmp/wikidata-summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Trigger publish bridge (auto-approved mobile proposals)
+        if: steps.secrets.outputs.configured == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-bridge.yml --ref main || echo "dispatch failed; 5-minute publish schedule is the safety net"
