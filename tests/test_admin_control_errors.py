@@ -17,5 +17,5 @@ assert "github_status: dispatchRes.status" in fn
 assert "!adminEmail || !githubToken" not in fn
 # platform JWT verification off (function verifies caller itself)
 assert "[functions.publish-trigger]" in cfg and "verify_jwt = false" in cfg
-assert "admin.js?v=20261227-3" in index
+assert "admin.js?v=20261227-4" in index
 print("admin control error tests passed")
