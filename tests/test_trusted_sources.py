@@ -40,7 +40,9 @@ def main():
     assert report["new_candidates"] == 1, report  # dup name blocked
     assert report["duplicates"][0]["reason"] == "duplicate_name"
     p = proposals[0]["payload"]
-    assert proposals[0]["source"] == "daily_overture" and proposals[0]["status"] == "جديد"
+    # mobile-carrying + conflict-free -> auto-approved (Yusuf 2026-12-27)
+    assert proposals[0]["source"] == "daily_overture" and proposals[0]["status"] == "معتمد للنشر"
+    assert [e["name"] for e in report["auto_approved"]] == ["صيدلية الشفاء"]
     assert p["موافقة نشر رقم الهاتف"] == "نعم" and p["رقم هاتف النشاط"]
     assert p["معرف عنصر المصدر"] == "ov-new" and "بانتظار المراجعة" not in p["وصف مختصر للنشاط"]
     # cap

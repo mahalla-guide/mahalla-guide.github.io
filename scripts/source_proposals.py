@@ -2,7 +2,11 @@
 """Shared proposal pipeline for trusted open sources (Overture, Wikidata).
 
 Same rules as the daily OpenStreetMap update: candidates become review
-proposals in Supabase public.requests (status جديد), never auto-published;
+proposals in Supabase public.requests; Yusuf's 2026-12-27 rule
+(scripts/auto_approve.py) auto-approves («معتمد للنشر») a proposal that
+carries an Egyptian mobile and passes the publish-bridge conversion check
+with no conflict/duplicate, reported in the run summary; the rest stay
+«جديد» for review and nothing bypasses the publish bridge;
 anti-duplication by source element id, normalized name, normalized phone,
 and proximity+similar-name against the directory, contributions, override
 snapshots and every existing request (any status). Accepted candidates
@@ -12,6 +16,7 @@ existing notification trigger (email to info@daleelelmahalla.com).
 """
 import datetime, hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import auto_approve
 import daily_source_update as dsu
 
 NEW_STATUS = "جديد"
@@ -168,6 +173,12 @@ def classify(candidates, source, records, contributions, existing_requests,
                                      "element": str(c["element"]), "name": c["name"],
                                      "area": area})
     report["remainder_over_cap"] = max(0, len(accepted) - cap)
+    auto, held = auto_approve.apply_auto_approval(proposals, directory)
+    report["auto_approved"] = auto
+    report["auto_approve_held"] = held
+    status_by_no = {r["request_no"]: r["status"] for r in proposals}
+    for entry in report["proposals"]:
+        entry["status"] = status_by_no.get(entry["request_no"], NEW_STATUS)
     return report, proposals
 
 
@@ -238,6 +249,8 @@ def markdown_summary(report, title):
         lines.insert(2, f"- إصدار المصدر: {report['release']}")
     if report.get("note"):
         lines += ["", report["note"]]
+    lines += auto_approve.report_section(report.get("auto_approved", []),
+                                          report.get("auto_approve_held", []))
     if report["proposals"]:
         lines += ["", "### المقترحات", ""]
         lines += [f"- {p['name']} ({p['element']}) — {p['area']} — {p['request_no']}"

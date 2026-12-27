@@ -5,7 +5,7 @@ name: Daily source update (OpenStreetMap proposals)
 
 # Once a day: fetch named POIs from OpenStreetMap (Overpass), compare with
 # the published directory, and insert genuinely new ones into Supabase
-# public.requests as status "جديد" / source "daily_osm" review proposals
+# public.requests as status "جديد" (mobile-carrying, conflict-free proposals auto-approved «معتمد للنشر», Yusuf 2026-12-27) / source "daily_osm" review proposals
 # (capped per run). Nothing is published automatically: approval in the
 # admin dashboard sends a proposal through the existing publish bridge.
 # Changed/missing existing OSM records are reported in the step summary
@@ -32,6 +32,7 @@ on:
 
 permissions:
   contents: read
+  actions: write  # dispatch publish-bridge for auto-approved proposals
 
 concurrency:
   group: daily-source-update
@@ -63,7 +64,7 @@ jobs:
 
       - name: Offline tests
         if: steps.secrets.outputs.configured == 'true'
-        run: python3 tests/test_daily_source_update.py
+        run: python3 tests/test_daily_source_update.py && python3 tests/test_auto_approve.py
 
       - name: Fetch OSM, compare, insert review proposals
         if: steps.secrets.outputs.configured == 'true'
@@ -76,3 +77,9 @@ jobs:
               --report /tmp/daily-report.json --summary /tmp/daily-summary.md
           fi
           cat /tmp/daily-summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Trigger publish bridge (auto-approved mobile proposals)
+        if: steps.secrets.outputs.configured == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-bridge.yml --ref main || echo "dispatch failed; 5-minute publish schedule is the safety net"

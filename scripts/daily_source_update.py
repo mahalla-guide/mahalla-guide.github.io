@@ -4,11 +4,12 @@
 Once a day this fetches named POIs from OpenStreetMap (Overpass API) for the
 Mahalla El-Kubra area, compares them with the published directory
 (data/businesses/records.json + contributions), and inserts genuinely NEW
-POIs into Supabase public.requests as status='جديد', source='daily_osm'.
-Nothing is published automatically: a proposal only reaches the site if the
-admin approves it in the dashboard, after which the existing publish bridge
-(scripts/publish_bridge.py) publishes and live-verifies it like any other
-approved request.
+POIs into Supabase public.requests, source='daily_osm'. Standing rule
+(Yusuf, 2026-12-27, scripts/auto_approve.py): a proposal carrying an
+Egyptian mobile is auto-approved («معتمد للنشر») at insert time when the
+publish-bridge conversion check passes with no conflict/duplicate, and the
+run summary reports it; everything else stays «جديد» for admin review.
+Either way the existing publish bridge publishes and live-verifies.
 
 Existing OSM records that changed (name/phone/kind) or stopped appearing in
 the extract are reported only; published data is never auto-edited.
@@ -45,6 +46,7 @@ import argparse, datetime, hashlib, json, math, os, re, sys, time
 import unicodedata, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OVERPASS_URL = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
 USER_AGENT = "mahalla-guide daily-source-update (https://www.daleelelmahalla.com; contact via site)"
 CITY_ANCHOR = ("مدينة المحلة الكبرى", 30.9685, 31.1636, "city", None)
@@ -334,8 +336,7 @@ def proposal_payload(poi, anchor, dist_km, sub_names, today):
         "القطاع": sector,
         "المنطقة": "city-mahalla" if anchor[3] == "city" else anchor[4],
         "العنوان بالتفصيل": address_text(poi, anchor),
-        "وصف مختصر للنشاط": ("نشاط مسجل في OpenStreetMap — مقترح تحديث يومي بانتظار المراجعة. "
-                               f"المصدر: {osm_url}"),
+        "وصف مختصر للنشاط": f"نشاط مسجل في OpenStreetMap. المصدر: {osm_url}",
         "مصدر البيانات": f"OpenStreetMap ({poi['kind']})",
         OSM_ELEMENT_KEY: poi["element"],
         "رابط OpenStreetMap": osm_url,
@@ -520,6 +521,15 @@ def classify(pois, records, contributions, existing_requests, anchor_list,
                                      "element": poi["element"], "name": poi["name"],
                                      "area": row["payload"]["المنطقة"]})
     report["remainder_over_cap"] = max(0, len(candidates) - cap)
+    # Yusuf 2026-12-27: mobile-carrying, bridge-convertible proposals are
+    # auto-approved; conflicts/duplicates stay «جديد» (see auto_approve.py).
+    import auto_approve
+    auto, held = auto_approve.apply_auto_approval(proposals, directory)
+    report["auto_approved"] = auto
+    report["auto_approve_held"] = held
+    status_by_no = {r["request_no"]: r["status"] for r in proposals}
+    for entry in report["proposals"]:
+        entry["status"] = status_by_no.get(entry["request_no"], NEW_STATUS)
     return report, proposals
 
 
@@ -615,6 +625,9 @@ def markdown_summary(report):
         lines += ["", "### المقترحات", ""]
         lines += [f"- {p['name']} ({p['element']}) — {p['area']} — {p['request_no']}"
                   for p in report["proposals"]]
+    import auto_approve
+    lines += auto_approve.report_section(report.get("auto_approved", []),
+                                          report.get("auto_approve_held", []))
     if report["changed"]:
         lines += ["", "### تغيّرات في سجلات قائمة (لا تعديل تلقائي)", ""]
         lines += [f"- {c['id']} {c['name_ar']}: {json.dumps(c['changes'], ensure_ascii=False)}"
