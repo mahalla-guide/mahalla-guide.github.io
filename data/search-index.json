@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2749
+  "record_count": 2762
  },
  "records": [
   {
@@ -21995,6 +21995,110 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90009/"
+  },
+  {
+   "name": "اكاديمية ك مجدي لتعليم كورة القدم وتسويق اللاعبين",
+   "norm": "اكاديميهكمجديلتعليمكورهالقدموتسويقاللاعبين",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90010/"
+  },
+  {
+   "name": "البيت الحديث لكسوة الانتريه",
+   "norm": "البيتالحديثلكسوهالانتريه",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90011/"
+  },
+  {
+   "name": "كامبريدج للغات والترجمة",
+   "norm": "كامبريدجللغاتوالترجمه",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90012/"
+  },
+  {
+   "name": "سنتر رنين",
+   "norm": "سنتررنين",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90013/"
+  },
+  {
+   "name": "مصنع كريز للمفروشات",
+   "norm": "مصنعكريزللمفروشات",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90014/"
+  },
+  {
+   "name": "Gazelle Store",
+   "norm": "GazelleStore",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90015/"
+  },
+  {
+   "name": "Rokna Gallery",
+   "norm": "RoknaGallery",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90016/"
+  },
+  {
+   "name": "أكاديمية السعداوي - Seadawy Academy",
+   "norm": "اكاديميهالسعداوي-SeadawyAcademy",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90017/"
+  },
+  {
+   "name": "جاليرى سيف الدين",
+   "norm": "جاليريسيفالدين",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90018/"
+  },
+  {
+   "name": "Eye Clinic دكتور عيون د/أحمد سامي عثمان",
+   "norm": "EyeClinicدكتورعيوند/احمدساميعثمان",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90019/"
+  },
+  {
+   "name": "مطعم الشرقاوي",
+   "norm": "مطعمالشرقاوي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90020/"
+  },
+  {
+   "name": "ليالي هوم للمفروشات",
+   "norm": "لياليهومللمفروشات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90021/"
+  },
+  {
+   "name": "الفرعونيه جروب للمفروشات",
+   "norm": "الفرعونيهجروبللمفروشات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90022/"
   }
  ]
 }
