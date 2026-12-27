@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261226-2">
+<link rel="stylesheet" href="admin.css?v=20261227-2">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261227-1" defer></script>
+<script src="admin.js?v=20261227-2" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -106,6 +106,7 @@
     <label for="bulk-status" class="sr">الحالة الجديدة</label>
     <select id="bulk-status"></select>
     <button id="bulk-apply" class="btn sm pri" type="button">تطبيق على المحدد</button>
+    <button id="bulk-delete" class="btn sm danger" type="button">حذف المحدد</button>
     <button id="bulk-clear" class="btn sm" type="button">إلغاء التحديد</button>
   </div>
   <p id="list-msg" class="msg" role="alert"></p>
