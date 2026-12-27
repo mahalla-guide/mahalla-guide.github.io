@@ -52,7 +52,7 @@ Conflicts (address vs chosen area, specialty vs sector, local-unit/other area,
 possible duplicate) hold that one request with a reason in the report; they
 never silently reclassify and never block the rest of the batch.
 """
-import argparse, copy, datetime, json, math, os, re, sys, unicodedata, urllib.parse, urllib.request
+import argparse, copy, datetime, html, json, math, os, re, sys, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE_URL = "https://www.daleelelmahalla.com"
@@ -194,6 +194,32 @@ class Context:
         self.place_names += [(norm(u["name_ar"]), u["name_ar"]) for u in self.units.values()]
 
 
+
+def match_specialty(ctx, specialty):
+    """Best subcategory for a free-text specialty, or None.
+
+    Exact name match beats substring containment, and a longer overlap
+    beats a shorter one. Without this, «خدمات الكمبيوتر» (professional
+    services) matched «الكمبيوتر» (trade) first by dict order and was
+    held as a specialty/sector conflict, and «الملابس الجاهزة»
+    (industry) matched the longer textiles label containing it.
+    """
+    ns = norm(specialty)
+    best = None
+    for slug, sub_name in ctx.sub_names.items():
+        nn = norm(sub_name)
+        if len(nn) < 4:
+            continue
+        if nn == ns:
+            score = (2, len(nn))
+        elif nn in ns or ns in nn:
+            score = (1, min(len(nn), len(ns)))
+        else:
+            continue
+        if best is None or score > best[0]:
+            best = (score, slug)
+    return best[1] if best else None
+
 def phone_consent(payload):
     """Explicit consent only, fail-closed: any negative answer under any
     label variant vetoes publishing, even if another variant says yes.
@@ -230,15 +256,12 @@ def convert(req, ctx, existing, taken_ids):
     # Specialty that clearly belongs to another sector: hold, never reclassify.
     subcategory = None
     if specialty:
-        ns = norm(specialty)
-        for slug, sub_name in ctx.sub_names.items():
-            nn = norm(sub_name)
-            if len(nn) >= 4 and (nn in ns or ns in nn):
-                if ctx.sub_sector[slug] != category:
-                    return None, (f"تعارض تخصص/قطاع: التخصص «{specialty}» يطابق تصنيفاً فرعياً "
-                                  f"في قطاع آخر ({ctx.sub_sector[slug]}) بينما القطاع المختار {category}")
-                subcategory = slug
-                break
+        slug = match_specialty(ctx, specialty)
+        if slug:
+            if ctx.sub_sector[slug] != category:
+                return None, (f"تعارض تخصص/قطاع: التخصص «{specialty}» يطابق تصنيفاً فرعياً "
+                              f"في قطاع آخر ({ctx.sub_sector[slug]}) بينما القطاع المختار {category}")
+            subcategory = slug
 
     loc = {"area_type": None, "city": "المحلة الكبرى", "village_id": None,
            "hamlet_id": None, "district_id": None, "local_unit_id": None,
@@ -491,12 +514,9 @@ def apply_edit(record, fields, ctx, override):
             ctx.sub_sector.get(record["subcategory_slug"]) != record.get("category_slug"):
         record["subcategory_slug"] = None  # sector changed: old sub no longer fits
     if not record.get("subcategory_slug") and record.get("specialty"):
-        ns = norm(record["specialty"])
-        for slug, sub_name in ctx.sub_names.items():
-            nn = norm(sub_name)
-            if len(nn) >= 4 and (nn in ns or ns in nn) and ctx.sub_sector[slug] == record.get("category_slug"):
-                record["subcategory_slug"] = slug
-                break
+        slug = match_specialty(ctx, record["specialty"])
+        if slug and ctx.sub_sector[slug] == record.get("category_slug"):
+            record["subcategory_slug"] = slug
     contact = fields.get("contact") or {}
     if contact:
         record.setdefault("contact", {})
@@ -805,7 +825,10 @@ def cmd_merge(args):
 def fetch_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": "mahalla-guide publish-bridge verify"})
     with urllib.request.urlopen(req, timeout=30) as resp:
-        return resp.status, resp.read().decode("utf-8", "replace")
+        # Unescape so a name containing & or " matches its rendered page
+        # (&amp; / &quot;); one such record (…Clinic ") failed verify-live
+        # deterministically and rolled back a whole 112-record batch.
+        return resp.status, html.unescape(resp.read().decode("utf-8", "replace"))
 
 
 def cmd_verify_live(args):
