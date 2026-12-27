@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2782
+  "record_count": 2801
  },
  "records": [
   {
@@ -22259,6 +22259,158 @@
    "parent": "مصانع المحلة الكبرى",
    "status": "PUBLISHED",
    "href": "business/b90046/"
+  },
+  {
+   "name": "عيادة د. نرمين الموافى للجلدية والتجميل",
+   "norm": "عيادهد.نرمينالموافيللجلديهوالتجميل",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90047/"
+  },
+  {
+   "name": "ديانا",
+   "norm": "ديانا",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90048/"
+  },
+  {
+   "name": "سنتر محمد عبد العليم للمستلزمات الرياضية",
+   "norm": "سنترمحمدعبدالعليمللمستلزماتالرياضيه",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90049/"
+  },
+  {
+   "name": "سلسلة مطاعم كشرى السندباد",
+   "norm": "سلسلهمطاعمكشريالسندباد",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90050/"
+  },
+  {
+   "name": "كشري و مشويات الزعيم",
+   "norm": "كشريومشوياتالزعيم",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90051/"
+  },
+  {
+   "name": "دكتور أشرف مهدي أخصائي جراحة العظام و الكسور",
+   "norm": "دكتوراشرفمهدياخصاييجراحهالعظاموالكسور",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90052/"
+  },
+  {
+   "name": "Dr Eman elmaadawy",
+   "norm": "DrEmanelmaadawy",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90053/"
+  },
+  {
+   "name": "شاميه للملابس",
+   "norm": "شاميهللملابس",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90054/"
+  },
+  {
+   "name": "مصنع فرانكو Franco for rady made",
+   "norm": "مصنعفرانكوFrancoforradymade",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90055/"
+  },
+  {
+   "name": "دكتور عبد الوهاب المليجى",
+   "norm": "دكتورعبدالوهابالمليجي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90056/"
+  },
+  {
+   "name": "بروتوكول للسياحة بالمحلة م.محمدسمير البسيوني",
+   "norm": "بروتوكولللسياحهبالمحلهم.محمدسميرالبسيوني",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90057/"
+  },
+  {
+   "name": "شركة القرش للأدوات الصحيه والسيراميك",
+   "norm": "شركهالقرشللادواتالصحيهوالسيراميك",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90058/"
+  },
+  {
+   "name": "مكتب نجمة المحلة للملابس الجاهزة",
+   "norm": "مكتبنجمهالمحلهللملابسالجاهزه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90059/"
+  },
+  {
+   "name": "اولاد رجب Awlad Ragab",
+   "norm": "اولادرجبAwladRagab",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90060/"
+  },
+  {
+   "name": "Messi sport",
+   "norm": "Messisport",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90061/"
+  },
+  {
+   "name": "Elaraky clothes",
+   "norm": "Elarakyclothes",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90062/"
+  },
+  {
+   "name": "البيت الفرنسي-French House",
+   "norm": "البيتالفرنسي-FrenchHouse",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90063/"
+  },
+  {
+   "name": "الدولية للمفروشات",
+   "norm": "الدوليهللمفروشات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90064/"
+  },
+  {
+   "name": "معمل إطمئن للتحاليل الطبيه",
+   "norm": "معملاطمينللتحاليلالطبيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90065/"
   }
  ]
 }
