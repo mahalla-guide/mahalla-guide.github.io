@@ -25,7 +25,7 @@ function corsHeaders(req: Request): Record<string, string> {
       ? origin
       : "https://www.daleelelmahalla.com",
     "Access-Control-Allow-Headers":
-      "authorization, x-client-info, apikey, content-type",
+      "authorization, x-client-info, x-supabase-api-version, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
   };
 }
