@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Monthly Overture Maps Places check -> review proposals (source=daily_overture).
+"""Daily Overture Maps Places check -> review proposals (source=daily_overture).
 
-Overture releases monthly (not daily). This fetches the latest release's
+Overture releases monthly; checked daily (Yusuf 2026-12-27) — dedupe
+prevents repeats from the same release and the 20/run cap drains the
+backlog day by day. This fetches the latest release's
 Places in the Mahalla bounding box from the official Azure mirror via the
 STAC catalog + DuckDB GeoParquet range reads (only the intersecting
 partition file, bbox-filtered), keeps the same scope rule as the original
@@ -293,7 +295,7 @@ def main():
     report["release"] = release or None
     report["fetched_rows"] = len(rows)
     report["skipped"] = skipped
-    summary = sp.markdown_summary(report, "فحص Overture Maps الشهري")
+    summary = sp.markdown_summary(report, "فحص Overture Maps اليومي")
     print(summary)
     if args.report:
         with open(args.report, "w", encoding="utf-8") as f:

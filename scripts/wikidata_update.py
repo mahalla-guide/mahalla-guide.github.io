@@ -7,7 +7,7 @@ hospital, museum, library, stadium, station...). Same shared proposal
 pipeline: status جديد, cap 20/run, dedupe by QID/name/phone/proximity,
 6 km anchor scope (excludes e.g. Tanta items), never auto-published.
 Wikidata rarely carries phones; consent نعم only if a phone is published
-in the item (P1329). Monthly cadence is plenty.
+in the item (P1329). Runs daily (Yusuf 2026-12-27); 20/run cap drains backlog.
 """
 import argparse, json, os, re, sys, urllib.parse, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
