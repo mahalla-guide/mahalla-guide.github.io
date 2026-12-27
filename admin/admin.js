@@ -84,7 +84,7 @@ function init(){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
-    return (cfg.business_export_enabled===true?import('./business-export.mjs').then(function(m){
+    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261228-1').then(function(m){
       businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}},canExport:function(){return canEdit()}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       var session=r.data&&r.data.session;
