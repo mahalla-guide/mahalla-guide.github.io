@@ -347,12 +347,36 @@ function pager(id,total,page,per,cb){
    publish-bridge workflow now. Failure never fails the approval itself:
    the 5-minute scheduled run is the safety net. No keys live in the browser;
    the function verifies the admin JWT server-side. */
+var lastControlError='';
 function invokeControl(body){
-  if(!sb||!sb.functions||!sb.functions.invoke)return Promise.resolve(null);
-  return sb.functions.invoke('publish-trigger',{body:body})
-    .then(function(r){return (r&&!r.error)?(r.data||{ok:true}):null})
-    .catch(function(){return null});
+  lastControlError='';
+  if(!sb||!sb.functions||!sb.functions.invoke){lastControlError='no_client';return Promise.resolve(null)}
+  /* Pass the session token explicitly: functions.invoke normally does,
+     but a stale/restored session could send only the anon key, which the
+     function (correctly) rejects as unauthorized. */
+  return sb.auth.getSession().then(function(sr){
+    var tok=sr&&sr.data&&sr.data.session&&sr.data.session.access_token;
+    if(!tok){lastControlError='no_session';return null}
+    return sb.functions.invoke('publish-trigger',{body:body,headers:{Authorization:'Bearer '+tok}});
+  }).then(function(r){
+    if(!r)return null;
+    if(r.error){
+      var ctx=r.error.context||{};
+      lastControlError=(ctx.status?('HTTP '+ctx.status+' '):'')+((r.data&&r.data.error)||r.error.message||'error');
+      /* supabase-js puts the JSON body on error.context for non-2xx;
+         surface its machine code when readable. */
+      if(ctx&&typeof ctx.json==='function')return ctx.json().then(function(j){
+        if(j&&j.error)lastControlError=(ctx.status?('HTTP '+ctx.status+' '):'')+j.error;
+        return null}).catch(function(){return null});
+      return null;
+    }
+    var d=r.data;
+    if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){}}
+    if(d&&d.ok===undefined&&d.dispatched!==undefined)d.ok=true;
+    return d||{ok:true};
+  }).catch(function(e){lastControlError=(e&&e.message)||'network';return null});
 }
+function controlErrorNote(){return lastControlError?(' (السبب: '+lastControlError+')'):''}
 function triggerPublish(src){
   return invokeControl({action:'publish',source:src||'admin-approval'})
     .then(function(d){return !!(d&&d.ok&&d.dispatched!==false)});
@@ -376,7 +400,7 @@ function renderControlStatus(d){
 function loadControlStatus(){
   return invokeControl({action:'status'}).then(function(d){
     if(d&&d.ok){renderControlStatus(d);return d}
-    setMsg('ctl-msg','تعذر جلب حالة التشغيل — قد تحتاج دالة التحكم إلى إعادة نشر بعد التحديث.');
+    setMsg('ctl-msg','تعذر جلب حالة التشغيل'+controlErrorNote()+' — قد تحتاج دالة التحكم إلى إعادة نشر بعد التحديث.');
     return null;
   });
 }
@@ -404,7 +428,7 @@ function controlAction(action,label){
       setMsg('ctl-msg','بدأ التنفيذ: '+label+' — الحالة تتحدث تلقائياً هنا.',true);
       setTimeout(loadControlStatus,4000);pollControl();
     }else{
-      setMsg('ctl-msg','تعذر بدء التنفيذ. الجدولة التلقائية ما زالت تعمل (النشر كل 5 دقائق، والتحديث اليومي صباحاً).');
+      setMsg('ctl-msg','تعذر بدء التنفيذ'+controlErrorNote()+'. الجدولة التلقائية ما زالت تعمل (النشر كل 5 دقائق، والتحديث اليومي صباحاً).');
       toast('تعذر بدء التنفيذ','bad');
     }
   });

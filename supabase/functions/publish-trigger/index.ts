@@ -93,10 +93,13 @@ Deno.serve(async (req: Request) => {
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   const adminEmail = (Deno.env.get("ADMIN_EMAIL") ?? "").toLowerCase();
   const githubToken = Deno.env.get("GITHUB_DISPATCH_TOKEN") ?? "";
-  if (!supabaseUrl || !anonKey || !serviceKey || !adminEmail || !githubToken) {
+  if (!supabaseUrl || !anonKey || !serviceKey) {
     console.error("publish-trigger: missing required secrets");
     return json(req, 500, { ok: false, error: "not_configured" });
   }
+  // ADMIN_EMAIL / GITHUB_DISPATCH_TOKEN are checked where used: a missing
+  // GitHub token must not break status (runs read as null) and role lookup
+  // via admin_users still works without the legacy owner email.
 
   // 1) Verify the caller's Supabase Auth JWT and admin identity.
   const auth = req.headers.get("Authorization") ?? "";
@@ -145,6 +148,9 @@ Deno.serve(async (req: Request) => {
     return json(req, 403, { ok: false, error: "forbidden_role" });
   }
   if (action === "status") {
+    if (!githubToken) {
+      return json(req, 200, { ok: true, publish: null, daily: null, trusted: null, warning: "github_token_missing" });
+    }
     const [publish, daily, trusted] = await Promise.all([
       latestRun(githubToken, WORKFLOWS.publish.file),
       latestRun(githubToken, WORKFLOWS.daily_update.file),
@@ -154,6 +160,7 @@ Deno.serve(async (req: Request) => {
   }
   const wf = WORKFLOWS[action];
   if (!wf) return json(req, 400, { ok: false, error: "unknown_action" });
+  if (!githubToken) return json(req, 500, { ok: false, error: "github_token_missing" });
 
   // 2) For automatic publish triggers, confirm there is actually work
   //    waiting — an approved request or a
@@ -222,7 +229,7 @@ Deno.serve(async (req: Request) => {
   if (dispatchRes.status !== 204) {
     const detail = (await dispatchRes.text()).slice(0, 300);
     console.error("publish-trigger: dispatch failed", dispatchRes.status, detail);
-    return json(req, 502, { ok: false, error: "dispatch_failed" });
+    return json(req, 502, { ok: false, error: "dispatch_failed", github_status: dispatchRes.status });
   }
 
   return json(req, 200, { ok: true, dispatched: true, action });

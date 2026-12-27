@@ -1,0 +1,7 @@
+# publish-trigger verifies the caller itself (auth/v1/user + admin role),
+# so platform JWT verification must be OFF: with "Verify JWT with legacy
+# secret" ON, sessions signed with the project's newer signing keys are
+# rejected at the gateway (401) before the function runs, which the admin
+# shows as «تعذر جلب حالة التشغيل» / «تعذر بدء التنفيذ».
+[functions.publish-trigger]
+verify_jwt = false
