@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2783
+  "record_count": 2782
  },
  "records": [
   {
@@ -4435,14 +4435,6 @@
    "parent": "التجارة والتسوق",
    "status": "UNVERIFIED",
    "href": "business/b00353/"
-  },
-  {
-   "name": "ابو شاهين",
-   "norm": "ابوشاهين",
-   "type": "business",
-   "parent": "الخدمات المهنية",
-   "status": "UNVERIFIED",
-   "href": "business/b00354/"
   },
   {
    "name": "شركة دعبس للأدوات الصحية وجميع مواد البناء والتشطيبات",
