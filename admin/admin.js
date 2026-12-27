@@ -292,7 +292,7 @@ function renderRows(){
   var all=$('r-all');all.checked=page.length>0&&page.every(function(r){return R.sel[r.id]});all.onchange=function(){page.forEach(function(r){if(all.checked)R.sel[r.id]=1;else delete R.sel[r.id]});renderRows()};
   bulkUI();
 }
-function bulkUI(){var n=Object.keys(R.sel).length;$('bulk').hidden=!n||!canReview();$('bulk-n').textContent='المحدد: '+num(n)}
+function bulkUI(){var n=Object.keys(R.sel).length;$('bulk').hidden=!n||!canReview();$('bulk-n').textContent='المحدد: '+num(n);var d=$('bulk-delete');if(d)d.hidden=!canEdit()}
 $('bulk-clear').addEventListener('click',function(){R.sel={};renderRows()});
 $('bulk-apply').addEventListener('click',function(){
   var ids=Object.keys(R.sel),st=$('bulk-status').value;if(!ids.length)return;
@@ -306,6 +306,29 @@ $('bulk-apply').addEventListener('click',function(){
       R.sel={};renderRows();
       if(st==='معتمد للنشر'&&got.length)triggerPublish().then(publishNotice);
     }).catch(function(){b.disabled=false;toast('تعذر الاتصال. حاول مرة أخرى.','bad')})});
+});
+
+var DELETABLE=['جديد','قيد المراجعة','يحتاج استكمال','مرفوض'];
+$('bulk-delete').addEventListener('click',function(){
+  if(!canEdit()){toast('الحذف المتعدد للمالك والمحرر فقط','bad');return}
+  var sel=rows.filter(function(r){return R.sel[r.id]});
+  var okRows=sel.filter(function(r){return DELETABLE.indexOf(r.status)>=0});
+  var blocked=sel.filter(function(r){return DELETABLE.indexOf(r.status)<0});
+  if(!okRows.length){toast('لا يمكن حذف المحدد: الطلبات «معتمد للنشر» و«تم النشر» محمية من الحذف. ألغِ تحديدها أو غيّر حالتها أولاً.','bad');return}
+  var note=blocked.length?(' سيتم تخطي '+num(blocked.length)+' طلب محمي («معتمد للنشر»/«تم النشر»): '+blocked.map(function(r){return r.request_no+' ('+r.status+')'}).join('، ')+'.'):'';
+  var typed=window.prompt('سيتم حذف '+num(okRows.length)+' طلب غير منشور نهائياً (جديد/قيد المراجعة/يحتاج استكمال/مرفوض)، ويُسجَّل الحذف في سجل التدقيق.'+note+'\nللتأكيد اكتب عدد الطلبات التي ستُحذف ('+okRows.length+'):');
+  if(typed==null)return;
+  if(String(typed).trim()!==String(okRows.length)){toast('لم يتم الحذف: العدد المكتوب غير مطابق','bad');return}
+  var b=$('bulk-delete');b.disabled=true;
+  sb.rpc('delete_requests',{p_ids:okRows.map(function(r){return r.id})}).then(function(r){
+    b.disabled=false;
+    if(r.error){toast('تعذر الحذف: '+(r.error.message||'خطأ')+' — تأكد من تطبيق ترحيل قاعدة البيانات 012','bad');return}
+    var deleted=(r.data&&r.data.deleted)||[],skipped=(r.data&&r.data.skipped)||[];
+    var gone={};deleted.forEach(function(id){gone[id]=1});
+    rows=rows.filter(function(x){return !gone[x.id]});R.sel={};
+    toast('تم حذف '+num(deleted.length)+' طلب'+(skipped.length||blocked.length?'، وتخطي '+num(skipped.length+blocked.length)+' محمي':''));
+    renderRows();
+  }).catch(function(){b.disabled=false;toast('تعذر الاتصال. حاول مرة أخرى.','bad')});
 });
 $('r-search').addEventListener('input',debounce(function(){R.q=this.value.trim();R.page=1;renderRows()},120));
 $('r-sort').addEventListener('change',function(){R.sort=this.value;R.page=1;renderRows()});
