@@ -181353,6 +181353,1616 @@
       "data_extracted_at": "2026-12-27",
       "last_reviewed": "2026-12-27",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90066",
+      "slug": "b90066",
+      "name_ar": "Engineero",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Engineero — الأدوات المنزلية في مدينة المحلة الكبرى، العنوان: المحلة الكبرى . العباسى القديم . خلف سنتر العراقي الجديد،. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "home-supplies",
+      "specialty": "الأدوات المنزلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى . العباسى القديم . خلف سنتر العراقي الجديد،",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01093039068",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Engineero-101342054953162/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/497/Engineero — طلب MG-20261227-1BC58",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-1BC58",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90067",
+      "slug": "b90067",
+      "name_ar": "JOE EL-mahalla",
+      "name_en": null,
+      "name_popular": null,
+      "description": "JOE EL-mahalla — الأحذية في مدينة المحلة الكبرى، العنوان: عنوان فرع المنصوره: المنصوره المشايه السفليه مول المشايه امام ‎‏‎فندق مارشال الحزيره الدور الأول علوي ‎‏‎عنوان فرع المحله : المحله الكبري شارع الجيش أمام تاون تيم بجوار مطعم طيبه. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "shoes",
+      "specialty": "الأحذية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "عنوان فرع المنصوره: المنصوره المشايه السفليه مول المشايه امام ‎‏‎فندق مارشال الحزيره الدور الأول علوي ‎‏‎عنوان فرع المحله : المحله الكبري شارع الجيش أمام تاون تيم بجوار مطعم طيبه",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01271717571",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/joeelmahala"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/503/JOE-EL-mahalla — طلب MG-20261227-17714",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-17714",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90068",
+      "slug": "b90068",
+      "name_ar": "عاصم النصف الآخر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عاصم النصف الآخر — العيادات في مدينة المحلة الكبرى، العنوان: عاصم النصف الاخر,شارع شكرى القوتلى، المحلة الكبرى. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "عاصم النصف الاخر,شارع شكرى القوتلى، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01001904114",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/elnesfelahkharcosmetics/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/498/%D8%B9%D8%A7%D8%B5%D9%85-%D8%A7%D9%84%D9%86%D8%B5%D9%81-%D8%A7%D9%84%D8%A2%D8%AE%D8%B1 — طلب MG-20261227-587BC",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-587BC",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90069",
+      "slug": "b90069",
+      "name_ar": "شيماء الجمل بيوتي صالون",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شيماء الجمل بيوتي صالون — أخرى في مدينة المحلة الكبرى، العنوان: المحلة الكبرى شكري القوتلي - اخر شارع جراج الحناوى أمام فيلا الشامى بجوار مطعم Cheesy. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": null,
+      "specialty": "أخرى",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى شكري القوتلي - اخر شارع جراج الحناوى أمام فيلا الشامى بجوار مطعم Cheesy",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01093332749",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ShimaaElgamlBeautySalon/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/500/%D8%B4%D9%8A%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D9%85%D9%84-%D8%A8%D9%8A%D9%88%D8%AA%D9%8A-%D8%B5%D8%A7%D9%84%D9%88%D9%86 — طلب MG-20261227-D70F3",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-D70F3",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90070",
+      "slug": "b90070",
+      "name_ar": "JERSY",
+      "name_en": null,
+      "name_popular": null,
+      "description": "JERSY — الأدوات المنزلية في مدينة المحلة الكبرى، العنوان: شكري القواتلي اخر جانبي ش الصياد أو اخر ش سوبر ماركت دولي أمام مطعم تشيزي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "home-supplies",
+      "specialty": "الأدوات المنزلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شكري القواتلي اخر جانبي ش الصياد أو اخر ش سوبر ماركت دولي أمام مطعم تشيزي",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01126707269",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Jersy.eg"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/501/JERSY — طلب MG-20261227-8C468",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-8C468",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90071",
+      "slug": "b90071",
+      "name_ar": "Haway Collection",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Haway Collection — الأحذية في مدينة المحلة الكبرى، العنوان: المحلةالكبري عمارات الاوقاف بجوار شعيشع. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "shoes",
+      "specialty": "الأحذية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلةالكبري عمارات الاوقاف بجوار شعيشع",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01005486004",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/hawaycollection"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/505/Haway-Collection — طلب MG-20261227-A2696",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-A2696",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90072",
+      "slug": "b90072",
+      "name_ar": "Orange store",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Orange store — الأحذية في مدينة المحلة الكبرى، العنوان: المحله الكبرى �شكرى القوتلى شارع جراچ الحناوى بجوار ماركت دولى ش الجيش امام معهد الفتيات شكرى القوتلى ش مدرسه الصنايع الزخرفي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "shoes",
+      "specialty": "الأحذية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحله الكبرى �شكرى القوتلى شارع جراچ الحناوى بجوار ماركت دولى ش الجيش امام معهد الفتيات شكرى القوتلى ش مدرسه الصنايع الزخرفي",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01067179792",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/oragne.aly"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/506/Orange-store — طلب MG-20261227-F5EED",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-F5EED",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90073",
+      "slug": "b90073",
+      "name_ar": "Milano Shoukry",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Milano Shoukry — الأحذية في مدينة المحلة الكبرى، العنوان: شكري القواتلي_ شارع الصياد. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "shoes",
+      "specialty": "الأحذية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شكري القواتلي_ شارع الصياد",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01212132912",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Milano-Shoukry-177048689709368/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/507/Milano-Shoukry — طلب MG-20261227-4F8CD",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-4F8CD",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90074",
+      "slug": "b90074",
+      "name_ar": "معامل بنتا لاب للتحاليل الطبيه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "معامل بنتا لاب للتحاليل الطبيه — معامل التحاليل في مدينة المحلة الكبرى، العنوان: المحلة الكبرى شارع البحر برج الجملى أعلى ماسة للستائر بجوار رموش أمام مركز خالد ديوان. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "labs",
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى شارع البحر برج الجملى أعلى ماسة للستائر بجوار رموش أمام مركز خالد ديوان",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01096065895",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D9%85%D8%B9%D8%A7%D9%85%D9%84-%D8%A8%D9%86%D8%AA%D8%A7-%D9%84%D8%A7%D8%A8-%D9%84%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D9%87-103857024986931/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/514/%D9%85%D8%B9%D8%A7%D9%85%D9%84-%D8%A8%D9%86%D8%AA%D8%A7-%D9%84%D8%A7%D8%A8-%D9%84%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%8A%D9%84-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D9%87 — طلب MG-20261227-C2DB2",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-C2DB2",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90075",
+      "slug": "b90075",
+      "name_ar": "T0M T0M",
+      "name_en": null,
+      "name_popular": null,
+      "description": "T0M T0M — المطاعم في مدينة المحلة الكبرى، العنوان: المحلة الكبرى - الشعبية - ش مستشفى الصفوة،. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": "المطاعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى - الشعبية - ش مستشفى الصفوة،",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01277300561",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/tomtom123456898/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/538/T0M-T0M — طلب MG-20261227-5CC28",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-5CC28",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90076",
+      "slug": "b90076",
+      "name_ar": "City LAB المحـلة الكبـرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "City LAB المحـلة الكبـرى — معامل التحاليل في مدينة المحلة الكبرى، العنوان: المحلة الكبري: ميدان الشون أعلي صيدلية د. تامر عتمان.. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "labs",
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبري: ميدان الشون أعلي صيدلية د. تامر عتمان.",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01554395595",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/City-LAB-%D8%A7%D9%84%D9%85%D8%AD%D9%80%D9%84%D8%A9-%D8%A7%D9%84%D9%83%D8%A8%D9%80%D8%B1%D9%89-101255183402196/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/517/City-LAB-%D8%A7%D9%84%D9%85%D8%AD%D9%80%D9%84%D8%A9-%D8%A7%D9%84%D9%83%D8%A8%D9%80%D8%B1%D9%89 — طلب MG-20261227-F6778",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-F6778",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90077",
+      "slug": "b90077",
+      "name_ar": "El-Far Pharmacy صيدلية الفار",
+      "name_en": null,
+      "name_popular": null,
+      "description": "El-Far Pharmacy صيدلية الفار — الصيدليات في مدينة المحلة الكبرى، العنوان: السبع بنات امتداد الكوبري السفلي بجوار بن الفيومي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "pharmacies",
+      "specialty": "الصيدليات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "السبع بنات امتداد الكوبري السفلي بجوار بن الفيومي",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01008100575",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/elfar.pharmacy/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/519/El-Far-Pharmacy-%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D8%A7%D8%B1 — طلب MG-20261227-3FCEE",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-3FCEE",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90078",
+      "slug": "b90078",
+      "name_ar": "Nasser Pharmacies صيدليات ناصر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Nasser Pharmacies صيدليات ناصر — الصيدليات في مدينة المحلة الكبرى، العنوان: - المحلة الكبري ، شارع سكة طنطا ، ميدان الشون - ميدان طلعت حرب امام موقف المنصورة - شارع سكة طنطا أمام العيادة الشعبية - ميدان طلعت حرب برج الصفا والمروة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "pharmacies",
+      "specialty": "الصيدليات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "- المحلة الكبري ، شارع سكة طنطا ، ميدان الشون - ميدان طلعت حرب امام موقف المنصورة - شارع سكة طنطا أمام العيادة الشعبية - ميدان طلعت حرب برج الصفا والمروة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01115555044",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/NasserPharmacies/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/522/Nasser-Pharmacies-%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A7%D8%AA-%D9%86%D8%A7%D8%B5%D8%B1 — طلب MG-20261227-9F76F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-9F76F",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90079",
+      "slug": "b90079",
+      "name_ar": "دكتور/ابراهيم عبد المعبود عامر. استشاري طب",
+      "name_en": null,
+      "name_popular": null,
+      "description": "دكتور/ابراهيم عبد المعبود عامر. استشاري طب — العيادات في مدينة المحلة الكبرى، العنوان: عياده١/ المحلة الكبري ميدان الشون برج الهدايه اعلى مطعم البغل. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "عياده١/ المحلة الكبري ميدان الشون برج الهدايه اعلى مطعم البغل",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01091910442",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%85%D8%B9%D8%A8%D9%88%D8%AF-%D8%B9%D8%A7%D9%85%D8%B1-%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A-%D8%B7%D8%A8-%D9%88%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B9%D9%8A%D9%88%D9%86-101478278178577/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/532/%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%A7%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%85%D8%B9%D8%A8%D9%88%D8%AF-%D8%B9%D8%A7%D9%85%D8%B1.-%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A-%D8%B7%D8%A8-%D9%88%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%B9%D9%8A%D9%88%D9%86. — طلب MG-20261227-648E0",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-648E0",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90080",
+      "slug": "b90080",
+      "name_ar": "مركز ا الدكتور / محمد عفيفى غانم للأمراض",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مركز ا الدكتور / محمد عفيفى غانم للأمراض — العيادات في مدينة المحلة الكبرى، العنوان: المحلة الكبرى الشون برج الصفوة ( كليوباترا للفساتين ) -الدور السادس. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى الشون برج الصفوة ( كليوباترا للفساتين ) -الدور السادس",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01007071081",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/mohafifi05"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/533/%D9%85%D8%B1%D9%83%D8%B2-%D8%A7-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D9%81%D9%8A%D9%81%D9%89-%D8%BA%D8%A7%D9%86%D9%85-%D9%84%D9%84%D8%A3%D9%85%D8%B1%D8%A7%D8%B6-%D8%A7%D9%84%D8%AC%D9%84%D8%AF%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%84%D9%8A%D8%B2%D8%B1-%D9%88-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84-%D9%88-%D8%A7%D9%84%D8%B9%D9%82%D9%85 — طلب MG-20261227-35CCA",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-35CCA",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90081",
+      "slug": "b90081",
+      "name_ar": "محلات دودج للاحذيه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محلات دودج للاحذيه — الملابس في مدينة المحلة الكبرى، العنوان: فرع الملابس المحله الكبري شـ الجيش بجوار محل دودچ للأحذية الرجالي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "clothing",
+      "specialty": "الملابس",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "فرع الملابس المحله الكبري شـ الجيش بجوار محل دودچ للأحذية الرجالي",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01010977207",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/shoesdodge/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/541/%D9%85%D8%AD%D9%84%D8%A7%D8%AA-%D8%AF%D9%88%D8%AF%D8%AC-%D9%84%D9%84%D8%A7%D8%AD%D8%B0%D9%8A%D9%87 — طلب MG-20261227-3A33F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-3A33F",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90082",
+      "slug": "b90082",
+      "name_ar": "Carisma clinic كاريزما كلينيك",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Carisma clinic كاريزما كلينيك — العيادات في مدينة المحلة الكبرى، العنوان: المحلة شارع البحر ميدان البندر أعلى النساجون بجوار الكموني. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة شارع البحر ميدان البندر أعلى النساجون بجوار الكموني",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01212222425",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Carismaclinic/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/551/Carisma-clinic-%D9%83%D8%A7%D8%B1%D9%8A%D8%B2%D9%85%D8%A7-%D9%83%D9%84%D9%8A%D9%86%D9%8A%D9%83 — طلب MG-20261227-1B3CF",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-1B3CF",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90083",
+      "slug": "b90083",
+      "name_ar": "جمعية الشيخ عبدالسلام أبوالفضل الخيرية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "جمعية الشيخ عبدالسلام أبوالفضل الخيرية — الجمعيات الأهلية في مدينة المحلة الكبرى، العنوان: المحلة الكبرى - شارع الحلقة القديمة خلف مجلس المدينة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "public-services",
+      "subcategory_slug": "ngos",
+      "specialty": "الجمعيات الأهلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى - شارع الحلقة القديمة خلف مجلس المدينة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01154004151",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/abouelfadl.pg/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/553/%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85-%D8%A3%D8%A8%D9%88%D8%A7%D9%84%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9-%7C-%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9 — طلب MG-20261227-96D67",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-96D67",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90084",
+      "slug": "b90084",
+      "name_ar": "سلسلة مطاعم حضرموت المحله",
+      "name_en": null,
+      "name_popular": null,
+      "description": "سلسلة مطاعم حضرموت المحله — المطاعم في مدينة المحلة الكبرى، العنوان: ﻓﺮﻉ ﺍﻟﺸﻮﻥ : ﺑﻌﺪ ﻣﺰﻟﻘﺎﻥ ﺍﻟﺴﻜﻪ ﺍﻟﺤﺪﻳﺪ ﺑﺮﺝ ﺍﻟﺼﻴﺎﺩ \" ﺍﻟﻐﺎﺯ \" , ﻓﺮﻉ ﻣﺤﺐ ﺩﻭﺭﺍﻥ ﻣﺤﺐ ﺑﺠﻮﺍﺭ ﺍﻟﺘﻌﺎﻭﻥ فرع الشون { ميدان الشون برج الصياد بجانب مزلقان السكة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": "المطاعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ﻓﺮﻉ ﺍﻟﺸﻮﻥ : ﺑﻌﺪ ﻣﺰﻟﻘﺎﻥ ﺍﻟﺴﻜﻪ ﺍﻟﺤﺪﻳﺪ ﺑﺮﺝ ﺍﻟﺼﻴﺎﺩ \" ﺍﻟﻐﺎﺯ \" , ﻓﺮﻉ ﻣﺤﺐ ﺩﻭﺭﺍﻥ ﻣﺤﺐ ﺑﺠﻮﺍﺭ ﺍﻟﺘﻌﺎﻭﻥ فرع الشون { ميدان الشون برج الصياد بجانب مزلقان السكة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01128580500",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Hadrmoot.elm7la/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/563/%D8%B3%D9%84%D8%B3%D9%84%D8%A9-%D9%85%D8%B7%D8%A7%D8%B9%D9%85-%D8%AD%D8%B6%D8%B1%D9%85%D9%88%D8%AA-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87 — طلب MG-20261227-D28C0",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-D28C0",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90085",
+      "slug": "b90085",
+      "name_ar": "Opera Fashion",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Opera Fashion — معامل التحاليل في مدينة المحلة الكبرى، العنوان: فرع المحله - دوران محب - بجوار مكتبه ورقه وقلم.. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "labs",
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "فرع المحله - دوران محب - بجوار مكتبه ورقه وقلم.",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01094448162",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/OperaBrand/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/568/Opera-Fashion — طلب MG-20261227-E78F4",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-E78F4",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90086",
+      "slug": "b90086",
+      "name_ar": "محاسب / عمرو بلحه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محاسب / عمرو بلحه — المحاسبون في مدينة المحلة الكبرى، العنوان: بنزايون - اعلى مطعم سمسمه - امام سيمنا الجوهره. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "accountants",
+      "specialty": "المحاسبون",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "بنزايون - اعلى مطعم سمسمه - امام سيمنا الجوهره",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01095778711",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/amrblaha"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/17/%D9%85%D8%AD%D8%A7%D8%B3%D8%A8-%D8%B9%D9%85%D8%B1%D9%88-%D8%A8%D9%84%D8%AD%D9%87 — طلب MG-20261227-0DC0C",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-0DC0C",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90087",
+      "slug": "b90087",
+      "name_ar": "الساقية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "الساقية — المطاعم في مدينة المحلة الكبرى، العنوان: بنزايون بجوار سينما الجوهرة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": "المطاعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "بنزايون بجوار سينما الجوهرة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01208877884",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/deltawyNet"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/20/%D8%A7%D9%84%D8%B3%D8%A7%D9%82%D9%8A%D8%A9 — طلب MG-20261227-F2EFD",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-F2EFD",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90088",
+      "slug": "b90088",
+      "name_ar": "سمسمة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "سمسمة — المطاعم في مدينة المحلة الكبرى، العنوان: بنزايون امام سينما جوهرة المحلة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": "المطاعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "بنزايون امام سينما جوهرة المحلة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01200580085",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ahmed.smsma.12"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/24/%D8%B3%D9%85%D8%B3%D9%85%D8%A9 — طلب MG-20261227-C194B",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-C194B",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90089",
+      "slug": "b90089",
+      "name_ar": "مكتب هبة ابو عمو",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مكتب هبة ابو عمو — المحاسبون في مدينة المحلة الكبرى، العنوان: ميدان الشون برج الفيروز الدور العاشر. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "professional-services",
+      "subcategory_slug": "accountants",
+      "specialty": "المحاسبون",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ميدان الشون برج الفيروز الدور العاشر",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01100700520",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/profile.php?id=100001170528329"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/26/%D9%85%D9%83%D8%AA%D8%A8-%D9%87%D8%A8%D8%A9-%D8%A7%D8%A8%D9%88-%D8%B9%D9%85%D9%88 — طلب MG-20261227-CF412",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-CF412",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90090",
+      "slug": "b90090",
+      "name_ar": "الأستاذ الدكتور / أشرف السيد عباس",
+      "name_en": null,
+      "name_popular": null,
+      "description": "الأستاذ الدكتور / أشرف السيد عباس — العيادات في مدينة المحلة الكبرى، العنوان: شارع البحر - أمام قسم ثان المحلة الكبرى. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع البحر - أمام قسم ثان المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01060645351",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ashraf.abbas.7509"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/27/%D8%A7%D9%84%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%A3%D8%B4%D8%B1%D9%81-%D8%A7%D9%84%D8%B3%D9%8A%D8%AF-%D8%B9%D8%A8%D8%A7%D8%B3 — طلب MG-20261227-D76AE",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-D76AE",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90091",
+      "slug": "b90091",
+      "name_ar": "جوكر سات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "جوكر سات — الإلكترونيات في مدينة المحلة الكبرى، العنوان: ابودراع. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "electronics",
+      "specialty": "الإلكترونيات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ابودراع",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01276164828",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Mohamed01098090952"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/30/%D8%AC%D9%88%D9%83%D8%B1-%D8%B3%D8%A7%D8%AA — طلب MG-20261227-4FDE0",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-4FDE0",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90092",
+      "slug": "b90092",
+      "name_ar": "ا.د. أسامه الدمشيتي-استاذ جراحة الأورام",
+      "name_en": null,
+      "name_popular": null,
+      "description": "ا.د. أسامه الدمشيتي-استاذ جراحة الأورام — العيادات في مدينة المحلة الكبرى، العنوان: موقف طلعت حرب بجوار صيدلية ناصر- ت:-٠١٠٠٦٥٣٣٤٠٩. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "موقف طلعت حرب بجوار صيدلية ناصر- ت:-٠١٠٠٦٥٣٣٤٠٩",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01225625037",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Dr.Osama.Eldamshety/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/582/%D8%A7.%D8%AF.-%D8%A3%D8%B3%D8%A7%D9%85%D9%87-%D8%A7%D9%84%D8%AF%D9%85%D8%B4%D9%8A%D8%AA%D9%8A-%D8%A7%D8%B3%D8%AA%D8%A7%D8%B0-%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D8%A7%D9%85 — طلب MG-20261227-3388E",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-3388E",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90093",
+      "slug": "b90093",
+      "name_ar": "عيادة دكتور محمد عبدالله اليماني لجراحة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عيادة دكتور محمد عبدالله اليماني لجراحة — العيادات في مدينة المحلة الكبرى، العنوان: المحلة الكبرى - بنزايون بجوار استوديو النجوم. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى - بنزايون بجوار استوديو النجوم",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01110803452",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D9%8A%D9%85%D8%A7%D9%86%D9%8A-%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%85%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D9%8A-104160501210979/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/583/%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D9%85%D8%AD%D9%85%D8%AF-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D9%8A%D9%85%D8%A7%D9%86%D9%8A-%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D9%85%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%82%D8%AF%D9%85-%D8%A7%D9%84%D8%B3%D9%83%D8%B1%D9%8A — طلب MG-20261227-0221C",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-0221C",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90094",
+      "slug": "b90094",
+      "name_ar": "Fouda Dental Clinic",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Fouda Dental Clinic — مراكز الأسنان في مدينة المحلة الكبرى، العنوان: المحله الكبري ٢٥ ش طلعت حرب بعد السنترال الجديد اعلي جراند بلو للسياحه. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "dental",
+      "specialty": "مراكز الأسنان",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحله الكبري ٢٥ ش طلعت حرب بعد السنترال الجديد اعلي جراند بلو للسياحه",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01099434388",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/fouda.dentalclinic"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/587/Fouda-Dental-Clinic — طلب MG-20261227-DB47A",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-DB47A",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90095",
+      "slug": "b90095",
+      "name_ar": "كشري وحلواني الهرم",
+      "name_en": null,
+      "name_popular": null,
+      "description": "كشري وحلواني الهرم — المطاعم في مدينة المحلة الكبرى، العنوان: المحله الكبرى منشية البكرى مزلقان الشعبية. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": "المطاعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحله الكبرى منشية البكرى مزلقان الشعبية",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01027970146",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D9%83%D8%B4%D8%B1%D9%8A-%D9%88%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%87%D8%B1%D9%85-1687615534651912/?"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/589/%D9%83%D8%B4%D8%B1%D9%8A-%D9%88%D8%AD%D9%84%D9%88%D8%A7%D9%86%D9%8A-%D8%A7%D9%84%D9%87%D8%B1%D9%85 — طلب MG-20261227-217B2",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-217B2",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90096",
+      "slug": "b90096",
+      "name_ar": "(1) Sera Egypt مراتب ومفروشات سيرا |",
+      "name_en": null,
+      "name_popular": null,
+      "description": "(1) Sera Egypt مراتب ومفروشات سيرا | — المفروشات في مدينة المحلة الكبرى، العنوان: المحلة الكبرى . دوران محب 16 شارع الجلاء بعد مكتبه ورقه وقلم. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "furniture",
+      "specialty": "المفروشات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى . دوران محب 16 شارع الجلاء بعد مكتبه ورقه وقلم",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01121079250",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/593/(1)-Sera-Egypt-%D9%85%D8%B1%D8%A7%D8%AA%D8%A8-%D9%88%D9%85%D9%81%D8%B1%D9%88%D8%B4%D8%A7%D8%AA-%D8%B3%D9%8A%D8%B1%D8%A7-%7C-Facebook — طلب MG-20261227-36673",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-36673",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90097",
+      "slug": "b90097",
+      "name_ar": "كيان للملابس الجاهزة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "كيان للملابس الجاهزة — معامل التحاليل في مدينة المحلة الكبرى، العنوان: المحلة الكبرى شارع المعهد الدينى اخر شارع المغسلة. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "labs",
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى شارع المعهد الدينى اخر شارع المغسلة",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01098475058",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/kayan2030/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/595/%D9%83%D9%8A%D8%A7%D9%86-%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3-%D8%A7%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D8%A9 — طلب MG-20261227-E1C4C",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-E1C4C",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90098",
+      "slug": "b90098",
+      "name_ar": "قرنيطة للملابس الجاهزة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "قرنيطة للملابس الجاهزة — معامل التحاليل في مدينة المحلة الكبرى، العنوان: سوق اللبن، امام مسجد العمريه، المحلة الكبرى. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "labs",
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "سوق اللبن، امام مسجد العمريه، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01118885262",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/597/%D9%82%D8%B1%D9%86%D9%8A%D8%B7%D8%A9-%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3-%D8%A7%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D8%A9 — طلب MG-20261227-C1516",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-C1516",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90099",
+      "slug": "b90099",
+      "name_ar": "سندريلا للعبايات الخليجى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "سندريلا للعبايات الخليجى — الملابس في مدينة المحلة الكبرى، العنوان: المحلة الكبرى - الحنفي - خلف مطعم البغل. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "clothing",
+      "specialty": "الملابس",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى - الحنفي - خلف مطعم البغل",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01225613193",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/profile.php?id=61550847334589"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/1085/%D8%B3%D9%86%D8%AF%D8%B1%D9%8A%D9%84%D8%A7-%D9%84%D9%84%D8%B9%D8%A8%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%D9%89 — طلب MG-20261227-A5D2F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-A5D2F",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90100",
+      "slug": "b90100",
+      "name_ar": "Safwa Clothes",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Safwa Clothes — الملابس في محلة أبو علي القنطرة، العنوان: المحله الكبرى محله أبو علي القنطره أرض النمراوي أمام معهد الإمام الشافعي , El-Mahalla el-Kubra, Egypt. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "clothing",
+      "specialty": "الملابس",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحله الكبرى محله أبو علي القنطره أرض النمراوي أمام معهد الإمام الشافعي , El-Mahalla el-Kubra, Egypt",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01282449755",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/profile.php?id=61555777191079"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم منشور بالمصدر: https://deltawy.net/page/1117/Safwa-Clothes — طلب MG-20261227-A874D",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-A874D",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

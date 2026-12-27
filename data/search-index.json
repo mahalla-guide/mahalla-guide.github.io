@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2801
+  "record_count": 2836
  },
  "records": [
   {
@@ -22411,6 +22411,286 @@
    "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b90065/"
+  },
+  {
+   "name": "Engineero",
+   "norm": "Engineero",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90066/"
+  },
+  {
+   "name": "JOE EL-mahalla",
+   "norm": "JOEEL-mahalla",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90067/"
+  },
+  {
+   "name": "عاصم النصف الآخر",
+   "norm": "عاصمالنصفالاخر",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90068/"
+  },
+  {
+   "name": "شيماء الجمل بيوتي صالون",
+   "norm": "شيماءالجملبيوتيصالون",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90069/"
+  },
+  {
+   "name": "JERSY",
+   "norm": "JERSY",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90070/"
+  },
+  {
+   "name": "Haway Collection",
+   "norm": "HawayCollection",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90071/"
+  },
+  {
+   "name": "Orange store",
+   "norm": "Orangestore",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90072/"
+  },
+  {
+   "name": "Milano Shoukry",
+   "norm": "MilanoShoukry",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90073/"
+  },
+  {
+   "name": "معامل بنتا لاب للتحاليل الطبيه",
+   "norm": "معاملبنتالابللتحاليلالطبيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90074/"
+  },
+  {
+   "name": "T0M T0M",
+   "norm": "T0MT0M",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90075/"
+  },
+  {
+   "name": "City LAB المحـلة الكبـرى",
+   "norm": "CityLABالمحـلهالكبـري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90076/"
+  },
+  {
+   "name": "El-Far Pharmacy صيدلية الفار",
+   "norm": "El-FarPharmacyصيدليهالفار",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90077/"
+  },
+  {
+   "name": "Nasser Pharmacies صيدليات ناصر",
+   "norm": "NasserPharmaciesصيدلياتناصر",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90078/"
+  },
+  {
+   "name": "دكتور/ابراهيم عبد المعبود عامر. استشاري طب",
+   "norm": "دكتور/ابراهيمعبدالمعبودعامر.استشاريطب",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90079/"
+  },
+  {
+   "name": "مركز ا الدكتور / محمد عفيفى غانم للأمراض",
+   "norm": "مركزاالدكتور/محمدعفيفيغانمللامراض",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90080/"
+  },
+  {
+   "name": "محلات دودج للاحذيه",
+   "norm": "محلاتدودجللاحذيه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90081/"
+  },
+  {
+   "name": "Carisma clinic كاريزما كلينيك",
+   "norm": "Carismaclinicكاريزماكلينيك",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90082/"
+  },
+  {
+   "name": "جمعية الشيخ عبدالسلام أبوالفضل الخيرية",
+   "norm": "جمعيهالشيخعبدالسلامابوالفضلالخيريه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90083/"
+  },
+  {
+   "name": "سلسلة مطاعم حضرموت المحله",
+   "norm": "سلسلهمطاعمحضرموتالمحله",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90084/"
+  },
+  {
+   "name": "Opera Fashion",
+   "norm": "OperaFashion",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90085/"
+  },
+  {
+   "name": "محاسب / عمرو بلحه",
+   "norm": "محاسب/عمروبلحه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90086/"
+  },
+  {
+   "name": "الساقية",
+   "norm": "الساقيه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90087/"
+  },
+  {
+   "name": "سمسمة",
+   "norm": "سمسمه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90088/"
+  },
+  {
+   "name": "مكتب هبة ابو عمو",
+   "norm": "مكتبهبهابوعمو",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90089/"
+  },
+  {
+   "name": "الأستاذ الدكتور / أشرف السيد عباس",
+   "norm": "الاستاذالدكتور/اشرفالسيدعباس",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90090/"
+  },
+  {
+   "name": "جوكر سات",
+   "norm": "جوكرسات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90091/"
+  },
+  {
+   "name": "ا.د. أسامه الدمشيتي-استاذ جراحة الأورام",
+   "norm": "ا.د.اسامهالدمشيتي-استاذجراحهالاورام",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90092/"
+  },
+  {
+   "name": "عيادة دكتور محمد عبدالله اليماني لجراحة",
+   "norm": "عيادهدكتورمحمدعبداللهاليمانيلجراحه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90093/"
+  },
+  {
+   "name": "Fouda Dental Clinic",
+   "norm": "FoudaDentalClinic",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90094/"
+  },
+  {
+   "name": "كشري وحلواني الهرم",
+   "norm": "كشريوحلوانيالهرم",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90095/"
+  },
+  {
+   "name": "(1) Sera Egypt مراتب ومفروشات سيرا |",
+   "norm": "(1)SeraEgyptمراتبومفروشاتسيرا|",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90096/"
+  },
+  {
+   "name": "كيان للملابس الجاهزة",
+   "norm": "كيانللملابسالجاهزه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90097/"
+  },
+  {
+   "name": "قرنيطة للملابس الجاهزة",
+   "norm": "قرنيطهللملابسالجاهزه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90098/"
+  },
+  {
+   "name": "سندريلا للعبايات الخليجى",
+   "norm": "سندريلاللعباياتالخليجي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90099/"
+  },
+  {
+   "name": "Safwa Clothes",
+   "norm": "SafwaClothes",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90100/"
   }
  ]
 }
