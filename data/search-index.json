@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 2836
+  "record_count": 2890
  },
  "records": [
   {
@@ -22691,6 +22691,438 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90100/"
+  },
+  {
+   "name": "ENG.AHMED ALI RADWAN",
+   "norm": "ENG.AHMEDALIRADWAN",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90101/"
+  },
+  {
+   "name": "مكتب فورسيزون لتجاره الاراضي والعقارات",
+   "norm": "مكتبفورسيزونلتجارهالاراضيوالعقارات",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90102/"
+  },
+  {
+   "name": "مكتبة الجندي",
+   "norm": "مكتبهالجندي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90103/"
+  },
+  {
+   "name": "جمعية صناع الحياة المحلة الكبرى",
+   "norm": "جمعيهصناعالحياهالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90104/"
+  },
+  {
+   "name": "اولاد فوزي صالون رجالي",
+   "norm": "اولادفوزيصالونرجالي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90105/"
+  },
+  {
+   "name": "دكتور مينا عماد نجيب",
+   "norm": "دكتورميناعمادنجيب",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90106/"
+  },
+  {
+   "name": "معمل الأسرة للتحاليل الطبية",
+   "norm": "معملالاسرهللتحاليلالطبيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90107/"
+  },
+  {
+   "name": "شركة حورس للنقل السياحي",
+   "norm": "شركهحورسللنقلالسياحي",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90108/"
+  },
+  {
+   "name": "مكتب البربرى للهندسة والانشاءات",
+   "norm": "مكتبالبربريللهندسهوالانشاءات",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90109/"
+  },
+  {
+   "name": "جاليري الاخلاص للتحف والنجف والانتيكات",
+   "norm": "جاليريالاخلاصللتحفوالنجفوالانتيكات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90110/"
+  },
+  {
+   "name": "مركز تخاطب دكتور ياسر الهلالي",
+   "norm": "مركزتخاطبدكتورياسرالهلالي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90111/"
+  },
+  {
+   "name": "ينبع للسياحة والسفر",
+   "norm": "ينبعللسياحهوالسفر",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90112/"
+  },
+  {
+   "name": "اوسكار",
+   "norm": "اوسكار",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90113/"
+  },
+  {
+   "name": "ستوديو كان",
+   "norm": "ستوديوكان",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90114/"
+  },
+  {
+   "name": "الأمل للتكييف وفلاتر المياه",
+   "norm": "الاملللتكييفوفلاترالمياه",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90115/"
+  },
+  {
+   "name": "الدكتور يسري أبوعلي استشاري جراحات ومناظير",
+   "norm": "الدكتوريسريابوعلياستشاريجراحاتومناظير",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90116/"
+  },
+  {
+   "name": "الكابتن للسيارات",
+   "norm": "الكابتنللسيارات",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90117/"
+  },
+  {
+   "name": "girly",
+   "norm": "girly",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90118/"
+  },
+  {
+   "name": "محامي بالاستئناف العالي ومجلس الدولة",
+   "norm": "محاميبالاستينافالعاليومجلسالدوله",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90119/"
+  },
+  {
+   "name": "سنتر الدار البيضاء الشهاوى جروب للمفروشات",
+   "norm": "سنترالدارالبيضاءالشهاويجروبللمفروشات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90120/"
+  },
+  {
+   "name": "السيسي كماليات السيارات",
+   "norm": "السيسيكمالياتالسيارات",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90121/"
+  },
+  {
+   "name": "Source Moda",
+   "norm": "SourceModa",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90122/"
+  },
+  {
+   "name": "Twenty-four ملابس شبابية",
+   "norm": "Twenty-fourملابسشبابيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90123/"
+  },
+  {
+   "name": "Yousry stock ملابس شبابية",
+   "norm": "Yousrystockملابسشبابيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90124/"
+  },
+  {
+   "name": "السعودي لطب الاسنان",
+   "norm": "السعوديلطبالاسنان",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90125/"
+  },
+  {
+   "name": "اخصائي الامراض الباطنيه",
+   "norm": "اخصاييالامراضالباطنيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90126/"
+  },
+  {
+   "name": "غمزة للبصريات",
+   "norm": "غمزهللبصريات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90127/"
+  },
+  {
+   "name": "د/ محمد مسلم طبيب وجراح الفم والاسنان",
+   "norm": "د/محمدمسلمطبيبوجراحالفموالاسنان",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90128/"
+  },
+  {
+   "name": "الخواجه لقطع غيار الفيسبا",
+   "norm": "الخواجهلقطعغيارالفيسبا",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90129/"
+  },
+  {
+   "name": "صبايا لأزياء المحجبات",
+   "norm": "صبايالازياءالمحجبات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90130/"
+  },
+  {
+   "name": "أتيلية الغندور",
+   "norm": "اتيليهالغندور",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90131/"
+  },
+  {
+   "name": "الزعيم للكشرى والمشويات",
+   "norm": "الزعيمللكشريوالمشويات",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90132/"
+  },
+  {
+   "name": "الغرابلى للمفروشات والستائر",
+   "norm": "الغرابليللمفروشاتوالستاير",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90133/"
+  },
+  {
+   "name": "البيت بيتك للاثاث المكتبى",
+   "norm": "البيتبيتكللاثاثالمكتبي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90134/"
+  },
+  {
+   "name": "عم إبراهيم لتعليم قيادة السيارات",
+   "norm": "عمابراهيملتعليمقيادهالسيارات",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90135/"
+  },
+  {
+   "name": "الرايق لملابس الشباب",
+   "norm": "الرايقلملابسالشباب",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90136/"
+  },
+  {
+   "name": "حدوتة لملابس الاطفال",
+   "norm": "حدوتهلملابسالاطفال",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90137/"
+  },
+  {
+   "name": "معرض مول الكريم للأجهزة الكهربية",
+   "norm": "معرضمولالكريمللاجهزهالكهربيه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90138/"
+  },
+  {
+   "name": "شركة التوحيد للدهانات",
+   "norm": "شركهالتوحيدللدهانات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90139/"
+  },
+  {
+   "name": "للمقاولات العامة والاستشارات الهندسية",
+   "norm": "للمقاولاتالعامهوالاستشاراتالهندسيه",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90140/"
+  },
+  {
+   "name": "no name for womane bags",
+   "norm": "nonameforwomanebags",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90141/"
+  },
+  {
+   "name": "missvenus للملابس الحريمي",
+   "norm": "missvenusللملابسالحريمي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90142/"
+  },
+  {
+   "name": "دكتور طارق عبدالخالق إستشاري جراحة العظام",
+   "norm": "دكتورطارقعبدالخالقاستشاريجراحهالعظام",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90143/"
+  },
+  {
+   "name": "المجد للتجارة والتوزيع",
+   "norm": "المجدللتجارهوالتوزيع",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90144/"
+  },
+  {
+   "name": "santa clause 2",
+   "norm": "santaclause2",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90145/"
+  },
+  {
+   "name": "حضانة بيردي الخاصة",
+   "norm": "حضانهبيرديالخاصه",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90146/"
+  },
+  {
+   "name": "أصالة لصيانة المحمول",
+   "norm": "اصالهلصيانهالمحمول",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90147/"
+  },
+  {
+   "name": "ستوديو سنيوريتا",
+   "norm": "ستوديوسنيوريتا",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90148/"
+  },
+  {
+   "name": "Jolie shoes & bags",
+   "norm": "Jolieshoes&bags",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90149/"
+  },
+  {
+   "name": "تاكي للمراتب",
+   "norm": "تاكيللمراتب",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90150/"
+  },
+  {
+   "name": "الشيخ للبدل الرجالى",
+   "norm": "الشيخللبدلالرجالي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90151/"
+  },
+  {
+   "name": "المختار للبصريات",
+   "norm": "المختارللبصريات",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90152/"
+  },
+  {
+   "name": "faces for women",
+   "norm": "facesforwomen",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90153/"
+  },
+  {
+   "name": "د/محمد ابو العنين غلوش",
+   "norm": "د/محمدابوالعنينغلوش",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90154/"
   }
  ]
 }
