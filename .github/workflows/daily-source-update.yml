@@ -6,10 +6,12 @@ name: Daily source update (OpenStreetMap proposals)
 # Once a day, re-fetch OpenStreetMap candidates and compare them with
 # the published catalogue. Genuinely new candidates are inserted into
 # public.requests as status "جديد" / source "daily_osm" review proposals
-# (capped per run). Nothing is ever published automatically — Yusuf reviews each
-# admin dashboard. Existing places are never edited or removed by this job:
-# Changed/missing upstream entries are listed in the run summary for review
-# only; published and closed places are left untouched.
+# (capped per run). Phone-carrying, conflict-free proposals are auto-approved
+# «معتمد للنشر» (Yusuf, 2026-12-27) and published by publish-bridge.yml;
+# everything else waits for Yusuf in the admin dashboard. Existing places are
+# never edited or removed by this job: changed/missing upstream entries are
+# listed in the run summary for review only; published and closed places are
+# left untouched.
 # Secrets required (repo Settings > Secrets and variables > Actions):
 #   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY  (already set for publish bridge)
 # Without them the job exits cleanly and reports that it skipped.
@@ -32,6 +34,7 @@ on:
 
 permissions:
   contents: read
+  actions: write  # dispatch publish-bridge for auto-approved proposals
 
 concurrency:
   group: daily-source-update
@@ -76,3 +79,9 @@ jobs:
               --report /tmp/daily-report.json --summary /tmp/daily-summary.md
           fi
           cat /tmp/daily-summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Trigger publish-bridge workflow
+        if: steps.secrets.outputs.configured == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-bridge.yml --ref main
