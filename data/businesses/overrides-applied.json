@@ -236,6 +236,31 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2026-12-26T18:27:08.528+00:00"
+    },
+    {
+      "business_id": "b90406",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+20 12 22144848",
+          "website": null,
+          "facebook": "https://www.facebook.com/profile.php?id=100063716679508"
+        },
+        "name_ar": "مكتب النائب محمد كمال مرعي",
+        "location": {
+          "area_type": "village",
+          "village_id": "v026",
+          "address_text": "الدواخلية"
+        },
+        "specialty": null,
+        "description": null,
+        "category_slug": "public-services",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-28T03:16:38.623+00:00"
     }
   ],
   "originals": {
@@ -862,6 +887,52 @@
       "phone_consent": false,
       "data_extracted_at": "2026-12-26",
       "last_reviewed": "2026-12-26",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90406": {
+      "id": "b90406",
+      "slug": "b90406",
+      "name_ar": "مكتب النائب محمد كمال مرعي",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v026",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u008",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "الدواخلية",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/profile.php?id=100063716679508"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-MAREI",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-MAREI",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   }
