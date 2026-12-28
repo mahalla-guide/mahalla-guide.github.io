@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3168
+  "record_count": 3188
  },
  "records": [
   {
@@ -25347,6 +25347,166 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90432/"
+  },
+  {
+   "name": "مطعم الريف الدمشقي",
+   "norm": "مطعمالريفالدمشقي",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90433/"
+  },
+  {
+   "name": "صيدلية الطرشوبى",
+   "norm": "صيدليهالطرشوبي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90434/"
+  },
+  {
+   "name": "مكرونة",
+   "norm": "مكرونه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90435/"
+  },
+  {
+   "name": "مطعم الحبايب ميدان أبو حشيش المحلة الكبرى",
+   "norm": "مطعمالحبايبميدانابوحشيشالمحلهالكبري",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90436/"
+  },
+  {
+   "name": "صيدلية وي كير",
+   "norm": "صيدليهويكير",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90437/"
+  },
+  {
+   "name": "مطعم ناجيز",
+   "norm": "مطعمناجيز",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90438/"
+  },
+  {
+   "name": "مطاعم البغل فرع الشون",
+   "norm": "مطاعمالبغلفرعالشون",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90439/"
+  },
+  {
+   "name": "مطاعم البغل الكبرى فرع الحنفي",
+   "norm": "مطاعمالبغلالكبريفرعالحنفي",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90440/"
+  },
+  {
+   "name": "مطعم عالم المشويات",
+   "norm": "مطعمعالمالمشويات",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90441/"
+  },
+  {
+   "name": "عطارة أبو عمار",
+   "norm": "عطارهابوعمار",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90442/"
+  },
+  {
+   "name": "IN STORE",
+   "norm": "INSTORE",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90443/"
+  },
+  {
+   "name": "الدسوقى جروب",
+   "norm": "الدسوقيجروب",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90444/"
+  },
+  {
+   "name": "رموش",
+   "norm": "رموش",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90445/"
+  },
+  {
+   "name": "صيدلية د محمد ابراهيم المنشية الجديدة",
+   "norm": "صيدليهدمحمدابراهيمالمنشيهالجديده",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90446/"
+  },
+  {
+   "name": "النور للتخاطب والإرشاد النفسي والأسري",
+   "norm": "النورللتخاطبوالارشادالنفسيوالاسري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90447/"
+  },
+  {
+   "name": "محلات الحاج عبدالله منصور لتجارة الجمله بالمحله الكبرى",
+   "norm": "محلاتالحاجعبداللهمنصورلتجارهالجملهبالمحلهالكبري",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90448/"
+  },
+  {
+   "name": "مركز انسجام دكتور فاطمه حبيب",
+   "norm": "مركزانسجامدكتورفاطمهحبيب",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90449/"
+  },
+  {
+   "name": "محل كيدز فاشون لملابس الاطفال",
+   "norm": "محلكيدزفاشونلملابسالاطفال",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90450/"
+  },
+  {
+   "name": "مطبعه كريم - KAREEM PRINT",
+   "norm": "مطبعهكريم-KAREEMPRINT",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90451/"
+  },
+  {
+   "name": "مصنع فيوتشر للملابس الجاهزة",
+   "norm": "مصنعفيوتشرللملابسالجاهزه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90452/"
   }
  ]
 }
