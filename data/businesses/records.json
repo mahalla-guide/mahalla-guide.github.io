@@ -193865,6 +193865,144 @@
       "data_extracted_at": "2026-12-27",
       "last_reviewed": "2026-12-27",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90338",
+      "slug": "b90338",
+      "name_ar": "مكتب النائب عمرو السعيد فهمي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عضو مجلس النواب عن الدائرة الخامسة (مركز المحلة الكبرى) عن حزب الجبهة الوطنية؛ مكتب خدمة مواطنين لتلقي الشكاوى والطلبات.",
+      "category_slug": "public-services",
+      "subcategory_slug": "community-centers",
+      "specialty": "مراكز الخدمات المجتمعية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v004",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع مسجد سيدي عيسى، بشبيش، مركز المحلة الكبرى (ومكتب آخر: شارع البحر بجوار بنك ناصر الاجتماعي، أعلى معرض الكموني، مدينة المحلة الكبرى)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01000579948",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": "مكتب بشبيش 10ص–9م، مكتب شارع البحر 6م–12م، الجمعة إجازة",
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: إعلان مكتب النائب المنشور — https://www.facebook.com/groups/848799655913566/permalink/2054005462059640/ — طلب MG-20261228-7BBE2",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-7BBE2",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90339",
+      "slug": "b90339",
+      "name_ar": "مكتب النائب أحمد بلال البرلسي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عضو مجلس النواب عن الدائرة الرابعة (أول المحلة الكبرى) عن حزب التجمع، نائب رئيس الهيئة البرلمانية للحزب؛ مكتب لاستقبال المواطنين ومتابعة الطلبات.",
+      "category_slug": "public-services",
+      "subcategory_slug": "community-centers",
+      "specialty": "مراكز الخدمات المجتمعية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ميدان الشون، برج قناة السويس للتأمين، بجوار هريسة أولاد رزق، الدور السادس، مدينة المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01229406438",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/mpabelal"
+      },
+      "working_hours": "السبت إلى الأربعاء 4م–10م",
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: الصفحة الرسمية على فيسبوك — https://www.facebook.com/mpabelal/posts/pfbid0vt96Xbvn4mvNGk9qtxGjHMXkJEzoNSCw3eiN89v64PHhbWtgBsVX4QSi2P2GzUa7l — طلب MG-20261228-AFBCB",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-AFBCB",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90340",
+      "slug": "b90340",
+      "name_ar": "مكتب النائب إبراهيم محمد الديب",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عضو مجلس النواب عن الدائرة الخامسة (مركز شرطة المحلة الكبرى) عن حزب حماة الوطن؛ دار خدمات مركز المحلة لتلقي طلبات أهالي القرى والعزب.",
+      "category_slug": "public-services",
+      "subcategory_slug": "community-centers",
+      "specialty": "مراكز الخدمات المجتمعية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ميدان الشون، برج الأطباء 2، الدور الأول، أعلى مركز طيبة للأشعة، بعد هريسة أولاد رزق، مدينة المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01090222586",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Ibrahimeldeeb2020"
+      },
+      "working_hours": "لقاء أسبوعي الخميس 7م",
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: مجلس النواب المصري + الصفحة الرسمية — https://www.parliament.gov.eg/MembersDetails.aspx?id=88 — طلب MG-20261228-03050",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-03050",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

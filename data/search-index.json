@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3073
+  "record_count": 3076
  },
  "records": [
   {
@@ -24587,6 +24587,30 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90337/"
+  },
+  {
+   "name": "مكتب النائب عمرو السعيد فهمي",
+   "norm": "مكتبالنايبعمروالسعيدفهمي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90338/"
+  },
+  {
+   "name": "مكتب النائب أحمد بلال البرلسي",
+   "norm": "مكتبالنايباحمدبلالالبرلسي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90339/"
+  },
+  {
+   "name": "مكتب النائب إبراهيم محمد الديب",
+   "norm": "مكتبالنايبابراهيممحمدالديب",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90340/"
   }
  ]
 }
