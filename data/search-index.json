@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3095
+  "record_count": 3112
  },
  "records": [
   {
@@ -24763,6 +24763,142 @@
    "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b90359/"
+  },
+  {
+   "name": "مكتب النائبة سامية توفيق",
+   "norm": "مكتبالنايبهساميهتوفيق",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90360/"
+  },
+  {
+   "name": "Airbus Tours",
+   "norm": "AirbusTours",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90361/"
+  },
+  {
+   "name": "Banque Misr بنك مصر",
+   "norm": "BanqueMisrبنكمصر",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90362/"
+  },
+  {
+   "name": "المتحدة للتكييف وفلاتر المياه",
+   "norm": "المتحدهللتكييفوفلاترالمياه",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90363/"
+  },
+  {
+   "name": "بنك الشركة المصرفية العربية الدولية SAIB",
+   "norm": "بنكالشركهالمصرفيهالعربيهالدوليهSAIB",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90364/"
+  },
+  {
+   "name": "بنك كيو ان بى الاهلى",
+   "norm": "بنككيوانبيالاهلي",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90365/"
+  },
+  {
+   "name": "بنك ناصر الاجتماعى",
+   "norm": "بنكناصرالاجتماعي",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90366/"
+  },
+  {
+   "name": "جمعية الخير لتنمية المجتمع بالمحلة الكبري",
+   "norm": "جمعيهالخيرلتنميهالمجتمعبالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90367/"
+  },
+  {
+   "name": "جمعية رسالة للأعمال الخيرية",
+   "norm": "جمعيهرسالهللاعمالالخيريه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90368/"
+  },
+  {
+   "name": "دكتور تامر زوين للمسالك البولية Dr Tamer",
+   "norm": "دكتورتامرزوينللمسالكالبوليهDrTamer",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90369/"
+  },
+  {
+   "name": "دكتوره عفاف المصري جلديةوليزروتجميل",
+   "norm": "دكتورهعفافالمصريجلديهوليزروتجميل",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90370/"
+  },
+  {
+   "name": "شبكة مباشر المحلة",
+   "norm": "شبكهمباشرالمحله",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90371/"
+  },
+  {
+   "name": "شركة الإخلاص للسيراميك والبورسلين والأدوات",
+   "norm": "شركهالاخلاصللسيراميكوالبورسلينوالادوات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90372/"
+  },
+  {
+   "name": "شركة اللباد لماكينات التطريز بالكمبيوتر",
+   "norm": "شركهاللبادلماكيناتالتطريزبالكمبيوتر",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90373/"
+  },
+  {
+   "name": "شركة موسي للسيراميك و البورسلين",
+   "norm": "شركهموسيللسيراميكوالبورسلين",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90374/"
+  },
+  {
+   "name": "مكتب النائب محمود عبد السميع الشامي",
+   "norm": "مكتبالنايبمحمودعبدالسميعالشامي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90375/"
+  },
+  {
+   "name": "صيدلية الفؤاد",
+   "norm": "صيدليهالفواد",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90376/"
   }
  ]
 }
