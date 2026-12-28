@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3112
+  "record_count": 3114
  },
  "records": [
   {
@@ -24899,6 +24899,22 @@
    "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b90376/"
+  },
+  {
+   "name": "نيابات المحلة الكبرى ومكتب الخدمات الرقمية للنيابة العامة",
+   "norm": "نياباتالمحلهالكبريومكتبالخدماتالرقميهللنيابهالعامه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90377/"
+  },
+  {
+   "name": "رئاسة مركز ومدينة المحلة الكبرى",
+   "norm": "رياسهمركزومدينهالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90378/"
   }
  ]
 }
