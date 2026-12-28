@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3288
+  "record_count": 3298
  },
  "records": [
   {
@@ -26307,6 +26307,86 @@
    "parent": "المطاعم والأغذية",
    "status": "PUBLISHED",
    "href": "business/b90552/"
+  },
+  {
+   "name": "صيدلية د.علاء شبانه",
+   "norm": "صيدليهد.علاءشبانه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90553/"
+  },
+  {
+   "name": "صيدلية الندى",
+   "norm": "صيدليهالندي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90554/"
+  },
+  {
+   "name": "صيدلية د. تامر عتمان",
+   "norm": "صيدليهد.تامرعتمان",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90555/"
+  },
+  {
+   "name": "صيدلية الطحان فرع الشعبية - El-Tahan Pharmacy",
+   "norm": "صيدليهالطحانفرعالشعبيه-El-TahanPharmacy",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90556/"
+  },
+  {
+   "name": "صيدلية دكتورة نسرين الطنايحي",
+   "norm": "صيدليهدكتورهنسرينالطنايحي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90557/"
+  },
+  {
+   "name": "Dar Elsalam Pharmacy",
+   "norm": "DarElsalamPharmacy",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90558/"
+  },
+  {
+   "name": "صيدلية ام النور",
+   "norm": "صيدليهامالنور",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90559/"
+  },
+  {
+   "name": "صيدلية ناصر",
+   "norm": "صيدليهناصر",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90560/"
+  },
+  {
+   "name": "مراكز براعم النيل للعلاج الطبيعي وتأهيل الأطفال",
+   "norm": "مراكزبراعمالنيلللعلاجالطبيعيوتاهيلالاطفال",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90561/"
+  },
+  {
+   "name": "محل Totta للملابس الحريمى",
+   "norm": "محلTottaللملابسالحريمي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90562/"
   }
  ]
 }

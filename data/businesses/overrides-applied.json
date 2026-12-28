@@ -261,6 +261,31 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2026-12-28T03:16:38.623+00:00"
+    },
+    {
+      "business_id": "b90473",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "01030882794",
+          "website": null,
+          "facebook": null
+        },
+        "name_ar": "King store",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-28T23:16:23.987+00:00"
     }
   ],
   "originals": {
@@ -930,6 +955,52 @@
         }
       ],
       "contribution_id": "MG-20261228-MAREI",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90473": {
+      "id": "b90473",
+      "slug": "b90473",
+      "name_ar": "King store",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-22A71",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-22A71",
       "phone_consent": false,
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-28",
