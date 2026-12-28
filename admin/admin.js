@@ -84,7 +84,7 @@ function init(){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
-    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261228-3').then(function(m){
+    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261228-4').then(function(m){
       businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}},canExport:function(){return canEdit()}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       var session=r.data&&r.data.session;
@@ -565,17 +565,19 @@ function renderBiz(){
     var ver=r.verification_status?(r.verification_status==='PUBLISHED'?'منشور ومؤكد':'غير مؤكد'):'—';
     tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||(phHidden?'مخفي عن الزوار':'—'))+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+ver+'</span></td><td data-label="إجراءات"><span class="row-actions">'+(inact?'':'<a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a>')+'</span></td>';
     var act=tr.querySelector('.row-actions');
-    function abtn(label,fn){var b=el('button','btn sm',label);b.type='button';b.disabled=ovError;b.addEventListener('click',function(){fn(r)});act.appendChild(b);return b}
-    if(canEdit()){
-      abtn('تعديل',openBizEdit);
-      if(inact)abtn('تفعيل',function(x){toggleBizActive(x,true)});
-      else if(!ov||ov.action!=='delete')abtn('إيقاف',function(x){toggleBizActive(x,false)});
-      if(ov)abtn('استرجاع الأصل',restoreBiz);else abtn('حذف',openBizDelete);
-    }
+    function abtn(label,fn){var b=el('button','btn sm',label);b.type='button';b.disabled=ovError||!canEdit();if(!canEdit())b.title='التعديل والحذف والتفعيل للمالك والمحرر فقط — دورك الحالي: '+(ROLE_AR[myRole]||myRole);b.addEventListener('click',function(){fn(r)});act.appendChild(b);return b}
+    /* Always render the edit/active/delete controls: hiding them when the
+       role lookup returns viewer/reviewer left the owner staring at only
+       «الصفحة العامة» with no clue why (2026-12-28 screenshot). Disabled
+       + title explains, and the server still enforces the role. */
+    abtn('تعديل',openBizEdit);
+    if(inact)abtn('تفعيل',function(x){toggleBizActive(x,true)});
+    else if(!ov||ov.action!=='delete')abtn('إيقاف',function(x){toggleBizActive(x,false)});
+    if(ov)abtn('استرجاع الأصل',restoreBiz);else abtn('حذف',openBizDelete);
     tb.appendChild(tr)});
   renderDeleted();
   var em=$('b-empty');em.hidden=l.length>0;if(!l.length)em.innerHTML='<strong>لا توجد أنشطة مطابقة</strong><p>غيّر البحث أو الفلاتر.</p>';
-  $('b-msg').textContent=num(l.length)+' من '+num(all.length)+' نشاط';
+  $('b-msg').textContent=num(l.length)+' من '+num(all.length)+' نشاط'+(canEdit()?'':' — دورك الحالي «'+(ROLE_AR[myRole]||myRole)+'»'+(myEmail?' ('+myEmail+')':'')+'، فأزرار التعديل والحذف والتفعيل معطّلة؛ سجّل الدخول بحساب المالك أو اطلب ترقية دورك من صفحة المستخدمين.');
   pager('b-pager',l.length,B.page,BPER,function(p){B.page=p;renderBiz()});
 }
 
@@ -1040,7 +1042,7 @@ $('u-pass').addEventListener('submit',function(ev){
    validation live in import-core.mjs (unit-tested, no external library). */
 var impCore=null,impResult=null,impSel={};
 function renderImport(){
-  if(!impCore)import('./import-core.mjs?v=20261228-3').then(function(m){impCore=m})
+  if(!impCore)import('./import-core.mjs?v=20261228-4').then(function(m){impCore=m})
     .catch(function(){setMsg('imp-msg','تعذر تحميل وحدة الاستيراد. حدّث الصفحة.')});
 }
 function impAreaLabel(a){
@@ -1088,7 +1090,7 @@ function impPreview(res){
 }
 $('imp-template').addEventListener('click',function(){
   var b=this;b.disabled=true;
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-3'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-4'),
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
     impCore=a[0];
@@ -1118,7 +1120,7 @@ $('imp-file').addEventListener('change',function(){
   setMsg('imp-msg','جارٍ قراءة الملف وفحصه…',true);
   var isCsv=/\.csv$/i.test(f.name);
   var read=isCsv?f.text():f.arrayBuffer();
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-3'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-4'),
                read,
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
