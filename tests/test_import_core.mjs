@@ -90,4 +90,20 @@ assert.equal(genTable[0][0], 'اسم النشاط*');
 r = validateImport(genTable, { cats, villages, directory: [], requests: [] });
 assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
 
+// facebook-only: no phone + business Facebook is valid; consent defaults لا
+const fbOnly = [...good]; fbOnly[0]='مكتب النائب مثال'; fbOnly[6]=''; fbOnly[7]='';
+fbOnly[8]='https://www.facebook.com/example.mp';
+r = validateImport([H, fbOnly], ctx);
+assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
+assert.equal(r.rows[0].payload['رقم هاتف النشاط'], undefined);
+assert.equal(r.rows[0].payload['موافقة نشر رقم الهاتف'], 'لا');
+// neither phone nor facebook -> invalid; deltawy page does not count
+const neither = [...fbOnly]; neither[0]='نشاط بلا تواصل'; neither[8]='';
+r = validateImport([H, neither], ctx); assert.equal(r.invalid, 1);
+const deltawy = [...fbOnly]; deltawy[0]='نشاط دلتاوي'; deltawy[8]='https://www.facebook.com/deltawyNet';
+r = validateImport([H, deltawy], ctx); assert.equal(r.invalid, 1);
+// duplicate facebook within file
+r = validateImport([H, fbOnly, [...fbOnly]], ctx);
+assert.equal(r.valid, 1); assert.equal(r.duplicates, 1);
+
 console.log('test_import_core: all passed');

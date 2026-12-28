@@ -18,8 +18,8 @@ export const COLUMNS = [
   { key: 'area', header: 'المنطقة', required: true },
   { key: 'address', header: 'العنوان بالتفصيل', required: true },
   { key: 'description', header: 'وصف مختصر', required: true },
-  { key: 'phone', header: 'رقم هاتف النشاط', required: true },
-  { key: 'consent', header: 'موافقة نشر الهاتف', required: true },
+  { key: 'phone', header: 'رقم هاتف النشاط', required: false },
+  { key: 'consent', header: 'موافقة نشر الهاتف', required: false },
   { key: 'website', header: 'الموقع أو فيسبوك', required: false },
   { key: 'hours', header: 'مواعيد العمل', required: false },
   { key: 'source', header: 'مصدر البيانات', required: true },
@@ -63,6 +63,15 @@ export function phoneKey(s) {
   if (d.startsWith('0020')) d = d.slice(4);
   else if (d.startsWith('20') && d.length > 10) d = d.slice(2);
   return d.replace(/^0+/, '');
+}
+
+export function facebookKey(s) {
+  const m = String(s ?? '').trim().toLowerCase()
+    .match(/^(?:https?:\/\/)?(?:[a-z]{2}-[a-z]{2}\.|www\.|m\.)?facebook\.com\/(.+)$/);
+  if (!m) return '';
+  const path = m[1].replace(/[?#].*$/, '').replace(/\/+$/, '');
+  if (!path || ['deltawynet'].includes(path)) return '';
+  return 'facebook.com/' + path;
 }
 
 function clean(v) { return String(v ?? '').replace(/\s+/g, ' ').trim(); }
@@ -271,21 +280,25 @@ export function validateImport(table, ctx) {
   }
 
   // Duplicate indexes: published directory + existing requests (any status).
-  const dirNames = new Map(), dirPhones = new Map();
+  const dirNames = new Map(), dirPhones = new Map(), dirFb = new Map();
   for (const r of ctx.directory || []) {
     if (!dirNames.has(normName(r.name_ar))) dirNames.set(normName(r.name_ar), r.id);
     const pk = phoneKey(r.contact && r.contact.phone);
     if (pk && !dirPhones.has(pk)) dirPhones.set(pk, r.id);
+    const fk = facebookKey(r.contact && (r.contact.facebook || r.contact.website));
+    if (fk && !dirFb.has(fk)) dirFb.set(fk, r.id);
   }
-  const reqNames = new Map(), reqPhones = new Map();
+  const reqNames = new Map(), reqPhones = new Map(), reqFb = new Map();
   for (const r of ctx.requests || []) {
     const p = r.payload || {};
     const nm = normName(r.business_name || p['اسم النشاط']);
     if (nm && !reqNames.has(nm)) reqNames.set(nm, r.request_no);
     const pk = phoneKey(p['رقم هاتف النشاط'] || p['رقم الهاتف']);
     if (pk && !reqPhones.has(pk)) reqPhones.set(pk, r.request_no);
+    const fk = facebookKey(p['الموقع أو صفحة فيسبوك'] || p['الموقع أو فيسبوك']);
+    if (fk && !reqFb.has(fk)) reqFb.set(fk, r.request_no);
   }
-  const seenNames = new Map(), seenPhones = new Map(), seenNameArea = new Map();
+  const seenNames = new Map(), seenPhones = new Map(), seenNameArea = new Map(), seenFb = new Map();
 
   for (const { rowNum, cells } of dataRows) {
     const get = key => map[key] == null ? '' : clean(cells[map[key]]);
@@ -322,14 +335,19 @@ export function validateImport(table, ctx) {
     if (raw.address.length < 5) errors.push('العنوان بالتفصيل إلزامي (5 أحرف على الأقل)');
     if (raw.description.length < 20) errors.push('وصف مختصر إلزامي (20 حرفاً على الأقل)');
 
-    const pk = phoneKey(raw.phone);
-    if (!/^\+?[0-9][0-9 \-()]{6,19}$/.test(raw.phone) || pk.length < 9 || pk.length > 12)
-      errors.push('رقم هاتف النشاط إلزامي ويجب أن يكون صحيحاً');
+    const pk = raw.phone ? phoneKey(raw.phone) : '';
+    const phoneOk = !!raw.phone && /^\+?[0-9][0-9 \-()]{6,19}$/.test(raw.phone) && pk.length >= 9 && pk.length <= 12;
+    if (raw.phone && !phoneOk)
+      errors.push('رقم هاتف النشاط يجب أن يكون صحيحاً');
+    const fbKey = facebookKey(raw.website);
+    if (!phoneOk && !fbKey)
+      errors.push('يلزم رقم هاتف صحيح أو صفحة فيسبوك خاصة بالنشاط');
 
-    let consent = '';
+    let consent = 'لا';
     if (['نعم', 'yes', 'true', '1'].includes(raw.consent.toLowerCase())) consent = 'نعم';
     else if (['لا', 'no', 'false', '0'].includes(raw.consent.toLowerCase())) consent = 'لا';
-    else errors.push('موافقة نشر الهاتف إلزامية: نعم أو لا');
+    else if (phoneOk) errors.push('موافقة نشر الهاتف إلزامية عند وجود هاتف: نعم أو لا');
+    if (!phoneOk) consent = 'لا';
 
     if (raw.website && !/^https?:\/\/[^\s]+\.[^\s]+$/.test(raw.website))
       errors.push('الموقع أو فيسبوك يجب أن يكون رابطاً كاملاً يبدأ بـ https://');
@@ -347,6 +365,11 @@ export function validateImport(table, ctx) {
       if (reqPhones.has(pk)) dupReasons.push('رقم هاتف مطابق لطلب قائم ' + reqPhones.get(pk));
       if (seenPhones.has(pk)) dupReasons.push('رقم هاتف مكرر داخل الملف (صف ' + seenPhones.get(pk) + ')');
     }
+    if (fbKey) {
+      if (dirFb.has(fbKey)) dupReasons.push('صفحة فيسبوك مطابقة لنشاط منشور ' + dirFb.get(fbKey));
+      if (reqFb.has(fbKey)) dupReasons.push('صفحة فيسبوك مطابقة لطلب قائم ' + reqFb.get(fbKey));
+      if (seenFb.has(fbKey)) dupReasons.push('صفحة فيسبوك مكررة داخل الملف (صف ' + seenFb.get(fbKey) + ')');
+    }
     if (nName && area) {
       const k = nName + '|' + area;
       if (seenNameArea.has(k) && !seenNames.has(nName))
@@ -355,6 +378,7 @@ export function validateImport(table, ctx) {
     }
     if (nName && !seenNames.has(nName)) seenNames.set(nName, rowNum);
     if (pk && !seenPhones.has(pk)) seenPhones.set(pk, rowNum);
+    if (fbKey && !seenFb.has(fbKey)) seenFb.set(fbKey, rowNum);
 
     const payload = errors.length ? null : {
       'اسم النشاط': raw.name,
@@ -364,7 +388,7 @@ export function validateImport(table, ctx) {
       'المنطقة': area,
       'العنوان بالتفصيل': raw.address,
       'وصف مختصر للنشاط': raw.description,
-      'رقم هاتف النشاط': raw.phone,
+      ...(phoneOk ? { 'رقم هاتف النشاط': raw.phone } : {}),
       'موافقة نشر رقم الهاتف': consent,
       ...(raw.website ? { 'الموقع أو صفحة فيسبوك': raw.website } : {}),
       ...(raw.hours ? { 'مواعيد العمل': raw.hours } : {}),
@@ -460,10 +484,10 @@ export function buildTemplateXLSX(cats, villages) {
   const instructions = [
     ['قالب استيراد الأنشطة — دليل المحلة الكبرى'], [],
     ['1) املأ ورقة «الأنشطة» فقط، صفاً لكل نشاط، واحذف صف المثال (الصف الثاني) قبل الرفع.'],
-    ['2) الأعمدة المعلّمة بـ * إلزامية، ومنها مصدر البيانات وموافقة نشر الهاتف (نعم/لا).'],
+    ['2) الأعمدة المعلّمة بـ * إلزامية، ومنها مصدر البيانات. يلزم رقم هاتف صحيح أو صفحة فيسبوك خاصة بالنشاط، وموافقة نشر الهاتف (نعم/لا) إلزامية عند وجود هاتف.'],
     ['3) القطاع والمنطقة من القوائم المنسدلة أو كما في ورقتي «القطاعات» و«القرى» (يقبل الرمز أيضاً).'],
     ['4) التخصص من تخصصات القطاع أو تخصص حر يُسجَّل كما هو. المنطقة مدينة أو قرية محددة فقط.'],
-    ['5) وصف مختصر 20 حرفاً على الأقل، ورقم الهاتف كاملاً بصفره الأول.'],
+    ['5) وصف مختصر 20 حرفاً على الأقل، ورقم الهاتف كاملاً بصفره الأول إن وُجد، أو رابط فيسبوك النشاط.'],
     ['6) الحد الأقصى 500 صف. المعاينة في اللوحة تعلّم المكرر والخاطئ، والاستيراد يدخل السليم كطلبات للمراجعة — لا نشر مباشر.'],
     ['7) لا تغيّر أسماء الأعمدة في الصف الأول ولا ترتيبها.'],
   ];
