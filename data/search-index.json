@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3149
+  "record_count": 3150
  },
  "records": [
   {
@@ -25195,6 +25195,14 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90413/"
+  },
+  {
+   "name": "آخر العنقود استور",
+   "norm": "اخرالعنقوداستور",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90414/"
   }
  ]
 }
