@@ -197039,6 +197039,328 @@
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-28",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90407",
+      "slug": "b90407",
+      "name_ar": "مركز شباب المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/1326268185081252"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-5EF25",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-5EF25",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90408",
+      "slug": "b90408",
+      "name_ar": "إدارة تموين بندر المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/521080569779482"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-12EE2",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-12EE2",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90409",
+      "slug": "b90409",
+      "name_ar": "سنترال المحلة القديم (المصرية للاتصالات)",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/602941819103215"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-10908",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-10908",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90410",
+      "slug": "b90410",
+      "name_ar": "عيادة طلعت حرب الشاملة للتأمين الصحي",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/9310341999026479"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-F18A6",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-F18A6",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90411",
+      "slug": "b90411",
+      "name_ar": "مأمورية الشهر العقاري بالمحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-F3DAA",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-F3DAA",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90412",
+      "slug": "b90412",
+      "name_ar": "قسم شرطة أول المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "صفحة وزارة الداخلية الرسمية على فيسبوك https://www.facebook.com/MoiEgy؛ العنوان من ملف الخدمات الحكومية 2026-12-28"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-71CCB",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-71CCB",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90413",
+      "slug": "b90413",
+      "name_ar": "إدارة أوقاف المحلة أول",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/618137170905965"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-660FC",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-660FC",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

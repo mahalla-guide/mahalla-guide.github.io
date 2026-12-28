@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3142
+  "record_count": 3149
  },
  "records": [
   {
@@ -25139,6 +25139,62 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90406/"
+  },
+  {
+   "name": "مركز شباب المحلة الكبرى",
+   "norm": "مركزشبابالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90407/"
+  },
+  {
+   "name": "إدارة تموين بندر المحلة الكبرى",
+   "norm": "ادارهتموينبندرالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90408/"
+  },
+  {
+   "name": "سنترال المحلة القديم (المصرية للاتصالات)",
+   "norm": "سنترالالمحلهالقديم(المصريهللاتصالات)",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90409/"
+  },
+  {
+   "name": "عيادة طلعت حرب الشاملة للتأمين الصحي",
+   "norm": "عيادهطلعتحربالشاملهللتامينالصحي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90410/"
+  },
+  {
+   "name": "مأمورية الشهر العقاري بالمحلة الكبرى",
+   "norm": "ماموريهالشهرالعقاريبالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90411/"
+  },
+  {
+   "name": "قسم شرطة أول المحلة الكبرى",
+   "norm": "قسمشرطهاولالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90412/"
+  },
+  {
+   "name": "إدارة أوقاف المحلة أول",
+   "norm": "ادارهاوقافالمحلهاول",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90413/"
   }
  ]
 }
