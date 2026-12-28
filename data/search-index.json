@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3076
+  "record_count": 3095
  },
  "records": [
   {
@@ -24611,6 +24611,158 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90340/"
+  },
+  {
+   "name": "ياسين للاثاث المكتبي",
+   "norm": "ياسينللاثاثالمكتبي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90341/"
+  },
+  {
+   "name": "ALEXBANK",
+   "norm": "ALEXBANK",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90342/"
+  },
+  {
+   "name": "Dr.reda Fathy clinic",
+   "norm": "Dr.redaFathyclinic",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90343/"
+  },
+  {
+   "name": "Mona dermatology clinicعياده د.منى عبد",
+   "norm": "Monadermatologyclinicعيادهد.منيعبد",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90344/"
+  },
+  {
+   "name": "Nabil El Tarshouby pharmacies",
+   "norm": "NabilElTarshoubypharmacies",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90345/"
+  },
+  {
+   "name": "QP schools مدرسة كوين",
+   "norm": "QPschoolsمدرسهكوين",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90346/"
+  },
+  {
+   "name": "We Care صيدليات وي كير",
+   "norm": "WeCareصيدلياتويكير",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90347/"
+  },
+  {
+   "name": "أ/ إبراهيم عبد الفتاح قشطة",
+   "norm": "ا/ابراهيمعبدالفتاحقشطه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90348/"
+  },
+  {
+   "name": "أسواق فتح الله ماركت",
+   "norm": "اسواقفتحاللهماركت",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90349/"
+  },
+  {
+   "name": "الباشا للأسماك والمأكولات البحرية",
+   "norm": "الباشاللاسماكوالماكولاتالبحريه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90350/"
+  },
+  {
+   "name": "عيادات دكتور / خالد النوساني للعيون و الليزك",
+   "norm": "عياداتدكتور/خالدالنوسانيللعيونوالليزك",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90351/"
+  },
+  {
+   "name": "كشري تومه TOMA",
+   "norm": "كشريتومهTOMA",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90352/"
+  },
+  {
+   "name": "كيميدار للسياحة الدينية",
+   "norm": "كيميدارللسياحهالدينيه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90353/"
+  },
+  {
+   "name": "مدرسة القديس اغسطينس",
+   "norm": "مدرسهالقديساغسطينس",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90354/"
+  },
+  {
+   "name": "مركز الدكتور محمد حفيضة للأشعة",
+   "norm": "مركزالدكتورمحمدحفيضهللاشعه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90355/"
+  },
+  {
+   "name": "مركز خدمه الكمونى للسيارات",
+   "norm": "مركزخدمهالكمونيللسيارات",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90356/"
+  },
+  {
+   "name": "مطعم الكيره",
+   "norm": "مطعمالكيره",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90357/"
+  },
+  {
+   "name": "معمل الشفاء",
+   "norm": "معملالشفاء",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90358/"
+  },
+  {
+   "name": "معمل النبيـل للتحاليـل الطبيـة",
+   "norm": "معملالنبيـلللتحاليـلالطبيـه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90359/"
   }
  ]
 }

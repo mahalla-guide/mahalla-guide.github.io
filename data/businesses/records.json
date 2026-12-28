@@ -194003,6 +194003,880 @@
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-28",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90341",
+      "slug": "b90341",
+      "name_ar": "ياسين للاثاث المكتبي",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ysnfeg"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-2AE0B",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-2AE0B",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90342",
+      "slug": "b90342",
+      "name_ar": "ALEXBANK",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "financial-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ALEXBANKOFFICIAL/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-0F098",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-0F098",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90343",
+      "slug": "b90343",
+      "name_ar": "Dr.reda Fathy clinic",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Drreda-Fathy-clinic-1495312780792444/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-9D9B6",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-9D9B6",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90344",
+      "slug": "b90344",
+      "name_ar": "Mona dermatology clinicعياده د.منى عبد",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/monadermatologyclinic/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-D3492",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-D3492",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90345",
+      "slug": "b90345",
+      "name_ar": "Nabil El Tarshouby pharmacies",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/NabilElTarshoubyPharmacy/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-BB473",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-BB473",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90346",
+      "slug": "b90346",
+      "name_ar": "QP schools مدرسة كوين",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "education",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/QPschools/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-28916",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-28916",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90347",
+      "slug": "b90347",
+      "name_ar": "We Care صيدليات وي كير",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://ar-ar.facebook.com/WeCarePharmacies.net/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-03653",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-03653",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90348",
+      "slug": "b90348",
+      "name_ar": "أ/ إبراهيم عبد الفتاح قشطة",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ibrahimkashat"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-084DA",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-084DA",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90349",
+      "slug": "b90349",
+      "name_ar": "أسواق فتح الله ماركت",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D9%81%D8%AA%D8%AD-%D8%A7%D9%84%D9%84%D9%87-%D9%85%D8%A7%D8%B1%D9%83%D8%AA-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87-%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%8A-1185701644906919/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-54E04",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-54E04",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90350",
+      "slug": "b90350",
+      "name_ar": "الباشا للأسماك والمأكولات البحرية",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/ALBASHAFISH/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-63FB1",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-63FB1",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90351",
+      "slug": "b90351",
+      "name_ar": "عيادات دكتور / خالد النوساني للعيون و الليزك",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA-%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%AE%D8%A7%D9%84%D8%AF-%D8%A7%D9%84%D9%86%D9%88%D8%B3%D8%A7%D9%86%D9%8A-%D9%84%D9%84%D8%B9%D9%8A%D9%88%D9%86-%D9%88-%D8%A7%D9%84%D9%84%D9%8A%D8%B2%D9%83-102997751837182/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-4C2B6",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-4C2B6",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90352",
+      "slug": "b90352",
+      "name_ar": "كشري تومه TOMA",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/tomaegypt"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-75C1A",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-75C1A",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90353",
+      "slug": "b90353",
+      "name_ar": "كيميدار للسياحة الدينية",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "professional-services",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/KimidarHijUmrah/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-96480",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-96480",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90354",
+      "slug": "b90354",
+      "name_ar": "مدرسة القديس اغسطينس",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "education",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/augustschool.net/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-900CB",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-900CB",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90355",
+      "slug": "b90355",
+      "name_ar": "مركز الدكتور محمد حفيضة للأشعة",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/hefedascan"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-81AC7",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-81AC7",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90356",
+      "slug": "b90356",
+      "name_ar": "مركز خدمه الكمونى للسيارات",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "automotive-transport",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/%D9%85%D8%B1%D9%83%D8%B2-%D8%AE%D8%AF%D9%85%D9%87-%D8%A7%D9%84%D9%83%D9%85%D9%88%D9%86%D9%89-%D9%84%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-748250182012122/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-4EB8C",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-4EB8C",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90357",
+      "slug": "b90357",
+      "name_ar": "مطعم الكيره",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/elkeeraa"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-4422D",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-4422D",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90358",
+      "slug": "b90358",
+      "name_ar": "معمل الشفاء",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/AlshafaaLab/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-44EF1",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-44EF1",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90359",
+      "slug": "b90359",
+      "name_ar": "معمل النبيـل للتحاليـل الطبيـة",
+      "name_en": null,
+      "name_popular": null,
+      "description": null,
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Alnaabil.lab/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-133E9",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "MG-20261228-133E9",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }
