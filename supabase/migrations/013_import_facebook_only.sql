@@ -43,6 +43,13 @@ begin
 
   for v_row in select value from jsonb_array_elements(p_rows) loop
     v_i := v_i + 1; v_err := null;
+    -- Admin sends each chosen row's payload (Arabic keys, exactly as
+    -- migration 009). Accept that flat payload, and also unwrap a
+    -- {rowNum, payload:{...}} wrapper if one is ever sent, so the
+    -- Arabic keys below are always read from the payload itself.
+    if jsonb_typeof(v_row->'payload') = 'object' then
+      v_row := v_row->'payload';
+    end if;
     v_name := btrim(coalesce(v_row->>'اسم النشاط',''));
     v_cat  := btrim(coalesce(v_row->>'القطاع',''));
     v_spec := btrim(coalesce(v_row->>'التخصص',''));

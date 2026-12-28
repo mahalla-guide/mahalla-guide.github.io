@@ -63,5 +63,38 @@ check(
     "PostgREST schema reload is requested",
     "notify pgrst, 'reload schema';" in sql,
 )
+check(
+    "013 unwraps a {rowNum, payload} wrapper before reading keys",
+    "if jsonb_typeof(v_row->'payload') = 'object' then" in sql
+    and "v_row := v_row->'payload';" in sql,
+)
+check(
+    "013 reads the Arabic payload keys exactly as migration 009",
+    all(
+        f"v_row->>'{key}'" in sql
+        for key in (
+            "اسم النشاط",
+            "القطاع",
+            "التخصص",
+            "المنطقة",
+            "رقم هاتف النشاط",
+            "الموقع أو صفحة فيسبوك",
+            "موافقة نشر رقم الهاتف",
+            "العنوان بالتفصيل",
+            "وصف مختصر للنشاط",
+            "مصدر البيانات",
+        )
+    ),
+)
+check(
+    "013 never reads flat English row keys",
+    not re.search(
+        r"v_row->>'(?:name|category_label|area|phone|facebook)'", sql
+    ),
+)
+check(
+    "admin sends each chosen row's payload, not the wrapper",
+    "p_rows:chosen.map(function(r){return r.payload})" in admin_js,
+)
 
 sys.exit(1 if fails else 0)
