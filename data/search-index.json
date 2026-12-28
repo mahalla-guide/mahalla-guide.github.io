@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3141
+  "record_count": 3142
  },
  "records": [
   {
@@ -25131,6 +25131,14 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90405/"
+  },
+  {
+   "name": "مكتب النائب محمد كمال مرعي",
+   "norm": "مكتبالنايبمحمدكمالمرعي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90406/"
   }
  ]
 }
