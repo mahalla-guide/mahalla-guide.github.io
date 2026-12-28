@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3150
+  "record_count": 3168
  },
  "records": [
   {
@@ -25203,6 +25203,150 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90414/"
+  },
+  {
+   "name": "بدر المحلة للمفروشات الراقية",
+   "norm": "بدرالمحلهللمفروشاتالراقيه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90415/"
+  },
+  {
+   "name": "تعيينات شركة العربي",
+   "norm": "تعييناتشركهالعربي",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90416/"
+  },
+  {
+   "name": "الصواف لتجارة اكسسوار المرايا",
+   "norm": "الصوافلتجارهاكسسوارالمرايا",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90417/"
+  },
+  {
+   "name": "عيادات د. عبدالمجيد قاسم",
+   "norm": "عياداتد.عبدالمجيدقاسم",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90418/"
+  },
+  {
+   "name": "Hossam 3sar VIP",
+   "norm": "Hossam3sarVIP",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90419/"
+  },
+  {
+   "name": "Vine",
+   "norm": "Vine",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90420/"
+  },
+  {
+   "name": "Marvel Wood",
+   "norm": "MarvelWood",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90421/"
+  },
+  {
+   "name": "القطورى ماركت",
+   "norm": "القطوريماركت",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90422/"
+  },
+  {
+   "name": "Mr.Magd Abdalla Glory",
+   "norm": "Mr.MagdAbdallaGlory",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90423/"
+  },
+  {
+   "name": "مطعم دوبامين",
+   "norm": "مطعمدوبامين",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90424/"
+  },
+  {
+   "name": "مؤسسة هاني الدرباوي - DUMA Egypt",
+   "norm": "موسسههانيالدرباوي-DUMAEgypt",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90425/"
+  },
+  {
+   "name": "Nouri Towels by Salem Tex",
+   "norm": "NouriTowelsbySalemTex",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90426/"
+  },
+  {
+   "name": "روز رايز كافيه",
+   "norm": "روزرايزكافيه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90427/"
+  },
+  {
+   "name": "واي البدر للرحلات الداخلية",
+   "norm": "وايالبدرللرحلاتالداخليه",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90428/"
+  },
+  {
+   "name": "مؤمن & مسلم للمجمدات والمواد الغذائية",
+   "norm": "مومن&مسلمللمجمداتوالموادالغذاييه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90429/"
+  },
+  {
+   "name": "صيدلية ابو الحسن - Abu Al-Hassan Pharmacy",
+   "norm": "صيدليهابوالحسن-AbuAl-HassanPharmacy",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90430/"
+  },
+  {
+   "name": "عيادة د/عبدالرحمن النحاس",
+   "norm": "عيادهد/عبدالرحمنالنحاس",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90431/"
+  },
+  {
+   "name": "ملك ستار للملابس الجاهزة",
+   "norm": "ملكستارللملابسالجاهزه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90432/"
   }
  ]
 }
