@@ -4,8 +4,8 @@ assert "call('preview'" not in s and "call('download'" not in s, "edge must not 
 assert "call('access')" in s
 assert "/data/businesses/records.json" in s
 assert "AbortSignal.timeout(60000)" in s
-assert "20261228-1" in pathlib.Path('admin/index.html').read_text()
-assert "business-export.mjs?v=20261228-1" in pathlib.Path('admin/admin.js').read_text()
+assert "20261228-2" in pathlib.Path('admin/index.html').read_text()
+assert "business-export.mjs?v=20261228-2" in pathlib.Path('admin/admin.js').read_text()
 print("ok")
 
 fn=pathlib.Path('supabase/functions/business-export/index.ts').read_text()
@@ -14,3 +14,10 @@ assert 'profiles' not in fn, "no profiles table exists; deployed copy querying i
 assert 'rest/v1/businesses' not in fn and 'from("businesses")' not in fn, "no businesses table; data is static snapshot"
 assert 'records.json' not in fn, "snapshot fetched client-side (PR #34)"
 assert '"access"' in fn and '"preview"' not in fn and '"download"' not in fn
+
+# Regression: route() must not hide the button based on an async access
+# probe resolving after businesses load; visibility is role-only, while
+# preview/download still call access server-side.
+route = s[s.index('function route(isBusiness)'):s.index('button.addEventListener')]
+assert "call('access')" not in route, "access probe in route hides export button after load"
+assert "button.hidden=!(canExport&&canExport())" in route
