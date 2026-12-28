@@ -110,11 +110,21 @@ export async function handle(req: Request, d: Deps): Promise<Response> {
     try {
       const r = await d.getRequest(j.request_id);
       if (r.error || !r.data) throw new Error("request unreadable");
+      if (j.type === "admin_bulk_summary") {
+        const since = new Date(j.created_at); since.setMinutes(0,0,0);
+        const sum = await d.rpc("bulk_request_summary", { p_source: r.data.source, p_since: since.toISOString() });
+        if (sum.error || !sum.data) throw new Error("summary unreadable");
+        const items = (sum.data.items ?? []).map((x:any)=>`- ${clean(x.request_no,40)}: ${clean(x.business_name,120)} (${clean(x.status,40)})`);
+        await tr.sendMail({ from, to: j.recipient,
+          subject: `ملخص إدخال جماعي (${clean(r.data.source,40)}): ${sum.data.count} طلب`,
+          text: `وصل ${sum.data.count} طلب من مصدر ${clean(r.data.source,40)} (جديد ${sum.data.new}، معتمد للنشر ${sum.data.approved}، تم النشر ${sum.data.published}).\n\n${items.join("\n")}\n\nلوحة الإدارة: ${ADMIN_URL}\n` });
+      } else {
       const m = build(r.data);
       if (j.type === "admin_new_request") await tr.sendMail({ from, to: j.recipient, subject: m.admin.subject, text: m.admin.text, html: m.admin.html });
       else {
         if (!m.confirm || m.confirm.to !== j.recipient) throw new Error("recipient mismatch");
         await tr.sendMail({ from, replyTo: INFO, to: m.confirm.to, subject: m.confirm.subject, text: m.confirm.text, html: m.confirm.html });
+      }
       }
       await d.rpc("mark_notification", { p_id: j.id, p_ok: true, p_ms: Date.now() - t0 });
       res.sent++;
@@ -141,7 +151,7 @@ if (typeof Deno !== "undefined" && (Deno as any).serve) {
   const deps: Deps = {
     env: (k) => Deno.env.get(k),
     rpc: async (fn, args) => { const r = await db.rpc(fn, args ?? {}); return { data: r.data, error: r.error }; },
-    getRequest: async (id) => { const r = await db.from("requests").select("request_no,business_name,payload").eq("id", id).maybeSingle(); return { data: r.data, error: r.error }; },
+    getRequest: async (id) => { const r = await db.from("requests").select("request_no,business_name,payload,source,created_at").eq("id", id).maybeSingle(); return { data: r.data, error: r.error }; },
     getHealth: async () => { const r = await db.from("service_health").select("component,state,last_ok_at,last_fail_at,state_since"); return { data: r.data, error: r.error }; },
     mk: (o) => nodemailer.createTransport(o),
   };
