@@ -46,15 +46,16 @@ export function mount({sb,base,filters,canExport}){
    pending=snap;download.disabled=!snap.total;status(snap.total?`${notice}عدد السجلات قبل التنزيل: ${number.format(snap.total)}`:`${notice}لا توجد سجلات مطابقة.`);
   }catch(e){if(dialog.open&&seq===generation)showError(e);}
  }
- async function route(isBusiness){
+ function route(isBusiness){
   if(!isBusiness){clear();return;}
-  const seq=++check;
-  // Visibility follows the admin role (owner/editor); the function still
-  // authorizes every preview/download server-side. Previously the button
-  // stayed hidden unless the access call succeeded, so any function
-  // outage silently removed export for the owner.
+  check++;
+  // Visibility follows the admin role (owner/editor) only. The edge
+  // function still authorizes every preview/download server-side, and
+  // any denial is shown in the dialog. Do not probe access here: the
+  // async probe used to resolve after the businesses list loaded and
+  // hide the button whenever the deployed function answered with any
+  // shape other than {authorized:true}, even for the owner.
   button.hidden=!(canExport&&canExport());
-  try{const r=await call('access');if(seq===check&&r.authorized!==true)button.hidden=true;}catch{/* keep role-based visibility; errors surface on use */}
  }
  button.addEventListener('click',()=>{scope.value='all';format.value='xlsx';dialog.showModal();preview();});
  scope.addEventListener('change',()=>preview());
