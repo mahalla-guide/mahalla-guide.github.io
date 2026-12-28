@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3114
+  "record_count": 3141
  },
  "records": [
   {
@@ -24915,6 +24915,222 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90378/"
+  },
+  {
+   "name": "مكتب تموين الهياتم",
+   "norm": "مكتبتموينالهياتم",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90379/"
+  },
+  {
+   "name": "مكتب تموين الشهيدي",
+   "norm": "مكتبتموينالشهيدي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90380/"
+  },
+  {
+   "name": "المركز التكنولوجي لخدمة المواطنين بمركز ومدينة المحلة الكبرى",
+   "norm": "المركزالتكنولوجيلخدمهالمواطنينبمركزومدينهالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90381/"
+  },
+  {
+   "name": "مجمع محاكم المحلة الكبرى",
+   "norm": "مجمعمحاكمالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90382/"
+  },
+  {
+   "name": "السجل المدني بالمحلة الكبرى (مجمع الأحوال المدنية)",
+   "norm": "السجلالمدنيبالمحلهالكبري(مجمعالاحوالالمدنيه)",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90383/"
+  },
+  {
+   "name": "مستشفى كبد المحلة الكبرى التعليمي",
+   "norm": "مستشفيكبدالمحلهالكبريالتعليمي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90384/"
+  },
+  {
+   "name": "مستشفى مبرة المحلة للتأمين الصحي",
+   "norm": "مستشفيمبرهالمحلهللتامينالصحي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90385/"
+  },
+  {
+   "name": "إدارة غرب المحلة الكبرى التعليمية",
+   "norm": "ادارهغربالمحلهالكبريالتعليميه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90386/"
+  },
+  {
+   "name": "هيئة الأوقاف المصرية منطقة المحلة الكبرى",
+   "norm": "هييهالاوقافالمصريهمنطقهالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90387/"
+  },
+  {
+   "name": "إدارة التضامن الاجتماعي بمركز المحلة الكبرى",
+   "norm": "ادارهالتضامنالاجتماعيبمركزالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90388/"
+  },
+  {
+   "name": "المكتبة العامة بمدينة المحلة الكبرى",
+   "norm": "المكتبهالعامهبمدينهالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90389/"
+  },
+  {
+   "name": "مأمورية ضرائب المحلة الكبرى أول",
+   "norm": "ماموريهضرايبالمحلهالكبرياول",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90390/"
+  },
+  {
+   "name": "مأمورية ضرائب المحلة الكبرى ثان",
+   "norm": "ماموريهضرايبالمحلهالكبريثان",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90391/"
+  },
+  {
+   "name": "مأمورية ضرائب المحلة الكبرى ثالث",
+   "norm": "ماموريهضرايبالمحلهالكبريثالث",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90392/"
+  },
+  {
+   "name": "مأمورية ضرائب القيمة المضافة بالمحلة الكبرى",
+   "norm": "ماموريهضرايبالقيمهالمضافهبالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90393/"
+  },
+  {
+   "name": "مأمورية الضرائب العقارية بندر المحلة الكبرى",
+   "norm": "ماموريهالضرايبالعقاريهبندرالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90394/"
+  },
+  {
+   "name": "جمعية حماية المستهلك بالغربية",
+   "norm": "جمعيهحمايهالمستهلكبالغربيه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90395/"
+  },
+  {
+   "name": "مكتب تموين أول المحلة الكبرى",
+   "norm": "مكتبتمويناولالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90396/"
+  },
+  {
+   "name": "الإدارة الزراعية بالمحلة الكبرى",
+   "norm": "الادارهالزراعيهبالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90397/"
+  },
+  {
+   "name": "مركز خدمة عملاء المحلة الكبرى شركة مياه الشرب والصرف الصحي بالغربية",
+   "norm": "مركزخدمهعملاءالمحلهالكبريشركهمياهالشربوالصرفالصحيبالغربيه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90398/"
+  },
+  {
+   "name": "شركة غاز مصر مركز خدمة عملاء المحلة الكبرى",
+   "norm": "شركهغازمصرمركزخدمهعملاءالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90399/"
+  },
+  {
+   "name": "مكتب بريد منشية البكري",
+   "norm": "مكتببريدمنشيهالبكري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90400/"
+  },
+  {
+   "name": "مكتب بريد محلة البرج",
+   "norm": "مكتببريدمحلهالبرج",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90401/"
+  },
+  {
+   "name": "محطة سكة حديد المحلة الكبرى",
+   "norm": "محطهسكهحديدالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90402/"
+  },
+  {
+   "name": "مكتب تموين المعتمدية",
+   "norm": "مكتبتموينالمعتمديه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90403/"
+  },
+  {
+   "name": "مكتب تموين بشبيش",
+   "norm": "مكتبتموينبشبيش",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90404/"
+  },
+  {
+   "name": "مكتب تموين العامرية",
+   "norm": "مكتبتموينالعامريه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90405/"
   }
  ]
 }
