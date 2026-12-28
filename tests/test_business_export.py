@@ -11,3 +11,6 @@ print("ok")
 fn=pathlib.Path('supabase/functions/business-export/index.ts').read_text()
 assert 'rest/v1/admin_users' in fn, "roles table is public.admin_users (migration 008)"
 assert 'profiles' not in fn, "no profiles table exists; deployed copy querying it must be redeployed"
+assert 'rest/v1/businesses' not in fn and 'from("businesses")' not in fn, "no businesses table; data is static snapshot"
+assert 'records.json' not in fn, "snapshot fetched client-side (PR #34)"
+assert '"access"' in fn and '"preview"' not in fn and '"download"' not in fn
