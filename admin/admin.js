@@ -84,7 +84,7 @@ function init(){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
-    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261228-2').then(function(m){
+    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261228-3').then(function(m){
       businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}},canExport:function(){return canEdit()}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       var session=r.data&&r.data.session;
@@ -1040,7 +1040,7 @@ $('u-pass').addEventListener('submit',function(ev){
    validation live in import-core.mjs (unit-tested, no external library). */
 var impCore=null,impResult=null,impSel={};
 function renderImport(){
-  if(!impCore)import('./import-core.mjs?v=20261225-3').then(function(m){impCore=m})
+  if(!impCore)import('./import-core.mjs?v=20261228-3').then(function(m){impCore=m})
     .catch(function(){setMsg('imp-msg','تعذر تحميل وحدة الاستيراد. حدّث الصفحة.')});
 }
 function impAreaLabel(a){
@@ -1088,7 +1088,7 @@ function impPreview(res){
 }
 $('imp-template').addEventListener('click',function(){
   var b=this;b.disabled=true;
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261225-3'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-3'),
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
     impCore=a[0];
@@ -1118,7 +1118,7 @@ $('imp-file').addEventListener('change',function(){
   setMsg('imp-msg','جارٍ قراءة الملف وفحصه…',true);
   var isCsv=/\.csv$/i.test(f.name);
   var read=isCsv?f.text():f.arrayBuffer();
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261225-3'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-3'),
                read,
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
