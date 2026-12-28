@@ -58,6 +58,8 @@ def brand_html(content, rel):
                 return text.replace(start, tag + ' class="brand-footer">' + logo + label, 1)
         return text
     content = re.sub(r'<footer\b.*?</footer>', footer, content, flags=re.S)
+    if 'content="noai' not in content:
+        content = content.replace('</head>', '<meta name="robots" content="noai, noimageai">\n</head>', 1)
     if not re.search(r'<meta name="theme-color"', content):
         content = content.replace('</head>', f'<meta name="theme-color" content="{THEME}">\n</head>', 1)
     else:
