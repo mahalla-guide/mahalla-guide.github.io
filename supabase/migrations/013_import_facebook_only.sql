@@ -2,6 +2,9 @@
 -- (Yusuf, 2026-12-28). Public submission form unchanged (phone mandatory).
 -- Consent required only when a phone is present; duplicate Facebook links
 -- are rejected within the batch and against existing requests.
+-- The admin RPC signature is import_requests(p_rows jsonb, p_batch text),
+-- matching admin/admin.js. Drop the legacy one-argument overload so a
+-- reproduced database cannot resolve imports to the old phone-required RPC.
 
 create or replace function public.import_facebook_key(s text) returns text
 language sql immutable as $$
@@ -74,7 +77,7 @@ begin
       v_err := 'اكتب التخصص لأنك اخترت أخرى';
     elsif v_spec <> 'أخرى' and not (v_spec = any(v_subs)) then
       v_err := 'التخصص لا يناسب القطاع المختار';
-    elsif v_loc <> 'city-mahalla' and not (v_loc = any(array['v001','v002','v003','v004','v005','v006','v007','v008','v009','v010','v011','v012','v013','v014','v015','v016','v017','v018','v019','v021','v022','v023','v024','v025','v026','v027','v028','v029','v030','v032','v033','v034','v035','v036','v037','v038','v039','v040','v041','v042','v045','v047','v048','v049','v050','v051','v052','v053','v054','v055','v056','v057','v058','v059','v060','v061','v062','v063'])) then
+    elsif not public.is_publishable_area(v_loc) then
       v_err := 'المنطقة إلزامية: مدينة المحلة الكبرى أو قرية محددة';
     elsif length(btrim(coalesce(v_row->>'العنوان بالتفصيل',''))) < 5 then
       v_err := 'العنوان بالتفصيل إلزامي';
@@ -143,3 +146,8 @@ end $$;
 revoke all on function public.import_requests(jsonb, text) from public, anon;
 grant execute on function public.import_requests(jsonb, text)
   to authenticated, service_role;
+
+-- Legacy overload from before the batch-aware RPC; admin never calls it.
+drop function if exists public.import_requests(jsonb);
+
+notify pgrst, 'reload schema';
