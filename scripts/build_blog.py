@@ -8,10 +8,19 @@ def load_local():
  p=os.path.join(ROOT,"data/blog/posts.json")
  return json.load(open(p,encoding="utf-8")).get("records",[]) if os.path.exists(p) else []
 def _fetch(url,key):
- req=urllib.request.Request(url+"/rest/v1/blog_posts?select=slug,title,excerpt,body,status,published_at,updated_at&order=published_at.desc",
-  headers={"apikey":key})
- if not key.startswith("sb_secret_"): req.add_header("Authorization","Bearer "+key)
- with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)
+ # image_url arrives with migration 023; if it is not applied yet the
+ # select fails, so retry without it instead of losing the whole sync
+ # (a failed sync must never resurrect draft/hidden repo copies).
+ for cols in ("slug,title,excerpt,body,status,published_at,updated_at,image_url",
+              "slug,title,excerpt,body,status,published_at,updated_at"):
+  req=urllib.request.Request(url+"/rest/v1/blog_posts?select="+cols+"&order=published_at.desc",
+   headers={"apikey":key})
+  if not key.startswith("sb_secret_"): req.add_header("Authorization","Bearer "+key)
+  try:
+   with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)
+  except Exception:
+   if cols.endswith("image_url"): continue
+   raise
 def _save(merged):
  merged.sort(key=lambda p:str(p.get("published_at") or ""),reverse=True)
  os.makedirs(os.path.join(ROOT,"data/blog"),exist_ok=True)
@@ -71,12 +80,19 @@ def render_body(body):
    elif l.startswith("# "): out.append(f"<h2>{inline(l[2:])}</h2>")
    else: out.append(f"<p>{inline(l)}</p>")
  flush(); return "".join(out)
-def page(title,desc,depth,path,body,ld=None):
+def valid_image(p):
+ """Cover image URL from the DB/repo, https only (never javascript:/data:)."""
+ u=str((p or {}).get("image_url") or "").strip()
+ if not u or any(c in u for c in ' \t\r\n"\'<>'): return ""
+ parts=urllib.parse.urlsplit(u)
+ return u if parts.scheme=="https" and parts.netloc else ""
+def page(title,desc,depth,path,body,ld=None,image=""):
  base="../"*depth
  return f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="noai,noimageai">
 <meta property="og:type" content="{'article' if depth==2 else 'website'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta property="og:image" content="{BASE}/assets/images/og-ar.png">
+<meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta property="og:image" content="{e(image or BASE+'/assets/images/og-ar.png')}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{e(image or BASE+'/assets/images/og-ar.png')}">
 <link rel="canonical" href="{BASE}/{path}"><meta property="og:url" content="{BASE}/{path}"><link rel="stylesheet" href="{base}assets/css/style.css">
 <meta name="theme-color" content="#104638"><link rel="icon" type="image/svg+xml" href="{base}favicon.svg"><link rel="icon" sizes="16x16" type="image/png" href="{base}assets/images/favicon-16.png"><link rel="icon" sizes="32x32" type="image/png" href="{base}assets/images/favicon-32.png"><link rel="alternate icon" href="{base}assets/images/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="{base}assets/images/apple-touch-icon.png">
 {('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>') if ld else ''}</head><body>
@@ -165,15 +181,16 @@ def build():
  keep={p["slug"] for p in posts}|{"suggest"}
  for name in os.listdir(blog):
   if os.path.isdir(os.path.join(blog,name)) and name not in keep: shutil.rmtree(os.path.join(blog,name))
- cards="".join(f'<article class="card"><h2><a href="{p["slug"]}/">{e(p["title"])}</a></h2><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></article>' for p in posts) or "<p>لا مقالات منشورة بعد.</p>"
+ cards="".join(f'<article class="card">{(f'<a href="{p["slug"]}/"><img class="blog-card-img" src="{e(valid_image(p))}" alt="{e(p["title"])}" loading="lazy"></a>' if valid_image(p) else "")}<h2><a href="{p["slug"]}/">{e(p["title"])}</a></h2><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></article>' for p in posts) or "<p>لا مقالات منشورة بعد.</p>"
  open(os.path.join(blog,"index.html"),"w",encoding="utf-8").write(page("مقالات دليل المحلة الكبرى","مقالات وأدلة محلية عن المحلة الكبرى والقرى والخدمات والأنشطة.",1,"blog/",
   f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p><p><a class="btn pri" href="suggest/">اقترح مقالاً</a></p></div></section><div class="wrap body">{cards}</div>'))
  for p in posts:
   paras=render_body(p.get("body",""))
   ld={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p.get("excerpt",""),"datePublished":p.get("published_at"),"dateModified":p.get("updated_at") or p.get("published_at"),"inLanguage":"ar-EG","publisher":{"@type":"Organization","name":"دليل المحلة الكبرى"}}
+  if valid_image(p): ld["image"]=valid_image(p)
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
   open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"]+" | دليل المحلة الكبرى","مقال من دليل المحلة الكبرى: "+(p.get("excerpt") or p["title"]),2,f'blog/{p["slug"]}/',
-   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld))
+   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{(f'<figure class="article-hero"><img src="{e(valid_image(p))}" alt="{e(p["title"])}"></figure>' if valid_image(p) else "")}{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld,valid_image(p)))
  suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read().replace("<!--AREA_OPTIONS-->",area_options())
  os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
  open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest))

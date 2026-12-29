@@ -2,6 +2,7 @@
 <title>اقترح مقالاً | دليل المحلة الكبرى</title><meta name="description" content="اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة."><meta name="robots" content="noai,noimageai">
 <meta property="og:type" content="article"><meta property="og:title" content="اقترح مقالاً | دليل المحلة الكبرى"><meta property="og:description" content="اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.">
 <meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta property="og:image" content="https://www.daleelelmahalla.com/assets/images/og-ar.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.daleelelmahalla.com/assets/images/og-ar.png">
 <link rel="canonical" href="https://www.daleelelmahalla.com/blog/suggest/"><meta property="og:url" content="https://www.daleelelmahalla.com/blog/suggest/"><link rel="stylesheet" href="../../assets/css/style.css">
 <meta name="theme-color" content="#104638"><link rel="icon" type="image/svg+xml" href="../../favicon.svg"><link rel="icon" sizes="16x16" type="image/png" href="../../assets/images/favicon-16.png"><link rel="icon" sizes="32x32" type="image/png" href="../../assets/images/favicon-32.png"><link rel="alternate icon" href="../../assets/images/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="../../assets/images/apple-touch-icon.png">
 </head><body>
@@ -25,6 +26,7 @@
 #suggest-preview{border:1px dashed var(--line);border-radius:var(--r);padding:14px;line-height:1.9}
 #suggest-preview:empty{display:none}
 #suggest-preview h2{font-size:19px;margin:16px 0 4px}
+#suggest-image-preview{max-width:100%;max-height:240px;border-radius:10px;display:none}
 </style>
 <label>الاسم *<input name="name" required minlength="2" autocomplete="name" placeholder="اسمك الكريم"></label>
 <label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><small>للتواصل بشأن المقال فقط، ولا يُنشر رقمك.</small></label>
@@ -43,6 +45,7 @@
 <small id="suggest-count"></small>
 </div>
 <div><strong>معاينة التنسيق</strong><div id="suggest-preview" class="prose" aria-live="polite"></div></div>
+<label>صورة مع المقال (اختيارية)<input id="suggest-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><small>JPG أو PNG أو WebP أو GIF أو AVIF — بحد أقصى 5 ميجا. تُراجع مع المقال قبل النشر، وتظهر أعلى المقال وفي قائمة المقالات وعند المشاركة.</small><img id="suggest-image-preview" alt="معاينة صورة المقال"></label>
 <fieldset class="author-choice"><legend>إظهار اسم الناشر عند نشر المقال؟ *</legend>
 <label><input type="radio" name="show_author" value="yes" required> نعم، أظهر اسمي «بقلم: …» مع المقال</label>
 <label><input type="radio" name="show_author" value="no" required checked> لا، انشر المقال دون إظهار اسمي</label>
@@ -59,6 +62,13 @@ function preview(){var t=formatBody(ta.value);ct.textContent=t?t.length+' حرف
   if(lines.every(function(l){return l.indexOf('- ')===0}))return '<ul>'+lines.map(function(l){return '<li>'+inline(l.slice(2))+'</li>'}).join('')+'</ul>';
   return lines.map(function(l){if(l.indexOf('## ')===0)return '<h2>'+inline(l.slice(3))+'</h2>';if(l.indexOf('# ')===0)return '<h2>'+inline(l.slice(2))+'</h2>';return '<p>'+inline(l)+'</p>'}).join('')}).join('')}
 ta.addEventListener('input',preview);
+var imgInput=document.getElementById('suggest-image'),imgPrev=document.getElementById('suggest-image-preview');
+var IMG_TYPES={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'};
+function imageError(file){if(!file)return '';if(!IMG_TYPES[file.type])return 'اختر صورة JPG أو PNG أو WebP أو GIF أو AVIF.';if(file.size>5*1024*1024)return 'الصورة أكبر من 5 ميجا — اختر صورة أصغر.';return ''}
+imgInput.addEventListener('change',function(){var f=imgInput.files&&imgInput.files[0];
+ if(!f){imgPrev.style.display='none';imgPrev.removeAttribute('src');return}
+ var err=imageError(f);if(err){document.getElementById('suggest-msg').textContent=err;imgInput.value='';imgPrev.style.display='none';return}
+ imgPrev.src=URL.createObjectURL(f);imgPrev.style.display='block'});
 document.querySelectorAll('[data-fmt]').forEach(function(b){b.addEventListener('click',function(){
  var s=ta.selectionStart,e=ta.selectionEnd,sel=ta.value.slice(s,e),ins='';
  if(b.dataset.fmt==='h2')ins='\n\n## '+(sel||'عنوان فرعي')+'\n';
@@ -71,17 +81,28 @@ document.getElementById('suggest-form').addEventListener('submit',async function
  var show=fd.get('show_author')==='yes';
  var row={name:String(fd.get('name')).trim(),phone:String(fd.get('phone')).replace(/[\s-]/g,''),area:String(fd.get('area')),title:String(fd.get('title')).trim(),body:formatBody(String(fd.get('body'))),show_author:show};
  if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(row.phone)){m.textContent='أدخل رقم هاتف مصري صحيح.';return}
- m.textContent='جارٍ الإرسال…';
+ var file=imgInput.files&&imgInput.files[0],ierr=imageError(file);
+ if(ierr){m.textContent=ierr;return}
+ m.textContent=file?'جارٍ رفع الصورة والإرسال…':'جارٍ الإرسال…';
  try{var cfg=await(await fetch('../../admin/config.json')).json();
+  if(file){
+   var path='suggestions/'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)+'.'+IMG_TYPES[file.type];
+   var up=await fetch(cfg.supabase_url+'/storage/v1/object/blog-images/'+path,{method:'POST',
+    headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key,'Content-Type':file.type,'x-upsert':'false'},body:file});
+   if(!up.ok)throw new Error('image-upload');
+   row.image_url=cfg.supabase_url+'/storage/v1/object/public/blog-images/'+path;
+  }
   var send=function(r){return fetch(cfg.supabase_url+'/rest/v1/blog_suggestions',{method:'POST',headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)})};
   var r=await send(row);
   if(!r.ok){/* migration 020 not applied yet: keep the choice in an internal marker the admin strips before publishing */
    var r2=Object.assign({},row);delete r2.show_author;
    r2.body=row.body+'\n\n[إظهار اسم الناشر: '+(show?'نعم':'لا')+']';
-   r=await send(r2)}
+   r=await send(r2);
+   if(!r.ok&&r2.image_url){/* migration 023 not applied yet: never lose the suggestion over its image */
+    var r3=Object.assign({},r2);delete r3.image_url;r=await send(r3)}}
   if(!r.ok)throw 0;
-  f.reset();preview();m.textContent='تم استلام اقتراحك بتنسيقه، شكراً لك. سيراجعه فريق الدليل قبل أي نشر، وسيُحترم اختيارك بشأن إظهار الاسم.'}
- catch(e){m.textContent='تعذر الإرسال الآن، حاول مرة أخرى.'}});
+  f.reset();imgPrev.style.display='none';imgPrev.removeAttribute('src');preview();m.textContent='تم استلام اقتراحك بتنسيقه، شكراً لك. سيراجعه فريق الدليل قبل أي نشر، وسيُحترم اختيارك بشأن إظهار الاسم.'}
+ catch(e){m.textContent=(e&&e.message==='image-upload')?'تعذر رفع الصورة الآن، حاول مرة أخرى أو أرسل دون صورة.':'تعذر الإرسال الآن، حاول مرة أخرى.'}});
 })();
 </script>
 </main><footer class="ftr"><div class="wrap"><p><a href="../../blog/">المقالات</a> · <a href="../../contact/">تواصل معنا</a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
