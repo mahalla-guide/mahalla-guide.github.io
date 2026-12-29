@@ -15,11 +15,40 @@ def sync():
    headers={"apikey":key})
   if not key.startswith("sb_secret_"): req.add_header("Authorization","Bearer "+key)
   with urllib.request.urlopen(req,timeout=20) as r: rows=json.load(r)
+  # Merge, never overwrite: repo-seeded posts (data/blog/posts.json) stay
+  # published alongside admin posts; a DB row with the same slug wins.
+  seen={p.get("slug") for p in rows}
+  merged=rows+[p for p in load_local() if p.get("slug") not in seen]
+  merged.sort(key=lambda p:str(p.get("published_at") or ""),reverse=True)
   os.makedirs(os.path.join(ROOT,"data/blog"),exist_ok=True)
-  json.dump({"records":rows},open(os.path.join(ROOT,"data/blog/posts.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=2)
-  return rows
+  json.dump({"records":merged},open(os.path.join(ROOT,"data/blog/posts.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=2)
+  return merged
  except Exception as ex:
   print("blog sync skipped:",ex); return load_local()
+def inline(s):
+ s=e(s)
+ s=re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",r'<a href="\2">\1</a>',s)
+ s=re.sub(r"\*\*([^*]+)\*\*",r"<strong>\1</strong>",s)
+ s=re.sub(r"(?<!href=\")(?<!>)(https?://[^\s<]+)",r'<a href="\1" dir="ltr">\1</a>',s)
+ s=re.sub(r"([\w.+-]+@[\w-]+\.[\w.]+)",r'<a href="mailto:\1" dir="ltr">\1</a>',s)
+ return s
+def render_body(body):
+ out=[]; items=[]
+ def flush():
+  if items: out.append("<ul>"+"".join(f"<li>{inline(i)}</li>" for i in items)+"</ul>"); items.clear()
+ for block in re.split(r"\n\s*\n",body or ""):
+  block=block.strip()
+  if not block: continue
+  lines=[l.strip() for l in block.splitlines() if l.strip()]
+  if all(l.startswith(("- ","* ")) for l in lines):
+   items.extend(l[2:] for l in lines); continue
+  flush()
+  for l in lines:
+   if l.startswith("### "): out.append(f"<h3>{inline(l[4:])}</h3>")
+   elif l.startswith("## "): out.append(f"<h2>{inline(l[3:])}</h2>")
+   elif l.startswith("# "): out.append(f"<h2>{inline(l[2:])}</h2>")
+   else: out.append(f"<p>{inline(l)}</p>")
+ flush(); return "".join(out)
 def page(title,desc,depth,path,body,ld=None):
  base="../"*depth
  return f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,11 +72,11 @@ def build():
  open(os.path.join(blog,"index.html"),"w",encoding="utf-8").write(page("مقالات دليل المحلة الكبرى","مقالات وأدلة محلية عن المحلة الكبرى والقرى والخدمات والأنشطة.",1,"blog/",
   f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p><p><a class="btn pri" href="suggest/">اقترح مقالاً</a></p></div></section><div class="wrap body">{cards}</div>'))
  for p in posts:
-  paras="".join(f"<p>{e(x)}</p>" for x in re.split(r"\n\s*\n",p.get("body","")) if x.strip())
+  paras=render_body(p.get("body",""))
   ld={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p.get("excerpt",""),"datePublished":p.get("published_at"),"dateModified":p.get("updated_at") or p.get("published_at"),"inLanguage":"ar-EG","publisher":{"@type":"Organization","name":"دليل المحلة الكبرى"}}
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
   open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"]+" | دليل المحلة الكبرى",p.get("excerpt") or p["title"],2,f'blog/{p["slug"]}/',
-   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{paras}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld))
+   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{paras}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld))
  suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read()
  os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
  open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest))
