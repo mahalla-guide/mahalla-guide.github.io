@@ -58,10 +58,30 @@ export function build(rec: any) {
 }
 
 
+export function buildBlogSuggestion(s: any) {
+  const rows: [string, string][] = [
+    ["عنوان المقال المقترح", clean(s?.title, 200)],
+    ["اسم مقدّم الاقتراح", clean(s?.name, 120)],
+    ["رقم الهاتف", clean(s?.phone, 40)],
+    ["المدينة / القرية", clean(s?.area, 120)],
+    ["إظهار اسم الناشر", s?.show_author ? "نعم" : "لا"],
+    ["نص المقال / الفكرة", clean(s?.body, 1500)],
+  ];
+  const shown = rows.filter(([, v]) => v);
+  const adminBlog = `${ADMIN_URL}#/blog`;
+  const text = `اقتراح مقال جديد من زائر\n\n` + shown.map(([k, v]) => `${k}: ${v}`).join("\n") +
+    `\n\nراجعه واعتمده أو ارفضه من لوحة الإدارة: ${adminBlog}\n`;
+  const html = `<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.7"><h2>اقتراح مقال جديد من زائر</h2><table cellpadding="6" style="border-collapse:collapse">` +
+    shown.map(([k, v]) => `<tr><td style="border:1px solid #ddd;background:#f6f6f6"><b>${esc(k)}</b></td><td style="border:1px solid #ddd">${esc(v)}</td></tr>`).join("") +
+    `</table><p><a href="${adminBlog}">مراجعة الاقتراح في لوحة الإدارة</a></p></div>`;
+  return { subject: `اقتراح مقال جديد: ${clean(s?.title, 80)}`, text, html };
+}
+
 export interface Deps {
   env: (k: string) => string | undefined;
   rpc: (fn: string, args?: Record<string, unknown>) => Promise<{ data: any; error: any }>;
   getRequest: (id: string) => Promise<{ data: any; error: any }>;
+  getSuggestion?: (id: string) => Promise<{ data: any; error: any }>;
   getHealth: () => Promise<{ data: any; error: any }>;
   mk: (o: any) => any;
 }
@@ -108,6 +128,17 @@ export async function handle(req: Request, d: Deps): Promise<Response> {
   for (const j of jobs) {
     const t0 = Date.now();
     try {
+      if (j.type === "admin_blog_suggestion") {
+        const sid = String(j.request_no ?? "").replace(/^blog:/, "");
+        if (!/^[0-9a-f-]{36}$/i.test(sid) || !d.getSuggestion) throw new Error("suggestion unreadable");
+        const s = await d.getSuggestion(sid);
+        if (s.error || !s.data) throw new Error("suggestion unreadable");
+        const m = buildBlogSuggestion(s.data);
+        await tr.sendMail({ from, to: j.recipient, subject: m.subject, text: m.text, html: m.html });
+        await d.rpc("mark_notification", { p_id: j.id, p_ok: true, p_ms: Date.now() - t0 });
+        res.sent++;
+        continue;
+      }
       const r = await d.getRequest(j.request_id);
       if (r.error || !r.data) throw new Error("request unreadable");
       if (j.type === "admin_bulk_summary") {
@@ -152,6 +183,7 @@ if (typeof Deno !== "undefined" && (Deno as any).serve) {
     env: (k) => Deno.env.get(k),
     rpc: async (fn, args) => { const r = await db.rpc(fn, args ?? {}); return { data: r.data, error: r.error }; },
     getRequest: async (id) => { const r = await db.from("requests").select("request_no,business_name,payload,source,created_at").eq("id", id).maybeSingle(); return { data: r.data, error: r.error }; },
+    getSuggestion: async (id) => { const r = await db.from("blog_suggestions").select("id,name,phone,area,title,body,show_author,created_at").eq("id", id).maybeSingle(); return { data: r.data, error: r.error }; },
     getHealth: async () => { const r = await db.from("service_health").select("component,state,last_ok_at,last_fail_at,state_since"); return { data: r.data, error: r.error }; },
     mk: (o) => nodemailer.createTransport(o),
   };
