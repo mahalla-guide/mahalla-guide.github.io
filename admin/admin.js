@@ -1171,9 +1171,6 @@ $('imp-run').addEventListener('click',function(){
   });
 });
 
-init();
-})();
-
 /* blog admin */
 var blogPosts=[];
 function renderBlog(){renderSuggestions();
@@ -1201,7 +1198,7 @@ function toggleBlog(p){var st=p.status==='published'?'draft':'published';
  .then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved(st==='published'?'تم نشر المقال':'تم إلغاء النشر')})}
 function deleteBlog(p){confirmBox('حذف المقال','سيُحذف «'+p.title+'» نهائياً من الموقع.','حذف').then(function(ok){if(!ok)return;
  sb.from('blog_posts').delete().eq('id',p.id).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved('تم حذف المقال')})})}
-$('blog-new').addEventListener('click',function(){editBlog(null)});
+$('blog-new').addEventListener('click',function(){if(!canEdit()){toast('ليست لديك صلاحية إنشاء مقال','bad');return}editBlog(null);$('blog-form').scrollIntoView({behavior:'smooth'})});
 $('blog-cancel').addEventListener('click',function(){$('blog-form').hidden=true});
 $('blog-form').addEventListener('submit',function(ev){ev.preventDefault();if(!canEdit())return;
  var row={title:$('blog-title').value.trim(),slug:$('blog-slug').value.trim(),excerpt:$('blog-excerpt').value.trim(),body:$('blog-body').value.trim(),status:$('blog-status').value,updated_at:new Date().toISOString()};
@@ -1218,17 +1215,20 @@ function renderSuggestions(){
   r.data.forEach(function(x){
    var c=el('div','card');
    c.innerHTML='<h3>'+esc(x.title)+'</h3><p class="mute">'+esc(x.name)+' · <span dir="ltr">'+esc(x.phone)+'</span> · '+esc(x.area)+' · '+esc(x.status)+'</p><p>'+esc(x.body)+'</p>';
-   var ap=el('button','btn sm pri','اعتماد ونشر');ap.disabled=!canEdit()||x.status!=='new';
+   var ap=el('button','btn sm pri','اعتماد ونشر');ap.disabled=!canEdit()||(x.status!=='pending'&&x.status!=='new');
    ap.onclick=function(){
     var slug='post-'+Date.now().toString(36);
     sb.from('blog_posts').insert({slug:slug,title:x.title,excerpt:x.body.slice(0,160),body:x.body+'\n\nالمنطقة: '+x.area,status:'published',published_at:new Date().toISOString()})
     .then(function(r2){if(r2.error){toast(r2.error.message,'bad');return}
-     sb.from('blog_suggestions').update({status:'approved',reviewed_at:new Date().toISOString()}).eq('id',x.id)
+     sb.from('blog_suggestions').update({status:'approved'}).eq('id',x.id)
      .then(function(){blogSaved('تم اعتماد الاقتراح ونشره')})});
    };
-   var rj=el('button','btn sm danger','رفض');rj.disabled=!canEdit()||x.status!=='new';
-   rj.onclick=function(){sb.from('blog_suggestions').update({status:'rejected',reviewed_at:new Date().toISOString()}).eq('id',x.id).then(function(){renderSuggestions();toast('تم رفض الاقتراح')})};
+   var rj=el('button','btn sm danger','رفض');rj.disabled=!canEdit()||(x.status!=='pending'&&x.status!=='new');
+   rj.onclick=function(){sb.from('blog_suggestions').update({status:'rejected'}).eq('id',x.id).then(function(){renderSuggestions();toast('تم رفض الاقتراح')})};
    c.append(ap,document.createTextNode(' '),rj);box.appendChild(c);
   });
  });
 }
+
+init();
+})();
