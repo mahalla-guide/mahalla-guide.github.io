@@ -571,8 +571,8 @@ function renderBiz(){
        «الصفحة العامة» with no clue why (2026-12-28 screenshot). Disabled
        + title explains, and the server still enforces the role. */
     abtn('تعديل',openBizEdit);
-    if(inact)abtn('تفعيل',function(x){toggleBizActive(x,true)});
-    else if(!ov||ov.action!=='delete')abtn('إيقاف',function(x){toggleBizActive(x,false)});
+    if(inact)abtn('إعادة نشر',function(x){toggleBizActive(x,true)});
+    else if(!ov||ov.action!=='delete')abtn('إخفاء (إلغاء النشر)',function(x){toggleBizActive(x,false)});
     if(ov)abtn('استرجاع الأصل',restoreBiz);else abtn('حذف',openBizDelete);
     tb.appendChild(tr)});
   renderDeleted();
@@ -634,9 +634,9 @@ function currentBizFields(r){
 function toggleBizActive(r,activate){
   var fields=currentBizFields(r);fields.active=activate;
   var doSave=function(){saveOverride({business_id:r.id,action:'edit',fields:fields,note:(OV[r.id]||{}).note||null},
-    activate?('فُعّل «'+r.name_ar+'»'):('أُوقف «'+r.name_ar+'»'))};
+    activate?('أُعيد نشر «'+r.name_ar+'»'):('أُخفي «'+r.name_ar+'» وأُلغي نشره'))};
   if(activate){doSave();return}
-  confirmBox('إيقاف نشاط','سيُزال «'+r.name_ar+'» من الموقع والبحث وخريطة الموقع بعد النشر (دقائق)، ويبقى ظاهراً هنا بشارة «غير نشط» ويمكن تفعيله في أي وقت. هل تتابع؟','إيقاف النشاط')
+  confirmBox('إخفاء نشاط وإلغاء نشره','سيُزال «'+r.name_ar+'» من الموقع والبحث وخريطة الموقع بعد النشر (دقائق)، ويبقى ظاهراً هنا بشارة «غير نشط» ويمكن تفعيله في أي وقت. هل تتابع؟','إخفاء وإلغاء النشر')
     .then(function(ok){if(ok)doSave()});
 }
 function loadOverrides(cb){
@@ -1181,21 +1181,21 @@ function renderBlog(){renderSuggestions();
   var box=$('blog-list');box.innerHTML='';
   if(!blogPosts.length)box.innerHTML='<div class="empty">لا مقالات بعد.</div>';
   blogPosts.forEach(function(p){
-   var c=el('div','card');c.innerHTML='<h2>'+esc(p.title)+'</h2><p class="mute">'+esc(p.status==='published'?'منشور':'مسودة')+' · <span dir="ltr">/blog/'+esc(p.slug)+'/</span></p><p>'+esc(p.excerpt||'')+'</p>';
+   var c=el('div','card');c.innerHTML='<h2>'+esc(p.title)+'</h2><p class="mute">'+esc(p.status==='published'?'منشور':'مخفي (مسودة)')+' · <span dir="ltr">/blog/'+esc(p.slug)+'/</span></p><p>'+esc(p.excerpt||'')+'</p>';
    var ed=el('button','btn sm','تعديل');ed.disabled=!canEdit();ed.onclick=function(){editBlog(p)};
    var del=el('button','btn sm danger','حذف');del.disabled=!canEdit();del.onclick=function(){deleteBlog(p)};
-   var pub=el('button','btn sm pri',p.status==='published'?'إلغاء النشر':'نشر');pub.disabled=!canEdit();pub.onclick=function(){toggleBlog(p)};
+   var pub=el('button','btn sm pri',p.status==='published'?'إخفاء (إلغاء النشر)':'نشر');pub.disabled=!canEdit();pub.onclick=function(){toggleBlog(p)};
    c.append(ed,document.createTextNode(' '),pub,document.createTextNode(' '),del);box.appendChild(c);
   });
  });
 }
 function editBlog(p){$('blog-form').hidden=false;$('blog-form-title').textContent=p?'تعديل مقال':'مقال جديد';
  $('blog-id').value=p?p.id:'';$('blog-title').value=p?p.title:'';$('blog-slug').value=p?p.slug:'';
- $('blog-excerpt').value=p?(p.excerpt||''):'';$('blog-body').value=p?p.body:'';$('blog-status').value=p?p.status:'draft';$('blog-title').focus()}
+ $('blog-excerpt').value=p?(p.excerpt||''):'';$('blog-body').value=p?p.body:'';$('blog-status').value=p?p.status:'draft';var hb=$('blog-hide');if(hb){hb.hidden=!(p&&p.status==='published');hb.onclick=p?function(){toggleBlog(p)}:null}$('blog-title').focus()}
 function blogSaved(msg){toast(msg);$('blog-form').hidden=true;renderBlog();triggerPublish('blog-admin').then(function(ok){toast(ok?'بدأ نشر تحديث المقالات':'سيظهر التحديث في النشر المجدول خلال 5 دقائق',ok?'ok':'bad')})}
 function toggleBlog(p){var st=p.status==='published'?'draft':'published';
  sb.from('blog_posts').update({status:st,published_at:st==='published'?new Date().toISOString():p.published_at,updated_at:new Date().toISOString()}).eq('id',p.id)
- .then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved(st==='published'?'تم نشر المقال':'تم إلغاء النشر')})}
+ .then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved(st==='published'?'تم نشر المقال':'تم إخفاء المقال وإلغاء نشره')})}
 function deleteBlog(p){confirmBox('حذف المقال','سيُحذف «'+p.title+'» نهائياً من الموقع.','حذف').then(function(ok){if(!ok)return;
  sb.from('blog_posts').delete().eq('id',p.id).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved('تم حذف المقال')})})}
 $('blog-new').addEventListener('click',function(){if(!canEdit()){toast('ليست لديك صلاحية إنشاء مقال','bad');return}editBlog(null);$('blog-form').scrollIntoView({behavior:'smooth'})});
