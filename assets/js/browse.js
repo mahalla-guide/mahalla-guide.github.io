@@ -3,7 +3,7 @@
   var data = window.BROWSE_DATA || [];
   var TP = { unit: "وحدة محلية", village: "قرية", main_village: "قرية رئيسية", dependent_village: "قرية تابعة", hamlet_izba: "عزبة", business: "نشاط" };
   function norm(s) {
-    return (s || "").replace(/[ً-ْٰ]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "");
+    return (s || "").replace(/[ً-ْٰ]/g, "").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/\s+/g, "");
   }
   function el(id) { return document.getElementById(id); }
   var q = el("b-q"), fu = el("b-unit"), fv = el("b-village"),
