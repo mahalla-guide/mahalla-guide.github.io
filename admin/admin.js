@@ -298,7 +298,7 @@ $('bulk-apply').addEventListener('click',function(){
   var ids=Object.keys(R.sel),st=$('bulk-status').value;if(!ids.length)return;
   confirmBox('تغيير حالة '+num(ids.length)+' طلب','ستتغير الحالة إلى «'+st+'» ويُسجَّل وقت المراجعة. هل تتابع؟','تطبيق').then(function(ok){
     if(!ok)return;var b=$('bulk-apply');b.disabled=true;
-    sb.from('requests').update({status:st}).in('id',ids).select().then(function(r){
+    sb.from('requests').update({status:st,reviewed_at:new Date().toISOString()}).in('id',ids).select().then(function(r){
       b.disabled=false;
       if(r.error){toast('تعذر التحديث: '+(r.error.message||'خطأ'),'bad');return}
       var got=r.data||[];got.forEach(function(u){var i=rows.findIndex(function(x){return x.id===u.id});if(i>=0)rows[i]=Object.assign({},rows[i],u)});
@@ -491,7 +491,7 @@ function save(){
   var pre=(changed&&CONFIRM_STATUS.indexOf(st)>=0)?confirmBox('تأكيد تغيير الحالة','سيتم تغيير حالة الطلب إلى «'+st+'». هل تتابع؟','تأكيد وحفظ'):Promise.resolve(true);
   pre.then(function(ok){if(!ok)return;
     var b=$('btn-save');b.disabled=true;b.textContent='جارٍ الحفظ…';setMsg('d-msg','');
-    sb.from('requests').update({status:st,reviewer_note:$('d-note').value.trim()||null}).eq('id',current.id).select()
+    sb.from('requests').update({status:st,reviewer_note:$('d-note').value.trim()||null,reviewed_at:new Date().toISOString()}).eq('id',current.id).select()
     .then(function(r){
       b.textContent='حفظ';
       if(r.error){b.disabled=false;setMsg('d-msg','تعذر الحفظ: '+(r.error.message||'خطأ غير معروف'));toast('تعذر الحفظ','bad');return}
