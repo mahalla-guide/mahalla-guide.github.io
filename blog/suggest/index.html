@@ -7,22 +7,81 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="hdr"><div class="wrap"><a class="logo" href="../../">دليل المحلة الكبرى</a>
 <nav class="nav"><a href="../../">الرئيسية</a><a href="../../categories/">الأنشطة</a><a href="../../villages/">القرى</a><a href="../../blog/">المقالات</a><a href="../../add/">أضف نشاطك</a><a href="../../contact/">تواصل معنا</a></nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div></div></header>
-<main id="main"><section class="ph"><div class="wrap"><h1>اقترح مقالاً</h1><p>شاركنا موضوعاً محلياً مفيداً. يراجعه فريق الدليل، ولا يُنشر إلا بعد اعتماده من الإدارة.</p></div></section>
-<div class="wrap body"><form id="suggest-form" class="card">
-<label>الاسم *<input name="name" required minlength="2"></label>
-<label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+<main id="main"><section class="ph"><div class="wrap"><h1>اقترح مقالاً</h1><p>شاركنا موضوعاً محلياً مفيداً بتنسيق جاهز للنشر. يراجعه فريق الدليل، ولا يُنشر إلا بعد اعتماده من الإدارة.</p></div></section>
+<div class="wrap body"><form id="suggest-form" class="card suggest-card">
+<style>
+.suggest-card{max-width:760px;margin:auto;display:grid;gap:14px}
+.suggest-card label{display:grid;gap:6px;font-weight:600}
+.suggest-card input,.suggest-card select,.suggest-card textarea{width:100%;box-sizing:border-box}
+.suggest-card textarea{min-height:260px;line-height:1.9;resize:vertical}
+.suggest-card small{font-weight:400;color:var(--mute)}
+.fmtbar{display:flex;flex-wrap:wrap;gap:6px}
+.fmtbar button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:7px 12px}
+.author-choice{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:8px}
+.author-choice legend{font-weight:700;padding:0 6px}
+.author-choice label{display:flex;gap:8px;align-items:center;font-weight:400}
+.author-choice input{width:auto;min-height:auto}
+#suggest-preview{border:1px dashed var(--line);border-radius:var(--r);padding:14px;line-height:1.9}
+#suggest-preview:empty{display:none}
+#suggest-preview h2{font-size:19px;margin:16px 0 4px}
+</style>
+<label>الاسم *<input name="name" required minlength="2" autocomplete="name" placeholder="اسمك الكريم"></label>
+<label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><small>للتواصل بشأن المقال فقط، ولا يُنشر رقمك.</small></label>
 <label>القرية / المنطقة *<select name="area" required aria-describedby="area-help"><option value="" disabled selected>اختر المدينة أو القرية من القائمة…</option><optgroup label="المدينة"><option value="مدينة المحلة الكبرى">مدينة المحلة الكبرى</option></optgroup><optgroup label="الوحدة المحلية: البنوان"><option value="البنوان">البنوان</option><option value="الشرقية">الشرقية</option><option value="دخميس">دخميس</option><option value="سيدى حمود">سيدى حمود</option><option value="منشية الأوقاف">منشية الأوقاف</option></optgroup><optgroup label="الوحدة المحلية: الجابرية"><option value="الجابرية">الجابرية</option><option value="القراطية">القراطية</option><option value="كفر العبايدة">كفر العبايدة</option></optgroup><optgroup label="الوحدة المحلية: الشهيدي"><option value="الشهيدي">الشهيدي</option><option value="راغب الحديثة">راغب الحديثة</option><option value="طنباره">طنباره</option><option value="كفر البسطويسى">كفر البسطويسى</option><option value="كفر دخميس">كفر دخميس</option></optgroup><optgroup label="الوحدة المحلية: العامرية"><option value="الدواخلية">الدواخلية</option><option value="السجاعية">السجاعية</option><option value="العامرية">العامرية</option><option value="دنوشر">دنوشر</option></optgroup><optgroup label="الوحدة المحلية: المعتمدية"><option value="المعتمدية">المعتمدية</option><option value="سندسيس">سندسيس</option></optgroup><optgroup label="الوحدة المحلية: الهياتم"><option value="الأبشيط">الأبشيط</option><option value="الهياتم">الهياتم</option></optgroup><optgroup label="الوحدة المحلية: بشبيش"><option value="أبو النجاة">أبو النجاة</option><option value="الإنشاء">الإنشاء</option><option value="العتمانية">العتمانية</option><option value="بشبيش">بشبيش</option><option value="لومانا الجديدة">لومانا الجديدة</option><option value="محلة القصب">محلة القصب</option></optgroup><optgroup label="الوحدة المحلية: بلقينا"><option value="بلقينا">بلقينا</option></optgroup><optgroup label="الوحدة المحلية: دمرو السادات"><option value="دمرو السادات">دمرو السادات</option><option value="سنبارة">سنبارة</option><option value="شبرا نبات">شبرا نبات</option><option value="كفر دمرو">كفر دمرو</option><option value="منشأة طنبارة">منشأة طنبارة</option></optgroup><optgroup label="الوحدة المحلية: سامول"><option value="دمتنو">دمتنو</option><option value="سامول">سامول</option><option value="طرينه">طرينه</option></optgroup><optgroup label="الوحدة المحلية: شبرا بابل"><option value="الكمالية">الكمالية</option><option value="شبرا بابل">شبرا بابل</option><option value="كفر حجازي">كفر حجازي</option><option value="كفر فيالة">كفر فيالة</option></optgroup><optgroup label="الوحدة المحلية: صفط تراب"><option value="شبرا ملكان">شبرا ملكان</option><option value="صفط تراب">صفط تراب</option><option value="منية شنتنا عياش">منية شنتنا عياش</option></optgroup><optgroup label="الوحدة المحلية: قرى أخرى"><option value="محب الجديدة">محب الجديدة</option></optgroup><optgroup label="الوحدة المحلية: محلة أبو علي القنطرة"><option value="القصيرية">القصيرية</option><option value="بطينة">بطينة</option><option value="محلة أبو علي القنطرة">محلة أبو علي القنطرة</option></optgroup><optgroup label="الوحدة المحلية: محلة حسن"><option value="المحمودية الجديدة">المحمودية الجديدة</option><option value="ديرب هاشم">ديرب هاشم</option><option value="عطاف">عطاف</option><option value="محلة حسن">محلة حسن</option><option value="منشية الأمراء">منشية الأمراء</option><option value="ميت السراج">ميت السراج</option></optgroup><optgroup label="الوحدة المحلية: ميت الليث هاشم"><option value="كفر الجنينة القبلي">كفر الجنينة القبلي</option><option value="ميت الليث هاشم">ميت الليث هاشم</option></optgroup><optgroup label="الوحدة المحلية: نمرة البصل"><option value="كفر دمنتو">كفر دمنتو</option><option value="كفر قريطنه">كفر قريطنه</option><option value="نمرة البصل">نمرة البصل</option></optgroup><optgroup label="غير مذكورة"><option value="أخرى / عزبة أو منطقة غير مذكورة">أخرى / عزبة أو منطقة غير مذكورة</option></optgroup></select><small id="area-help">اختر أقرب مدينة أو قرية إليك من القائمة، ولا حاجة لكتابة الاسم.</small></label>
-<label>عنوان المقال المقترح *<input name="title" required minlength="3"></label>
-<label>نص المقال / الفكرة *<textarea name="body" rows="12" required minlength="20"></textarea></label>
+<label>عنوان المقال المقترح *<input name="title" required minlength="3" placeholder="عنوان واضح ومختصر"></label>
+<div>
+<label for="suggest-body">نص المقال *</label>
+<div class="fmtbar" role="toolbar" aria-label="أدوات التنسيق">
+<button type="button" data-fmt="h2">عنوان فرعي</button>
+<button type="button" data-fmt="bold">خط عريض</button>
+<button type="button" data-fmt="list">قائمة نقطية</button>
+<button type="button" data-fmt="para">فقرة جديدة</button>
+</div>
+<small>اكتب فقرة ثم اترك سطراً فارغاً قبل الفقرة التالية. استخدم «عنوان فرعي» لتقسيم المقال، وستظهر معاينة حية بالأسفل كما سيُنشر بعد المراجعة.</small>
+<textarea id="suggest-body" name="body" rows="14" required minlength="20" placeholder="ابدأ بمقدمة قصيرة توضح الفكرة…&#10;&#10;## عنوان فرعي&#10;اكتب التفاصيل هنا…"></textarea>
+<small id="suggest-count"></small>
+</div>
+<div><strong>معاينة التنسيق</strong><div id="suggest-preview" class="prose" aria-live="polite"></div></div>
+<fieldset class="author-choice"><legend>إظهار اسم الناشر عند نشر المقال؟ *</legend>
+<label><input type="radio" name="show_author" value="yes" required> نعم، أظهر اسمي «بقلم: …» مع المقال</label>
+<label><input type="radio" name="show_author" value="no" required checked> لا، انشر المقال دون إظهار اسمي</label>
+<small>اختيارك ملزم للإدارة: لن يظهر اسمك إلا إذا اخترت «نعم».</small></fieldset>
 <button class="btn pri" type="submit">إرسال للمراجعة</button><p id="suggest-msg" role="status"></p></form></div>
 <script>
-document.getElementById('suggest-form').addEventListener('submit',async ev=>{ev.preventDefault();let f=ev.target,m=document.getElementById('suggest-msg');let row=Object.fromEntries(new FormData(f));row.phone=row.phone.replace(/[\s-]/g,'');
-if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(row.phone)){m.textContent='أدخل رقم هاتف مصري صحيح.';return}
-m.textContent='جارٍ الإرسال…';
-try{let cfg=await(await fetch('../../admin/config.json')).json();
-let r=await fetch(cfg.supabase_url+'/rest/v1/blog_suggestions',{method:'POST',headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
-if(!r.ok)throw 0;f.reset();m.textContent='تم استلام اقتراحك، شكراً لك. سيراجعه فريق الدليل قبل أي نشر.'}
-catch(e){m.textContent='تعذر الإرسال الآن، حاول مرة أخرى.'}});
+(function(){
+var ta=document.getElementById('suggest-body'),pv=document.getElementById('suggest-preview'),ct=document.getElementById('suggest-count');
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}
+function formatBody(t){return t.replace(/\r\n/g,'\n').split('\n').map(function(l){return l.trim()}).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function preview(){var t=formatBody(ta.value);ct.textContent=t?t.length+' حرفاً':'';
+ pv.innerHTML=t.split(/\n\s*\n/).map(function(b){var lines=b.split('\n').filter(Boolean);
+  if(lines.every(function(l){return l.indexOf('- ')===0}))return '<ul>'+lines.map(function(l){return '<li>'+inline(l.slice(2))+'</li>'}).join('')+'</ul>';
+  return lines.map(function(l){if(l.indexOf('## ')===0)return '<h2>'+inline(l.slice(3))+'</h2>';if(l.indexOf('# ')===0)return '<h2>'+inline(l.slice(2))+'</h2>';return '<p>'+inline(l)+'</p>'}).join('')}).join('')}
+ta.addEventListener('input',preview);
+document.querySelectorAll('[data-fmt]').forEach(function(b){b.addEventListener('click',function(){
+ var s=ta.selectionStart,e=ta.selectionEnd,sel=ta.value.slice(s,e),ins='';
+ if(b.dataset.fmt==='h2')ins='\n\n## '+(sel||'عنوان فرعي')+'\n';
+ else if(b.dataset.fmt==='bold')ins='**'+(sel||'نص مهم')+'**';
+ else if(b.dataset.fmt==='list')ins='\n- '+(sel||'نقطة أولى')+'\n- نقطة ثانية\n';
+ else ins='\n\n';
+ ta.setRangeText(ins,s,e,'end');ta.focus();preview()})});
+document.getElementById('suggest-form').addEventListener('submit',async function(ev){ev.preventDefault();
+ var f=ev.target,m=document.getElementById('suggest-msg'),fd=new FormData(f);
+ var show=fd.get('show_author')==='yes';
+ var row={name:String(fd.get('name')).trim(),phone:String(fd.get('phone')).replace(/[\s-]/g,''),area:String(fd.get('area')),title:String(fd.get('title')).trim(),body:formatBody(String(fd.get('body'))),show_author:show};
+ if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(row.phone)){m.textContent='أدخل رقم هاتف مصري صحيح.';return}
+ m.textContent='جارٍ الإرسال…';
+ try{var cfg=await(await fetch('../../admin/config.json')).json();
+  var send=function(r){return fetch(cfg.supabase_url+'/rest/v1/blog_suggestions',{method:'POST',headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)})};
+  var r=await send(row);
+  if(!r.ok){/* migration 020 not applied yet: keep the choice in an internal marker the admin strips before publishing */
+   var r2=Object.assign({},row);delete r2.show_author;
+   r2.body=row.body+'\n\n[إظهار اسم الناشر: '+(show?'نعم':'لا')+']';
+   r=await send(r2)}
+  if(!r.ok)throw 0;
+  f.reset();preview();m.textContent='تم استلام اقتراحك بتنسيقه، شكراً لك. سيراجعه فريق الدليل قبل أي نشر، وسيُحترم اختيارك بشأن إظهار الاسم.'}
+ catch(e){m.textContent='تعذر الإرسال الآن، حاول مرة أخرى.'}});
+})();
 </script>
 </main><footer class="ftr"><div class="wrap"><p><a href="../../blog/">المقالات</a> · <a href="../../contact/">تواصل معنا</a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="../../assets/js/main.js" defer></script></body></html>

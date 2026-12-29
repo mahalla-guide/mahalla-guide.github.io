@@ -1,17 +1,76 @@
-<section class="ph"><div class="wrap"><h1>اقترح مقالاً</h1><p>شاركنا موضوعاً محلياً مفيداً. يراجعه فريق الدليل، ولا يُنشر إلا بعد اعتماده من الإدارة.</p></div></section>
-<div class="wrap body"><form id="suggest-form" class="card">
-<label>الاسم *<input name="name" required minlength="2"></label>
-<label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+<section class="ph"><div class="wrap"><h1>اقترح مقالاً</h1><p>شاركنا موضوعاً محلياً مفيداً بتنسيق جاهز للنشر. يراجعه فريق الدليل، ولا يُنشر إلا بعد اعتماده من الإدارة.</p></div></section>
+<div class="wrap body"><form id="suggest-form" class="card suggest-card">
+<style>
+.suggest-card{max-width:760px;margin:auto;display:grid;gap:14px}
+.suggest-card label{display:grid;gap:6px;font-weight:600}
+.suggest-card input,.suggest-card select,.suggest-card textarea{width:100%;box-sizing:border-box}
+.suggest-card textarea{min-height:260px;line-height:1.9;resize:vertical}
+.suggest-card small{font-weight:400;color:var(--mute)}
+.fmtbar{display:flex;flex-wrap:wrap;gap:6px}
+.fmtbar button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:7px 12px}
+.author-choice{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:8px}
+.author-choice legend{font-weight:700;padding:0 6px}
+.author-choice label{display:flex;gap:8px;align-items:center;font-weight:400}
+.author-choice input{width:auto;min-height:auto}
+#suggest-preview{border:1px dashed var(--line);border-radius:var(--r);padding:14px;line-height:1.9}
+#suggest-preview:empty{display:none}
+#suggest-preview h2{font-size:19px;margin:16px 0 4px}
+</style>
+<label>الاسم *<input name="name" required minlength="2" autocomplete="name" placeholder="اسمك الكريم"></label>
+<label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><small>للتواصل بشأن المقال فقط، ولا يُنشر رقمك.</small></label>
 <label>القرية / المنطقة *<select name="area" required aria-describedby="area-help"><option value="" disabled selected>اختر المدينة أو القرية من القائمة…</option><!--AREA_OPTIONS--></select><small id="area-help">اختر أقرب مدينة أو قرية إليك من القائمة، ولا حاجة لكتابة الاسم.</small></label>
-<label>عنوان المقال المقترح *<input name="title" required minlength="3"></label>
-<label>نص المقال / الفكرة *<textarea name="body" rows="12" required minlength="20"></textarea></label>
+<label>عنوان المقال المقترح *<input name="title" required minlength="3" placeholder="عنوان واضح ومختصر"></label>
+<div>
+<label for="suggest-body">نص المقال *</label>
+<div class="fmtbar" role="toolbar" aria-label="أدوات التنسيق">
+<button type="button" data-fmt="h2">عنوان فرعي</button>
+<button type="button" data-fmt="bold">خط عريض</button>
+<button type="button" data-fmt="list">قائمة نقطية</button>
+<button type="button" data-fmt="para">فقرة جديدة</button>
+</div>
+<small>اكتب فقرة ثم اترك سطراً فارغاً قبل الفقرة التالية. استخدم «عنوان فرعي» لتقسيم المقال، وستظهر معاينة حية بالأسفل كما سيُنشر بعد المراجعة.</small>
+<textarea id="suggest-body" name="body" rows="14" required minlength="20" placeholder="ابدأ بمقدمة قصيرة توضح الفكرة…&#10;&#10;## عنوان فرعي&#10;اكتب التفاصيل هنا…"></textarea>
+<small id="suggest-count"></small>
+</div>
+<div><strong>معاينة التنسيق</strong><div id="suggest-preview" class="prose" aria-live="polite"></div></div>
+<fieldset class="author-choice"><legend>إظهار اسم الناشر عند نشر المقال؟ *</legend>
+<label><input type="radio" name="show_author" value="yes" required> نعم، أظهر اسمي «بقلم: …» مع المقال</label>
+<label><input type="radio" name="show_author" value="no" required checked> لا، انشر المقال دون إظهار اسمي</label>
+<small>اختيارك ملزم للإدارة: لن يظهر اسمك إلا إذا اخترت «نعم».</small></fieldset>
 <button class="btn pri" type="submit">إرسال للمراجعة</button><p id="suggest-msg" role="status"></p></form></div>
 <script>
-document.getElementById('suggest-form').addEventListener('submit',async ev=>{ev.preventDefault();let f=ev.target,m=document.getElementById('suggest-msg');let row=Object.fromEntries(new FormData(f));row.phone=row.phone.replace(/[\s-]/g,'');
-if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(row.phone)){m.textContent='أدخل رقم هاتف مصري صحيح.';return}
-m.textContent='جارٍ الإرسال…';
-try{let cfg=await(await fetch('../../admin/config.json')).json();
-let r=await fetch(cfg.supabase_url+'/rest/v1/blog_suggestions',{method:'POST',headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
-if(!r.ok)throw 0;f.reset();m.textContent='تم استلام اقتراحك، شكراً لك. سيراجعه فريق الدليل قبل أي نشر.'}
-catch(e){m.textContent='تعذر الإرسال الآن، حاول مرة أخرى.'}});
+(function(){
+var ta=document.getElementById('suggest-body'),pv=document.getElementById('suggest-preview'),ct=document.getElementById('suggest-count');
+function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}
+function formatBody(t){return t.replace(/\r\n/g,'\n').split('\n').map(function(l){return l.trim()}).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
+function preview(){var t=formatBody(ta.value);ct.textContent=t?t.length+' حرفاً':'';
+ pv.innerHTML=t.split(/\n\s*\n/).map(function(b){var lines=b.split('\n').filter(Boolean);
+  if(lines.every(function(l){return l.indexOf('- ')===0}))return '<ul>'+lines.map(function(l){return '<li>'+inline(l.slice(2))+'</li>'}).join('')+'</ul>';
+  return lines.map(function(l){if(l.indexOf('## ')===0)return '<h2>'+inline(l.slice(3))+'</h2>';if(l.indexOf('# ')===0)return '<h2>'+inline(l.slice(2))+'</h2>';return '<p>'+inline(l)+'</p>'}).join('')}).join('')}
+ta.addEventListener('input',preview);
+document.querySelectorAll('[data-fmt]').forEach(function(b){b.addEventListener('click',function(){
+ var s=ta.selectionStart,e=ta.selectionEnd,sel=ta.value.slice(s,e),ins='';
+ if(b.dataset.fmt==='h2')ins='\n\n## '+(sel||'عنوان فرعي')+'\n';
+ else if(b.dataset.fmt==='bold')ins='**'+(sel||'نص مهم')+'**';
+ else if(b.dataset.fmt==='list')ins='\n- '+(sel||'نقطة أولى')+'\n- نقطة ثانية\n';
+ else ins='\n\n';
+ ta.setRangeText(ins,s,e,'end');ta.focus();preview()})});
+document.getElementById('suggest-form').addEventListener('submit',async function(ev){ev.preventDefault();
+ var f=ev.target,m=document.getElementById('suggest-msg'),fd=new FormData(f);
+ var show=fd.get('show_author')==='yes';
+ var row={name:String(fd.get('name')).trim(),phone:String(fd.get('phone')).replace(/[\s-]/g,''),area:String(fd.get('area')),title:String(fd.get('title')).trim(),body:formatBody(String(fd.get('body'))),show_author:show};
+ if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(row.phone)){m.textContent='أدخل رقم هاتف مصري صحيح.';return}
+ m.textContent='جارٍ الإرسال…';
+ try{var cfg=await(await fetch('../../admin/config.json')).json();
+  var send=function(r){return fetch(cfg.supabase_url+'/rest/v1/blog_suggestions',{method:'POST',headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)})};
+  var r=await send(row);
+  if(!r.ok){/* migration 020 not applied yet: keep the choice in an internal marker the admin strips before publishing */
+   var r2=Object.assign({},row);delete r2.show_author;
+   r2.body=row.body+'\n\n[إظهار اسم الناشر: '+(show?'نعم':'لا')+']';
+   r=await send(r2)}
+  if(!r.ok)throw 0;
+  f.reset();preview();m.textContent='تم استلام اقتراحك بتنسيقه، شكراً لك. سيراجعه فريق الدليل قبل أي نشر، وسيُحترم اختيارك بشأن إظهار الاسم.'}
+ catch(e){m.textContent='تعذر الإرسال الآن، حاول مرة أخرى.'}});
+})();
 </script>
