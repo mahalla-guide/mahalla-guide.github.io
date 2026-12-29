@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3298
+  "record_count": 3300
  },
  "records": [
   {
@@ -26387,6 +26387,22 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90562/"
+  },
+  {
+   "name": "مطعم مسمط الراعى",
+   "norm": "مطعممسمطالراعي",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90563/"
+  },
+  {
+   "name": "معمل النهار للتحاليل الطبيه",
+   "norm": "معملالنهارللتحاليلالطبيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90564/"
   }
  ]
 }
