@@ -11,14 +11,16 @@ def sync():
  url=os.environ.get("SUPABASE_URL","").rstrip("/"); key=os.environ.get("SUPABASE_SERVICE_ROLE_KEY","")
  if not url or not key: return load_local()
  try:
-  req=urllib.request.Request(url+"/rest/v1/blog_posts?select=slug,title,excerpt,body,status,published_at,updated_at&status=eq.published&order=published_at.desc",
+  req=urllib.request.Request(url+"/rest/v1/blog_posts?select=slug,title,excerpt,body,status,published_at,updated_at&order=published_at.desc",
    headers={"apikey":key})
   if not key.startswith("sb_secret_"): req.add_header("Authorization","Bearer "+key)
   with urllib.request.urlopen(req,timeout=20) as r: rows=json.load(r)
-  # Merge, never overwrite: repo-seeded posts (data/blog/posts.json) stay
-  # published alongside admin posts; a DB row with the same slug wins.
+  # Merge: a DB row wins by slug whatever its status, so editing/hiding a
+  # repo-seeded article in admin (which inserts its DB copy) takes effect and
+  # a hidden/draft DB copy suppresses the repo copy. Only published posts are
+  # written back, so drafts never leak into the public posts.json.
   seen={p.get("slug") for p in rows}
-  merged=rows+[p for p in load_local() if p.get("slug") not in seen]
+  merged=[p for p in rows if p.get("status")=="published"]+[p for p in load_local() if p.get("slug") not in seen and p.get("status","published")=="published"]
   merged.sort(key=lambda p:str(p.get("published_at") or ""),reverse=True)
   os.makedirs(os.path.join(ROOT,"data/blog"),exist_ok=True)
   json.dump({"records":merged},open(os.path.join(ROOT,"data/blog/posts.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=2)
