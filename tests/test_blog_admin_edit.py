@@ -12,5 +12,8 @@ assert "'hidden'" in js and 'value="hidden"' in html
 assert 'status=eq.published' not in build, 'sync must see hidden DB copies'
 assert 'suppresses the repo copy' in build
 assert 'daleel-el-mahalla-city-and-villages' in mig and "status in ('draft','published','hidden')" in mig
-assert 'v=20261229-8' in html
+assert 'v=20261230-1' in html
+assert "$('blog-new').addEventListener('click'" in js, 'new article button wired'
+assert "$('blog-form').addEventListener('submit'" in js, 'article form save wired'
+assert "$('blog-cancel').addEventListener('click'" in js, 'article form cancel wired'
 print('blog admin edit tests passed')

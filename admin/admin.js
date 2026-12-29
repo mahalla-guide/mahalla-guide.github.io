@@ -1340,6 +1340,14 @@ function blogWire(prefix,get,set,render,sel,getShown,bulk){
  var cs=$(prefix+'-clear-sel');if(cs)cs.addEventListener('click',function(){Object.keys(sel).forEach(function(k){delete sel[k]});render()});
  ['publish','hide','delete','reject'].forEach(function(a){var b=$(prefix+'-'+a+'-sel');if(b)b.addEventListener('click',function(){bulk(a==='publish'?'published':(a==='hide'?'hidden':a))})});
 }
+$('blog-new').addEventListener('click',function(){if(!canEdit()){toast('ليست لديك صلاحية إنشاء مقال','bad');return}editBlog(null)});
+$('blog-cancel').addEventListener('click',function(){$('blog-form').hidden=true;blogEditing=null});
+$('blog-form').addEventListener('submit',function(ev){ev.preventDefault();if(!canEdit()){toast('ليست لديك صلاحية التعديل','bad');return}
+ var row={title:$('blog-title').value.trim(),slug:$('blog-slug').value.trim(),excerpt:$('blog-excerpt').value.trim(),body:$('blog-body').value.trim(),status:$('blog-status').value,updated_at:new Date().toISOString()};
+ row.published_at=row.status==='published'?((blogEditing&&blogEditing.published_at)||new Date().toISOString()):(blogEditing?blogEditing.published_at:null);
+ var id=$('blog-id').value;var q=id?sb.from('blog_posts').update(row).eq('id',id):sb.from('blog_posts').insert(row);
+ q.then(function(r){if(r.error)toast('تعذر الحفظ: '+r.error.message,'bad');else blogSaved(row.status==='published'?'تم حفظ المقال — ظاهر للزوار':'تم حفظ المقال — غير ظاهر للزوار')});
+});
 blogWire('blog',null,function(k,v){if(k==='status')blogStatusFilter=v;else if(k==='search')blogSearch=v;else blogSort=v},renderBlogList,blogSel,function(){return blogShown},blogBulk);
 blogWire('suggestion',null,function(k,v){if(k==='status')suggestionStatusFilter=v;else if(k==='search')suggestionSearch=v;else suggestionSort=v},renderSuggestionList,suggestionSel,function(){return suggestionShown},suggestionBulk);
 init();
