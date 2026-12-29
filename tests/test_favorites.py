@@ -15,7 +15,9 @@ assert '"suggest"' in js and "business\\/b[0-9]+" in js
 page = read("favorites/index.html")
 assert "data-fav-list" in page and "مفضلتي" in page and "assets/js/main.js" in page
 assert "noindex" in page  # personal page stays out of search/sitemap
+assert "/favorites/" not in read("sitemap.xml")  # noindex page must not be in sitemap (GSC)
 
 builder = read("scripts/build_pages.py")
 assert 'write("favorites/index.html"' in builder and "data-fav-list" in builder
+assert '"/favorites/"' in builder and "sitemap" in builder  # builder excludes it on rebuild
 print("test_favorites OK")
