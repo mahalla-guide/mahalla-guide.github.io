@@ -1173,7 +1173,7 @@ $('imp-run').addEventListener('click',function(){
 
 /* blog admin */
 var blogPosts=[],blogRepoSlugs={},blogEditing=null;
-function blogStatusLabel(p){return p.status==='published'?'منشور':(p.status==='hidden'?'مخفي':'مسودة')}
+function blogStatusLabel(p){return p.status==='published'?'منشور — ظاهر للزوار':(p.status==='hidden'?'مخفي — غير ظاهر للزوار':'مسودة — غير ظاهرة للزوار')}
 function renderBlog(){renderSuggestions();
  setMsg('blog-msg','جارٍ التحميل…');
  /* Merge DB posts with repo-seeded posts (data/blog/posts.json): every
@@ -1221,7 +1221,7 @@ $('blog-form').addEventListener('submit',function(ev){ev.preventDefault();if(!ca
  var row={title:$('blog-title').value.trim(),slug:$('blog-slug').value.trim(),excerpt:$('blog-excerpt').value.trim(),body:$('blog-body').value.trim(),status:$('blog-status').value,updated_at:new Date().toISOString()};
  row.published_at=row.status==='published'?((blogEditing&&blogEditing.published_at)||new Date().toISOString()):(blogEditing?blogEditing.published_at:null);
  var id=$('blog-id').value;var q=id?sb.from('blog_posts').update(row).eq('id',id):sb.from('blog_posts').insert(row);
- q.then(function(r){if(r.error)toast('تعذر الحفظ: '+r.error.message,'bad');else blogSaved('تم حفظ المقال')});
+ q.then(function(r){if(r.error)toast('تعذر الحفظ: '+r.error.message,'bad');else blogSaved(row.status==='published'?'تم حفظ المقال — ظاهر للزوار':'تم حفظ المقال — غير ظاهر للزوار')});
 });
 
 function suggestionAuthorChoice(x){
