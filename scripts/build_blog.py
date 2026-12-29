@@ -78,6 +78,7 @@ def page(title,desc,depth,path,body,ld=None):
 <meta property="og:type" content="{'article' if depth==2 else 'website'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta property="og:image" content="{BASE}/assets/images/og-ar.png">
 <link rel="canonical" href="{BASE}/{path}"><meta property="og:url" content="{BASE}/{path}"><link rel="stylesheet" href="{base}assets/css/style.css">
+<meta name="theme-color" content="#104638"><link rel="icon" type="image/svg+xml" href="{base}favicon.svg"><link rel="icon" sizes="16x16" type="image/png" href="{base}assets/images/favicon-16.png"><link rel="icon" sizes="32x32" type="image/png" href="{base}assets/images/favicon-32.png"><link rel="alternate icon" href="{base}assets/images/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="{base}assets/images/apple-touch-icon.png">
 {('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>') if ld else ''}</head><body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="hdr"><div class="wrap"><a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav"><a href="{base}">الرئيسية</a><a href="{base}categories/">الأنشطة</a><a href="{base}villages/">القرى</a><a href="{base}blog/">المقالات</a><a href="{base}add/">أضف نشاطك</a><a href="{base}contact/">تواصل معنا</a></nav>
