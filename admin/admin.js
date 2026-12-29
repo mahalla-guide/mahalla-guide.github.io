@@ -1172,8 +1172,15 @@ $('imp-run').addEventListener('click',function(){
 });
 
 /* blog admin */
-var blogPosts=[],blogRepoSlugs={},blogEditing=null,blogStatusFilter='all',blogSuggestions=[],suggestionStatusFilter='all';
+var blogPosts=[],blogRepoSlugs={},blogEditing=null,blogStatusFilter='all',blogSearch='',blogSort='new',blogSel={},blogShown=[],blogSuggestions=[],suggestionStatusFilter='all',suggestionSearch='',suggestionSort='new',suggestionSel={},suggestionShown=[];
 function blogFilterCounts(sel,items,keyFn){if(!sel)return;Array.prototype.forEach.call(sel.options,function(o){var n=o.value==='all'?items.length:items.filter(function(x){return keyFn(x)===o.value}).length;o.textContent=o.textContent.replace(/ \(\d+\)$/,'')+' ('+n+')'})}
+
+function blogNorm(s){return norm(s||'')}
+function blogMatches(q,parts){if(!q)return true;var hay=blogNorm(parts.join(' '));return blogNorm(q).split(/\s+/).filter(Boolean).every(function(w){return hay.indexOf(w)>=0})}
+function blogSortItems(items,mode,dateFn){var a=items.slice();a.sort(function(x,y){if(mode==='title')return String(x.title||'').localeCompare(String(y.title||''),'ar');var dx=new Date(dateFn(x)||0).getTime()||0,dy=new Date(dateFn(y)||0).getTime()||0;return mode==='old'?dx-dy:dy-dx});return a}
+function blogSummary(id,shown,total,label){var e=$(id);if(e)e.textContent='عرض '+num(shown)+' من '+num(total)+' '+label+(shown!==total?' — الفلتر مفعّل':'')}
+function blogBulkBar(prefix,sel,shown){var bar=$(prefix+'-bulk'),n=Object.keys(sel).length;if(!bar)return;bar.hidden=!shown.length;var c=$(prefix+'-sel-count');if(c)c.textContent=n?('تم تحديد '+num(n)):'لا تحديد — حدّد عناصر للإجراءات الجماعية';['publish','hide','delete','reject'].forEach(function(a){var b=$(prefix+'-'+a+'-sel');if(b)b.disabled=!n||!canEdit()});var cs=$(prefix+'-clear-sel');if(cs)cs.disabled=!n}
+function blogCheck(sel,key,label,onchange){var c=el('input','blog-check');c.type='checkbox';c.checked=!!sel[key];c.disabled=!canEdit();c.setAttribute('aria-label',label);c.onchange=function(){if(c.checked)sel[key]=true;else delete sel[key];onchange()};return c}
 function blogStatusLabel(p){return p.status==='published'?'منشور — ظاهر للزوار':(p.status==='hidden'?'مخفي — غير ظاهر للزوار':'مسودة — غير ظاهرة للزوار')}
 function renderBlog(){renderSuggestions();
  setMsg('blog-msg','جارٍ التحميل…');
@@ -1195,14 +1202,26 @@ function renderBlog(){renderSuggestions();
 }
 function renderBlogList(){
   var box=$('blog-list');box.innerHTML='';
-  var shown=blogPosts.filter(function(p){return blogStatusFilter==='all'||(p.status||'draft')===blogStatusFilter});
-  if(!shown.length)box.innerHTML='<div class="empty">لا مقالات بهذه الحالة.</div>';
-  shown.forEach(function(p){
-   var c=el('div','card');c.innerHTML='<h2>'+esc(p.title)+'</h2><p class="mute">'+esc(blogStatusLabel(p))+(p._repo?' · مقال منشور على الموقع':'')+' · <span dir="ltr">/blog/'+esc(p.slug)+'/</span></p><p>'+esc(p.excerpt||'')+'</p>';
+  blogFilterCounts($('blog-status-filter'),blogPosts,function(p){return p.status||'draft'});
+  var shown=blogPosts.filter(function(p){return (blogStatusFilter==='all'||(p.status||'draft')===blogStatusFilter)&&blogMatches(blogSearch,[p.title,p.excerpt,p.slug,p.body])});
+  blogShown=blogSortItems(shown,blogSort,function(p){return p.updated_at||p.published_at||p.created_at});
+  blogSummary('blog-summary',blogShown.length,blogPosts.length,'مقال');
+  blogBulkBar('blog',blogSel,blogShown);
+  if(!blogShown.length){box.innerHTML='<div class="empty"><strong>لا مقالات مطابقة</strong>جرّب تغيير الحالة أو كلمة البحث، أو امسح الفلاتر.</div>';return}
+  blogShown.forEach(function(p){
+   var st=p.status||'draft';
+   var c=el('div','card blog-card'+(blogSel[p.slug]?' sel':''));c.dataset.slug=p.slug;
+   var head=el('div','blog-card-head');
+   head.appendChild(blogCheck(blogSel,p.slug,'تحديد مقال '+p.title,function(){renderBlogList()}));
+   var h=el('h2',null,p.title);head.appendChild(h);
+   var pill=el('span','st blog-'+st,blogStatusLabel(p));head.appendChild(pill);c.appendChild(head);
+   var meta=el('p','mute');meta.innerHTML=(p._repo?'مقال منشور على الموقع · ':'')+'<span dir="ltr">/blog/'+esc(p.slug)+'/</span>'+(p.updated_at?' · آخر تحديث '+esc(fdate(p.updated_at)):'');c.appendChild(meta);
+   if(p.excerpt)c.appendChild(el('p',null,p.excerpt));
+   var acts=el('div','blog-actions');
    var ed=el('button','btn sm','تعديل');ed.disabled=!canEdit();ed.title=canEdit()?'تعديل المقال':'التعديل للمالك أو المحرر فقط';ed.onclick=function(){editBlog(p)};
+   var pub=el('button','btn sm pri',st==='published'?'إخفاء (إلغاء النشر)':'نشر');pub.disabled=!canEdit();pub.onclick=function(){toggleBlog(p)};
    var del=el('button','btn sm danger','حذف');del.disabled=!canEdit();del.onclick=function(){deleteBlog(p)};
-   var pub=el('button','btn sm pri',p.status==='published'?'إخفاء (إلغاء النشر)':'نشر');pub.disabled=!canEdit();pub.onclick=function(){toggleBlog(p)};
-   c.append(ed,document.createTextNode(' '),pub,document.createTextNode(' '),del);box.appendChild(c);
+   acts.append(ed,pub,del);c.appendChild(acts);box.appendChild(c);
   });
 }
 function editBlog(p){blogEditing=p;$('blog-form').hidden=false;$('blog-form-title').textContent=p?'تعديل مقال منشور':'مقال جديد';
@@ -1213,22 +1232,21 @@ function editBlog(p){blogEditing=p;$('blog-form').hidden=false;$('blog-form-titl
 function blogSaved(msg){toast(msg);$('blog-form').hidden=true;blogEditing=null;renderBlog();triggerPublish('blog-admin').then(function(ok){toast(ok?'بدأ نشر تحديث المقالات':'سيظهر التحديث في النشر المجدول خلال 5 دقائق',ok?'ok':'bad')})}
 function blogUpsert(p,row){/* repo-only post: first save inserts its DB copy, same slug */
  return p.id?sb.from('blog_posts').update(row).eq('id',p.id):sb.from('blog_posts').insert(row)}
-function toggleBlog(p){var st=p.status==='published'?'hidden':'published';
- var row={slug:p.slug,title:p.title,excerpt:p.excerpt||'',body:p.body,status:st,published_at:st==='published'?(p.published_at||new Date().toISOString()):p.published_at,updated_at:new Date().toISOString()};
- blogUpsert(p,row).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved(st==='published'?'تم نشر المقال':'تم إخفاء المقال وإلغاء نشره')})}
-function deleteBlog(p){confirmBox('حذف المقال','سيُحذف «'+p.title+'» من الموقع.','حذف').then(function(ok){if(!ok)return;
- if(!p.id||blogRepoSlugs[p.slug]){/* repo copy would resurface: hide via DB tombstone */
-  var row={slug:p.slug,title:p.title,excerpt:p.excerpt||'',body:p.body,status:'hidden',published_at:p.published_at,updated_at:new Date().toISOString()};
-  blogUpsert(p,row).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved('تم حذف المقال من الموقع (مخفي)')});return}
- sb.from('blog_posts').delete().eq('id',p.id).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved('تم حذف المقال')})})}
-$('blog-new').addEventListener('click',function(){if(!canEdit()){toast('ليست لديك صلاحية إنشاء مقال','bad');return}editBlog(null)});
-$('blog-cancel').addEventListener('click',function(){$('blog-form').hidden=true;blogEditing=null});
-$('blog-form').addEventListener('submit',function(ev){ev.preventDefault();if(!canEdit()){toast('ليست لديك صلاحية التعديل','bad');return}
- var row={title:$('blog-title').value.trim(),slug:$('blog-slug').value.trim(),excerpt:$('blog-excerpt').value.trim(),body:$('blog-body').value.trim(),status:$('blog-status').value,updated_at:new Date().toISOString()};
- row.published_at=row.status==='published'?((blogEditing&&blogEditing.published_at)||new Date().toISOString()):(blogEditing?blogEditing.published_at:null);
- var id=$('blog-id').value;var q=id?sb.from('blog_posts').update(row).eq('id',id):sb.from('blog_posts').insert(row);
- q.then(function(r){if(r.error)toast('تعذر الحفظ: '+r.error.message,'bad');else blogSaved(row.status==='published'?'تم حفظ المقال — ظاهر للزوار':'تم حفظ المقال — غير ظاهر للزوار')});
-});
+function blogSetStatus(p,st){var row={slug:p.slug,title:p.title,excerpt:p.excerpt||'',body:p.body,status:st,published_at:st==='published'?(p.published_at||new Date().toISOString()):p.published_at,updated_at:new Date().toISOString()};if(p.author_name!==undefined)row.author_name=p.author_name;return blogUpsert(p,row)}
+function blogDeleteOne(p){if(!p.id||blogRepoSlugs[p.slug])return blogSetStatus(p,'hidden');return sb.from('blog_posts').delete().eq('id',p.id)}
+function blogBulk(action){
+ var items=blogPosts.filter(function(p){return blogSel[p.slug]});if(!items.length||!canEdit())return;
+ var verb=action==='delete'?'حذف':(action==='published'?'نشر':'إخفاء');
+ confirmBox(verb+' '+num(items.length)+' مقال','سيتم '+verb+' المقالات المحددة ('+num(items.length)+')'+(action==='delete'?' من الموقع نهائياً، ومقالات الموقع الأصلية تُخفى حتى لا تعود':'')+'. هل تتابع؟',verb+' الآن').then(function(ok){if(!ok)return;
+  var done=0,failed=[];
+  (function next(i){if(i>=items.length){Object.keys(blogSel).forEach(function(k){delete blogSel[k]});blogSaved('تم '+verb+' '+num(done)+' مقال'+(failed.length?' — تعذر '+num(failed.length)+': '+failed.join('، '):''));return}
+   var p=items[i],q=action==='delete'?blogDeleteOne(p):blogSetStatus(p,action);
+   q.then(function(r){if(r&&r.error)failed.push(p.title);else done++;next(i+1)}).catch(function(){failed.push(p.title);next(i+1)});
+  })(0);
+ });
+}
+function toggleBlog(p){var st=p.status==='published'?'hidden':'published';blogSetStatus(p,st).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved(st==='published'?'تم نشر المقال':'تم إخفاء المقال وإلغاء نشره')})}
+function deleteBlog(p){confirmBox('حذف المقال','سيُحذف «'+p.title+'» من الموقع.','حذف').then(function(ok){if(!ok)return;delete blogSel[p.slug];blogDeleteOne(p).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved((!p.id||blogRepoSlugs[p.slug])?'تم حذف المقال من الموقع (مخفي)':'تم حذف المقال')})})}
 
 function suggestionAuthorChoice(x){
  if(typeof x.show_author==='boolean')return x.show_author;
@@ -1252,27 +1270,52 @@ function renderSuggestions(){
   renderSuggestionList();
  });
 }
+function suggestionStatus(x){return (x.status==='new'||x.status==='pending')?'pending':x.status}
+function suggestionDeleteOne(x){return sb.from('blog_suggestions').delete().eq('id',x.id)}
+function deleteSuggestion(x){confirmBox('حذف الاقتراح','سيُحذف اقتراح «'+x.title+'» نهائياً من قائمة الاقتراحات.','حذف').then(function(ok){if(!ok)return;delete suggestionSel[x.id];suggestionDeleteOne(x).then(function(r){if(r&&r.error)toast(r.error.message,'bad');else{toast('تم حذف الاقتراح');renderSuggestions()}})})}
+function suggestionBulk(action){
+ var items=blogSuggestions.filter(function(x){return suggestionSel[x.id]});if(!items.length||!canEdit())return;
+ if(action==='reject')items=items.filter(function(x){return suggestionStatus(x)==='pending'});
+ if(!items.length){toast('لا اقتراحات جديدة محددة للرفض','bad');return}
+ var verb=action==='delete'?'حذف':'رفض';
+ confirmBox(verb+' '+num(items.length)+' اقتراح','سيتم '+verb+' الاقتراحات المحددة ('+num(items.length)+')'+(action==='delete'?' نهائياً':'')+'. هل تتابع؟',verb+' الآن').then(function(ok){if(!ok)return;
+  var done=0,failed=[];
+  (function next(i){if(i>=items.length){Object.keys(suggestionSel).forEach(function(k){delete suggestionSel[k]});toast('تم '+verb+' '+num(done)+' اقتراح'+(failed.length?' — تعذر '+num(failed.length):''),failed.length?'bad':'ok');renderSuggestions();return}
+   var x=items[i],q=action==='delete'?suggestionDeleteOne(x):sb.from('blog_suggestions').update({status:'rejected'}).eq('id',x.id);
+   q.then(function(r){if(r&&r.error)failed.push(x.title);else done++;next(i+1)}).catch(function(){failed.push(x.title);next(i+1)});
+  })(0);
+ });
+}
 function renderSuggestionList(){
   var box=$('blog-suggestions');if(!box)return;box.innerHTML='';
-  var shown=blogSuggestions.filter(function(x){var st=(x.status==='new'||x.status==='pending')?'pending':x.status;return suggestionStatusFilter==='all'||st===suggestionStatusFilter});
-  if(!shown.length){box.innerHTML='<div class="empty">لا اقتراحات بهذه الحالة.</div>';return}
-  shown.forEach(function(x){
-   var show=suggestionAuthorChoice(x),clean=suggestionCleanBody(x);
-   var c=el('div','card');
-   c.innerHTML='<h3>'+esc(x.title)+'</h3><p class="mute">'+esc(x.name)+' · <span dir="ltr">'+esc(x.phone)+'</span> · '+esc(x.area)+' · '+esc(x.status==='approved'?'تم النشر (معتمد)':(x.status==='rejected'?'مرفوض':'جديد — بانتظار المراجعة'))+
-    ' · إظهار اسم الناشر: <strong>'+(show?'نعم':'لا')+'</strong></p>'+
-    clean.split(/\n\s*\n/).map(function(b){var t=b.trim();
+  blogFilterCounts($('suggestion-status-filter'),blogSuggestions,suggestionStatus);
+  var shown=blogSuggestions.filter(function(x){return (suggestionStatusFilter==='all'||suggestionStatus(x)===suggestionStatusFilter)&&blogMatches(suggestionSearch,[x.title,x.name,x.area,x.phone,x.body])});
+  suggestionShown=blogSortItems(shown,suggestionSort,function(x){return x.created_at});
+  blogSummary('suggestion-summary',suggestionShown.length,blogSuggestions.length,'اقتراح');
+  blogBulkBar('suggestion',suggestionSel,suggestionShown);
+  if(!suggestionShown.length){box.innerHTML='<div class="empty"><strong>لا اقتراحات مطابقة</strong>جرّب تغيير الحالة أو كلمة البحث، أو امسح الفلاتر.</div>';return}
+  suggestionShown.forEach(function(x){
+   var show=suggestionAuthorChoice(x),clean=suggestionCleanBody(x),st=suggestionStatus(x);
+   var c=el('div','card blog-card'+(suggestionSel[x.id]?' sel':''));c.dataset.id=x.id;
+   var head=el('div','blog-card-head');
+   head.appendChild(blogCheck(suggestionSel,x.id,'تحديد اقتراح '+x.title,function(){renderSuggestionList()}));
+   head.appendChild(el('h3',null,x.title));
+   head.appendChild(el('span','st sug-'+st,st==='approved'?'تم النشر (معتمد)':(st==='rejected'?'مرفوض':'جديد — بانتظار المراجعة')));
+   c.appendChild(head);
+   var meta=el('p','mute');meta.innerHTML=esc(x.name)+' · <span dir="ltr">'+esc(x.phone)+'</span> · '+esc(x.area)+(x.created_at?' · '+esc(fdate(x.created_at)):'')+' · إظهار اسم الناشر: <strong>'+(show?'نعم':'لا')+'</strong>';c.appendChild(meta);
+   var bodyBox=el('div');bodyBox.innerHTML=clean.split(/\n\s*\n/).map(function(b){var t=b.trim();
      if(t.indexOf('## ')===0)return '<h4>'+esc(t.slice(3))+'</h4>';
      if(t.indexOf('# ')===0)return '<h4>'+esc(t.slice(2))+'</h4>';
-     return '<p>'+esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')+'</p>'}).join('');
-   var ap=el('button','btn sm pri','اعتماد ونشر');ap.disabled=!canEdit()||(x.status!=='pending'&&x.status!=='new');
+     return '<p>'+esc(t).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')+'</p>'}).join('');c.appendChild(bodyBox);
+   var acts=el('div','blog-actions');
+   var ap=el('button','btn sm pri','اعتماد ونشر');ap.disabled=!canEdit()||st!=='pending';
    ap.onclick=function(){
     var slug='post-'+Date.now().toString(36);
     var body=clean+'\n\n**المنطقة:** '+x.area+(show?'\n\n**بقلم:** '+x.name:'');
     var row={slug:slug,title:x.title,excerpt:suggestionExcerpt(clean),body:body,status:'published',published_at:new Date().toISOString()};
     var withAuthor=Object.assign({author_name:show?x.name:null},row);
     sb.from('blog_posts').insert(withAuthor).then(function(r2){
-     if(r2.error){ /* author_name column (migration 020) may not be applied yet; byline is already in body when consented */
+     if(r2.error){
       sb.from('blog_posts').insert(row).then(function(r3){
        if(r3.error){toast(r3.error.message,'bad');return}
        sb.from('blog_suggestions').update({status:'approved'}).eq('id',x.id)
@@ -1281,13 +1324,23 @@ function renderSuggestionList(){
      sb.from('blog_suggestions').update({status:'approved'}).eq('id',x.id)
       .then(function(){blogSaved('تم اعتماد الاقتراح ونشره بتنسيقه')})});
    };
-   var rj=el('button','btn sm danger','رفض');rj.disabled=!canEdit()||(x.status!=='pending'&&x.status!=='new');
-   rj.onclick=function(){sb.from('blog_suggestions').update({status:'rejected'}).eq('id',x.id).then(function(){renderSuggestions();toast('تم رفض الاقتراح')})};
-   c.append(ap,document.createTextNode(' '),rj);box.appendChild(c);
+   var rj=el('button','btn sm','رفض');rj.disabled=!canEdit()||st!=='pending';
+   rj.onclick=function(){sb.from('blog_suggestions').update({status:'rejected'}).eq('id',x.id).then(function(r){if(r&&r.error)toast(r.error.message,'bad');else{renderSuggestions();toast('تم رفض الاقتراح')}})};
+   var del=el('button','btn sm danger','حذف');del.disabled=!canEdit();del.onclick=function(){deleteSuggestion(x)};
+   acts.append(ap,rj,del);c.appendChild(acts);box.appendChild(c);
   });
 }
 
-var bf=$('blog-status-filter');if(bf)bf.addEventListener('change',function(){blogStatusFilter=bf.value;renderBlogList()});
-var sf=$('suggestion-status-filter');if(sf)sf.addEventListener('change',function(){suggestionStatusFilter=sf.value;renderSuggestionList()});
+function blogWire(prefix,get,set,render,sel,getShown,bulk){
+ var f=$(prefix+'-status-filter');if(f)f.addEventListener('change',function(){set('status',f.value);render()});
+ var q=$(prefix+'-search');if(q)q.addEventListener('input',function(){set('search',q.value);render()});
+ var s=$(prefix+'-sort');if(s)s.addEventListener('change',function(){set('sort',s.value);render()});
+ var cl=$(prefix+'-clear');if(cl)cl.addEventListener('click',function(){set('status','all');set('search','');set('sort','new');if(f)f.value='all';if(q)q.value='';if(s)s.value='new';render();if(q)q.focus()});
+ var all=$(prefix+'-select-all');if(all)all.addEventListener('click',function(){var shown=getShown(),allSel=shown.length&&shown.every(function(x){return sel[x.slug||x.id]});shown.forEach(function(x){if(allSel)delete sel[x.slug||x.id];else sel[x.slug||x.id]=true});render()});
+ var cs=$(prefix+'-clear-sel');if(cs)cs.addEventListener('click',function(){Object.keys(sel).forEach(function(k){delete sel[k]});render()});
+ ['publish','hide','delete','reject'].forEach(function(a){var b=$(prefix+'-'+a+'-sel');if(b)b.addEventListener('click',function(){bulk(a==='publish'?'published':(a==='hide'?'hidden':a))})});
+}
+blogWire('blog',null,function(k,v){if(k==='status')blogStatusFilter=v;else if(k==='search')blogSearch=v;else blogSort=v},renderBlogList,blogSel,function(){return blogShown},blogBulk);
+blogWire('suggestion',null,function(k,v){if(k==='status')suggestionStatusFilter=v;else if(k==='search')suggestionSearch=v;else suggestionSort=v},renderSuggestionList,suggestionSel,function(){return suggestionShown},suggestionBulk);
 init();
 })();
