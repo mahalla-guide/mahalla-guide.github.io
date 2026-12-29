@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261229-7">
+<link rel="stylesheet" href="admin.css?v=20261229-8">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261229-7" defer></script>
+<script src="admin.js?v=20261229-8" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -336,7 +336,23 @@
 <section id="view-blog" hidden aria-labelledby="h-blog">
 <div class="page-head"><h1 id="h-blog">المقالات</h1><button class="btn pri" id="blog-new" type="button">مقال جديد</button></div>
 <p class="mute">النشر والتعديل والحذف من هنا، ثم يبدأ بناء الموقع تلقائياً ويظهر خلال دقائق.</p>
-<h2>اقتراحات الزوار</h2><div class="toolbar"><label class="field">حالة الاقتراح<select id="suggestion-status-filter"><option value="all">الكل</option><option value="pending">جديد — بانتظار المراجعة</option><option value="approved">تم النشر (معتمد)</option><option value="rejected">مرفوض</option></select></label></div><div id="blog-suggestions"></div><h2>المقالات</h2><div class="toolbar"><label class="field">حالة المقال<select id="blog-status-filter"><option value="all">الكل</option><option value="published">تم النشر — ظاهر للزوار</option><option value="draft">مسودة — غير ظاهرة</option><option value="hidden">مخفي — غير ظاهر</option></select></label></div><p id="blog-msg" class="msg" role="alert"></p><div id="blog-list"></div>
+<h2>اقتراحات الزوار</h2>
+<div class="blog-tools" role="search" aria-label="فلترة اقتراحات الزوار">
+ <div class="field grow"><label for="suggestion-search">بحث</label><input id="suggestion-search" type="search" placeholder="ابحث بالعنوان أو الاسم أو القرية أو الهاتف…" autocomplete="off"></div>
+ <div class="field"><label for="suggestion-status-filter">حالة الاقتراح</label><select id="suggestion-status-filter"><option value="all">الكل</option><option value="pending">جديد — بانتظار المراجعة</option><option value="approved">تم النشر (معتمد)</option><option value="rejected">مرفوض</option></select></div>
+ <div class="field"><label for="suggestion-sort">الترتيب</label><select id="suggestion-sort"><option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option><option value="title">العنوان أ–ي</option></select></div>
+ <button class="btn" id="suggestion-clear" type="button">مسح الفلاتر</button>
+</div>
+<div class="bulk blog-bulk" id="suggestion-bulk" hidden><strong id="suggestion-sel-count"></strong><button class="btn sm" id="suggestion-select-all" type="button">تحديد الظاهر</button><button class="btn sm" id="suggestion-reject-sel" type="button">رفض المحدد</button><button class="btn sm danger" id="suggestion-delete-sel" type="button">حذف المحدد</button><button class="btn sm" id="suggestion-clear-sel" type="button">إلغاء التحديد</button></div>
+<p class="mute blog-summary" id="suggestion-summary" aria-live="polite"></p><div id="blog-suggestions"></div><h2>المقالات</h2>
+<div class="blog-tools" role="search" aria-label="فلترة المقالات">
+ <div class="field grow"><label for="blog-search">بحث</label><input id="blog-search" type="search" placeholder="ابحث بالعنوان أو الملخص أو الرابط…" autocomplete="off"></div>
+ <div class="field"><label for="blog-status-filter">حالة المقال</label><select id="blog-status-filter"><option value="all">الكل</option><option value="published">تم النشر — ظاهر للزوار</option><option value="draft">مسودة — غير ظاهرة</option><option value="hidden">مخفي — غير ظاهر</option></select></div>
+ <div class="field"><label for="blog-sort">الترتيب</label><select id="blog-sort"><option value="new">الأحدث تحديثاً</option><option value="old">الأقدم تحديثاً</option><option value="title">العنوان أ–ي</option></select></div>
+ <button class="btn" id="blog-clear" type="button">مسح الفلاتر</button>
+</div>
+<div class="bulk blog-bulk" id="blog-bulk" hidden><strong id="blog-sel-count"></strong><button class="btn sm" id="blog-select-all" type="button">تحديد الظاهر</button><button class="btn sm pri" id="blog-publish-sel" type="button">نشر المحدد</button><button class="btn sm" id="blog-hide-sel" type="button">إخفاء المحدد</button><button class="btn sm danger" id="blog-delete-sel" type="button">حذف المحدد</button><button class="btn sm" id="blog-clear-sel" type="button">إلغاء التحديد</button></div>
+<p class="mute blog-summary" id="blog-summary" aria-live="polite"></p><p id="blog-msg" class="msg" role="alert"></p><div id="blog-list"></div>
 <form id="blog-form" class="card" hidden>
 <h2 id="blog-form-title">مقال جديد</h2><input type="hidden" id="blog-id">
 <label>العنوان<input id="blog-title" required></label>
