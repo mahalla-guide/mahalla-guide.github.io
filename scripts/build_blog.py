@@ -36,17 +36,20 @@ def page(title,desc,depth,path,body,ld=None):
 def build():
  posts=[p for p in sync() if p.get("status","published")=="published" and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*",p.get("slug",""))]
  blog=os.path.join(ROOT,"blog"); os.makedirs(blog,exist_ok=True)
- keep={p["slug"] for p in posts}
+ keep={p["slug"] for p in posts}|{"suggest"}
  for name in os.listdir(blog):
   if os.path.isdir(os.path.join(blog,name)) and name not in keep: shutil.rmtree(os.path.join(blog,name))
  cards="".join(f'<article class="card"><h2><a href="{p["slug"]}/">{e(p["title"])}</a></h2><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></article>' for p in posts) or "<p>لا مقالات منشورة بعد.</p>"
  open(os.path.join(blog,"index.html"),"w",encoding="utf-8").write(page("مقالات دليل المحلة الكبرى","مقالات وأدلة محلية عن المحلة الكبرى والقرى والخدمات والأنشطة.",1,"blog/",
-  f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p></div></section><div class="wrap body">{cards}</div>'))
+  f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p><p><a class="btn pri" href="suggest/">اقترح مقالاً</a></p></div></section><div class="wrap body">{cards}</div>'))
  for p in posts:
   paras="".join(f"<p>{e(x)}</p>" for x in re.split(r"\n\s*\n",p.get("body","")) if x.strip())
   ld={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p.get("excerpt",""),"datePublished":p.get("published_at"),"dateModified":p.get("updated_at") or p.get("published_at"),"inLanguage":"ar-EG","publisher":{"@type":"Organization","name":"دليل المحلة الكبرى"}}
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
   open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"]+" | دليل المحلة الكبرى",p.get("excerpt") or p["title"],2,f'blog/{p["slug"]}/',
    f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{paras}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld))
+ suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read()
+ os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
+ open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest))
  print("blog built",len(posts)); return posts
 if __name__=="__main__": build()

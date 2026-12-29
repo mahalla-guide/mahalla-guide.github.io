@@ -1176,7 +1176,7 @@ init();
 
 /* blog admin */
 var blogPosts=[];
-function renderBlog(){
+function renderBlog(){renderSuggestions();
  setMsg('blog-msg','جارٍ التحميل…');
  sb.from('blog_posts').select('*').order('updated_at',{ascending:false}).then(function(r){
   if(r.error){setMsg('blog-msg','تعذر تحميل المقالات: '+r.error.message);return}
@@ -1209,3 +1209,26 @@ $('blog-form').addEventListener('submit',function(ev){ev.preventDefault();if(!ca
  var id=$('blog-id').value;var q=id?sb.from('blog_posts').update(row).eq('id',id):sb.from('blog_posts').insert(row);
  q.then(function(r){if(r.error)toast('تعذر الحفظ: '+r.error.message,'bad');else blogSaved('تم حفظ المقال')});
 });
+
+function renderSuggestions(){
+ sb.from('blog_suggestions').select('*').order('created_at',{ascending:false}).then(function(r){
+  var box=$('blog-suggestions');if(!box)return;box.innerHTML='';
+  if(r.error){box.innerHTML='<div class="empty">تعذر تحميل الاقتراحات: '+esc(r.error.message)+'</div>';return}
+  if(!r.data.length){box.innerHTML='<div class="empty">لا اقتراحات بعد.</div>';return}
+  r.data.forEach(function(x){
+   var c=el('div','card');
+   c.innerHTML='<h3>'+esc(x.title)+'</h3><p class="mute">'+esc(x.name)+' · <span dir="ltr">'+esc(x.phone)+'</span> · '+esc(x.area)+' · '+esc(x.status)+'</p><p>'+esc(x.body)+'</p>';
+   var ap=el('button','btn sm pri','اعتماد ونشر');ap.disabled=!canEdit()||x.status!=='new';
+   ap.onclick=function(){
+    var slug='post-'+Date.now().toString(36);
+    sb.from('blog_posts').insert({slug:slug,title:x.title,excerpt:x.body.slice(0,160),body:x.body+'\n\nالمنطقة: '+x.area,status:'published',published_at:new Date().toISOString()})
+    .then(function(r2){if(r2.error){toast(r2.error.message,'bad');return}
+     sb.from('blog_suggestions').update({status:'approved',reviewed_at:new Date().toISOString()}).eq('id',x.id)
+     .then(function(){blogSaved('تم اعتماد الاقتراح ونشره')})});
+   };
+   var rj=el('button','btn sm danger','رفض');rj.disabled=!canEdit()||x.status!=='new';
+   rj.onclick=function(){sb.from('blog_suggestions').update({status:'rejected',reviewed_at:new Date().toISOString()}).eq('id',x.id).then(function(){renderSuggestions();toast('تم رفض الاقتراح')})};
+   c.append(ap,document.createTextNode(' '),rj);box.appendChild(c);
+  });
+ });
+}
