@@ -104,16 +104,49 @@ def area_options():
   out.append(f'<optgroup label="الوحدة المحلية: {e(unit)}">{opts}</optgroup>')
  out.append('<optgroup label="غير مذكورة"><option value="أخرى / عزبة أو منطقة غير مذكورة">أخرى / عزبة أو منطقة غير مذكورة</option></optgroup>')
  return "".join(out)
+def share_caption(p,excerpt_limit=180):
+ """Ready caption making clear this is an article, in a few short lines
+ (user request 2026-12-29): label, title, up to two short excerpt lines,
+ then the link. Facebook/LinkedIn ignore prefilled text and read the page's
+ og:title/og:description instead, so those carry the same «مقال» label."""
+ url=f"{BASE}/blog/{p['slug']}/"; title=(p.get("title") or "").strip()
+ excerpt=re.sub(r"\*\*([^*]+)\*\*",r"\1",p.get("excerpt") or "")
+ excerpt=re.sub(r"\[([^\]]+)\]\([^)]+\)",r"\1",excerpt)
+ excerpt=re.sub(r"\s+"," ",excerpt).strip()
+ lines=[]
+ for sentence in re.split(r"(?<=[.؟!])\s+",excerpt):
+  sentence=sentence.strip()
+  if not sentence: continue
+  if sum(len(x) for x in lines)+len(sentence)>excerpt_limit:
+   room=excerpt_limit-sum(len(x) for x in lines)
+   if room>30: lines.append(sentence[:room].rsplit(" ",1)[0].rstrip("،,")+"…")
+   break
+  lines.append(sentence)
+  if len(lines)>=2: break
+ # One long sentence reads as a wall in a caption; break it at the comma
+ # nearest its middle so the excerpt is two short lines.
+ if len(lines)==1 and len(lines[0])>75 and "،" in lines[0]:
+  s=lines[0]; cuts=[m.start() for m in re.finditer("،",s)]
+  cut=min(cuts,key=lambda i:abs(i-len(s)//2))
+  lines=[s[:cut+1].strip(),s[cut+1:].strip()]
+ caption="\n".join([f"📝 مقال جديد | دليل المحلة الكبرى",f"«{title}»"]+lines+["👇 اقرأ المقال كاملاً من هنا:",url])
+ return caption
 def share_html(p):
- """Social share row at the end of every article (user request 2026-12-29)."""
- url=f"{BASE}/blog/{p['slug']}/"; title=p.get("title","")
- u=urllib.parse.quote(url,safe=""); t=urllib.parse.quote(title,safe="")
- links=[("واتساب",f"https://wa.me/?text={t}%20{u}"),("فيسبوك",f"https://www.facebook.com/sharer/sharer.php?u={u}"),("إكس",f"https://twitter.com/intent/tweet?text={t}&url={u}"),("تيليجرام",f"https://t.me/share/url?url={u}&text={t}"),("لينكدإن",f"https://www.linkedin.com/sharing/share-offsite/?url={u}")]
+ """Social share row at the end of every article (user request 2026-12-29),
+ prefilled with share_caption() wherever the platform accepts text."""
+ url=f"{BASE}/blog/{p['slug']}/"
+ caption=share_caption(p); short=share_caption(p,excerpt_limit=80)
+ # Platforms that take url separately get the caption without its link line.
+ no_url=lambda c:c.rsplit("\n",1)[0]
+ q=lambda s:urllib.parse.quote(s,safe="")
+ links=[("واتساب",f"https://wa.me/?text={q(caption)}"),("فيسبوك",f"https://www.facebook.com/sharer/sharer.php?u={q(url)}"),("إكس",f"https://twitter.com/intent/tweet?text={q(no_url(short))}&url={q(url)}"),("تيليجرام",f"https://t.me/share/url?url={q(url)}&text={q(no_url(caption))}"),("لينكدإن",f"https://www.linkedin.com/sharing/share-offsite/?url={q(url)}")]
  btns="".join(f'<a class="btn" href="{href}" target="_blank" rel="noopener noreferrer" aria-label="شارك على {name}">{name}</a>' for name,href in links)
+ preview="<br>".join(e(line) for line in caption.splitlines())
  return (f'<section aria-label="شارك المقال" style="margin-top:2rem;padding-top:1.25rem;border-top:1px solid #d8e2dc">'
   f'<h2 style="margin:0 0 .75rem">شارك المقال</h2>'
+  f'<p style="margin:0 0 .75rem;padding:.75rem 1rem;border:1px solid #d8e2dc;border-radius:.5rem;line-height:1.9">{preview}</p>'
   f'<div style="display:flex;flex-wrap:wrap;gap:.5rem">{btns}'
-  f'<button class="btn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'{url}\').then(()=>this.textContent=\'تم نسخ الرابط ✓\')">نسخ الرابط</button></div></section>')
+  f'<button class="btn" type="button" data-caption="{e(caption)}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.caption).then(()=>this.textContent=\'تم نسخ الكابشن ✓\')">نسخ الكابشن والرابط</button></div></section>')
 
 def build():
  posts=[p for p in sync() if p.get("status","published")=="published" and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*",p.get("slug",""))]
@@ -128,7 +161,7 @@ def build():
   paras=render_body(p.get("body",""))
   ld={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p.get("excerpt",""),"datePublished":p.get("published_at"),"dateModified":p.get("updated_at") or p.get("published_at"),"inLanguage":"ar-EG","publisher":{"@type":"Organization","name":"دليل المحلة الكبرى"}}
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
-  open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"]+" | دليل المحلة الكبرى",p.get("excerpt") or p["title"],2,f'blog/{p["slug"]}/',
+  open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"]+" | دليل المحلة الكبرى","مقال من دليل المحلة الكبرى: "+(p.get("excerpt") or p["title"]),2,f'blog/{p["slug"]}/',
    f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld))
  suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read().replace("<!--AREA_OPTIONS-->",area_options())
  os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
