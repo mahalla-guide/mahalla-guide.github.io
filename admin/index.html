@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261229-6">
+<link rel="stylesheet" href="admin.css?v=20261229-7">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261229-6" defer></script>
+<script src="admin.js?v=20261229-7" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -336,7 +336,7 @@
 <section id="view-blog" hidden aria-labelledby="h-blog">
 <div class="page-head"><h1 id="h-blog">المقالات</h1><button class="btn pri" id="blog-new" type="button">مقال جديد</button></div>
 <p class="mute">النشر والتعديل والحذف من هنا، ثم يبدأ بناء الموقع تلقائياً ويظهر خلال دقائق.</p>
-<h2>اقتراحات الزوار</h2><div id="blog-suggestions"></div><h2>المقالات</h2><p id="blog-msg" class="msg" role="alert"></p><div id="blog-list"></div>
+<h2>اقتراحات الزوار</h2><div class="toolbar"><label class="field">حالة الاقتراح<select id="suggestion-status-filter"><option value="all">الكل</option><option value="pending">جديد — بانتظار المراجعة</option><option value="approved">تم النشر (معتمد)</option><option value="rejected">مرفوض</option></select></label></div><div id="blog-suggestions"></div><h2>المقالات</h2><div class="toolbar"><label class="field">حالة المقال<select id="blog-status-filter"><option value="all">الكل</option><option value="published">تم النشر — ظاهر للزوار</option><option value="draft">مسودة — غير ظاهرة</option><option value="hidden">مخفي — غير ظاهر</option></select></label></div><p id="blog-msg" class="msg" role="alert"></p><div id="blog-list"></div>
 <form id="blog-form" class="card" hidden>
 <h2 id="blog-form-title">مقال جديد</h2><input type="hidden" id="blog-id">
 <label>العنوان<input id="blog-title" required></label>
