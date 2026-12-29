@@ -43,4 +43,7 @@ assert "og-ar.png" in page  # default share image preserved
 src = (root / "scripts/build_blog.py").read_text(encoding="utf-8")
 for needle in ["article-hero", "blog-card-img", 'ld["image"]', "image_url"]:
     assert needle in src, needle
+# Validator allowlist: blog hero/card <img src> lives in Supabase Storage.
+validate = (root / "tests/validate.py").read_text(encoding="utf-8")
+assert r"icpqzsemkqnelijqzllh\.supabase\.co/storage/v1/object/public/blog-images/" in validate
 print("blog image upload ok")
