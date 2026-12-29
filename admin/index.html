@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261229-2">
+<link rel="stylesheet" href="admin.css?v=20261229-3">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261229-2" defer></script>
+<script src="admin.js?v=20261229-3" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -344,7 +344,7 @@
 <label>ملخص<input id="blog-excerpt"></label>
 <label>النص<textarea id="blog-body" rows="14" required></textarea></label>
 <label>الحالة<select id="blog-status"><option value="draft">مسودة</option><option value="published">منشور</option></select></label>
-<button class="btn pri" type="submit">حفظ ونشر التحديث</button> <button class="btn" type="button" id="blog-cancel">إلغاء</button>
+<button class="btn pri" type="submit">حفظ ونشر التحديث</button> <button class="btn" type="button" id="blog-cancel">إلغاء</button> <button class="btn danger" type="button" id="blog-hide" hidden>إخفاء (إلغاء النشر)</button>
 </form></section>
 <section id="view-settings" hidden aria-labelledby="h-settings">
   <div class="page-head"><h1 id="h-settings">الإعدادات والمساعدة</h1></div>
