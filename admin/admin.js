@@ -84,7 +84,7 @@ function init(){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
-    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261228-4').then(function(m){
+    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261229-1').then(function(m){
       businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}},canExport:function(){return canEdit()}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       var session=r.data&&r.data.session;
@@ -156,7 +156,7 @@ window.addEventListener('hashchange',function(){
 function route(){
   var h=location.hash.replace(/^#\/?/,'').split('/'),v=h[0]||'overview';
   lastHash=location.hash;
-  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',control:'التحكم والنشر',import:'استيراد الأنشطة',users:'المستخدمون والصلاحيات',categories:'القطاعات',locations:'المدن والقرى',notifications:'الإشعارات والمراقبة',settings:'الإعدادات والمساعدة'};
+  var names={overview:'الرئيسية',requests:'طلبات الإضافة',businesses:'الأنشطة المنشورة',control:'التحكم والنشر',import:'استيراد الأنشطة',users:'المستخدمون والصلاحيات',categories:'القطاعات',locations:'المدن والقرى',notifications:'الإشعارات والمراقبة',settings:'الإعدادات والمساعدة',blog:'المقالات'};
   if(!names[v])v='overview';
   var crumbs=[['الرئيسية','#/overview']];
   if(v==='requests'&&h[1]){var r=findReq(decodeURIComponent(h[1]));
@@ -168,14 +168,14 @@ function route(){
   document.title=names[v]+' | دليل المحلة الكبرى';
   if(businessExport)businessExport.route(v==='businesses');
   if(v==='overview')renderOverview();if(v==='requests')renderRows();
-  if(v==='users'){if(!isOwner()){go('#/overview');return}renderUsers()} if(v==='import'){if(!canEdit()){go('#/overview');return}renderImport()} if(v==='control')renderControl();if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(function(){loadOverrides(renderBiz)});if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
+  if(v==='users'){if(!isOwner()){go('#/overview');return}renderUsers()} if(v==='import'){if(!canEdit()){go('#/overview');return}renderImport()} if(v==='control')renderControl();if(v==='blog')renderBlog();if(v==='notifications')renderNotif();if(v==='businesses')ensureDir(function(){loadOverrides(renderBiz)});if(v==='categories')ensureDir(renderCats);if(v==='locations')ensureDir(renderLocs);
   closeMenu();$('main').focus({preventScroll:true});window.scrollTo(0,0);
 }
 function setCrumbs(c){var n=$('crumbs');n.innerHTML='';c.forEach(function(x,i){
   var last=i===c.length-1;
   if(x[1]&&!last){var a=el('a',null,x[0]);a.href=x[1];n.appendChild(a)}else{var s=el('span',last?'cur':null,x[0]);if(last)s.setAttribute('aria-current','page');n.appendChild(s)}
   if(!last)n.appendChild(el('span','sep','›'))})}
-function showView(v){['overview','requests','detail','businesses','control','import','users','categories','locations','notifications','settings'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
+function showView(v){['overview','requests','detail','businesses','control','import','users','categories','locations','notifications','settings','blog'].forEach(function(x){$('view-'+x).hidden=(x!==v)});
   var navk=v==='detail'?'requests':v;
   [].forEach.call(document.querySelectorAll('[data-nav]'),function(a){if(a.getAttribute('data-nav')===navk)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 function findReq(no){return rows.filter(function(r){return r.request_no===no})[0]}
@@ -1173,3 +1173,39 @@ $('imp-run').addEventListener('click',function(){
 
 init();
 })();
+
+/* blog admin */
+var blogPosts=[];
+function renderBlog(){
+ setMsg('blog-msg','جارٍ التحميل…');
+ sb.from('blog_posts').select('*').order('updated_at',{ascending:false}).then(function(r){
+  if(r.error){setMsg('blog-msg','تعذر تحميل المقالات: '+r.error.message);return}
+  blogPosts=r.data||[];setMsg('blog-msg','');
+  var box=$('blog-list');box.innerHTML='';
+  if(!blogPosts.length)box.innerHTML='<div class="empty">لا مقالات بعد.</div>';
+  blogPosts.forEach(function(p){
+   var c=el('div','card');c.innerHTML='<h2>'+esc(p.title)+'</h2><p class="mute">'+esc(p.status==='published'?'منشور':'مسودة')+' · <span dir="ltr">/blog/'+esc(p.slug)+'/</span></p><p>'+esc(p.excerpt||'')+'</p>';
+   var ed=el('button','btn sm','تعديل');ed.disabled=!canEdit();ed.onclick=function(){editBlog(p)};
+   var del=el('button','btn sm danger','حذف');del.disabled=!canEdit();del.onclick=function(){deleteBlog(p)};
+   var pub=el('button','btn sm pri',p.status==='published'?'إلغاء النشر':'نشر');pub.disabled=!canEdit();pub.onclick=function(){toggleBlog(p)};
+   c.append(ed,document.createTextNode(' '),pub,document.createTextNode(' '),del);box.appendChild(c);
+  });
+ });
+}
+function editBlog(p){$('blog-form').hidden=false;$('blog-form-title').textContent=p?'تعديل مقال':'مقال جديد';
+ $('blog-id').value=p?p.id:'';$('blog-title').value=p?p.title:'';$('blog-slug').value=p?p.slug:'';
+ $('blog-excerpt').value=p?(p.excerpt||''):'';$('blog-body').value=p?p.body:'';$('blog-status').value=p?p.status:'draft';$('blog-title').focus()}
+function blogSaved(msg){toast(msg);$('blog-form').hidden=true;renderBlog();triggerPublish('blog-admin').then(function(ok){toast(ok?'بدأ نشر تحديث المقالات':'سيظهر التحديث في النشر المجدول خلال 5 دقائق',ok?'ok':'bad')})}
+function toggleBlog(p){var st=p.status==='published'?'draft':'published';
+ sb.from('blog_posts').update({status:st,published_at:st==='published'?new Date().toISOString():p.published_at,updated_at:new Date().toISOString()}).eq('id',p.id)
+ .then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved(st==='published'?'تم نشر المقال':'تم إلغاء النشر')})}
+function deleteBlog(p){confirmBox('حذف المقال','سيُحذف «'+p.title+'» نهائياً من الموقع.','حذف').then(function(ok){if(!ok)return;
+ sb.from('blog_posts').delete().eq('id',p.id).then(function(r){if(r.error)toast(r.error.message,'bad');else blogSaved('تم حذف المقال')})})}
+$('blog-new').addEventListener('click',function(){editBlog(null)});
+$('blog-cancel').addEventListener('click',function(){$('blog-form').hidden=true});
+$('blog-form').addEventListener('submit',function(ev){ev.preventDefault();if(!canEdit())return;
+ var row={title:$('blog-title').value.trim(),slug:$('blog-slug').value.trim(),excerpt:$('blog-excerpt').value.trim(),body:$('blog-body').value.trim(),status:$('blog-status').value,updated_at:new Date().toISOString()};
+ if(row.status==='published')row.published_at=new Date().toISOString();
+ var id=$('blog-id').value;var q=id?sb.from('blog_posts').update(row).eq('id',id):sb.from('blog_posts').insert(row);
+ q.then(function(r){if(r.error)toast('تعذر الحفظ: '+r.error.message,'bad');else blogSaved('تم حفظ المقال')});
+});

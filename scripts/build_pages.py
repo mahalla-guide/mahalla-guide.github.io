@@ -5,6 +5,7 @@ URLs use stable record IDs (v001/u001/h001) — robust against Arabic-slug colli
 import json, os, html
 
 from brand_identity import brand_html
+import build_blog
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TODAY = "2026-12-09"
@@ -60,7 +61,7 @@ def head(title, desc, depth, path="", noindex=False):
 <header class="hdr"><div class="wrap">
 <a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}contact/">تواصل معنا</a>
+<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>
@@ -70,7 +71,7 @@ def head(title, desc, depth, path="", noindex=False):
 def foot(depth):
     base = "../" * depth
     return f"""</main>
-<footer class="ftr"><div class="wrap"><p><a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><p><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>
 """
@@ -114,7 +115,12 @@ def sitemap_entries():
     if os.path.exists(du):
         for it in json.load(open(du,encoding="utf-8")):
             entries.append(it if isinstance(it,dict) else {"url":it,"lastmod":None})
-    seen={}; 
+    try:
+        entries.append({"url":"/blog/","lastmod":None})
+        for bp in build_blog.load_local():
+            if bp.get("status","published")=="published": entries.append({"url":"/blog/"+bp["slug"]+"/","lastmod":str(bp.get("updated_at") or bp.get("published_at") or "")[:10] or None})
+    except Exception: pass
+    seen={};
     for en in entries: seen[en["url"]]=en
     return [seen[k] for k in sorted(seen)]
 def write_sitemap():
@@ -394,3 +400,7 @@ contact += foot(1)
 write("contact/index.html", contact)
 write_sitemap()
 print("contact page built")
+
+build_blog.build()
+write_sitemap()
+print("blog built + sitemap")
