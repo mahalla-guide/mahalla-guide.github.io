@@ -99,11 +99,11 @@ def sources_html(srcs, docs):
 written = []
 def sitemap_entries():
     """Honest lastmod: business/category from record dates; village from its newest
-    record; static pages omit lastmod. Empty villages + /browse/ excluded (noindex)."""
+    record; static pages omit lastmod. Empty villages + noindex pages (/browse/, /favorites/) excluded."""
     entries=[{"url":"/","lastmod":None}]
     for w in written:
         u="/"+w.replace("index.html","")
-        if u=="/browse/": continue
+        if u in ("/browse/", "/favorites/"): continue  # noindex pages never enter the sitemap
         if u.startswith("/village/"):
             vid=u.split("/")[2]; recs=BIZ_BY_VILLAGE.get(vid,[])
             if not recs: continue
