@@ -204333,6 +204333,3456 @@
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-29",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90565",
+      "slug": "b90565",
+      "name_ar": "صيدلية الدكتور محمد عبدربه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية الدكتور محمد عبدربه — صيدلية في مدينة المحلة الكبرى، العنوان: كفر دمتنوا شارع صيدلية الدكتور، محمد الديب، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "كفر دمتنوا شارع صيدلية الدكتور، محمد الديب، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%B1%D8%A8%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%B1%D8%A8%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%B1%D8%A8%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row2",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90566",
+      "slug": "b90566",
+      "name_ar": "صيدلية د محمد الجبه Mohamed Algoba pharmacy",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية د محمد الجبه Mohamed Algoba pharmacy — صيدلية في مدينة المحلة الكبرى، العنوان: Zamzan street شارع زمزم شارع السيد عزيز Said Azeez St, طريق المحلة - المنصورة، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "Zamzan street شارع زمزم شارع السيد عزيز Said Azeez St, طريق المحلة - المنصورة، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%AC%D8%A8%D9%87%20Mohamed%20Algoba%20pharmacy%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%AC%D8%A8%D9%87%20Mohamed%20Algoba%20pharmacy%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%AC%D8%A8%D9%87%20Mohamed%20Algoba%20pharmacy%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row3",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90567",
+      "slug": "b90567",
+      "name_ar": "صيدليه مصطفى الحلو",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدليه مصطفى الحلو — صيدلية في مدينة المحلة الكبرى، العنوان: X527+X2X، مكة المكرمة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745082، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X527+X2X، مكة المكرمة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745082، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D8%AD%D9%84%D9%88%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D8%AD%D9%84%D9%88%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D8%AD%D9%84%D9%88%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row4",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90568",
+      "slug": "b90568",
+      "name_ar": "صيدلية د/ جلال",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية د/ جلال — نشاط محلي في مدينة المحلة الكبرى، العنوان: X552+G7C, Halmi Eed Amtadad Al Mansour, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742206، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "نشاط محلي",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X552+G7C, Halmi Eed Amtadad Al Mansour, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742206، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF/%20%D8%AC%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF/%20%D8%AC%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF/%20%D8%AC%D9%84%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row5",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90569",
+      "slug": "b90569",
+      "name_ar": "صيدلية د.هيثم مصطفى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية د.هيثم مصطفى — صيدلية في مدينة المحلة الكبرى، العنوان: X555+3X7، أبو ميراي، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745127، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X555+3X7، أبو ميراي، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745127، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%D9%87%D9%8A%D8%AB%D9%85%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%D9%87%D9%8A%D8%AB%D9%85%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%D9%87%D9%8A%D8%AB%D9%85%20%D9%85%D8%B5%D8%B7%D9%81%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row7",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90570",
+      "slug": "b90570",
+      "name_ar": "صيدلية دكتور هيثم",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية دكتور هيثم — صيدلية في مدينة المحلة الكبرى، العنوان: X573+RW8, امام قاعة افراح الفندقية بجوار نقابة صيادلة, قسم ثان المحلة الكبرى، كفر الشيخ، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X573+RW8, امام قاعة افراح الفندقية بجوار نقابة صيادلة, قسم ثان المحلة الكبرى، كفر الشيخ، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%87%D9%8A%D8%AB%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%87%D9%8A%D8%AB%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%87%D9%8A%D8%AB%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row8",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90571",
+      "slug": "b90571",
+      "name_ar": "صيدلية د. شيرين زيادة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية د. شيرين زيادة — صيدلية في مدينة المحلة الكبرى، العنوان: عباس صقر،، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "عباس صقر،، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%B4%D9%8A%D8%B1%D9%8A%D9%86%20%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row10",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90572",
+      "slug": "b90572",
+      "name_ar": "صيدلية دكتور جمال الجديدة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية دكتور جمال الجديدة — صيدلية في مدينة المحلة الكبرى، العنوان: X537+R66، شارع الجمهورية، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745145، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X537+R66، شارع الجمهورية، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745145، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AC%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AC%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AC%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row11",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90573",
+      "slug": "b90573",
+      "name_ar": "صيدلية د. محمد",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية د. محمد — صيدلية في مدينة المحلة الكبرى، العنوان: شارع أبو زيد, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745366، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع أبو زيد, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745366، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row12",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90574",
+      "slug": "b90574",
+      "name_ar": "شارع ال فاعي عوضين",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شارع ال فاعي عوضين — مطعم إفطار متأخر في مدينة المحلة الكبرى، العنوان: سكة طنطا، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، الغربية،، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم إفطار متأخر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "سكة طنطا، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، الغربية،، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%20%D9%81%D8%A7%D8%B9%D9%8A%20%D8%B9%D9%88%D8%B6%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%20%D9%81%D8%A7%D8%B9%D9%8A%20%D8%B9%D9%88%D8%B6%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%20%D9%81%D8%A7%D8%B9%D9%8A%20%D8%B9%D9%88%D8%B6%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row14",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90575",
+      "slug": "b90575",
+      "name_ar": "Chicken Rizo",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Chicken Rizo — مطعم وجبات سريعة في مدينة المحلة الكبرى، العنوان: X545+2G6، الشهيد طه عبد السلام، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية 6745046، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم وجبات سريعة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X545+2G6، الشهيد طه عبد السلام، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية 6745046، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Chicken%20Rizo%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Chicken%20Rizo%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Chicken%20Rizo%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row16",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90576",
+      "slug": "b90576",
+      "name_ar": "صيدلية الهدى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية الهدى — صيدلية في مدينة المحلة الكبرى، العنوان: منشية البكرى، شارع المأمون، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6744111، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشية البكرى، شارع المأمون، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6744111، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%87%D8%AF%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%87%D8%AF%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%87%D8%AF%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row17",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90577",
+      "slug": "b90577",
+      "name_ar": "صيدلية د. أحمد عبدالناصر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية د. أحمد عبدالناصر — صيدلية في مدينة المحلة الكبرى، العنوان: X542+82C، شارع الارسال التلفزيوني، بلقينا، قسم ثان المحلة الكبرى، محافظة الغربية 6742201، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X542+82C، شارع الارسال التلفزيوني، بلقينا، قسم ثان المحلة الكبرى، محافظة الغربية 6742201، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%86%D8%A7%D8%B5%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%86%D8%A7%D8%B5%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%A3%D8%AD%D9%85%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%86%D8%A7%D8%B5%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row22",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90578",
+      "slug": "b90578",
+      "name_ar": "Dr.Elham Abdallah . Pharmacy",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Dr.Elham Abdallah . Pharmacy — صيدلية في مدينة المحلة الكبرى، العنوان: المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742272، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742272، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Dr.Elham%20Abdallah%20.%20Pharmacy%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Dr.Elham%20Abdallah%20.%20Pharmacy%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Dr.Elham%20Abdallah%20.%20Pharmacy%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row23",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90579",
+      "slug": "b90579",
+      "name_ar": "صيدلية الدليل",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية الدليل — صيدلية في مدينة المحلة الكبرى، العنوان: X546+WCJ، الشورة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745133، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X546+WCJ، الشورة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745133، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row24",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90580",
+      "slug": "b90580",
+      "name_ar": "صيدليه د.احمد الهنيدي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدليه د.احمد الهنيدي — صيدلية في مدينة المحلة الكبرى، العنوان: المحلة الكبرى، المحلة الكبرى (قسم 2)، المحلة الكبرى،، المحلة الكبرى (قسم 2)، ثان المحلة الكبرى، الغربية،، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى، المحلة الكبرى (قسم 2)، المحلة الكبرى،، المحلة الكبرى (قسم 2)، ثان المحلة الكبرى، الغربية،، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87%20%D8%AF.%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%87%D9%86%D9%8A%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87%20%D8%AF.%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%87%D9%86%D9%8A%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D9%87%20%D8%AF.%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%87%D9%86%D9%8A%D8%AF%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row26",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90581",
+      "slug": "b90581",
+      "name_ar": "صيدلية د. علا محمد",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية د. علا محمد — صيدلية في مدينة المحلة الكبرى، العنوان: X566+PRG، أبو حمادة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745233، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X566+PRG، أبو حمادة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745233، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%B9%D9%84%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%B9%D9%84%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%AF.%20%D8%B9%D9%84%D8%A7%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row29",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90582",
+      "slug": "b90582",
+      "name_ar": "صيدلية الدكتور خالد ناصف",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية الدكتور خالد ناصف — صيدلية في مدينة المحلة الكبرى، العنوان: X573+7JX، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742236، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X573+7JX، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742236، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AE%D8%A7%D9%84%D8%AF%20%D9%86%D8%A7%D8%B5%D9%81%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AE%D8%A7%D9%84%D8%AF%20%D9%86%D8%A7%D8%B5%D9%81%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AE%D8%A7%D9%84%D8%AF%20%D9%86%D8%A7%D8%B5%D9%81%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row33",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90583",
+      "slug": "b90583",
+      "name_ar": "شيف افراح",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شيف افراح — مطعم لحم بقر كوري في مدينة المحلة الكبرى، العنوان: شارع البحر، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742368، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم لحم بقر كوري",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع البحر، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742368، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%8A%D9%81%20%D8%A7%D9%81%D8%B1%D8%A7%D8%AD%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%8A%D9%81%20%D8%A7%D9%81%D8%B1%D8%A7%D8%AD%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B4%D9%8A%D9%81%20%D8%A7%D9%81%D8%B1%D8%A7%D8%AD%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row34",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90584",
+      "slug": "b90584",
+      "name_ar": "النسايب",
+      "name_en": null,
+      "name_popular": null,
+      "description": "النسايب — مطعم إفطار متأخر في مدينة المحلة الكبرى، العنوان: X546+MCF، فاروق أبو الخير، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745113، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم إفطار متأخر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X546+MCF، فاروق أبو الخير، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745113، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%86%D8%B3%D8%A7%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row39",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90585",
+      "slug": "b90585",
+      "name_ar": "مطعم كيتي للماكولات الشعبيه وجميع اللحوم",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم كيتي للماكولات الشعبيه وجميع اللحوم — مطعم عائلي في مدينة المحلة الكبرى، العنوان: X567+PRJ، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745367، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم عائلي",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X567+PRJ، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745367، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%83%D9%8A%D8%AA%D9%8A%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D9%88%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%83%D9%8A%D8%AA%D9%8A%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D9%88%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%83%D9%8A%D8%AA%D9%8A%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D9%88%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D9%84%D8%AD%D9%88%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row40",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90586",
+      "slug": "b90586",
+      "name_ar": "كشري عبده الروبي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "كشري عبده الروبي — مطعم في مدينة المحلة الكبرى، العنوان: شارع وابور الثلج, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6746004، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع وابور الثلج, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6746004، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B4%D8%B1%D9%8A%20%D8%B9%D8%A8%D8%AF%D9%87%20%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B4%D8%B1%D9%8A%20%D8%B9%D8%A8%D8%AF%D9%87%20%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%83%D8%B4%D8%B1%D9%8A%20%D8%B9%D8%A8%D8%AF%D9%87%20%D8%A7%D9%84%D8%B1%D9%88%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row41",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90587",
+      "slug": "b90587",
+      "name_ar": "عبد الجواد للأمن الغذائى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عبد الجواد للأمن الغذائى — متجر الدجاج في مدينة المحلة الكبرى، العنوان: X545+GFR, Mahmoud Al Atrabi, المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية 6745104، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "متجر الدجاج",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X545+GFR, Mahmoud Al Atrabi, المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية 6745104، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%AF%20%D9%84%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%AF%20%D9%84%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AC%D9%88%D8%A7%D8%AF%20%D9%84%D9%84%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row42",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90588",
+      "slug": "b90588",
+      "name_ar": "مطعم نور الرحمن للموكلات الشعبيه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم نور الرحمن للموكلات الشعبيه — مطعم في مدينة المحلة الكبرى، العنوان: X534+J94، عطية أبو عثمان، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745011، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X534+J94، عطية أبو عثمان، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745011، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D9%84%D9%84%D9%85%D9%88%D9%83%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D9%84%D9%84%D9%85%D9%88%D9%83%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%86%D9%88%D8%B1%20%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D9%84%D9%84%D9%85%D9%88%D9%83%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row43",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90589",
+      "slug": "b90589",
+      "name_ar": "مطعم ابو احمد للماكولات الشعبيه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم ابو احمد للماكولات الشعبيه — مطعم في مدينة المحلة الكبرى، العنوان: شارع عشره, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742281، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع عشره, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742281، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D8%A8%D9%88%20%D8%A7%D8%AD%D9%85%D8%AF%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D8%A8%D9%88%20%D8%A7%D8%AD%D9%85%D8%AF%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D8%A8%D9%88%20%D8%A7%D8%AD%D9%85%D8%AF%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row47",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90590",
+      "slug": "b90590",
+      "name_ar": "رضوان إبراهيم",
+      "name_en": null,
+      "name_popular": null,
+      "description": "رضوان إبراهيم — مطعم في مدينة المحلة الكبرى، العنوان: X558+V68، رضوان، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745356، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X558+V68، رضوان، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745356، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B1%D8%B6%D9%88%D8%A7%D9%86%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B1%D8%B6%D9%88%D8%A7%D9%86%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B1%D8%B6%D9%88%D8%A7%D9%86%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row48",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90591",
+      "slug": "b90591",
+      "name_ar": "ابواحمد",
+      "name_en": null,
+      "name_popular": null,
+      "description": "ابواحمد — مطعم في مدينة المحلة الكبرى، العنوان: X563+WGX شارع المسيرى، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742265، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X563+WGX شارع المسيرى، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742265، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%A8%D9%88%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%A8%D9%88%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%A8%D9%88%D8%A7%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row50",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90592",
+      "slug": "b90592",
+      "name_ar": "مطعم الحراق",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم الحراق — مطعم وجبات سريعة في مدينة المحلة الكبرى، العنوان: صلاح منصور، المحلة الكبرى (قسم 2)، مركز المحله الكبرى،، محافظة الغربية 6742251، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم وجبات سريعة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "صلاح منصور، المحلة الكبرى (قسم 2)، مركز المحله الكبرى،، محافظة الغربية 6742251، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row51",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90593",
+      "slug": "b90593",
+      "name_ar": "صيدلية شفاء ودواء",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية شفاء ودواء — صيدلية في مدينة المحلة الكبرى، العنوان: X524+CFW، الحاج محمود، المح، قسم ثان المحلة الكبرى، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X524+CFW، الحاج محمود، المح، قسم ثان المحلة الكبرى، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D9%81%D8%A7%D8%A1%20%D9%88%D8%AF%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D9%81%D8%A7%D8%A1%20%D9%88%D8%AF%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D9%81%D8%A7%D8%A1%20%D9%88%D8%AF%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row53",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90594",
+      "slug": "b90594",
+      "name_ar": "صيدلية رزيق",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية رزيق — صيدلية في مدينة المحلة الكبرى، العنوان: 38 شارع جمال عبد الناصر، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6744110، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "38 شارع جمال عبد الناصر، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6744110، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B1%D8%B2%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B1%D8%B2%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B1%D8%B2%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row55",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90595",
+      "slug": "b90595",
+      "name_ar": "صيدلية فتحي الكاشوري",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية فتحي الكاشوري — صيدلية في مدينة المحلة الكبرى، العنوان: X528+Q7G، شارع سكة زفتى،، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X528+Q7G، شارع سكة زفتى،، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%81%D8%AA%D8%AD%D9%8A%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%81%D8%AA%D8%AD%D9%8A%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%81%D8%AA%D8%AD%D9%8A%20%D8%A7%D9%84%D9%83%D8%A7%D8%B4%D9%88%D8%B1%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row57",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90596",
+      "slug": "b90596",
+      "name_ar": "Nemo",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Nemo — مطعم في مدينة المحلة الكبرى، العنوان: X534+29P، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745005، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X534+29P، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745005، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Nemo%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Nemo%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Nemo%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row58",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90597",
+      "slug": "b90597",
+      "name_ar": "صيدلية ماهر (تأمين صحي)",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية ماهر (تأمين صحي) — صيدلية في مدينة المحلة الكبرى، العنوان: شارع وابور النور, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745367، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع وابور النور, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745367، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%85%D8%A7%D9%87%D8%B1%20%28%D8%AA%D8%A3%D9%85%D9%8A%D9%86%20%D8%B5%D8%AD%D9%8A%29%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%85%D8%A7%D9%87%D8%B1%20%28%D8%AA%D8%A3%D9%85%D9%8A%D9%86%20%D8%B5%D8%AD%D9%8A%29%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D9%85%D8%A7%D9%87%D8%B1%20%28%D8%AA%D8%A3%D9%85%D9%8A%D9%86%20%D8%B5%D8%AD%D9%8A%29%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row60",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90598",
+      "slug": "b90598",
+      "name_ar": "صيدلية الريان",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية الريان — صيدلية في مدينة المحلة الكبرى، العنوان: مسجد الرحمة، المحلة الكبرى (قسم 2)، المحلة الكبرى،، المحلة الكبرى (قسم 2)، ثان المحلة الكبرى، الغربية،، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مسجد الرحمة، المحلة الكبرى (قسم 2)، المحلة الكبرى،، المحلة الكبرى (قسم 2)، ثان المحلة الكبرى، الغربية،، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row68",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90599",
+      "slug": "b90599",
+      "name_ar": "مطعم بيتزا",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم بيتزا — مطعم بيتزا في مدينة المحلة الكبرى، العنوان: X574+C8H المنشيه الجديده امتداد قادوس، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742251، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم بيتزا",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X574+C8H المنشيه الجديده امتداد قادوس، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742251، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row72",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90600",
+      "slug": "b90600",
+      "name_ar": "مكة للكشري و المكرونة و المشويات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مكة للكشري و المكرونة و المشويات — مطعم في مدينة المحلة الكبرى، العنوان: X537+83P، ثابت، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745085، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X537+83P، ثابت، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745085، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%A9%20%D9%84%D9%84%D9%83%D8%B4%D8%B1%D9%8A%20%D9%88%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9%20%D9%88%20%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%A9%20%D9%84%D9%84%D9%83%D8%B4%D8%B1%D9%8A%20%D9%88%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9%20%D9%88%20%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%A9%20%D9%84%D9%84%D9%83%D8%B4%D8%B1%D9%8A%20%D9%88%20%D8%A7%D9%84%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9%20%D9%88%20%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row74",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90601",
+      "slug": "b90601",
+      "name_ar": "عبودة للماكولات الشعبية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عبودة للماكولات الشعبية — مطعم في مدينة المحلة الكبرى، العنوان: X535+J6F، عباس صقر، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745025، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X535+J6F، عباس صقر، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745025، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%A8%D9%88%D8%AF%D8%A9%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%A8%D9%88%D8%AF%D8%A9%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D8%A8%D9%88%D8%AF%D8%A9%20%D9%84%D9%84%D9%85%D8%A7%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row81",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90602",
+      "slug": "b90602",
+      "name_ar": "مطعم القمة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم القمة — مطعم في مدينة المحلة الكبرى، العنوان: السبع بنات، المحلة الكبرى (قسم 2، ،، مركز المحله الكبرى، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "السبع بنات، المحلة الكبرى (قسم 2، ،، مركز المحله الكبرى، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%82%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row82",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90603",
+      "slug": "b90603",
+      "name_ar": "مطعم محطه توتال",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم محطه توتال — مطعم في مدينة المحلة الكبرى، العنوان: X45R+CW2، طريق طنطا - المحلة الكبري، الدائرى، قسم ثان المحلة الكبرى، محافظة الغربية 6740003، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X45R+CW2، طريق طنطا - المحلة الكبري، الدائرى، قسم ثان المحلة الكبرى، محافظة الغربية 6740003، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%85%D8%AD%D8%B7%D9%87%20%D8%AA%D9%88%D8%AA%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%85%D8%AD%D8%B7%D9%87%20%D8%AA%D9%88%D8%AA%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D9%85%D8%AD%D8%B7%D9%87%20%D8%AA%D9%88%D8%AA%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row84",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90604",
+      "slug": "b90604",
+      "name_ar": "Lychee",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Lychee — مطعم كريب في مدينة المحلة الكبرى، العنوان: منشية البكري، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6744105، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم كريب",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشية البكري، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6744105، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lychee%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Lychee%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Lychee%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row86",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90605",
+      "slug": "b90605",
+      "name_ar": "مطعم جنش للمشويات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم جنش للمشويات — مطعم دجاج في مدينة المحلة الكبرى، العنوان: المحلة الكبرى، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، المحلة الكبرى (قسم 2)، ثان المحلة الكبرى، الغربية،، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم دجاج",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، المحلة الكبرى (قسم 2)، ثان المحلة الكبرى، الغربية،، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%AC%D9%86%D8%B4%20%D9%84%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%AC%D9%86%D8%B4%20%D9%84%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%AC%D9%86%D8%B4%20%D9%84%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row89",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90606",
+      "slug": "b90606",
+      "name_ar": "مطعم الباشا المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم الباشا المحلة الكبرى — مطعم وجبات سريعة في مدينة المحلة الكبرى، العنوان: X567+QR8، شارع وابور النور، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745366، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم وجبات سريعة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X567+QR8، شارع وابور النور، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745366، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row90",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90607",
+      "slug": "b90607",
+      "name_ar": "صيدلية شاروبيم",
+      "name_en": null,
+      "name_popular": null,
+      "description": "صيدلية شاروبيم — صيدلية في مدينة المحلة الكبرى، العنوان: شارع وابور النور، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6746004، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "صيدلية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع وابور النور، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6746004، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D8%A7%D8%B1%D9%88%D8%A8%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D8%A7%D8%B1%D9%88%D8%A8%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9%20%D8%B4%D8%A7%D8%B1%D9%88%D8%A8%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row102",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90608",
+      "slug": "b90608",
+      "name_ar": "مطعم القمه للمأكولات الشعبيه بالعباسى الجديد المحله الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم القمه للمأكولات الشعبيه بالعباسى الجديد المحله الكبرى — مطعم في مدينة المحلة الكبرى، العنوان: X575+RMR, Naman Al Aasar, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742341، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X575+RMR, Naman Al Aasar, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742341، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%82%D9%85%D9%87%20%D9%84%D9%84%D9%85%D8%A3%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A8%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%89%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%82%D9%85%D9%87%20%D9%84%D9%84%D9%85%D8%A3%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A8%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%89%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%82%D9%85%D9%87%20%D9%84%D9%84%D9%85%D8%A3%D9%83%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A%D9%87%20%D8%A8%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%89%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row120",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90609",
+      "slug": "b90609",
+      "name_ar": "Fawry plus elmahalla",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Fawry plus elmahalla — خدمة معاملات تجارية بين الشركات في مدينة المحلة الكبرى، العنوان: شارع البندر، المحلة الكبرى (قسم 2)، قسم أول المحلة الكبرى، محافظة الغربية 6760011، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "financial-services",
+      "subcategory_slug": null,
+      "specialty": "خدمة معاملات تجارية بين الشركات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع البندر، المحلة الكبرى (قسم 2)، قسم أول المحلة الكبرى، محافظة الغربية 6760011، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Fawry%20plus%20elmahalla%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Fawry%20plus%20elmahalla%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Fawry%20plus%20elmahalla%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row137",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90610",
+      "slug": "b90610",
+      "name_ar": "العباسي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "العباسي — مركز تسوق في مدينة المحلة الكبرى، العنوان: شارع البحر، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "مركز تسوق",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع البحر، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row141",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90611",
+      "slug": "b90611",
+      "name_ar": "الخواجه للمفروشات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "الخواجه للمفروشات — متجر في مدينة المحلة الكبرى، العنوان: X583+PMQ، سوق الجمعة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742194، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X583+PMQ، سوق الجمعة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742194، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%AC%D9%87%20%D9%84%D9%84%D9%85%D9%81%D8%B1%D9%88%D8%B4%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%AC%D9%87%20%D9%84%D9%84%D9%85%D9%81%D8%B1%D9%88%D8%B4%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AE%D9%88%D8%A7%D8%AC%D9%87%20%D9%84%D9%84%D9%85%D9%81%D8%B1%D9%88%D8%B4%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row144",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90612",
+      "slug": "b90612",
+      "name_ar": "د تيمور عبد الحليم",
+      "name_en": null,
+      "name_popular": null,
+      "description": "د تيمور عبد الحليم — طبيب أمراض القلب في مدينة المحلة الكبرى، العنوان: X576+7HG, سكة طنطا،, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "طبيب أمراض القلب",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X576+7HG, سكة طنطا،, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%AF%20%D8%AA%D9%8A%D9%85%D9%88%D8%B1%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%AF%20%D8%AA%D9%8A%D9%85%D9%88%D8%B1%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%AF%20%D8%AA%D9%8A%D9%85%D9%88%D8%B1%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%AD%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row151",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90613",
+      "slug": "b90613",
+      "name_ar": "عيادة د. هشام الدسوقي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عيادة د. هشام الدسوقي — مركز جراحة في مدينة المحلة الكبرى، العنوان: ميدان الشون، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742368، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "مركز جراحة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ميدان الشون، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742368، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D9%87%D8%B4%D8%A7%D9%85%20%D8%A7%D9%84%D8%AF%D8%B3%D9%88%D9%82%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D9%87%D8%B4%D8%A7%D9%85%20%D8%A7%D9%84%D8%AF%D8%B3%D9%88%D9%82%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D9%87%D8%B4%D8%A7%D9%85%20%D8%A7%D9%84%D8%AF%D8%B3%D9%88%D9%82%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row154",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90614",
+      "slug": "b90614",
+      "name_ar": "عيادة الدكتور حسن عماره",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عيادة الدكتور حسن عماره — عيادة جراحة العظام في مدينة المحلة الكبرى، العنوان: المنشيه الجديده، المتفرع من شارع 10، دار السلام، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "عيادة جراحة العظام",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المنشيه الجديده، المتفرع من شارع 10، دار السلام، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AD%D8%B3%D9%86%20%D8%B9%D9%85%D8%A7%D8%B1%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AD%D8%B3%D9%86%20%D8%B9%D9%85%D8%A7%D8%B1%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AD%D8%B3%D9%86%20%D8%B9%D9%85%D8%A7%D8%B1%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row156",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90615",
+      "slug": "b90615",
+      "name_ar": "مستشفى حسين ابو ديه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مستشفى حسين ابو ديه — مستشفى في مدينة المحلة الكبرى، العنوان: X574+H38، صلاح سليم،، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "مستشفى",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X574+H38، صلاح سليم،، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%20%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A7%D8%A8%D9%88%20%D8%AF%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%20%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A7%D8%A8%D9%88%20%D8%AF%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%20%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A7%D8%A8%D9%88%20%D8%AF%D9%8A%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row157",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90616",
+      "slug": "b90616",
+      "name_ar": "Crepe&Waffle",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Crepe&Waffle — مطعم في مدينة المحلة الكبرى، العنوان: 7 شارع شكري القوتلي، المحلة الكبرى (قسم 2)، قسم أول المحلة الكبرى، محافظة الغربية 31951، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": null,
+      "specialty": "مطعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "7 شارع شكري القوتلي، المحلة الكبرى (قسم 2)، قسم أول المحلة الكبرى، محافظة الغربية 31951، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Crepe%26Waffle%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Crepe%26Waffle%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Crepe%26Waffle%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row160",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90617",
+      "slug": "b90617",
+      "name_ar": "برج دار الطب",
+      "name_en": null,
+      "name_popular": null,
+      "description": "برج دار الطب — متجر أجهزة إلكترونية في مدينة المحلة الكبرى، العنوان: X544+9J9، ميدان طلعت حرب، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745014، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر أجهزة إلكترونية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X544+9J9، ميدان طلعت حرب، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745014، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B7%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B7%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B7%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row162",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90618",
+      "slug": "b90618",
+      "name_ar": "عيادة د. محمد هاشم",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عيادة د. محمد هاشم — طبيب أطفال في مدينة المحلة الكبرى، العنوان: ثان المحلة الكبرى، المحله الكبرى، المحلة الكبرى (قسم 2)، قسم ثان المحلة أمام موقف زفتي المحلة الكبري، محافظة الغربية، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "طبيب أطفال",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ثان المحلة الكبرى، المحله الكبرى، المحلة الكبرى (قسم 2)، قسم ثان المحلة أمام موقف زفتي المحلة الكبري، محافظة الغربية، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%87%D8%A7%D8%B4%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%87%D8%A7%D8%B4%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D9%85%D8%AD%D9%85%D8%AF%20%D9%87%D8%A7%D8%B4%D9%85%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row167",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90619",
+      "slug": "b90619",
+      "name_ar": "مركز دار العين لطب و جراحة العين",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مركز دار العين لطب و جراحة العين — عيادة طب العيون في مدينة المحلة الكبرى، العنوان: X576+FM2، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742365، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "عيادة طب العيون",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X576+FM2، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742365، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%83%D8%B2%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%84%D8%B7%D8%A8%20%D9%88%20%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%83%D8%B2%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%84%D8%B7%D8%A8%20%D9%88%20%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B1%D9%83%D8%B2%20%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D9%84%D8%B7%D8%A8%20%D9%88%20%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%8A%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row178",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90620",
+      "slug": "b90620",
+      "name_ar": "برج الدلتا",
+      "name_en": null,
+      "name_popular": null,
+      "description": "برج الدلتا — طبيب نفسي في مدينة المحلة الكبرى، العنوان: X545+PW9، طلعت حرب، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745104، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "طبيب نفسي",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X545+PW9، طلعت حرب، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745104، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%AF%D9%84%D8%AA%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%AF%D9%84%D8%AA%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A8%D8%B1%D8%AC%20%D8%A7%D9%84%D8%AF%D9%84%D8%AA%D8%A7%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row183",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90621",
+      "slug": "b90621",
+      "name_ar": "عيادة دكتور علاء عطية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عيادة دكتور علاء عطية — طبيب أسنان في مدينة المحلة الكبرى، العنوان: X525+33P، الشرقاوي، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745030، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "طبيب أسنان",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X525+33P، الشرقاوي، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6745030، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%B9%D9%84%D8%A7%D8%A1%20%D8%B9%D8%B7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%B9%D9%84%D8%A7%D8%A1%20%D8%B9%D8%B7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%B9%D9%84%D8%A7%D8%A1%20%D8%B9%D8%B7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row192",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90622",
+      "slug": "b90622",
+      "name_ar": "محل 352",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محل 352 — متجر ملابس رياضية في مدينة المحلة الكبرى، العنوان: X537+C24، شارع الجمهورية،، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر ملابس رياضية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X537+C24، شارع الجمهورية،، المحلة الكبرى (قسم 2)، ، المحلة الكبرى،، محافظة الغربية، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20352%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20352%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20352%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row197",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90623",
+      "slug": "b90623",
+      "name_ar": "محل بامبينو لملابس الباله",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محل بامبينو لملابس الباله — متجر ملابس في مدينة المحلة الكبرى، العنوان: X563+V48، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742228، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر ملابس",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X563+V48، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742228، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%A8%D8%A7%D9%85%D8%A8%D9%8A%D9%86%D9%88%20%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%A8%D8%A7%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%A8%D8%A7%D9%85%D8%A8%D9%8A%D9%86%D9%88%20%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%A8%D8%A7%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%A8%D8%A7%D9%85%D8%A8%D9%8A%D9%86%D9%88%20%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%A8%D8%A7%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row198",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90624",
+      "slug": "b90624",
+      "name_ar": "محل صواريخ(للملابس الأوروبية)",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محل صواريخ(للملابس الأوروبية) — متجر ملابس في مدينة المحلة الكبرى، العنوان: 1شارع سرور، البوابه الاولى، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر ملابس",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "1شارع سرور، البوابه الاولى، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%28%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A%D8%A9%29%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%28%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A%D8%A9%29%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%B5%D9%88%D8%A7%D8%B1%D9%8A%D8%AE%28%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A%D8%A9%29%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row201",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90625",
+      "slug": "b90625",
+      "name_ar": "InShape Clinic Mahalla",
+      "name_en": null,
+      "name_popular": null,
+      "description": "InShape Clinic Mahalla — مركز طبي في مدينة المحلة الكبرى، العنوان: برج د. جمال عوض, شارع البحر, 6 اكتوبر، المحلة، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "مركز طبي",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "برج د. جمال عوض, شارع البحر, 6 اكتوبر، المحلة، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=InShape%20Clinic%20Mahalla%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=InShape%20Clinic%20Mahalla%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=InShape%20Clinic%20Mahalla%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row207",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90626",
+      "slug": "b90626",
+      "name_ar": "مكتب صحة ثالث المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مكتب صحة ثالث المحلة الكبرى — مركز الرعاية الصحية للأطفال في مدينة المحلة الكبرى، العنوان: سليم، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،،, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "مركز الرعاية الصحية للأطفال",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "سليم، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،،, المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%AA%D8%A8%20%D8%B5%D8%AD%D8%A9%20%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%AA%D8%A8%20%D8%B5%D8%AD%D8%A9%20%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%83%D8%AA%D8%A8%20%D8%B5%D8%AD%D8%A9%20%D8%AB%D8%A7%D9%84%D8%AB%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row208",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90627",
+      "slug": "b90627",
+      "name_ar": "المركز الطبي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "المركز الطبي — المركز الطبي العام في مدينة المحلة الكبرى، العنوان: X5G6+53W, Lban, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6754003، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "المركز الطبي العام",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X5G6+53W, Lban, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6754003، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row211",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90628",
+      "slug": "b90628",
+      "name_ar": "سوق المحلة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "سوق المحلة — مركز تسوق في مدينة المحلة الكبرى، العنوان: الساحه الشعبيه بجوار مسجد الروضه، X5F5+R38،، الدواخلية،، قسم أول المحلة الكبرى،، محافظة الغربية 6752150،، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "مركز تسوق",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "الساحه الشعبيه بجوار مسجد الروضه، X5F5+R38،، الدواخلية،، قسم أول المحلة الكبرى،، محافظة الغربية 6752150،، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row216",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90629",
+      "slug": "b90629",
+      "name_ar": "محل بينكو استور",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محل بينكو استور — متجر ملابس في مدينة المحلة الكبرى، العنوان: شارع المأمون، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر ملابس",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع المأمون، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%A8%D9%8A%D9%86%D9%83%D9%88%20%D8%A7%D8%B3%D8%AA%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%A8%D9%8A%D9%86%D9%83%D9%88%20%D8%A7%D8%B3%D8%AA%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D8%A8%D9%8A%D9%86%D9%83%D9%88%20%D8%A7%D8%B3%D8%AA%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row219",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90630",
+      "slug": "b90630",
+      "name_ar": "Bomba",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Bomba — متجر ملابس الشباب في مدينة المحلة الكبرى، العنوان: المحلة الكبرى، المحلة الكبرى (قسم 2، ،، مركز المحله الكبرى، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر ملابس الشباب",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى، المحلة الكبرى (قسم 2، ،، مركز المحله الكبرى، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Bomba%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Bomba%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Bomba%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row220",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90631",
+      "slug": "b90631",
+      "name_ar": "shot mens wear",
+      "name_en": null,
+      "name_popular": null,
+      "description": "shot mens wear — متجر ملابس الشباب في مدينة المحلة الكبرى، العنوان: X562+XCM مسجد شكيل الكبير، المنشية الجديدة شارع الترعه شارع صلاح داوود امام، محافظة الغربية 31951، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر ملابس الشباب",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X562+XCM مسجد شكيل الكبير، المنشية الجديدة شارع الترعه شارع صلاح داوود امام، محافظة الغربية 31951، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=shot%20mens%20wear%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=shot%20mens%20wear%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=shot%20mens%20wear%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row223",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90632",
+      "slug": "b90632",
+      "name_ar": "محل كوين للملابس الشبابى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محل كوين للملابس الشبابى — تاجر ملابس بالجملة في مدينة المحلة الكبرى، العنوان: X577+PFW، شارع الوحدة العربية، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6746001، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "تاجر ملابس بالجملة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X577+PFW، شارع الوحدة العربية، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6746001، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D9%83%D9%88%D9%8A%D9%86%20%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D9%83%D9%88%D9%8A%D9%86%20%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%20%D9%83%D9%88%D9%8A%D9%86%20%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row232",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90633",
+      "slug": "b90633",
+      "name_ar": "محلات الاصدقاء للملابس الحريمي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "محلات الاصدقاء للملابس الحريمي — متجر ملابس حريمي في مدينة المحلة الكبرى، العنوان: شارع يحيى عبد الرحمن، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745001، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "متجر ملابس حريمي",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع يحيى عبد الرحمن، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6745001، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D9%82%D8%A7%D8%A1%20%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D9%85%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D9%82%D8%A7%D8%A1%20%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D9%85%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B5%D8%AF%D9%82%D8%A7%D8%A1%20%D9%84%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3%20%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D9%85%D9%8A%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row248",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90634",
+      "slug": "b90634",
+      "name_ar": "سوق الجملة بالمحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "سوق الجملة بالمحلة الكبرى — سوبرماركت في مدينة المحلة الكبرى، العنوان: المحلة الكبرى (قسم 2)، ثالث المحلة الكبرى، محافظة الغربية 6752010، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "سوبرماركت",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى (قسم 2)، ثالث المحلة الكبرى، محافظة الغربية 6752010، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9%20%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9%20%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9%20%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row254",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90635",
+      "slug": "b90635",
+      "name_ar": "المحله الكبرى ميدان الشون",
+      "name_en": null,
+      "name_popular": null,
+      "description": "المحله الكبرى ميدان الشون — محل لملابس السهرة للرجال في مدينة المحلة الكبرى، العنوان: X576+JXJ، ميدان الشون، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742367، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "محل لملابس السهرة للرجال",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X576+JXJ، ميدان الشون، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742367، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%20%D8%A7%D9%84%D8%B4%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%20%D8%A7%D9%84%D8%B4%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%87%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89%20%D9%85%D9%8A%D8%AF%D8%A7%D9%86%20%D8%A7%D9%84%D8%B4%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row259",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90636",
+      "slug": "b90636",
+      "name_ar": "عياده دكتوره سالي سابق للعيون",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عياده دكتوره سالي سابق للعيون — مستشفى في مدينة المحلة الكبرى، العنوان: عبد الشافي شرف الدين, م الشرقاوي الجمهورية, محافظة الغربية 31951، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "مستشفى",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "عبد الشافي شرف الدين, م الشرقاوي الجمهورية, محافظة الغربية 31951، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D9%87%20%D8%B3%D8%A7%D9%84%D9%8A%20%D8%B3%D8%A7%D8%A8%D9%82%20%D9%84%D9%84%D8%B9%D9%8A%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D9%87%20%D8%B3%D8%A7%D9%84%D9%8A%20%D8%B3%D8%A7%D8%A8%D9%82%20%D9%84%D9%84%D8%B9%D9%8A%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D9%87%20%D8%B3%D8%A7%D9%84%D9%8A%20%D8%B3%D8%A7%D8%A8%D9%82%20%D9%84%D9%84%D8%B9%D9%8A%D9%88%D9%86%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row263",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90637",
+      "slug": "b90637",
+      "name_ar": "Amr Kandil Clinc",
+      "name_en": null,
+      "name_popular": null,
+      "description": "Amr Kandil Clinc — عِيادة أسنان في مدينة المحلة الكبرى، العنوان: X575+XVV, Unnamed Road, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6743006، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "عِيادة أسنان",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X575+XVV, Unnamed Road, المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6743006، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Amr%20Kandil%20Clinc%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=Amr%20Kandil%20Clinc%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=Amr%20Kandil%20Clinc%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row264",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90638",
+      "slug": "b90638",
+      "name_ar": "عيادة د.إبراهيم عامر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عيادة د.إبراهيم عامر — عيادة طبية في مدينة المحلة الكبرى، العنوان: X576+VRX، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742367، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "عيادة طبية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X576+VRX، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742367، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%B9%D8%A7%D9%85%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%B9%D8%A7%D9%85%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85%20%D8%B9%D8%A7%D9%85%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row266",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90639",
+      "slug": "b90639",
+      "name_ar": "عياده الدكتور محمد السيد عبدالله",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عياده الدكتور محمد السيد عبدالله — عيادة طبية في مدينة المحلة الكبرى، العنوان: X587+6GF، ميدان الشون، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742367، مصر. للوصول استخدم رابط خرائط جوجل في الصفحة.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "عيادة طبية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "X587+6GF، ميدان الشون، المحلة الكبرى (قسم 2)، قسم ثان المحلة الكبرى، محافظة الغربية 6742367، مصر",
+        "coordinates": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89"
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — بلا هاتف، رابط خرائط جوجل للتواصل والوصول",
+          "url": "https://www.google.com/maps/search/?api=1&query=%D8%B9%D9%8A%D8%A7%D8%AF%D9%87%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D9%85%D8%AD%D9%85%D8%AF%20%D8%A7%D9%84%D8%B3%D9%8A%D8%AF%20%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-nophone-row270",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
     }
   ]
 }

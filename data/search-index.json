@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3300
+  "record_count": 3375
  },
  "records": [
   {
@@ -26403,6 +26403,606 @@
    "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b90564/"
+  },
+  {
+   "name": "صيدلية الدكتور محمد عبدربه",
+   "norm": "صيدليهالدكتورمحمدعبدربه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90565/"
+  },
+  {
+   "name": "صيدلية د محمد الجبه Mohamed Algoba pharmacy",
+   "norm": "صيدليهدمحمدالجبهMohamedAlgobapharmacy",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90566/"
+  },
+  {
+   "name": "صيدليه مصطفى الحلو",
+   "norm": "صيدليهمصطفيالحلو",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90567/"
+  },
+  {
+   "name": "صيدلية د/ جلال",
+   "norm": "صيدليهد/جلال",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90568/"
+  },
+  {
+   "name": "صيدلية د.هيثم مصطفى",
+   "norm": "صيدليهد.هيثممصطفي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90569/"
+  },
+  {
+   "name": "صيدلية دكتور هيثم",
+   "norm": "صيدليهدكتورهيثم",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90570/"
+  },
+  {
+   "name": "صيدلية د. شيرين زيادة",
+   "norm": "صيدليهد.شيرينزياده",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90571/"
+  },
+  {
+   "name": "صيدلية دكتور جمال الجديدة",
+   "norm": "صيدليهدكتورجمالالجديده",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90572/"
+  },
+  {
+   "name": "صيدلية د. محمد",
+   "norm": "صيدليهد.محمد",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90573/"
+  },
+  {
+   "name": "شارع ال فاعي عوضين",
+   "norm": "شارعالفاعيعوضين",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90574/"
+  },
+  {
+   "name": "Chicken Rizo",
+   "norm": "ChickenRizo",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90575/"
+  },
+  {
+   "name": "صيدلية الهدى",
+   "norm": "صيدليهالهدي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90576/"
+  },
+  {
+   "name": "صيدلية د. أحمد عبدالناصر",
+   "norm": "صيدليهد.احمدعبدالناصر",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90577/"
+  },
+  {
+   "name": "Dr.Elham Abdallah . Pharmacy",
+   "norm": "Dr.ElhamAbdallah.Pharmacy",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90578/"
+  },
+  {
+   "name": "صيدلية الدليل",
+   "norm": "صيدليهالدليل",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90579/"
+  },
+  {
+   "name": "صيدليه د.احمد الهنيدي",
+   "norm": "صيدليهد.احمدالهنيدي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90580/"
+  },
+  {
+   "name": "صيدلية د. علا محمد",
+   "norm": "صيدليهد.علامحمد",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90581/"
+  },
+  {
+   "name": "صيدلية الدكتور خالد ناصف",
+   "norm": "صيدليهالدكتورخالدناصف",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90582/"
+  },
+  {
+   "name": "شيف افراح",
+   "norm": "شيفافراح",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90583/"
+  },
+  {
+   "name": "النسايب",
+   "norm": "النسايب",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90584/"
+  },
+  {
+   "name": "مطعم كيتي للماكولات الشعبيه وجميع اللحوم",
+   "norm": "مطعمكيتيللماكولاتالشعبيهوجميعاللحوم",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90585/"
+  },
+  {
+   "name": "كشري عبده الروبي",
+   "norm": "كشريعبدهالروبي",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90586/"
+  },
+  {
+   "name": "عبد الجواد للأمن الغذائى",
+   "norm": "عبدالجوادللامنالغذايي",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90587/"
+  },
+  {
+   "name": "مطعم نور الرحمن للموكلات الشعبيه",
+   "norm": "مطعمنورالرحمنللموكلاتالشعبيه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90588/"
+  },
+  {
+   "name": "مطعم ابو احمد للماكولات الشعبيه",
+   "norm": "مطعمابواحمدللماكولاتالشعبيه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90589/"
+  },
+  {
+   "name": "رضوان إبراهيم",
+   "norm": "رضوانابراهيم",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90590/"
+  },
+  {
+   "name": "ابواحمد",
+   "norm": "ابواحمد",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90591/"
+  },
+  {
+   "name": "مطعم الحراق",
+   "norm": "مطعمالحراق",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90592/"
+  },
+  {
+   "name": "صيدلية شفاء ودواء",
+   "norm": "صيدليهشفاءودواء",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90593/"
+  },
+  {
+   "name": "صيدلية رزيق",
+   "norm": "صيدليهرزيق",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90594/"
+  },
+  {
+   "name": "صيدلية فتحي الكاشوري",
+   "norm": "صيدليهفتحيالكاشوري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90595/"
+  },
+  {
+   "name": "Nemo",
+   "norm": "Nemo",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90596/"
+  },
+  {
+   "name": "صيدلية ماهر (تأمين صحي)",
+   "norm": "صيدليهماهر(تامينصحي)",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90597/"
+  },
+  {
+   "name": "صيدلية الريان",
+   "norm": "صيدليهالريان",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90598/"
+  },
+  {
+   "name": "مطعم بيتزا",
+   "norm": "مطعمبيتزا",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90599/"
+  },
+  {
+   "name": "مكة للكشري و المكرونة و المشويات",
+   "norm": "مكهللكشريوالمكرونهوالمشويات",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90600/"
+  },
+  {
+   "name": "عبودة للماكولات الشعبية",
+   "norm": "عبودهللماكولاتالشعبيه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90601/"
+  },
+  {
+   "name": "مطعم القمة",
+   "norm": "مطعمالقمه",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90602/"
+  },
+  {
+   "name": "مطعم محطه توتال",
+   "norm": "مطعممحطهتوتال",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90603/"
+  },
+  {
+   "name": "Lychee",
+   "norm": "Lychee",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90604/"
+  },
+  {
+   "name": "مطعم جنش للمشويات",
+   "norm": "مطعمجنشللمشويات",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90605/"
+  },
+  {
+   "name": "مطعم الباشا المحلة الكبرى",
+   "norm": "مطعمالباشاالمحلهالكبري",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90606/"
+  },
+  {
+   "name": "صيدلية شاروبيم",
+   "norm": "صيدليهشاروبيم",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90607/"
+  },
+  {
+   "name": "مطعم القمه للمأكولات الشعبيه بالعباسى الجديد المحله الكبرى",
+   "norm": "مطعمالقمهللماكولاتالشعبيهبالعباسيالجديدالمحلهالكبري",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90608/"
+  },
+  {
+   "name": "Fawry plus elmahalla",
+   "norm": "Fawrypluselmahalla",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90609/"
+  },
+  {
+   "name": "العباسي",
+   "norm": "العباسي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90610/"
+  },
+  {
+   "name": "الخواجه للمفروشات",
+   "norm": "الخواجهللمفروشات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90611/"
+  },
+  {
+   "name": "د تيمور عبد الحليم",
+   "norm": "دتيمورعبدالحليم",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90612/"
+  },
+  {
+   "name": "عيادة د. هشام الدسوقي",
+   "norm": "عيادهد.هشامالدسوقي",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90613/"
+  },
+  {
+   "name": "عيادة الدكتور حسن عماره",
+   "norm": "عيادهالدكتورحسنعماره",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90614/"
+  },
+  {
+   "name": "مستشفى حسين ابو ديه",
+   "norm": "مستشفيحسينابوديه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90615/"
+  },
+  {
+   "name": "Crepe&Waffle",
+   "norm": "Crepe&Waffle",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90616/"
+  },
+  {
+   "name": "برج دار الطب",
+   "norm": "برجدارالطب",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90617/"
+  },
+  {
+   "name": "عيادة د. محمد هاشم",
+   "norm": "عيادهد.محمدهاشم",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90618/"
+  },
+  {
+   "name": "مركز دار العين لطب و جراحة العين",
+   "norm": "مركزدارالعينلطبوجراحهالعين",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90619/"
+  },
+  {
+   "name": "برج الدلتا",
+   "norm": "برجالدلتا",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90620/"
+  },
+  {
+   "name": "عيادة دكتور علاء عطية",
+   "norm": "عيادهدكتورعلاءعطيه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90621/"
+  },
+  {
+   "name": "محل 352",
+   "norm": "محل352",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90622/"
+  },
+  {
+   "name": "محل بامبينو لملابس الباله",
+   "norm": "محلبامبينولملابسالباله",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90623/"
+  },
+  {
+   "name": "محل صواريخ(للملابس الأوروبية)",
+   "norm": "محلصواريخ(للملابسالاوروبيه)",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90624/"
+  },
+  {
+   "name": "InShape Clinic Mahalla",
+   "norm": "InShapeClinicMahalla",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90625/"
+  },
+  {
+   "name": "مكتب صحة ثالث المحلة الكبرى",
+   "norm": "مكتبصحهثالثالمحلهالكبري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90626/"
+  },
+  {
+   "name": "المركز الطبي",
+   "norm": "المركزالطبي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90627/"
+  },
+  {
+   "name": "سوق المحلة",
+   "norm": "سوقالمحله",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90628/"
+  },
+  {
+   "name": "محل بينكو استور",
+   "norm": "محلبينكواستور",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90629/"
+  },
+  {
+   "name": "Bomba",
+   "norm": "Bomba",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90630/"
+  },
+  {
+   "name": "shot mens wear",
+   "norm": "shotmenswear",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90631/"
+  },
+  {
+   "name": "محل كوين للملابس الشبابى",
+   "norm": "محلكوينللملابسالشبابي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90632/"
+  },
+  {
+   "name": "محلات الاصدقاء للملابس الحريمي",
+   "norm": "محلاتالاصدقاءللملابسالحريمي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90633/"
+  },
+  {
+   "name": "سوق الجملة بالمحلة الكبرى",
+   "norm": "سوقالجملهبالمحلهالكبري",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90634/"
+  },
+  {
+   "name": "المحله الكبرى ميدان الشون",
+   "norm": "المحلهالكبريميدانالشون",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90635/"
+  },
+  {
+   "name": "عياده دكتوره سالي سابق للعيون",
+   "norm": "عيادهدكتورهساليسابقللعيون",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90636/"
+  },
+  {
+   "name": "Amr Kandil Clinc",
+   "norm": "AmrKandilClinc",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90637/"
+  },
+  {
+   "name": "عيادة د.إبراهيم عامر",
+   "norm": "عيادهد.ابراهيمعامر",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90638/"
+  },
+  {
+   "name": "عياده الدكتور محمد السيد عبدالله",
+   "norm": "عيادهالدكتورمحمدالسيدعبدالله",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90639/"
   }
  ]
 }
