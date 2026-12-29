@@ -20,4 +20,10 @@ assert "مقال جديد" in urllib.parse.unquote(h)
 # Long excerpt is trimmed, caption stays short.
 long=build_blog.share_caption({"slug":"x","title":"t","excerpt":"كلمة "*80})
 assert len(long)<420 and "…" in long,long
+# Caption is passed to Facebook (quote) and LinkedIn (summary), and the
+# native share button carries text+url for the OS share sheet.
+assert "quote="+urllib.parse.quote(caption.rsplit("\n",1)[0],safe="") in h
+assert "summary="+urllib.parse.quote(caption.rsplit("\n",1)[0],safe="") in h
+assert "مشاركة الآن" in h and "navigator.share" in h
+assert 'data-url="https://www.daleelelmahalla.com/blog/x-y/"' in h
 print("ok")

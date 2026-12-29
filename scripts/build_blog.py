@@ -139,14 +139,24 @@ def share_html(p):
  # Platforms that take url separately get the caption without its link line.
  no_url=lambda c:c.rsplit("\n",1)[0]
  q=lambda s:urllib.parse.quote(s,safe="")
- links=[("واتساب",f"https://wa.me/?text={q(caption)}"),("فيسبوك",f"https://www.facebook.com/sharer/sharer.php?u={q(url)}"),("إكس",f"https://twitter.com/intent/tweet?text={q(no_url(short))}&url={q(url)}"),("تيليجرام",f"https://t.me/share/url?url={q(url)}&text={q(no_url(caption))}"),("لينكدإن",f"https://www.linkedin.com/sharing/share-offsite/?url={q(url)}")]
- btns="".join(f'<a class="btn" href="{href}" target="_blank" rel="noopener noreferrer" aria-label="شارك على {name}">{name}</a>' for name,href in links)
+ # Facebook takes the caption in `quote`, LinkedIn in title/summary; both
+ # may still drop it in their apps, so clicking either also copies the full
+ # caption for pasting. The native share button (Web Share API) is the
+ # reliable automatic route on phones: the OS sheet carries text + link
+ # into WhatsApp/Facebook/etc. exactly as previewed above.
+ links=[("واتساب",f"https://wa.me/?text={q(caption)}",False),("فيسبوك",f"https://www.facebook.com/sharer/sharer.php?u={q(url)}&quote={q(no_url(caption))}",True),("إكس",f"https://twitter.com/intent/tweet?text={q(no_url(short))}&url={q(url)}",False),("تيليجرام",f"https://t.me/share/url?url={q(url)}&text={q(no_url(caption))}",False),("لينكدإن",f"https://www.linkedin.com/sharing/share-offsite/?url={q(url)}&title={q(p.get('title') or '')}&summary={q(no_url(caption))}",True)]
+ copy_js=" onclick=\"navigator.clipboard&&navigator.clipboard.writeText(this.dataset.caption)\""
+ btns="".join(f'<a class="btn" href="{href}" target="_blank" rel="noopener noreferrer" aria-label="شارك على {name}" data-caption="{e(caption)}"{copy_js if copy else ""}>{name}</a>' for name,href,copy in links)
+ native=(f'<button class="btn pri" type="button" data-title="{e(p.get("title") or "")}" data-text="{e(no_url(caption))}" data-url="{e(url)}" data-caption="{e(caption)}" '
+  f'onclick="if(navigator.share){{navigator.share({{title:this.dataset.title,text:this.dataset.text,url:this.dataset.url}}).catch(()=>{{}})}}'
+  f'else if(navigator.clipboard){{navigator.clipboard.writeText(this.dataset.caption).then(()=>this.textContent=\'تم نسخ الكابشن ✓ الصقه في أي تطبيق\')}}">مشاركة الآن</button>')
  preview="<br>".join(e(line) for line in caption.splitlines())
  return (f'<section aria-label="شارك المقال" style="margin-top:2rem;padding-top:1.25rem;border-top:1px solid #d8e2dc">'
   f'<h2 style="margin:0 0 .75rem">شارك المقال</h2>'
   f'<p style="margin:0 0 .75rem;padding:.75rem 1rem;border:1px solid #d8e2dc;border-radius:.5rem;line-height:1.9">{preview}</p>'
-  f'<div style="display:flex;flex-wrap:wrap;gap:.5rem">{btns}'
-  f'<button class="btn" type="button" data-caption="{e(caption)}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.caption).then(()=>this.textContent=\'تم نسخ الكابشن ✓\')">نسخ الكابشن والرابط</button></div></section>')
+  f'<div style="display:flex;flex-wrap:wrap;gap:.5rem">{native}{btns}'
+  f'<button class="btn" type="button" data-caption="{e(caption)}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.caption).then(()=>this.textContent=\'تم نسخ الكابشن ✓\')">نسخ الكابشن والرابط</button></div>'
+  f'<p style="margin:.6rem 0 0" class="mute">اضغط «مشاركة الآن» ليظهر الكابشن تلقائياً في تطبيقك. فيسبوك ولينكدإن قد لا يعرضان النص الجاهز، فعند الضغط عليهما يُنسخ الكابشن لتلصقه فوق الرابط.</p></section>')
 
 def build():
  posts=[p for p in sync() if p.get("status","published")=="published" and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*",p.get("slug",""))]
