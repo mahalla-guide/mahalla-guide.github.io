@@ -7,26 +7,46 @@ BASE="https://www.daleelelmahalla.com"; e=html.escape
 def load_local():
  p=os.path.join(ROOT,"data/blog/posts.json")
  return json.load(open(p,encoding="utf-8")).get("records",[]) if os.path.exists(p) else []
+def _fetch(url,key):
+ req=urllib.request.Request(url+"/rest/v1/blog_posts?select=slug,title,excerpt,body,status,published_at,updated_at&order=published_at.desc",
+  headers={"apikey":key})
+ if not key.startswith("sb_secret_"): req.add_header("Authorization","Bearer "+key)
+ with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)
+def _save(merged):
+ merged.sort(key=lambda p:str(p.get("published_at") or ""),reverse=True)
+ os.makedirs(os.path.join(ROOT,"data/blog"),exist_ok=True)
+ json.dump({"records":merged},open(os.path.join(ROOT,"data/blog/posts.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=2)
+ return merged
 def sync():
  url=os.environ.get("SUPABASE_URL","").rstrip("/"); key=os.environ.get("SUPABASE_SERVICE_ROLE_KEY","")
- if not url or not key: return load_local()
+ if url and key:
+  try:
+   rows=_fetch(url,key)
+   # Merge: a DB row wins by slug whatever its status, so editing/hiding a
+   # repo-seeded article in admin (which inserts its DB copy) takes effect and
+   # a hidden/draft DB copy suppresses the repo copy. Only published posts are
+   # written back, so drafts never leak into the public posts.json.
+   seen={p.get("slug") for p in rows}
+   merged=[p for p in rows if p.get("status")=="published"]+[p for p in load_local() if p.get("slug") not in seen and p.get("status","published")=="published"]
+   print("blog sync: service key,",len(rows),"rows,",len(merged),"published")
+   return _save(merged)
+  except Exception as ex:
+   # Never silently keep the repo copy: a draft/hidden article would stay
+   # public (2026-12-29). Fall through to the anon read below.
+   print("blog sync: service key FAILED:",ex)
+ # Anon fallback: RLS lets the public anon key read published posts only, so
+ # its result is exactly the public set. It is authoritative here: a repo
+ # copy absent from it is draft/hidden in admin and must not resurface.
  try:
-  req=urllib.request.Request(url+"/rest/v1/blog_posts?select=slug,title,excerpt,body,status,published_at,updated_at&order=published_at.desc",
-   headers={"apikey":key})
-  if not key.startswith("sb_secret_"): req.add_header("Authorization","Bearer "+key)
-  with urllib.request.urlopen(req,timeout=20) as r: rows=json.load(r)
-  # Merge: a DB row wins by slug whatever its status, so editing/hiding a
-  # repo-seeded article in admin (which inserts its DB copy) takes effect and
-  # a hidden/draft DB copy suppresses the repo copy. Only published posts are
-  # written back, so drafts never leak into the public posts.json.
-  seen={p.get("slug") for p in rows}
-  merged=[p for p in rows if p.get("status")=="published"]+[p for p in load_local() if p.get("slug") not in seen and p.get("status","published")=="published"]
-  merged.sort(key=lambda p:str(p.get("published_at") or ""),reverse=True)
-  os.makedirs(os.path.join(ROOT,"data/blog"),exist_ok=True)
-  json.dump({"records":merged},open(os.path.join(ROOT,"data/blog/posts.json"),"w",encoding="utf-8"),ensure_ascii=False,indent=2)
-  return merged
+  cfg=json.load(open(os.path.join(ROOT,"admin/config.json"),encoding="utf-8"))
+  rows=[p for p in _fetch(cfg["supabase_url"].rstrip("/"),cfg["supabase_anon_key"]) if p.get("status")=="published"]
+  if rows:
+   print("blog sync: anon fallback,",len(rows),"published")
+   return _save(rows)
+  print("blog sync: anon returned no published posts; keeping repo copy")
  except Exception as ex:
-  print("blog sync skipped:",ex); return load_local()
+  print("blog sync: anon fallback FAILED:",ex)
+ return load_local()
 def inline(s):
  s=e(s)
  s=re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",r'<a href="\2">\1</a>',s)
