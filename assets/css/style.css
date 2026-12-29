@@ -43,7 +43,7 @@ html,body{overflow-x:hidden}
 .sbox{background:var(--bg);color:var(--ink);padding:12px;border-radius:var(--r);display:grid;grid-template-columns:2fr 1fr auto;gap:8px}
 .sbox label{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
 .fld{position:relative}
-input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;min-height:44px;width:100%}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;min-height:44px;width:100%}
 .sbox .btn{align-self:end;min-height:44px;padding-inline:22px}
 .sug{position:absolute;top:100%;inset-inline:0;background:var(--bg);border:1px solid var(--line);border-top:0;z-index:10;max-height:320px;overflow:auto;color:var(--ink)}
 .sug button{display:flex;width:100%;gap:10px;align-items:center;text-align:start;border:0;background:none;font:inherit;padding:9px 12px;cursor:pointer;color:var(--ink)}
