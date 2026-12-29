@@ -401,6 +401,16 @@ write("contact/index.html", contact)
 write_sitemap()
 print("contact page built")
 
+# ---------- /favorites/ (user favorites, localStorage; noindex, not in sitemap) ----------
+fav = head("مفضلتي | دليل المحلة الكبرى",
+    "أنشطتك ومقالاتك المفضلة في دليل المحلة الكبرى، محفوظة على جهازك.", 1, "favorites/", noindex=True)
+fav += '''<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../">الرئيسية</a></li><li>مفضلتي</li></ol>
+<h1>★ مفضلتي</h1><p>الأنشطة والمقالات التي حفظتها على هذا الجهاز، للوصول إليها بسرعة.</p></div></section>
+<div class="wrap body" data-fav-list><p>جارٍ تحميل مفضلتك…</p></div>'''
+fav += foot(1)
+write("favorites/index.html", fav)
+print("favorites page built")
+
 build_blog.build()
 write_sitemap()
 print("blog built + sitemap")
