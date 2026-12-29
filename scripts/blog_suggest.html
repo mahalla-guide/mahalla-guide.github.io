@@ -2,12 +2,11 @@
 <div class="wrap body"><form id="suggest-form" class="card">
 <label>الاسم *<input name="name" required minlength="2"></label>
 <label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></label>
-<label>القرية / المنطقة *<input name="area" required list="areas" placeholder="مدينة المحلة الكبرى أو اسم القرية"><datalist id="areas"></datalist></label>
+<label>القرية / المنطقة *<select name="area" required aria-describedby="area-help"><option value="" disabled selected>اختر المدينة أو القرية من القائمة…</option><!--AREA_OPTIONS--></select><small id="area-help">اختر أقرب مدينة أو قرية إليك من القائمة، ولا حاجة لكتابة الاسم.</small></label>
 <label>عنوان المقال المقترح *<input name="title" required minlength="3"></label>
 <label>نص المقال / الفكرة *<textarea name="body" rows="12" required minlength="20"></textarea></label>
 <button class="btn pri" type="submit">إرسال للمراجعة</button><p id="suggest-msg" role="status"></p></form></div>
 <script>
-fetch('../../data/geography/villages.json').then(r=>r.json()).then(d=>{document.getElementById('areas').innerHTML='<option value="مدينة المحلة الكبرى">'+d.records.map(v=>'<option value="'+v.name_ar+'">').join('')}).catch(()=>{});
 document.getElementById('suggest-form').addEventListener('submit',async ev=>{ev.preventDefault();let f=ev.target,m=document.getElementById('suggest-msg');let row=Object.fromEntries(new FormData(f));row.phone=row.phone.replace(/[\s-]/g,'');
 if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(row.phone)){m.textContent='أدخل رقم هاتف مصري صحيح.';return}
 m.textContent='جارٍ الإرسال…';
