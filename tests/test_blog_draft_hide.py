@@ -17,3 +17,10 @@ assert mig.exists(), "migration 021 missing"
 sql = mig.read_text(encoding="utf-8")
 assert "grant" in sql and "blog_posts" in sql and "service_role" in sql
 print("test_blog_draft_hide ok")
+
+html = (ROOT / "admin/index.html").read_text(encoding="utf-8")
+for label in ("مسودة — غير ظاهرة للزوار", "منشور — ظاهر للزوار", "مخفي — غير ظاهر للزوار"):
+    assert label in html, f"status option must state visibility: {label}"
+js = (ROOT / "admin/admin.js").read_text(encoding="utf-8")
+assert "غير ظاهرة للزوار" in js and "ظاهر للزوار" in js
+print("status visibility labels ok")
