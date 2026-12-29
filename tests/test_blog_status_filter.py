@@ -6,4 +6,4 @@ for token in ["blog-status-filter","suggestion-status-filter","blog-search","sug
 for token in ["renderBlogList","renderSuggestionList","blogStatusFilter","suggestionStatusFilter","blogFilterCounts","blogBulk","suggestionBulk","deleteSuggestion","blogMatches","blogSortItems"]:
     assert token in js, token
 print("blog status filter ok")
-assert "admin.js?v=20261229-8" in html and "admin.css?v=20261229-8" in html
+assert "admin.js?v=20261230-2" in html and "admin.css?v=20261230-2" in html
