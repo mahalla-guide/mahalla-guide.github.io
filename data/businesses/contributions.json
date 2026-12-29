@@ -29404,6 +29404,742 @@
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-29",
       "notes": "منشور بمصدر معلن — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90640",
+      "slug": "b90640",
+      "name_ar": "مصنع السلام تكس للبطاطين الشعبى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "financial-services",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: financial_service",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "الراهبين بالمنطقه الصناعية، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201208299819",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/share/1e1iFYsY4L/?mibextid=wwXIfr"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-23FCF",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-23FCF",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90641",
+      "slug": "b90641",
+      "name_ar": "مصنع راغب للملابس الجاهزه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "professional-services",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: corporate_or_business_office",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "بجور مسجد عبد العزيز، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201122200745",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/105522731598595"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-B44C6",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-B44C6",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90642",
+      "slug": "b90642",
+      "name_ar": "الشركة المصرية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "agriculture-livestock",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: farm",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v007",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u007",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201000323213",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/noureldein611?mibextid=ZbWKwL"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-E0888",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-E0888",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90643",
+      "slug": "b90643",
+      "name_ar": "سنتر سمارت",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "education",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: educational_service",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v063",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشية البكري، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201000906934",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/101219916409682"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-51388",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-51388",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90644",
+      "slug": "b90644",
+      "name_ar": "بطاطين الخير بطاطين جمله للزكاه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: shopping",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحله الكبرى، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201118118176",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/172226612643876"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-09A29",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-09A29",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90645",
+      "slug": "b90645",
+      "name_ar": "La mode clothes store",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "clothing",
+      "specialty": "الملابس",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "العباسى الجديد. امام مدرسه عمر زعفان، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201204505517",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/102646245041856"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-897B0",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-897B0",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90646",
+      "slug": "b90646",
+      "name_ar": "محل حكايه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "home-supplies",
+      "specialty": "الأدوات المنزلية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "El-Kordy، مركز المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201114135391",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/101099242558848"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-B159B",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-B159B",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90647",
+      "slug": "b90647",
+      "name_ar": "كرنفال كنوز",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "events-entertainment",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: wellness_service",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مشحمة البيلي، قرية الراهبين بجوار، مركز المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201005442934",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/231463157801591"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-85ED9",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-85ED9",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90648",
+      "slug": "b90648",
+      "name_ar": "ITG ElGamal Boilers",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: manufacturer",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201110666172",
+        "whatsapp": null,
+        "website": "https://itgboilers.com/en/home/",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-B7FE9",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-B7FE9",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90649",
+      "slug": "b90649",
+      "name_ar": "جاليري محمد لطفي للأشجار الصناعية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: second_hand_store",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v049",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "268J+XC4، محلة زياد ومنشأة نظيف، مركز سمنود، الغربية، مصر، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201125261793",
+        "whatsapp": null,
+        "website": "https://www.instagram.com/gallery.antika1?igsh=M3hud20wb3JwbWk5",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-AD41F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-AD41F",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90650",
+      "slug": "b90650",
+      "name_ar": "Joury kids store",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: shopping",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v032",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية محلة القصب (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201062580409",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/groups/2476556709223398"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-B9593",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-B9593",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90651",
+      "slug": "b90651",
+      "name_ar": "Sara Magdy Hair studio",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "grocery",
+      "specialty": "البقالة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحله الكبري - المشحمه شارع عادل الخفه بعد  الموناليزا فوق مكتب عماره، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201114483699",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/SaraMagdyHairTreatment"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-E1903",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-E1903",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90652",
+      "slug": "b90652",
+      "name_ar": "معرض النجارللأدوات الصحية والسيراميك والبورسلين",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: manufacturer",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v004",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية بشبيش (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201288723650",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/839747729734447"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-F83F0",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-F83F0",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90653",
+      "slug": "b90653",
+      "name_ar": "د . محمد سعد استشاري جراحة المخ و الاعصاب و العمود الفقرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "health-medical",
+      "subcategory_slug": "labs",
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201060384696",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/372169766666312"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-78C37",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-78C37",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90654",
+      "slug": "b90654",
+      "name_ar": "Pets Care Clinic - د/ أسماء توفيق",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: animal_or_pet_service",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v008",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u008",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "العامرية أمام شركة الفقي للأدوات الصحية، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201022147310",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/345912619832297"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-F53FC",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-F53FC",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90655",
+      "slug": "b90655",
+      "name_ar": "برشيا _ BRECCiA",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: shopping",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v005",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u005",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "طريق المحله طنطا _ صفط تراب، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201281009066",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/448772015957456"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-B5A97",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-29"
+        }
+      ],
+      "contribution_id": "MG-20261229-B5A97",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

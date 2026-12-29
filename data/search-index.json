@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3375
+  "record_count": 3391
  },
  "records": [
   {
@@ -27003,6 +27003,134 @@
    "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b90639/"
+  },
+  {
+   "name": "مصنع السلام تكس للبطاطين الشعبى",
+   "norm": "مصنعالسلامتكسللبطاطينالشعبي",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90640/"
+  },
+  {
+   "name": "مصنع راغب للملابس الجاهزه",
+   "norm": "مصنعراغبللملابسالجاهزه",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90641/"
+  },
+  {
+   "name": "الشركة المصرية",
+   "norm": "الشركهالمصريه",
+   "type": "business",
+   "parent": "الزراعة والثروة الحيوانية",
+   "status": "PUBLISHED",
+   "href": "business/b90642/"
+  },
+  {
+   "name": "سنتر سمارت",
+   "norm": "سنترسمارت",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90643/"
+  },
+  {
+   "name": "بطاطين الخير بطاطين جمله للزكاه",
+   "norm": "بطاطينالخيربطاطينجملهللزكاه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90644/"
+  },
+  {
+   "name": "La mode clothes store",
+   "norm": "Lamodeclothesstore",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90645/"
+  },
+  {
+   "name": "محل حكايه",
+   "norm": "محلحكايه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90646/"
+  },
+  {
+   "name": "كرنفال كنوز",
+   "norm": "كرنفالكنوز",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90647/"
+  },
+  {
+   "name": "ITG ElGamal Boilers",
+   "norm": "ITGElGamalBoilers",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90648/"
+  },
+  {
+   "name": "جاليري محمد لطفي للأشجار الصناعية",
+   "norm": "جاليريمحمدلطفيللاشجارالصناعيه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90649/"
+  },
+  {
+   "name": "Joury kids store",
+   "norm": "Jourykidsstore",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90650/"
+  },
+  {
+   "name": "Sara Magdy Hair studio",
+   "norm": "SaraMagdyHairstudio",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90651/"
+  },
+  {
+   "name": "معرض النجارللأدوات الصحية والسيراميك والبورسلين",
+   "norm": "معرضالنجارللادواتالصحيهوالسيراميكوالبورسلين",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90652/"
+  },
+  {
+   "name": "د . محمد سعد استشاري جراحة المخ و الاعصاب و العمود الفقرى",
+   "norm": "د.محمدسعداستشاريجراحهالمخوالاعصابوالعمودالفقري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90653/"
+  },
+  {
+   "name": "Pets Care Clinic - د/ أسماء توفيق",
+   "norm": "PetsCareClinic-د/اسماءتوفيق",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90654/"
+  },
+  {
+   "name": "برشيا _ BRECCiA",
+   "norm": "برشيا_BRECCiA",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90655/"
   }
  ]
 }
