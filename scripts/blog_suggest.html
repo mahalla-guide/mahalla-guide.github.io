@@ -1,0 +1,18 @@
+<section class="ph"><div class="wrap"><h1>اقترح مقالاً</h1><p>شاركنا موضوعاً محلياً مفيداً. يراجعه فريق الدليل، ولا يُنشر إلا بعد اعتماده من الإدارة.</p></div></section>
+<div class="wrap body"><form id="suggest-form" class="card">
+<label>الاسم *<input name="name" required minlength="2"></label>
+<label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+<label>القرية / المنطقة *<input name="area" required list="areas" placeholder="مدينة المحلة الكبرى أو اسم القرية"><datalist id="areas"></datalist></label>
+<label>عنوان المقال المقترح *<input name="title" required minlength="3"></label>
+<label>نص المقال / الفكرة *<textarea name="body" rows="12" required minlength="20"></textarea></label>
+<button class="btn pri" type="submit">إرسال للمراجعة</button><p id="suggest-msg" role="status"></p></form></div>
+<script>
+fetch('../../data/geography/villages.json').then(r=>r.json()).then(d=>{document.getElementById('areas').innerHTML='<option value="مدينة المحلة الكبرى">'+d.records.map(v=>'<option value="'+v.name_ar+'">').join('')}).catch(()=>{});
+document.getElementById('suggest-form').addEventListener('submit',async ev=>{ev.preventDefault();let f=ev.target,m=document.getElementById('suggest-msg');let row=Object.fromEntries(new FormData(f));row.phone=row.phone.replace(/[\s-]/g,'');
+if(!/^(\+?20|0)?1[0125][0-9]{8}$/.test(row.phone)){m.textContent='أدخل رقم هاتف مصري صحيح.';return}
+m.textContent='جارٍ الإرسال…';
+try{let cfg=await(await fetch('../../admin/config.json')).json();
+let r=await fetch(cfg.supabase_url+'/rest/v1/blog_suggestions',{method:'POST',headers:{apikey:cfg.supabase_anon_key,Authorization:'Bearer '+cfg.supabase_anon_key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row)});
+if(!r.ok)throw 0;f.reset();m.textContent='تم استلام اقتراحك، شكراً لك. سيراجعه فريق الدليل قبل أي نشر.'}
+catch(e){m.textContent='تعذر الإرسال الآن، حاول مرة أخرى.'}});
+</script>

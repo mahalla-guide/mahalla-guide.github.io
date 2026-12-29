@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261228-4">
+<link rel="stylesheet" href="admin.css?v=20261229-1">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261228-4" defer></script>
+<script src="admin.js?v=20261229-1" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -58,6 +58,7 @@
       <a href="#/requests" data-nav="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg>طلبات الإضافة <span id="nav-count" class="nbadge" hidden></span></a>
       <a href="#/businesses" data-nav="businesses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>الأنشطة المنشورة</a>
       <a href="#/import" data-nav="import" id="nav-import" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>استيراد الأنشطة</a>
+      <a href="#/blog" data-nav="blog" id="nav-blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>المقالات</a>
       <a href="#/control" data-nav="control"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>التحكم والنشر</a>
       <a href="#/categories" data-nav="categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>القطاعات</a>
       <a href="#/locations" data-nav="locations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>المدن والقرى</a>
@@ -332,6 +333,19 @@
   <div id="u-empty" class="empty" hidden></div>
 </section>
 
+<section id="view-blog" hidden aria-labelledby="h-blog">
+<div class="page-head"><h1 id="h-blog">المقالات</h1><button class="btn pri" id="blog-new" type="button">مقال جديد</button></div>
+<p class="mute">النشر والتعديل والحذف من هنا، ثم يبدأ بناء الموقع تلقائياً ويظهر خلال دقائق.</p>
+<h2>اقتراحات الزوار</h2><div id="blog-suggestions"></div><h2>المقالات</h2><p id="blog-msg" class="msg" role="alert"></p><div id="blog-list"></div>
+<form id="blog-form" class="card" hidden>
+<h2 id="blog-form-title">مقال جديد</h2><input type="hidden" id="blog-id">
+<label>العنوان<input id="blog-title" required></label>
+<label>الرابط بالإنجليزية (slug)<input id="blog-slug" dir="ltr" required pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="mahalla-guide"></label>
+<label>ملخص<input id="blog-excerpt"></label>
+<label>النص<textarea id="blog-body" rows="14" required></textarea></label>
+<label>الحالة<select id="blog-status"><option value="draft">مسودة</option><option value="published">منشور</option></select></label>
+<button class="btn pri" type="submit">حفظ ونشر التحديث</button> <button class="btn" type="button" id="blog-cancel">إلغاء</button>
+</form></section>
 <section id="view-settings" hidden aria-labelledby="h-settings">
   <div class="page-head"><h1 id="h-settings">الإعدادات والمساعدة</h1></div>
   <div class="card"><h2>الحساب</h2><p>الحساب الحالي: <strong id="s-email" dir="ltr"></strong> <span id="s-role" class="pill"></span></p><p class="mute">التسجيل العام مغلق؛ الدخول بدعوة من المالك فقط من قسم «المستخدمون والصلاحيات». تعيين/تغيير كلمة المرور من قسم «المستخدمون والصلاحيات».</p></div>
