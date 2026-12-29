@@ -62,6 +62,26 @@ def page(title,desc,depth,path,body,ld=None):
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div></div></header>
 <main id="main">{body}</main><footer class="ftr"><div class="wrap"><p><a href="{base}blog/">المقالات</a> · <a href="{base}contact/">تواصل معنا</a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="{base}assets/js/main.js" defer></script></body></html>"""
+def area_options():
+ """City + every village as a real <select> choice, grouped by local unit.
+
+ Rendered at build time (no fetch), so the list is there the moment the
+ suggest page opens and the visitor only has to pick, never type a name.
+ """
+ try:
+  villages=json.load(open(os.path.join(ROOT,"data/geography/villages.json"),encoding="utf-8"))["records"]
+ except Exception:
+  villages=[]
+ groups={}
+ for v in villages:
+  name=(v.get("name_ar") or "").strip()
+  if name: groups.setdefault((v.get("local_unit") or "قرى أخرى").strip(),[]).append(name)
+ out=['<optgroup label="المدينة"><option value="مدينة المحلة الكبرى">مدينة المحلة الكبرى</option></optgroup>']
+ for unit in sorted(groups):
+  opts="".join(f'<option value="{e(n)}">{e(n)}</option>' for n in sorted(set(groups[unit])))
+  out.append(f'<optgroup label="الوحدة المحلية: {e(unit)}">{opts}</optgroup>')
+ out.append('<optgroup label="غير مذكورة"><option value="أخرى / عزبة أو منطقة غير مذكورة">أخرى / عزبة أو منطقة غير مذكورة</option></optgroup>')
+ return "".join(out)
 def build():
  posts=[p for p in sync() if p.get("status","published")=="published" and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*",p.get("slug",""))]
  blog=os.path.join(ROOT,"blog"); os.makedirs(blog,exist_ok=True)
@@ -77,7 +97,7 @@ def build():
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
   open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"]+" | دليل المحلة الكبرى",p.get("excerpt") or p["title"],2,f'blog/{p["slug"]}/',
    f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{paras}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld))
- suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read()
+ suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read().replace("<!--AREA_OPTIONS-->",area_options())
  os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
  open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest))
  print("blog built",len(posts)); return posts
