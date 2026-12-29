@@ -17261,10 +17261,10 @@
       "name_ar": "صيدلية الفؤاد",
       "name_en": null,
       "name_popular": null,
-      "description": null,
+      "description": "صيدلية الفؤاد — الصيدليات في مدينة المحلة الكبرى، العنوان: سكة طنطا، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742354، مصر.",
       "category_slug": "health-medical",
       "subcategory_slug": null,
-      "specialty": null,
+      "specialty": "الصيدليات",
       "location": {
         "area_type": "city",
         "city": "المحلة الكبرى",
@@ -17274,17 +17274,17 @@
         "local_unit_id": null,
         "neighborhood": null,
         "street": null,
-        "address_text": null,
+        "address_text": "سكة طنطا، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742354، مصر",
         "coordinates": null,
         "google_maps_url": null
       },
       "contact": {
-        "phone": null,
+        "phone": "0402223300",
         "whatsapp": null,
         "website": null,
         "facebook": "https://www.facebook.com/%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D8%A4%D8%A7%D8%AF-772804146238147/?ref=page_internal"
       },
-      "working_hours": null,
+      "working_hours": "يومياً: نعمل على مدار 24 ساعة",
       "services": [],
       "verification_status": "PUBLISHED",
       "sources": [
@@ -17293,12 +17293,18 @@
           "url": "https://www.daleelelmahalla.com/add/",
           "license": null,
           "source_last_modified": "2026-12-28"
+        },
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — الهاتف منشور في المصدر",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
         }
       ],
       "contribution_id": "MG-20261228-A15FF",
-      "phone_consent": false,
+      "phone_consent": true,
       "data_extracted_at": "2026-12-28",
-      "last_reviewed": "2026-12-28",
+      "last_reviewed": "2026-12-29",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     },
     {
@@ -25855,6 +25861,98 @@
       "phone_consent": true,
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90563",
+      "slug": "b90563",
+      "name_ar": "مطعم مسمط الراعى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مطعم مسمط الراعى — المطاعم في مدينة المحلة الكبرى، العنوان: El Gomhoria, المحلة الكبرى (قسم 2)، Elkobra, محافظة الغربية 31741، مصر.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": "المطاعم",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "El Gomhoria, المحلة الكبرى (قسم 2)، Elkobra, محافظة الغربية 31741، مصر",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01226228918",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/profile.php?id=100069742727322"
+      },
+      "working_hours": "يومياً: 8ص إلى 11م",
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — الهاتف منشور في المصدر",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-row32",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90564",
+      "slug": "b90564",
+      "name_ar": "معمل النهار للتحاليل الطبيه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "معمل النهار للتحاليل الطبيه — معامل التحاليل في مدينة المحلة الكبرى، العنوان: علي حمادة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742281، مصر.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "علي حمادة، المحلة الكبرى (قسم 2)، مركز المحله الكبرى، محافظة الغربية 6742281، مصر",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01112449126",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/profile.php?id=61551803979198"
+      },
+      "working_hours": "الثلاثاء: 10ص إلى 11م؛ الأربعاء: 10ص إلى 11م؛ الخميس: 10ص إلى 11م؛ الجمعة: 1:30ص إلى 4:30م؛ السبت: 10ص إلى 11م؛ الأحد: 10ص إلى 11م؛ الاثنين: 10ص إلى 11م",
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "ملف أنشطة Google Places مقدم من صاحب الدليل بتاريخ 2026-12-28 — الهاتف منشور في المصدر",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-28"
+        }
+      ],
+      "contribution_id": "manual-20261229-google-places-row104",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-29",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
