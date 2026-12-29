@@ -118,6 +118,7 @@ def main():
 
     anti_duplication()
     unique_violation()
+    overpass_fallback()
     print("test_daily_source_update: OK "
           f"(fetched={report['fetched']} new={report['new_candidates']} "
           f"dup={len(report['possible_duplicates'])} changed={len(report['changed'])} "
@@ -208,6 +209,43 @@ def unique_violation():
                         "reason": "already_proposed"}], skipped
     print("unique-violation handling: OK (409 treated as already proposed)")
 
+
+
+def overpass_fallback():
+    """A dead first Overpass mirror must not lose the day (2026-12-29):
+    fetch falls through to the next endpoint; all-dead raises."""
+    import io, json, urllib.error, urllib.request
+
+    class Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return json.dumps({"elements": []}).encode()
+
+    calls = []
+    def flaky(req, timeout=None):
+        calls.append(req.full_url)
+        if "dead" in req.full_url:
+            raise urllib.error.HTTPError(req.full_url, 504, "Gateway Timeout", {}, None)
+        return Resp()
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = flaky
+    try:
+        out = dsu.fetch_overpass((30.9, 31.1, 31.0, 31.2),
+                                 urls=("https://dead.example/api", "https://ok.example/api"),
+                                 sleep=lambda _: None)
+        assert out == {"elements": []}, out
+        assert calls.count("https://dead.example/api") == 2, calls
+        try:
+            dsu.fetch_overpass((30.9, 31.1, 31.0, 31.2),
+                               urls=("https://dead.example/api",),
+                               sleep=lambda _: None)
+            raise AssertionError("all-dead endpoints must raise")
+        except RuntimeError as ex:
+            assert "dead.example" in str(ex) and "504" in str(ex), ex
+    finally:
+        urllib.request.urlopen = original
+    print("overpass fallback: OK (dead mirror retried, next mirror used, all-dead raises)")
 
 if __name__ == "__main__":
     sys.exit(main())

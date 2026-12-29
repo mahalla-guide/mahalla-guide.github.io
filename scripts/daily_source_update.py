@@ -48,6 +48,18 @@ import unicodedata, urllib.error, urllib.parse, urllib.request
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 OVERPASS_URL = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+# Public global Overpass instances (OSM wiki). The daily run on 2026-12-29
+# failed at the fetch step against the single default endpoint, so a
+# transient 429/5xx/timeout on one instance now falls through to the next
+# instead of losing the whole day. OVERPASS_URLS (comma-separated) or a
+# single OVERPASS_URL override the list.
+OVERPASS_URLS = tuple(
+    u.strip() for u in os.environ.get("OVERPASS_URLS", "").split(",") if u.strip()
+) or ((OVERPASS_URL,) if os.environ.get("OVERPASS_URL") else (
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+))
 USER_AGENT = "mahalla-guide daily-source-update (https://www.daleelelmahalla.com; contact via site)"
 CITY_ANCHOR = ("مدينة المحلة الكبرى", 30.9685, 31.1636, "city", None)
 MAX_DISTANCE_KM = 6.0          # same scope rule as scripts/build_businesses.py
@@ -234,35 +246,46 @@ def overpass_query(bb):
     return "[out:json][timeout:120];\n(\n" + "\n".join(parts) + "\n);\nout center tags;"
 
 
-def fetch_overpass(bb):
-    """Single Overpass query; one retry with backoff on 429/504.
+def fetch_overpass(bb, urls=None, sleep=time.sleep):
+    """Fetch from Overpass, falling through public mirrors on failure.
 
-    Raises RuntimeError on failure so the caller exits non-zero without
-    inserting anything from partial data."""
+    Each endpoint gets two attempts on transient errors (429/502/503/504,
+    network, timeout, malformed or runtime-error payloads); every failure
+    is logged with its endpoint and reason so a failed run is diagnosable
+    from the Actions log alone. Raises RuntimeError only when every
+    endpoint failed, so the caller exits non-zero without inserting
+    anything from partial data."""
     data = urllib.parse.urlencode({"data": overpass_query(bb)}).encode("utf-8")
-    last = None
-    for attempt in (1, 2):
-        req = urllib.request.Request(
-            OVERPASS_URL, data=data, method="POST",
-            headers={"User-Agent": USER_AGENT,
-                     "Content-Type": "application/x-www-form-urlencoded"})
-        try:
-            with urllib.request.urlopen(req, timeout=180) as resp:
-                return json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as ex:
-            last = f"Overpass HTTP {ex.code}"
-            if ex.code in (429, 504) and attempt == 1:
-                time.sleep(30)
-                continue
-            raise RuntimeError(last) from ex
-        except Exception as ex:  # network, timeout, bad JSON
-            last = f"Overpass fetch failed: {ex}"
+    errors = []
+    for url in (urls or OVERPASS_URLS):
+        for attempt in (1, 2):
+            req = urllib.request.Request(
+                url, data=data, method="POST",
+                headers={"User-Agent": USER_AGENT,
+                         "Content-Type": "application/x-www-form-urlencoded"})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    payload = json.loads(resp.read().decode("utf-8"))
+                remark = str(payload.get("remark") or "")
+                if "error" in remark.lower() or not isinstance(payload.get("elements"), list):
+                    raise RuntimeError(f"Overpass remark: {remark or 'no elements'}")
+                if errors:
+                    print(f"Overpass: {url} succeeded after {len(errors)} failed attempt(s)",
+                          file=sys.stderr)
+                return payload
+            except urllib.error.HTTPError as ex:
+                last = f"{url} HTTP {ex.code}"
+                retryable = ex.code in (429, 502, 503, 504)
+            except Exception as ex:  # network, timeout, bad JSON, remark
+                last = f"{url} {ex}"
+                retryable = True
+            errors.append(last)
+            print(f"Overpass attempt failed: {last}", file=sys.stderr)
+            if not retryable:
+                break
             if attempt == 1:
-                time.sleep(15)
-                continue
-            raise RuntimeError(last) from ex
-    raise RuntimeError(last or "Overpass fetch failed")
-
+                sleep(30)
+    raise RuntimeError("Overpass fetch failed on all endpoints: " + "; ".join(errors))
 
 def poi_kind(tags):
     for key in KIND_KEYS:
