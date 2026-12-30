@@ -241,7 +241,6 @@ page = f"""<!DOCTYPE html>
 <h2>الخريطة التفاعلية</h2>
 <p class="sub">استكشف مواقع القرى والأنشطة على الخريطة.</p>
 <div id="map" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
-<p class="mapnote">الخلفية: OpenStreetMap contributors — الإحداثيات: Wikidata (CC0) بمطابقة موثقة. مواقع تقريبية لمراكز القرى وليست حدوداً.</p>
 </div></section>
 
 <section class="sec" id="contribute"><div class="wrap prose">
