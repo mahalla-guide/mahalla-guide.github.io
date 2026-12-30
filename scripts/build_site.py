@@ -33,8 +33,6 @@ def norm(s):
         s = s.replace(a, b)
     return s.replace(" ", "")
 
-n_coords = sum(1 for v in villages if v.get("coordinates"))
-
 # ---- search index (geography + categories; businesses land in later phases) ----
 idx = []
 VID = {v["name_ar"]: v["id"] for v in villages}
@@ -241,7 +239,7 @@ page = f"""<!DOCTYPE html>
 
 <section class="sec" id="map-sec"><div class="wrap">
 <h2>الخريطة التفاعلية</h2>
-<p class="sub">{n_coords} قرية بإحداثيات من Wikidata (مصدر ثانوي معلن، تقريبية). لا تُرسم حدود إدارية غير موثقة.</p>
+<p class="sub">استكشف مواقع القرى والأنشطة على الخريطة.</p>
 <div id="map" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
 <p class="mapnote">الخلفية: OpenStreetMap contributors — الإحداثيات: Wikidata (CC0) بمطابقة موثقة. مواقع تقريبية لمراكز القرى وليست حدوداً.</p>
 </div></section>
