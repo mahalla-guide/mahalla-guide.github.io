@@ -208,3 +208,116 @@
   paintAll();
   renderList();
 })();
+
+// مشاركة النشاط — كابشن جاهز مثل المقالات (طلب المستخدم 2026-12-30)
+(function () {
+  if (!/\/business\/b[0-9]+\/?$/.test(location.pathname)) return;
+  if (document.querySelector("[data-activity-share]")) return;
+  var h1 = document.querySelector("h1");
+  if (!h1) return;
+  var name = h1.textContent.trim();
+  var url = location.origin + location.pathname.replace(/\/?$/, "/");
+  function clean(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+  var fields = {};
+  document.querySelectorAll("table tr").forEach(function (tr) {
+    var th = tr.querySelector("th"), td = tr.querySelector("td");
+    if (th && td) fields[clean(th.textContent)] = clean(td.textContent);
+  });
+  var sector = fields["القطاع"] || "", sub = fields["التصنيف الفرعي"] || "";
+  var area = fields["المنطقة"] || "", address = fields["الحي / الشارع"] || "";
+  if (address.length > 120) address = address.slice(0, 117).trim() + "…";
+  var kind = [sector, sub].filter(Boolean).join(" · ");
+  var where = [kind, area].filter(Boolean).join(" — ");
+  // No phone in the caption: contact details stay behind the link, where
+  // the owner's consent/admin visibility choice already governs them.
+  var lines = ["📍 نشاط من دليل المحلة الكبرى", "«" + name + "»"];
+  if (where) lines.push(where);
+  if (address && address !== area) lines.push(address);
+  lines.push("👇 شوف التفاصيل وبيانات التواصل من هنا:", url);
+  var caption = lines.join("\n");
+  var noUrl = caption.slice(0, caption.length - url.length - 1);
+  var shortLines = lines.filter(function (l) { return l !== address; });
+  var shortNoUrl = shortLines.slice(0, -1).join("\n");
+  var q = encodeURIComponent;
+
+  function copyCaption(btn, doneText) {
+    function done(ok) {
+      if (ok && btn) btn.textContent = doneText;
+    }
+    function fallback() {
+      var t = document.createElement("textarea");
+      t.value = caption; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(t); done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(caption).then(function () { done(true); }, fallback);
+    } else { fallback(); }
+  }
+
+  var section = document.createElement("section");
+  section.setAttribute("data-activity-share", "");
+  section.style.cssText = "margin:1.5rem 0";
+  var h2 = document.createElement("h2"); h2.textContent = "شارك النشاط";
+  section.appendChild(h2);
+  var preview = document.createElement("p");
+  lines.forEach(function (line, i) {
+    if (i) preview.appendChild(document.createElement("br"));
+    preview.appendChild(document.createTextNode(line));
+  });
+  section.appendChild(preview);
+  var row = document.createElement("div");
+  row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px";
+  section.appendChild(row);
+
+  var native = document.createElement("button");
+  native.type = "button"; native.className = "btn pri"; native.textContent = "مشاركة الآن";
+  native.addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({ title: name, text: noUrl, url: url }).catch(function () {});
+    } else {
+      copyCaption(native, "تم نسخ الكابشن ✓ الصقه في أي تطبيق");
+    }
+  });
+  row.appendChild(native);
+
+  // Facebook/LinkedIn ignore prefilled text, so clicking them also copies
+  // the caption for pasting (same behaviour as article sharing).
+  [["واتساب", "https://wa.me/?text=" + q(caption), false],
+   ["فيسبوك", "https://www.facebook.com/sharer/sharer.php?u=" + q(url) + "&quote=" + q(noUrl), true],
+   ["إكس", "https://twitter.com/intent/tweet?text=" + q(shortNoUrl) + "&url=" + q(url), false],
+   ["تيليجرام", "https://t.me/share/url?url=" + q(url) + "&text=" + q(noUrl), false],
+   ["لينكدإن", "https://www.linkedin.com/sharing/share-offsite/?url=" + q(url) + "&title=" + q(name) + "&summary=" + q(noUrl), true]
+  ].forEach(function (item) {
+    var a = document.createElement("a");
+    a.className = "btn"; a.href = item[1]; a.target = "_blank";
+    a.rel = "noopener noreferrer"; a.textContent = item[0];
+    a.setAttribute("aria-label", "شارك على " + item[0]);
+    if (item[2]) a.addEventListener("click", function () { copyCaption(null, ""); });
+    row.appendChild(a);
+  });
+
+  var copyBtn = document.createElement("button");
+  copyBtn.type = "button"; copyBtn.className = "btn"; copyBtn.textContent = "نسخ الكابشن والرابط";
+  copyBtn.addEventListener("click", function () { copyCaption(copyBtn, "تم نسخ الكابشن ✓"); });
+  row.appendChild(copyBtn);
+
+  var note = document.createElement("p");
+  note.className = "mute"; note.style.cssText = "margin:.6rem 0 0";
+  note.textContent = "اضغط «مشاركة الآن» ليظهر الكابشن تلقائياً في تطبيقك. فيسبوك ولينكدإن قد لا يعرضان النص الجاهز، فعند الضغط عليهما يُنسخ الكابشن لتلصقه فوق الرابط.";
+  section.appendChild(note);
+
+  var similar = null;
+  document.querySelectorAll("h2").forEach(function (el) {
+    if (!similar && clean(el.textContent).indexOf("أنشطة مشابهة") === 0) similar = el;
+  });
+  if (similar) {
+    similar.parentNode.insertBefore(section, similar);
+  } else {
+    var table = document.querySelector("table");
+    if (table && table.parentNode) table.parentNode.insertBefore(section, table.nextSibling);
+    else document.body.appendChild(section);
+  }
+})();
