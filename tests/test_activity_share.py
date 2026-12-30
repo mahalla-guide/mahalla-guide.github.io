@@ -8,7 +8,7 @@ share = js[js.index("مشاركة النشاط"):]
 for needle in ("data-activity-share", "شارك النشاط", "مشاركة الآن",
                "navigator.share", "wa.me", "facebook.com/sharer",
                "twitter.com/intent", "t.me/share", "linkedin.com/sharing",
-               "نسخ الكابشن والرابط", "📍 نشاط من دليل المحلة الكبرى",
+               "نسخ الكابشن والرابط",
                "👇 شوف التفاصيل وبيانات التواصل من هنا:",
                "القطاع", "التصنيف الفرعي", "المنطقة", "الحي / الشارع",
                "أنشطة مشابهة"):
@@ -17,6 +17,8 @@ for needle in ("data-activity-share", "شارك النشاط", "مشاركة ا�
 # contact details stay behind the link under consent/admin visibility.
 assert r"\/business\/b[0-9]+" in share
 assert "الهاتف" not in share
+# User removed the caption header line 2026-12-30; keep it out.
+assert "📍 نشاط من دليل المحلة الكبرى" not in share
 # Neighbours survive: favorites still mounted from the same script.
 assert "mg-favorites-v1" in js and "أضف للمفضلة" in js
 print("test_activity_share OK")
