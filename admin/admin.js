@@ -19,7 +19,7 @@ var CONFIRM_STATUS=['مرفوض','تم النشر'];
 var PER=20,BPER=25;
 var sb=null,rows=[],current=null,view='',loaded=false,businessExport=null;
 var R={filter:-1,q:'',sort:'new',page:1,sel:{}};
-var B={q:'',cat:'',area:'',ver:'',act:'',phone:'',sort:'name',page:1};
+var B={q:'',cat:'',area:'',ver:'',act:'',phone:'',coords:'',facebook:'',sort:'name',page:1};
 var dir=null,dirP=null,dirOK=false,VMAP={};
 var OV={},ovLoaded=false,ovError=false,beCurrent=null,bdCurrent=null;
 /* roles (migration 008): owner/editor/reviewer/viewer. Server enforces;
@@ -535,6 +535,17 @@ function ensureDir(cb){
 /* businesses (admin edit/delete/activate via overrides layer) */
 function fillSelect(id,opts,val){var s=$(id);if(s.options.length)return;opts.forEach(function(o){var e=el('option',null,o[1]);e.value=o[0];s.appendChild(e)});s.value=val||''}
 function bizHasPhone(r){if(((r.contact||{}).phone||'').trim())return true;var ov=OV[r.id];return !!(ov&&ov.action==='edit'&&ov.fields&&ov.fields.contact&&(ov.fields.contact.phone||'').trim())}
+/* An admin edit wins over the published record field by field, including
+   clearing a value: a saved facebook:null means «بدون فيسبوك» even when the
+   original record still carries a page. */
+function bizField(r,section,key){var ov=OV[r.id],f=(ov&&ov.action==='edit'&&ov.fields&&ov.fields[section])||null;
+  if(f&&Object.prototype.hasOwnProperty.call(f,key))return f[key];
+  return (r[section]||{})[key]}
+function bizHasFacebook(r){return !!String(bizField(r,'contact','facebook')||'').trim()}
+function bizHasCoords(r){var c=bizField(r,'location','coordinates');
+  if(!c||c.lat==null||c.lon==null||c.lat===''||c.lon==='')return false;
+  var lat=Number(c.lat),lon=Number(c.lon);
+  return isFinite(lat)&&isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180&&!(lat===0&&lon===0)}
 function renderBiz(){
   if(!dirOK){$('b-rows').innerHTML='';$('b-empty').hidden=false;$('b-empty').innerHTML='<strong>تعذر تحميل بيانات الدليل</strong><p>حدّث الصفحة وحاول مرة أخرى.</p>';return}
   fillSelect('b-cat',[['','كل القطاعات']].concat(dir.cats.map(function(c){return [c.slug,c.name_ar]})),B.cat);
@@ -547,10 +558,20 @@ function renderBiz(){
   $('b-phone').options[0].text='الكل ('+num(all.length)+')';
   $('b-phone').options[1].text='له هاتف ('+num(nHas)+')';
   $('b-phone').options[2].text='بدون هاتف ('+num(all.length-nHas)+')';
+  var nCoords=all.filter(bizHasCoords).length;
+  $('b-coords').options[0].text='الكل ('+num(all.length)+')';
+  $('b-coords').options[1].text='له إحداثيات ('+num(nCoords)+')';
+  $('b-coords').options[2].text='بدون إحداثيات ('+num(all.length-nCoords)+')';
+  var nFb=all.filter(bizHasFacebook).length;
+  $('b-facebook').options[0].text='الكل ('+num(all.length)+')';
+  $('b-facebook').options[1].text='له فيسبوك ('+num(nFb)+')';
+  $('b-facebook').options[2].text='بدون فيسبوك ('+num(all.length-nFb)+')';
   var l=all.filter(function(r){
     if(B.cat&&r.category_slug!==B.cat)return false;if(B.area&&r._area!==B.area)return false;if(B.ver&&r.verification_status!==B.ver)return false;
     if(B.act==='active'&&isInactive(r))return false;if(B.act==='inactive'&&!isInactive(r))return false;
     if(B.phone==='has'&&!bizHasPhone(r))return false;if(B.phone==='none'&&bizHasPhone(r))return false;
+    if(B.coords==='has'&&!bizHasCoords(r))return false;if(B.coords==='none'&&bizHasCoords(r))return false;
+    if(B.facebook==='has'&&!bizHasFacebook(r))return false;if(B.facebook==='none'&&bizHasFacebook(r))return false;
     return !q||r._n.indexOf(q)>=0});
   l.sort(function(a,b){
     if(B.sort==='cat')return catName(a.category_slug).localeCompare(catName(b.category_slug),'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
@@ -608,7 +629,7 @@ function inactiveRecs(){
         _area:vil?vil.name_ar:'مدينة المحلة الكبرى',
         _n:norm((f.name_ar||id)+' '+(con.phone||'')),
         contact:{phone:con.phone||null,website:con.website||null,facebook:con.facebook||null},
-        location:{area_type:loc.area_type||'city',village_id:loc.village_id||null,address_text:loc.address_text||null}}});
+        location:{area_type:loc.area_type||'city',village_id:loc.village_id||null,address_text:loc.address_text||null,coordinates:loc.coordinates||null,google_maps_url:loc.google_maps_url||null}}});
 }
 /* Full current edit fields for a row (record + existing override), so
    toggling active never loses earlier edits. */
@@ -624,12 +645,16 @@ function currentBizFields(r){
     specialty:f.specialty!=null?f.specialty:(r.specialty||null),
     description:f.description!=null?f.description:(r.description||null),
     working_hours:f.working_hours!=null?f.working_hours:(r.working_hours||null),
-    contact:{phone:con.phone!=null?con.phone:((r.contact||{}).phone||null),
-             website:con.website!=null?con.website:((r.contact||{}).website||null),
-             facebook:con.facebook!=null?con.facebook:((r.contact||{}).facebook||null)},
+    contact:{phone:Object.prototype.hasOwnProperty.call(con,'phone')?con.phone:((r.contact||{}).phone||null),
+             website:Object.prototype.hasOwnProperty.call(con,'website')?con.website:((r.contact||{}).website||null),
+             facebook:Object.prototype.hasOwnProperty.call(con,'facebook')?con.facebook:((r.contact||{}).facebook||null)},
     location:area==='city-mahalla'
-      ?{area_type:'city',village_id:null,address_text:loc.address_text!=null?loc.address_text:((r.location||{}).address_text||null)}
-      :{area_type:'village',village_id:area,address_text:loc.address_text!=null?loc.address_text:((r.location||{}).address_text||null)}};
+      ?{area_type:'city',village_id:null,address_text:loc.address_text!=null?loc.address_text:((r.location||{}).address_text||null),
+        coordinates:loc.coordinates!=null?loc.coordinates:((r.location||{}).coordinates||null),
+        google_maps_url:loc.google_maps_url!=null?loc.google_maps_url:((r.location||{}).google_maps_url||null)}
+      :{area_type:'village',village_id:area,address_text:loc.address_text!=null?loc.address_text:((r.location||{}).address_text||null),
+        coordinates:loc.coordinates!=null?loc.coordinates:((r.location||{}).coordinates||null),
+        google_maps_url:loc.google_maps_url!=null?loc.google_maps_url:((r.location||{}).google_maps_url||null)}};
 }
 function toggleBizActive(r,activate){
   var fields=currentBizFields(r);fields.active=activate;
@@ -751,7 +776,7 @@ function restoreBiz(r){
 }
 
 $('b-search').addEventListener('input',debounce(function(){B.q=this.value.trim();B.page=1;renderBiz()},150));
-['cat','area','ver','act','phone','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
+['cat','area','ver','act','phone','coords','facebook','sort'].forEach(function(k){$('b-'+k).addEventListener('change',function(){B[k]=this.value;B.page=1;renderBiz()})});
 
 /* categories */
 function renderCats(){
