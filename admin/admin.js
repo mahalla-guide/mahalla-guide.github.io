@@ -84,7 +84,7 @@ function init(){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
-    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261230-6').then(function(m){
+    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261230-7').then(function(m){
       businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver,act:B.act,phone:B.phone,coords:B.coords,facebook:B.facebook}},records:function(scope){return bizExportRecords(scope)},canExport:function(){return canEdit()}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       var session=r.data&&r.data.session;
@@ -563,7 +563,17 @@ function bizAll(){return dir.recs.concat(inactiveRecs())}
    facebook) applies identically, inactive rows included. */
 function bizFiltered(all){
   var q=norm(B.q);
-  var l=bizFiltered(all);
+  var l=all.filter(function(r){
+    if(B.cat&&r.category_slug!==B.cat)return false;if(B.area&&r._area!==B.area)return false;if(B.ver&&r.verification_status!==B.ver)return false;
+    if(B.act==='active'&&isInactive(r))return false;if(B.act==='inactive'&&!isInactive(r))return false;
+    if(B.phone==='has'&&!bizHasPhone(r))return false;if(B.phone==='none'&&bizHasPhone(r))return false;
+    if(B.coords==='has'&&!bizHasCoords(r))return false;if(B.coords==='none'&&bizHasCoords(r))return false;
+    if(B.facebook==='has'&&!bizHasFacebook(r))return false;if(B.facebook==='none'&&bizHasFacebook(r))return false;
+    return !q||r._n.indexOf(q)>=0});
+  l.sort(function(a,b){
+    if(B.sort==='cat')return catName(a.category_slug).localeCompare(catName(b.category_slug),'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
+    if(B.sort==='area')return a._area.localeCompare(b._area,'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
+    return a.name_ar.localeCompare(b.name_ar,'ar')});
   return l;
 }
 function bizExportRecord(r){

@@ -4,8 +4,8 @@ assert "call('preview'" not in s and "call('download'" not in s, "edge must not 
 assert "call('access')" in s
 assert "/data/businesses/records.json" in s
 assert "AbortSignal.timeout(60000)" in s
-assert "20261230-6" in pathlib.Path('admin/index.html').read_text()
-assert "business-export.mjs?v=20261230-6" in pathlib.Path('admin/admin.js').read_text()
+assert "20261230-7" in pathlib.Path('admin/index.html').read_text()
+assert "business-export.mjs?v=20261230-7" in pathlib.Path('admin/admin.js').read_text()
 print("ok")
 
 fn=pathlib.Path('supabase/functions/business-export/index.ts').read_text()
@@ -33,3 +33,8 @@ assert "scope==='filtered'?bizFiltered(all):all" in admin_js
 for key in ('f.act', 'f.phone', 'f.coords', 'f.facebook'):
     assert key in s, key
 assert "scope.value=Object.values(f).some" in s, "open dialog defaults to filtered when filters set"
+
+# Regression: bizFiltered body must filter, not recurse into itself
+_body = admin_js[admin_js.index('function bizFiltered(all){'):admin_js.index('function bizExportRecord')]
+assert 'var l=bizFiltered(all)' not in _body, "bizFiltered recurses into itself (export/list stack overflow)"
+assert 'all.filter(function(r){' in _body
