@@ -230,7 +230,7 @@
   var where = [kind, area].filter(Boolean).join(" — ");
   // No phone in the caption: contact details stay behind the link, where
   // the owner's consent/admin visibility choice already governs them.
-  var lines = ["📍 نشاط من دليل المحلة الكبرى", "«" + name + "»"];
+  var lines = ["«" + name + "»"];
   if (where) lines.push(where);
   if (address && address !== area) lines.push(address);
   lines.push("👇 شوف التفاصيل وبيانات التواصل من هنا:", url);
