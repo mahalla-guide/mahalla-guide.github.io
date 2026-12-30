@@ -31612,6 +31612,2398 @@
       "data_extracted_at": "2026-12-30",
       "last_reviewed": "2026-12-30",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90688",
+      "slug": "b90688",
+      "name_ar": "Eastern mosque 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v003",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية شبرا بابل (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-1D276",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-1D276",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90689",
+      "slug": "b90689",
+      "name_ar": "Zamzam mosque 3",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-46977",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-46977",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90690",
+      "slug": "b90690",
+      "name_ar": "Al Borg Mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-5C68D",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-5C68D",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90691",
+      "slug": "b90691",
+      "name_ar": "سنتر Mars المحلة الكبري",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "education",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: tutoring_service",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v056",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية ديرب هاشم (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/109071294323038"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-D1F80",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-D1F80",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90692",
+      "slug": "b90692",
+      "name_ar": "شركة المتولي للمستلزمات الكهربائية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: shopping",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "، شارع النصر، المحلة الكبرى قسم 1",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+20402243832",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/100814379574644"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-29D14",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-29D14",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90693",
+      "slug": "b90693",
+      "name_ar": "مسجد النحاس 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-1AE6D",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-1AE6D",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90694",
+      "slug": "b90694",
+      "name_ar": "بشبيش",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "public-services",
+      "subcategory_slug": "ngos",
+      "specialty": "الجمعيات الأهلية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v004",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "بشبيش، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/363928150463772"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-1B0D1",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-1B0D1",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90695",
+      "slug": "b90695",
+      "name_ar": "مركز التنمية الشبابية بالمحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: community_and_government",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع نعمان الاعصر بجوار المعهد الدينى، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/174898325716028"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-B5A10",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-B5A10",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90696",
+      "slug": "b90696",
+      "name_ar": "مسجد المنشاوي 2",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية محلة أبو علي القنطرة (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-F92A9",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-F92A9",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90697",
+      "slug": "b90697",
+      "name_ar": "Mosque Sidi behind",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v014",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u014",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية الجابرية (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-970FF",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-970FF",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90698",
+      "slug": "b90698",
+      "name_ar": "Marine Huda mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v052",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية الإنشاء (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-23ED4",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-23ED4",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90699",
+      "slug": "b90699",
+      "name_ar": "مسجد الرحمة 14",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v049",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية القصيرية (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-85F2B",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-85F2B",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90700",
+      "slug": "b90700",
+      "name_ar": "مقابر سيدى خلف",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "public-services",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: community_and_government",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "Al Bahari، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/2289168854484382"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-A96A3",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-A96A3",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90701",
+      "slug": "b90701",
+      "name_ar": "الحاج الششتاوي لتجارة وتقطيع الصاج",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: home_service",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "سمنود الغربيه المنطقه الصناعيه، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/107407673950698"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-1EF8E",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-1EF8E",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90702",
+      "slug": "b90702",
+      "name_ar": "ميدو بارك",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "events-entertainment",
+      "subcategory_slug": "rest-houses",
+      "specialty": "الاستراحات",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v007",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u007",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "طريق المحلة طنطا",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": "http://setelkol.com",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-C051D",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-C051D",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90703",
+      "slug": "b90703",
+      "name_ar": "روضة الشهيد الشحات ابوعيشة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "events-entertainment",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: historic_site",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v007",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u007",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "الهياتم مركز المحلة الكبري، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/122960155763952"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-AFE26",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-AFE26",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90704",
+      "slug": "b90704",
+      "name_ar": "Saidi Mosque 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية محلة أبو علي القنطرة (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-1C9A4",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-1C9A4",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90705",
+      "slug": "b90705",
+      "name_ar": "Safa Mosque 2",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v048",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية بطينة (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-1A51F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-1A51F",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90706",
+      "slug": "b90706",
+      "name_ar": "Noor Rahman Mosque 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-D7E7F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-D7E7F",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90707",
+      "slug": "b90707",
+      "name_ar": "جامع وحدة أبوصير",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v003",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية شبرا بابل (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-B3699",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-B3699",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90708",
+      "slug": "b90708",
+      "name_ar": "مسجد سيدي احمد الدكروري",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v053",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية العتمانية (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-301F0",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-301F0",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90709",
+      "slug": "b90709",
+      "name_ar": "AlzzNafla Mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v003",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية شبرا بابل (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-1BF16",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-1BF16",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90710",
+      "slug": "b90710",
+      "name_ar": "Great Mosque Alheiatm",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v007",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u007",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية الهياتم (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-15E16",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-15E16",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90711",
+      "slug": "b90711",
+      "name_ar": "مغسلة عصفور لغسيل السيارات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: laundry_service",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v063",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع سكة زفتى، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+20402084669",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/115178218190848"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-313E3",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-313E3",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90712",
+      "slug": "b90712",
+      "name_ar": "أبراج النصر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "events-entertainment",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: historic_site",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع وابور النور، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/543446152745797"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-4CB48",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-4CB48",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90713",
+      "slug": "b90713",
+      "name_ar": "المسجد الكبير 10",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v016",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u016",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية بلقينا (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-47743",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-47743",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90714",
+      "slug": "b90714",
+      "name_ar": "معامل ماستر لاب - Master Lab",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "health-medical",
+      "subcategory_slug": "labs",
+      "specialty": "معامل التحاليل",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "el bahr st,، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+20402250160",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/136522917048653"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-04C0A",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-04C0A",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90715",
+      "slug": "b90715",
+      "name_ar": "مركز شباب مدينة المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "public-services",
+      "subcategory_slug": "community-centers",
+      "specialty": "مراكز الخدمات المجتمعية",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع نعمان الاعصر، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/1296786523819369"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-3C602",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-3C602",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90716",
+      "slug": "b90716",
+      "name_ar": "Haj Azab Hegazy mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v062",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u014",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية القراطية (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-9F16F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-9F16F",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90717",
+      "slug": "b90717",
+      "name_ar": "مسجد الأمامين",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-6C0B1",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-6C0B1",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90718",
+      "slug": "b90718",
+      "name_ar": "Al-ghor Mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية محلة أبو علي القنطرة (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-75EAA",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-75EAA",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90719",
+      "slug": "b90719",
+      "name_ar": "Mosque of Sidi Abdullah Ibn al-Harith",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v005",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u005",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية صفط تراب (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261229-0A731",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261229-0A731",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-29",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90720",
+      "slug": "b90720",
+      "name_ar": "Albanwan Mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v011",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u011",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية البنوان (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-E6421",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-E6421",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90721",
+      "slug": "b90721",
+      "name_ar": "El Metwally Mosque 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية محلة أبو علي القنطرة (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-C7E49",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-C7E49",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90722",
+      "slug": "b90722",
+      "name_ar": "El Badrawy Mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية محلة أبو علي القنطرة (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-DBA17",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-DBA17",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90723",
+      "slug": "b90723",
+      "name_ar": "Rifai mosque by God - the locality Ziad",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v055",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u013",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية كفر الجنينة القبلي (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-FAC13",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-FAC13",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90724",
+      "slug": "b90724",
+      "name_ar": "Sidi Mohamed Abbas Mosque Shenawy",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v005",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u005",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية صفط تراب (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-7B682",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-7B682",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90725",
+      "slug": "b90725",
+      "name_ar": "Masjed Reyad Aljannah",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v063",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية كفر حجازي (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-325F3",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-325F3",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90726",
+      "slug": "b90726",
+      "name_ar": "Al-Simsar mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-9CB51",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-9CB51",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90727",
+      "slug": "b90727",
+      "name_ar": "Radwan mosque 2",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v049",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية القصيرية (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-5F999",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-5F999",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90728",
+      "slug": "b90728",
+      "name_ar": "مسجد عبد العزيز 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-12696",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-12696",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90729",
+      "slug": "b90729",
+      "name_ar": "مسجد الرحمة_العامرية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v008",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u008",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية العامرية (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-2FE48",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-2FE48",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90730",
+      "slug": "b90730",
+      "name_ar": "Masjed Al Mahjoub",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-6DB0F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-6DB0F",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90731",
+      "slug": "b90731",
+      "name_ar": "مسجد الششتاوى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-ACBFB",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-ACBFB",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90732",
+      "slug": "b90732",
+      "name_ar": "El-Fath Mosque (Gawish)",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-A47BD",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-A47BD",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90733",
+      "slug": "b90733",
+      "name_ar": "Alwastany Mosque 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v052",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية الإنشاء (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-8D4BE",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-8D4BE",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90734",
+      "slug": "b90734",
+      "name_ar": "مسجد الطويل 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-559D2",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-559D2",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90735",
+      "slug": "b90735",
+      "name_ar": "مسجد الغمرى القبلى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-8EA4C",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-8EA4C",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90736",
+      "slug": "b90736",
+      "name_ar": "Nour Mosque Balrahpin",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية محلة أبو علي القنطرة (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-C2185",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-C2185",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90737",
+      "slug": "b90737",
+      "name_ar": "Safa Mosque in Mahalla",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-7E47F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-7E47F",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90738",
+      "slug": "b90738",
+      "name_ar": "Rahma Mosque 5",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v052",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u004",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية الإنشاء (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-023CC",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-023CC",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90739",
+      "slug": "b90739",
+      "name_ar": "مسجد الشيخ محمد 1",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد مسجل في ويكي بيانات (Wikidata).",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "مدينة المحلة الكبرى (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-A0859",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-A0859",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

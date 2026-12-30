@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3423
+  "record_count": 3475
  },
  "records": [
   {
@@ -27387,6 +27387,422 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90687/"
+  },
+  {
+   "name": "Eastern mosque 1",
+   "norm": "Easternmosque1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90688/"
+  },
+  {
+   "name": "Zamzam mosque 3",
+   "norm": "Zamzammosque3",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90689/"
+  },
+  {
+   "name": "Al Borg Mosque",
+   "norm": "AlBorgMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90690/"
+  },
+  {
+   "name": "سنتر Mars المحلة الكبري",
+   "norm": "سنترMarsالمحلهالكبري",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90691/"
+  },
+  {
+   "name": "شركة المتولي للمستلزمات الكهربائية",
+   "norm": "شركهالمتوليللمستلزماتالكهرباييه",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90692/"
+  },
+  {
+   "name": "مسجد النحاس 1",
+   "norm": "مسجدالنحاس1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90693/"
+  },
+  {
+   "name": "بشبيش",
+   "norm": "بشبيش",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90694/"
+  },
+  {
+   "name": "مركز التنمية الشبابية بالمحلة الكبرى",
+   "norm": "مركزالتنميهالشبابيهبالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90695/"
+  },
+  {
+   "name": "مسجد المنشاوي 2",
+   "norm": "مسجدالمنشاوي2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90696/"
+  },
+  {
+   "name": "Mosque Sidi behind",
+   "norm": "MosqueSidibehind",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90697/"
+  },
+  {
+   "name": "Marine Huda mosque",
+   "norm": "MarineHudamosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90698/"
+  },
+  {
+   "name": "مسجد الرحمة 14",
+   "norm": "مسجدالرحمه14",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90699/"
+  },
+  {
+   "name": "مقابر سيدى خلف",
+   "norm": "مقابرسيديخلف",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90700/"
+  },
+  {
+   "name": "الحاج الششتاوي لتجارة وتقطيع الصاج",
+   "norm": "الحاجالششتاويلتجارهوتقطيعالصاج",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90701/"
+  },
+  {
+   "name": "ميدو بارك",
+   "norm": "ميدوبارك",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90702/"
+  },
+  {
+   "name": "روضة الشهيد الشحات ابوعيشة",
+   "norm": "روضهالشهيدالشحاتابوعيشه",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90703/"
+  },
+  {
+   "name": "Saidi Mosque 1",
+   "norm": "SaidiMosque1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90704/"
+  },
+  {
+   "name": "Safa Mosque 2",
+   "norm": "SafaMosque2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90705/"
+  },
+  {
+   "name": "Noor Rahman Mosque 1",
+   "norm": "NoorRahmanMosque1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90706/"
+  },
+  {
+   "name": "جامع وحدة أبوصير",
+   "norm": "جامعوحدهابوصير",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90707/"
+  },
+  {
+   "name": "مسجد سيدي احمد الدكروري",
+   "norm": "مسجدسيدياحمدالدكروري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90708/"
+  },
+  {
+   "name": "AlzzNafla Mosque",
+   "norm": "AlzzNaflaMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90709/"
+  },
+  {
+   "name": "Great Mosque Alheiatm",
+   "norm": "GreatMosqueAlheiatm",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90710/"
+  },
+  {
+   "name": "مغسلة عصفور لغسيل السيارات",
+   "norm": "مغسلهعصفورلغسيلالسيارات",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90711/"
+  },
+  {
+   "name": "أبراج النصر",
+   "norm": "ابراجالنصر",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90712/"
+  },
+  {
+   "name": "المسجد الكبير 10",
+   "norm": "المسجدالكبير10",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90713/"
+  },
+  {
+   "name": "معامل ماستر لاب - Master Lab",
+   "norm": "معاملماسترلاب-MasterLab",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90714/"
+  },
+  {
+   "name": "مركز شباب مدينة المحلة الكبرى",
+   "norm": "مركزشبابمدينهالمحلهالكبري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90715/"
+  },
+  {
+   "name": "Haj Azab Hegazy mosque",
+   "norm": "HajAzabHegazymosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90716/"
+  },
+  {
+   "name": "مسجد الأمامين",
+   "norm": "مسجدالامامين",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90717/"
+  },
+  {
+   "name": "Al-ghor Mosque",
+   "norm": "Al-ghorMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90718/"
+  },
+  {
+   "name": "Mosque of Sidi Abdullah Ibn al-Harith",
+   "norm": "MosqueofSidiAbdullahIbnal-Harith",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90719/"
+  },
+  {
+   "name": "Albanwan Mosque",
+   "norm": "AlbanwanMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90720/"
+  },
+  {
+   "name": "El Metwally Mosque 1",
+   "norm": "ElMetwallyMosque1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90721/"
+  },
+  {
+   "name": "El Badrawy Mosque",
+   "norm": "ElBadrawyMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90722/"
+  },
+  {
+   "name": "Rifai mosque by God - the locality Ziad",
+   "norm": "RifaimosquebyGod-thelocalityZiad",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90723/"
+  },
+  {
+   "name": "Sidi Mohamed Abbas Mosque Shenawy",
+   "norm": "SidiMohamedAbbasMosqueShenawy",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90724/"
+  },
+  {
+   "name": "Masjed Reyad Aljannah",
+   "norm": "MasjedReyadAljannah",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90725/"
+  },
+  {
+   "name": "Al-Simsar mosque",
+   "norm": "Al-Simsarmosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90726/"
+  },
+  {
+   "name": "Radwan mosque 2",
+   "norm": "Radwanmosque2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90727/"
+  },
+  {
+   "name": "مسجد عبد العزيز 1",
+   "norm": "مسجدعبدالعزيز1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90728/"
+  },
+  {
+   "name": "مسجد الرحمة_العامرية",
+   "norm": "مسجدالرحمه_العامريه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90729/"
+  },
+  {
+   "name": "Masjed Al Mahjoub",
+   "norm": "MasjedAlMahjoub",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90730/"
+  },
+  {
+   "name": "مسجد الششتاوى",
+   "norm": "مسجدالششتاوي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90731/"
+  },
+  {
+   "name": "El-Fath Mosque (Gawish)",
+   "norm": "El-FathMosque(Gawish)",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90732/"
+  },
+  {
+   "name": "Alwastany Mosque 1",
+   "norm": "AlwastanyMosque1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90733/"
+  },
+  {
+   "name": "مسجد الطويل 1",
+   "norm": "مسجدالطويل1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90734/"
+  },
+  {
+   "name": "مسجد الغمرى القبلى",
+   "norm": "مسجدالغمريالقبلي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90735/"
+  },
+  {
+   "name": "Nour Mosque Balrahpin",
+   "norm": "NourMosqueBalrahpin",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90736/"
+  },
+  {
+   "name": "Safa Mosque in Mahalla",
+   "norm": "SafaMosqueinMahalla",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90737/"
+  },
+  {
+   "name": "Rahma Mosque 5",
+   "norm": "RahmaMosque5",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90738/"
+  },
+  {
+   "name": "مسجد الشيخ محمد 1",
+   "norm": "مسجدالشيخمحمد1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90739/"
   }
  ]
 }
