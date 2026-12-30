@@ -212383,6 +212383,52 @@
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-30",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90740",
+      "slug": "b90740",
+      "name_ar": "Fluffi Treat",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "cafes",
+      "specialty": "الكافيهات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "‌، المحلة الكبرى قسم 1",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/686890428437421"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261228-5DE1A",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261228-5DE1A",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-28",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

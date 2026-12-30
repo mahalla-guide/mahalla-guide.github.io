@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3475
+  "record_count": 3476
  },
  "records": [
   {
@@ -27803,6 +27803,14 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90739/"
+  },
+  {
+   "name": "Fluffi Treat",
+   "norm": "FluffiTreat",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90740/"
   }
  ]
 }
