@@ -51,32 +51,6 @@
       "updated_at": "2026-12-25T03:19:10.078+00:00"
     },
     {
-      "business_id": "b00271",
-      "action": "edit",
-      "fields": {
-        "contact": {
-          "phone": "+201121435232",
-          "website": null,
-          "facebook": "https://www.facebook.com/113508861603291"
-        },
-        "name_ar": "مدرسة دمرو تعليم أساسي",
-        "location": {
-          "area_type": "village",
-          "village_id": "v040",
-          "address_text": null
-        },
-        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b00271-my9xq7yq-dqi7gi.png",
-        "specialty": null,
-        "description": null,
-        "category_slug": "education",
-        "phone_consent": true,
-        "working_hours": null
-      },
-      "note": null,
-      "updated_by": "yusuffezzat.wedding3@gmail.com",
-      "updated_at": "2026-12-30T09:30:56.95+00:00"
-    },
-    {
       "business_id": "b00354",
       "action": "edit",
       "fields": {
@@ -253,6 +227,7 @@
           "village_id": "v041",
           "address_text": "منشأة الأمراء، مركز المحلة الكبرى"
         },
+        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90009-my9y3z4h-vir8j2.jpg",
         "specialty": "الجمعيات الأهلية",
         "description": "بيت مال المسلمين بمنشأة الأمراء، جمعية خيرية مُشهرة برقم 749 لسنة 1997، تهدف لدعم الأسر المستحقة وخدمة المجتمع. للمساهمة: رقم الحساب 3/749 بنك ناصر الاجتماعي – فرع المحلة الكبرى.",
         "category_slug": "public-services",
@@ -261,7 +236,7 @@
       },
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
-      "updated_at": "2026-12-26T18:27:08.528+00:00"
+      "updated_at": "2026-12-30T09:41:38.192+00:00"
     },
     {
       "business_id": "b90406",
@@ -453,76 +428,6 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً. التصنيف كمصنع مبني على الاسم فقط، لم يُتحقق من الإنتاج أو التشغيل الفعلي.",
       "confidence_level": "low"
-    },
-    "b00271": {
-      "id": "b00271",
-      "slug": "b00271",
-      "name_ar": " مدرسة دمرو تعليم أساسي",
-      "name_en": null,
-      "name_popular": null,
-      "logo": null,
-      "photo": null,
-      "description": null,
-      "category_slug": "education",
-      "subcategory_slug": null,
-      "specialty": null,
-      "location": {
-        "area_type": "village",
-        "city": "المحلة الكبرى",
-        "village_id": "v040",
-        "hamlet_id": null,
-        "district_id": null,
-        "local_unit_id": null,
-        "neighborhood": null,
-        "street": "دمرو منطقة النشو",
-        "address_text": null,
-        "coordinates": {
-          "lat": 31.073959,
-          "lon": 31.148874,
-          "source": "Overture Maps",
-          "precision": "نقطة POI من Overture"
-        },
-        "google_maps_url": null
-      },
-      "contact": {
-        "phone": "+201121435232",
-        "whatsapp": null,
-        "website": null,
-        "facebook": "https://www.facebook.com/113508861603291"
-      },
-      "working_hours": null,
-      "services": [],
-      "verification_status": "UNVERIFIED",
-      "sources": [
-        {
-          "type": "open_data",
-          "title": "Overture Maps (مصدرها الأساسي Meta)",
-          "url": "https://overturemaps.org/",
-          "record_id": "c8b9b8be-3d58-43e3-955d-808a555b4717",
-          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
-          "checked_at": "2026-12-09"
-        }
-      ],
-      "data_extracted_at": "2026-12-09",
-      "last_reviewed": "2026-12-09",
-      "osm_element": null,
-      "osm_kind": null,
-      "overture_id": "c8b9b8be-3d58-43e3-955d-808a555b4717",
-      "area_assignment": {
-        "method": "nearest_anchor_by_distance",
-        "anchor": "El-Mahalla el-Kubra",
-        "distance_km": 0.74,
-        "note": "إسناد تلقائي بأقرب نقطة موسومة (عطاف، 0.7 كم) — يحتاج تأكيداً"
-      },
-      "verification_level": 3,
-      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
-      "source_url": "https://overturemaps.org/",
-      "source_record_id": "c8b9b8be-3d58-43e3-955d-808a555b4717",
-      "license": "CDLA-Permissive-2.0",
-      "imported_at": "2026-12-09",
-      "last_verified_at": null,
-      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً.",
-      "confidence_level": "medium"
     },
     "b00354": {
       "id": "b00354",
