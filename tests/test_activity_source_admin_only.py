@@ -76,7 +76,19 @@ def main():
         page3 = open(os.path.join(tmp, "business/b00003/index.html"),
                      encoding="utf-8").read()
         assert "نبذة عن النشاط" not in page3  # nothing left but the source
-        assert "نشاط b00003" in page3  # auto meta fallback still renders
+        assert "نشاط b00003" in page3
+        # No auto intro paragraph: auto text lives only in <head> meta,
+        # never as a visible <p> under the <h1> (Yusuf, 2026-12-30).
+        for bid in ("b00001", "b00003", "b00004", "b00005"):
+            page = open(os.path.join(tmp, f"business/{bid}/index.html"),
+                        encoding="utf-8").read()
+            body = page.split("</head>", 1)[1]
+            assert "رقم الهاتف منشور في الصفحة" not in body, bid
+            assert "مركز المحلة الكبرى، محافظة الغربية" not in body, bid
+            assert 'name="description"' in page, bid  # SEO meta kept
+        # Admin-approved description still visible exactly once (نبذة),
+        # not duplicated as an intro under the title.
+        assert page2.split("</head>", 1)[1].count("عيادة تجريبية") == 1
 
         cats = open(os.path.join(tmp, "categories/index.html"),
                     encoding="utf-8").read()
