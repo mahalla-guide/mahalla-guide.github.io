@@ -266,7 +266,10 @@ for r in B:
     _dis=f' ({_addr})' if (_TITLEKEYS[(r["name_ar"],_area)]>1 and _addr) else (f' ({r["id"]})' if _TITLEKEYS[(r["name_ar"],_area)]>1 else '')
     p3 = head(f'{r["name_ar"]}{_dis} في {_area} – {_kind} | دليل المحلة الكبرى', _meta, 2, f'business/{r["id"]}/')
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
-    p3 += f'<h1>{e(r["name_ar"])}</h1><p>{e(_meta)}</p></div></section>'
+    # No auto intro paragraph (Yusuf, 2026-12-30): _meta stays in <head>
+    # for SEO/share only; the visible description is the admin-approved
+    # «نبذة عن النشاط» section below, shown only when _desc exists.
+    p3 += f'<h1>{e(r["name_ar"])}</h1></div></section>'
     p3 += '<div class="wrap body">'
     if _desc:
         paras = "".join(f"<p>{e(par)}</p>" for par in _desc.split("\n") if par.strip())
