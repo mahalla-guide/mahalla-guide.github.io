@@ -288,6 +288,32 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2026-12-28T23:16:23.987+00:00"
+    },
+    {
+      "business_id": "b90741",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "01067790910",
+          "website": null,
+          "facebook": "https://www.facebook.com/share/1CdyoyR3z4/"
+        },
+        "name_ar": "الأستاذ هشام عطية لتعليم الخط العربي",
+        "location": {
+          "area_type": "village",
+          "village_id": "v041",
+          "address_text": "منشية الأمراء بجوار مدرسة الشهداء"
+        },
+        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90741-myagpr38-1bz0aa.jpg",
+        "specialty": "تعليم الخط العربي",
+        "description": "تعليم أصول الخط العربي بأسلوب احترافي يجمع بين القواعد والإبداع، للمبتدئين ومن يرغب في تطوير مستواه. خط الثلث والنسخ والديواني.",
+        "category_slug": "education",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-30T18:22:27.496+00:00"
     }
   ],
   "originals": {
@@ -1006,6 +1032,52 @@
       "phone_consent": false,
       "data_extracted_at": "2026-12-28",
       "last_reviewed": "2026-12-28",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90741": {
+      "id": "b90741",
+      "slug": "b90741",
+      "name_ar": "الأستاذ هشام عطية لتعليم الخط العربي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "تعليم أصول الخط العربي بأسلوب احترافي يجمع بين القواعد والإبداع، للمبتدئين ومن يرغب في تطوير مستواه. خط الثلث والنسخ والديواني.",
+      "category_slug": "education",
+      "subcategory_slug": null,
+      "specialty": "تعليم الخط العربي",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشية الأمراء بجوار مدرسة الشهداء",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01067790910",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/share/1CdyoyR3z4/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-J12O5",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-J12O5",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   }

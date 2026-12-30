@@ -212470,13 +212470,24 @@
           "url": "https://www.daleelelmahalla.com/add/",
           "license": null,
           "source_last_modified": "2026-12-30"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
         }
       ],
       "contribution_id": "MG-20261230-J12O5",
       "phone_consent": true,
       "data_extracted_at": "2026-12-30",
       "last_reviewed": "2026-12-30",
-      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
+      "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90741-myagpr38-1bz0aa.jpg",
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2026-12-30"
+      }
     }
   ]
 }
