@@ -177,7 +177,7 @@ for v in villages:
     _ctxt="، ".join(f"{_cn.get(k,k)} ({n})" for k,n in _cc.most_common(5))
     _vintro=(f'{v["name_ar"]} قرية تابعة لوحدة {unit_name or "غير مسندة"} بمركز المحلة الكبرى، محافظة الغربية. '
              f'يضم الدليل {len(_vb)} نشاطاً مسجلاً فيها' + (f'، منها {_ctxt}' if _ctxt else '') +
-             f'، و{len(hs)} عزبة تابعة موثقة. البيانات بمصادر معلنة وتُحدّث عند توفر مصادر جديدة.') if _vb else f'{v["name_ar"]} قرية بمركز المحلة الكبرى. لا أنشطة مسجلة فيها في الدليل بعد.'
+             f'، و{len(hs)} عزبة تابعة موثقة.') if _vb else f'{v["name_ar"]} قرية بمركز المحلة الكبرى. لا أنشطة مسجلة فيها في الدليل بعد.'
     page = head(f'أنشطة وخدمات {v["name_ar"]} – مركز المحلة الكبرى | دليل المحلة الكبرى' if _vb else f'{v["name_ar"]} | قرية في مركز المحلة الكبرى',
                 _vintro[:300], 2, f'village/{v["id"]}/', noindex=not _vb)
     page += '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), (v["name_ar"], "")], 2)
@@ -186,8 +186,6 @@ for v in villages:
         ("النوع", {"main_village": "قرية رئيسية (مقر وحدة محلية)", "dependent_village": "قرية تابعة", "village": "قرية"}.get(v["type"])),
         ("الوحدة المحلية", f'<a href="../../local-unit/{u["id"]}/">{e(unit_name)}</a>' if u else (e(unit_name) if unit_name else None)),
         ("المركز", "المحلة الكبرى"), ("المحافظة", "الغربية"),
-        ("الإحداثيات", (f'<bdi class="ltr" dir="ltr">{coords["lat"]:.5f}, {coords["lon"]:.5f}</bdi> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={coords["lat"]:.5f},{coords["lon"]:.5f}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a><br>{e(coords.get("precision",""))} (<a href="{e(coords.get("url",""))}" rel="noopener">سجل Wikidata</a>)' if coords else "غير متوفرة — يُعرض الموقع النصي فقط ولا تُخترع إحداثيات")),
-        ("المصادر", sources_html(v.get("sources", []), v.get("source_documents", []))),
     ]) + "</div><div>"
     if hs:
         page += f'<h2 class="prose">العزب التابعة ({len(hs)})</h2><ul class="vl">' + "".join(
