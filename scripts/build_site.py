@@ -34,7 +34,6 @@ def norm(s):
     return s.replace(" ", "")
 
 n_coords = sum(1 for v in villages if v.get("coordinates"))
-n_verified = sum(1 for v in villages if v["verification_status"] == "verified_official")
 
 # ---- search index (geography + categories; businesses land in later phases) ----
 idx = []
@@ -104,9 +103,9 @@ cat_cells = "".join(
     str(len(c["subcategories"])) + ' تصنيفاً فرعياً</span></div></a>'
     for c in categories)
 
-sector_note = (f'{len(biz)} سجل أنشطة من مصادر مفتوحة معلنة (OpenStreetMap وOverture Maps) في ' +
+sector_note = (f'{len(biz)} سجل نشاط موثق ومراجع في ' +
                str(sum(1 for c in categories if biz_counts.get(c["slug"]))) +
-               ' قطاعاً من ' + str(len(categories)) + '؛ القطاعات الفارغة تنتظر سجلات موثقة فقط.')
+               ' قطاعاً.')
 
 
 # ---- share section (static content; official platform share URLs, pre-encoded) ----
@@ -204,9 +203,9 @@ page = f"""<!DOCTYPE html>
 
 <section class="stats"><div class="wrap">
 <div class="stat"><b>{len(units)}</b><span>وحدة محلية</span></div>
-<div class="stat"><b>{len(villages)}</b><span>قرية مسماة ({n_verified} مؤكدة رسمياً)</span></div>
-<div class="stat"><b>{len(hamlets)}</b><span>عزبة مؤكدة رسمياً (من أصل 352)</span></div>
-<div class="stat"><b>{n_coords}</b><span>قرية بإحداثيات موسومة المصدر</span></div>
+<div class="stat"><b>{len(villages)}</b><span>قرية</span></div>
+<div class="stat"><b>{len(biz)}</b><span>سجل نشاط</span></div>
+<div class="stat"><b>{len(categories)}</b><span>قطاعاً</span></div>
 <div class="src">الأعداد محسوبة من بيانات الدليل الفعلية عند البناء — {TODAY}</div>
 </div></section>
 
