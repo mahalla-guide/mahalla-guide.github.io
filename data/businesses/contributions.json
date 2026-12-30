@@ -34096,6 +34096,52 @@
       "data_extracted_at": "2026-12-30",
       "last_reviewed": "2026-12-30",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90742",
+      "slug": "b90742",
+      "name_ar": "الأستاذ أحمد شكري حمودة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "أستاذ العلوم الشرعية وأصول الدين. ليسانس أصول الدين جامعة الأزهر بالمنصورة، دراسات عليا في التربية، دبلوم عام تربوي كلية التربية جامعة الأزهر بالقاهرة.",
+      "category_slug": "education",
+      "subcategory_slug": null,
+      "specialty": "العلوم الشرعية وأصول الدين",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "منشأة الأمراء أمام مسجد الحمودية",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01063134760",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/share/1FatxTngBi/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261230-3IPNH",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
+        }
+      ],
+      "contribution_id": "MG-20261230-3IPNH",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-30",
+      "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

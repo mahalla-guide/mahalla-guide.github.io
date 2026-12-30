@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-30",
-  "record_count": 3479
+  "record_count": 3480
  },
  "records": [
   {
@@ -27835,6 +27835,14 @@
    "parent": "التعليم",
    "status": "PUBLISHED",
    "href": "business/b90741/"
+  },
+  {
+   "name": "الأستاذ أحمد شكري حمودة",
+   "norm": "الاستاذاحمدشكريحموده",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90742/"
   }
  ]
 }
