@@ -542,6 +542,17 @@ function bizField(r,section,key){var ov=OV[r.id],f=(ov&&ov.action==='edit'&&ov.f
   if(f&&Object.prototype.hasOwnProperty.call(f,key))return f[key];
   return (r[section]||{})[key]}
 function bizHasFacebook(r){return !!String(bizField(r,'contact','facebook')||'').trim()}
+function bizImageUrl(r){var ov=OV[r.id],f=(ov&&ov.action==='edit'&&ov.fields)||{};
+  var u=Object.prototype.hasOwnProperty.call(f,'image_url')?f.image_url:r.image_url;
+  return (u&&/^https:\/\//.test(u))?u:''}
+function bizUploadImage(file,id){var path=(id||'activity')+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)+'.'+BLOG_IMAGE_TYPES[file.type];
+ return sb.storage.from('business-images').upload(path,file,{contentType:file.type,cacheControl:'31536000',upsert:false}).then(function(r){
+  if(r.error)throw new Error('تعذر رفع الصورة: '+r.error.message+' — تأكد أن هجرة 024 مطبقة.');
+  return sb.storage.from('business-images').getPublicUrl(path).data.publicUrl})}
+function bizDeleteStoredImage(url){var m=String(url||'').match(/\/storage\/v1\/object\/public\/business-images\/(.+)$/);
+ if(m&&sb)sb.storage.from('business-images').remove([decodeURIComponent(m[1])]).catch(function(){})}
+function bizImagePreview(url){var box=$('be-image-preview'),img=$('be-image-img'),rm=$('be-image-remove');if(!box||!img)return;
+ if(url){img.src=url;box.hidden=false;if(rm)rm.checked=false}else{img.removeAttribute('src');box.hidden=true;if(rm)rm.checked=false}}
 function bizHasCoords(r){var c=bizField(r,'location','coordinates');
   if(!c||c.lat==null||c.lon==null||c.lat===''||c.lon==='')return false;
   var lat=Number(c.lat),lon=Number(c.lon);
@@ -587,7 +598,7 @@ function renderBiz(){
     /* Data source is admin-only (Yusuf, 2026-12-30): shown here, never on
        the public activity page. */
     var srcName=r.source_name||((r.sources&&r.sources[0]&&(r.sources[0].name||r.sources[0].title))||'');
-    tr.innerHTML='<td data-label="النشاط" class="nm">'+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+(srcName?'<br><span class="mute small">المصدر: '+esc(srcName)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||(phHidden?'مخفي عن الزوار':'—'))+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+ver+'</span></td><td data-label="إجراءات"><span class="row-actions">'+(inact?'':'<a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a>')+'</span></td>';
+    var imgUrl=bizImageUrl(r);tr.innerHTML='<td data-label="النشاط" class="nm">'+(imgUrl?'<img src="'+esc(imgUrl)+'" alt="" loading="lazy" style="width:72px;height:48px;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px">':'')+esc(r.name_ar)+badge+(r.specialty?'<br><span class="mute small">'+esc(r.specialty)+'</span>':'')+(srcName?'<br><span class="mute small">المصدر: '+esc(srcName)+'</span>':'')+'</td><td data-label="القطاع">'+esc(catName(r.category_slug))+'</td><td data-label="المنطقة">'+esc(r._area)+'</td><td data-label="الهاتف" class="ltr">'+esc(ph||(phHidden?'مخفي عن الزوار':'—'))+'</td><td data-label="التحقق"><span class="vs '+(r.verification_status==='PUBLISHED'?'ok':'')+'">'+ver+'</span></td><td data-label="إجراءات"><span class="row-actions">'+(inact?'':'<a class="btn sm" target="_blank" rel="noopener" href="../business/'+encodeURIComponent(r.slug)+'/">الصفحة العامة<span class="sr"> لـ '+esc(r.name_ar)+'</span></a>')+'</span></td>';
     var act=tr.querySelector('.row-actions');
     function abtn(label,fn){var b=el('button','btn sm',label);b.type='button';b.disabled=ovError||!canEdit();if(!canEdit())b.title='التعديل والحذف والتفعيل للمالك والمحرر فقط — دورك الحالي: '+(ROLE_AR[myRole]||myRole);b.addEventListener('click',function(){fn(r)});act.appendChild(b);return b}
     /* Always render the edit/active/delete controls: hiding them when the
@@ -627,7 +638,7 @@ function inactiveRecs(){
     .map(function(id){var f=OV[id].fields,loc=f.location||{},con=f.contact||{};
       var vil=loc.area_type==='village'?dir.villages.filter(function(v){return v.id===loc.village_id})[0]:null;
       return {id:id,slug:id,name_ar:f.name_ar||id,category_slug:f.category_slug||'',
-        specialty:f.specialty||null,description:f.description||null,working_hours:f.working_hours||null,
+        specialty:f.specialty||null,description:f.description||null,working_hours:f.working_hours||null,image_url:f.image_url||null,
         verification_status:null,_inactive:true,_vid:vil?vil.id:'',phone_consent:f.phone_consent,
         _area:vil?vil.name_ar:'مدينة المحلة الكبرى',
         _n:norm((f.name_ar||id)+' '+(con.phone||'')),
@@ -648,6 +659,7 @@ function currentBizFields(r){
     specialty:f.specialty!=null?f.specialty:(r.specialty||null),
     description:f.description!=null?f.description:(r.description||null),
     working_hours:f.working_hours!=null?f.working_hours:(r.working_hours||null),
+    image_url:Object.prototype.hasOwnProperty.call(f,'image_url')?f.image_url:(r.image_url||null),
     contact:{phone:Object.prototype.hasOwnProperty.call(con,'phone')?con.phone:((r.contact||{}).phone||null),
              website:Object.prototype.hasOwnProperty.call(con,'website')?con.website:((r.contact||{}).website||null),
              facebook:Object.prototype.hasOwnProperty.call(con,'facebook')?con.facebook:((r.contact||{}).facebook||null)},
@@ -726,9 +738,14 @@ function openBizEdit(r){
   $('be-website').value=con.website!=null?con.website:((r.contact||{}).website||'');
   $('be-facebook').value=con.facebook!=null?con.facebook:((r.contact||{}).facebook||'');
   $('be-hours').value=f.working_hours!=null?f.working_hours:(r.working_hours||'');
+  $('be-image').value='';bizImagePreview(bizImageUrl(r));
   setMsg('be-msg','');
   var d=$('biz-edit');if(d.showModal)d.showModal();$('be-name').focus();
 }
+$('be-image').addEventListener('change',function(){var file=this.files&&this.files[0];
+ if(!file){bizImagePreview(beCurrent?bizImageUrl(beCurrent):'');return}
+ var err=blogImageError(file);if(err){setMsg('be-msg',err);this.value='';return}
+ setMsg('be-msg','');bizImagePreview(URL.createObjectURL(file))});
 $('be-cancel').addEventListener('click',function(){$('biz-edit').close()});
 $('be-form').addEventListener('submit',function(ev){
   ev.preventDefault();if(!beCurrent)return;
@@ -747,9 +764,17 @@ $('be-form').addEventListener('submit',function(ev){
       ?{area_type:'city',village_id:null,address_text:$('be-address').value.trim()||null}
       :{area_type:'village',village_id:area,address_text:$('be-address').value.trim()||null}};
   if(isInactive(beCurrent))fields.active=false; /* editing keeps it inactive */
+  var oldImage=bizImageUrl(beCurrent),file=$('be-image').files&&$('be-image').files[0];
+  var err=blogImageError(file);if(err){setMsg('be-msg',err);return}
   var b=$('be-save');b.disabled=true;
-  saveOverride({business_id:beCurrent.id,action:'edit',fields:fields,note:(OV[beCurrent.id]||{}).note||null},
-    'حُفظ تعديل «'+name+'»',function(ok){b.disabled=false;if(ok)$('biz-edit').close()});
+  var doSave=function(){
+    saveOverride({business_id:beCurrent.id,action:'edit',fields:fields,note:(OV[beCurrent.id]||{}).note||null},
+      'حُفظ تعديل «'+name+'»',function(ok){b.disabled=false;
+        if(ok){if(oldImage&&oldImage!==fields.image_url)bizDeleteStoredImage(oldImage);$('biz-edit').close()}})};
+  if(file){setMsg('be-msg','جارٍ رفع الصورة…');
+    bizUploadImage(file,beCurrent.id).then(function(url){fields.image_url=url;doSave()})
+      .catch(function(e){b.disabled=false;setMsg('be-msg',e.message)})}
+  else{fields.image_url=$('be-image-remove').checked?null:(oldImage||null);doSave()}
 });
 function openBizDelete(r){
   bdCurrent=r;$('bd-name').textContent=r.name_ar;

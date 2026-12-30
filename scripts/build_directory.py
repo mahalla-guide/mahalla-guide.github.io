@@ -74,7 +74,14 @@ BADGE = {"UNVERIFIED": '<span class="badge s">مصدر مفتوح — غير م�
          "PENDING": '<span class="badge s">قيد المراجعة</span>',
          "INCOMPLETE": '<span class="badge s">بيانات ناقصة</span>'}
 
-def head(title, desc, depth, path="", noindex=False):
+def activity_image(r):
+    """Admin-uploaded activity image only: exact public bucket path."""
+    u = str((r or {}).get("image_url") or "").strip()
+    return u if re.fullmatch(
+        r"https://icpqzsemkqnelijqzllh\.supabase\.co/storage/v1/object/public/"
+        r"business-images/[A-Za-z0-9._~%/-]+", u) else ""
+
+def head(title, desc, depth, path="", noindex=False, image=""):
     base = "../" * depth
     canon = (f'<link rel="canonical" href="{BASE_URL}/{path}">\n<meta property="og:url" content="{BASE_URL}/{path}">' if path else "")
     return f"""<!DOCTYPE html>
@@ -86,9 +93,9 @@ def head(title, desc, depth, path="", noindex=False):
 <meta property="og:description" content="{e(desc)}"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
 {('<meta name="robots" content="noindex,follow">' if noindex else '')}
-<meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="{e(image or BASE_URL + '/assets/images/og-ar.png', quote=True)}">
+<meta name="twitter:image" content="{e(image or BASE_URL + '/assets/images/og-ar.png', quote=True)}">
+{'' if image else '<meta property="og:image:width" content="1200">' + chr(10) + '<meta property="og:image:height" content="630">'}
 {canon}
 <link rel="stylesheet" href="{base}assets/css/style.css">
 </head><body>
@@ -264,13 +271,16 @@ for r in B:
     _meta=(_desc or (f'{r["name_ar"]} — {_kind} في {_area}، مركز المحلة الكبرى، محافظة الغربية.'
       + (f' العنوان: {_addr}.' if _addr else '') + (' رقم الهاتف منشور في الصفحة.' if contact.get("phone") else '')))[:300]
     _dis=f' ({_addr})' if (_TITLEKEYS[(r["name_ar"],_area)]>1 and _addr) else (f' ({r["id"]})' if _TITLEKEYS[(r["name_ar"],_area)]>1 else '')
-    p3 = head(f'{r["name_ar"]}{_dis} في {_area} – {_kind} | دليل المحلة الكبرى', _meta, 2, f'business/{r["id"]}/')
+    _img=activity_image(r)
+    p3 = head(f'{r["name_ar"]}{_dis} في {_area} – {_kind} | دليل المحلة الكبرى', _meta, 2, f'business/{r["id"]}/', image=_img)
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
     # No auto intro paragraph (Yusuf, 2026-12-30): _meta stays in <head>
     # for SEO/share only; the visible description is the admin-approved
     # «نبذة عن النشاط» section below, shown only when _desc exists.
     p3 += f'<h1>{e(r["name_ar"])}</h1></div></section>'
     p3 += '<div class="wrap body">'
+    if _img:
+        p3 += f'<figure class="biz-figure"><img class="biz-img" src="{e(_img, quote=True)}" alt="{e(r["name_ar"], quote=True)}" loading="lazy"></figure>'
     if _desc:
         paras = "".join(f"<p>{e(par)}</p>" for par in _desc.split("\n") if par.strip())
         p3 += f'<section class="biz-desc"><h2>نبذة عن النشاط</h2>{paras}</section>'
@@ -282,6 +292,8 @@ for r in B:
         ld["telephone"] = contact["phone"]
     if _desc:
         ld["description"] = _desc
+    if _img:
+        ld["image"] = _img
     if loc.get("address_text"):
         ld["address"] = {"@type": "PostalAddress", "streetAddress": loc["address_text"],
                          "addressLocality": "المحلة الكبرى", "addressCountry": "EG"}
