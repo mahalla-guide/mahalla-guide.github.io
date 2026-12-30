@@ -359,7 +359,9 @@ def proposal_payload(poi, anchor, dist_km, sub_names, today):
         "القطاع": sector,
         "المنطقة": "city-mahalla" if anchor[3] == "city" else anchor[4],
         "العنوان بالتفصيل": address_text(poi, anchor),
-        "وصف مختصر للنشاط": f"نشاط مسجل في OpenStreetMap. المصدر: {osm_url}",
+        # Public description never names the data source (admin-only,
+        # 2026-12-30); source + OSM link stay in the admin payload fields.
+        "وصف مختصر للنشاط": "نشاط في مدينة المحلة الكبرى وقراها.",
         "مصدر البيانات": f"OpenStreetMap ({poi['kind']})",
         OSM_ELEMENT_KEY: poi["element"],
         "رابط OpenStreetMap": osm_url,

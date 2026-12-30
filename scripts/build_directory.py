@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Build business directory pages: /categories/, /category/<sector>/, /business/<id>/.
-Every record shows its source + status; missing fields are hidden, never filled."""
+Data source is admin-only (Yusuf, 2026-12-30): source_name/sources stay in the
+record for the admin list and licence attribution (LICENSE-DATA.md), but no
+source text is rendered on public activity pages. Missing fields stay hidden."""
 import json, os, html, importlib.util, sys, shutil, re
 from urllib.parse import urlparse
 
@@ -122,6 +124,33 @@ def write(path, content):
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w", encoding="utf-8").write(brand_html(content, path))
 
+_SOURCE_SENTENCE_RES = [
+    # source-attribution segment appended to auto descriptions
+    re.compile(r"\s*مصدر البيانات\s*:(?:[^.]|\.(?=\d))*\.?"),
+    # «المصدر: https://www.openstreetmap.org/node/…»
+    re.compile(r"\s*المصدر\s*:\s*https?://\S+"),
+    # Deltawy import note about data published in that source
+    re.compile(r"\s*بيانات منشورة في مصدر(?:[^.]|\.(?=\d))*\.?"),
+    # Proposal fallback descriptions naming the registry they came from
+    re.compile(r"\s*(?:نشاط|مسجد|مكان|سجل) مسجل في "
+               r"(?:Overture Maps|OpenStreetMap|ويكي بيانات|Wikidata)(?:[^.]|\.(?=\d))*\.?"),
+    re.compile(r"\s*[—-]\s*العنوان التفصيلي غير مذكور بالمصدر\.?"),
+    re.compile(r"\s*بيانات بمصدر معلن في الصفحة\.?"),
+]
+
+def public_description(desc):
+    """Description as visitors may see it: source-attribution sentences are
+    removed, the rest of the admin-approved text is kept verbatim. The stored
+    record is untouched, so the admin still sees the original wording."""
+    if not desc:
+        return None
+    text = str(desc)
+    for rx in _SOURCE_SENTENCE_RES:
+        text = rx.sub("", text)
+    lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.split("\n")]
+    text = "\n".join(ln for ln in lines if ln).strip()
+    return text or None
+
 def area_label(r):
     loc = r["location"]
     if loc["area_type"] == "village" and loc["village_id"] and loc["village_id"] in VIL:
@@ -153,7 +182,7 @@ for s in CATS:
     cards.append(f'<div class="unit"><h3><a href="../category/{s["slug"]}/">{e(s["name_ar"])}</a></h3><p>{body}<br><span class="sub">{sub_note}</span></p></div>')
 page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط بمصادر معلنة في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من {len(CATS)}.", 1, "categories/")
 page += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), ("القطاعات", "")], 1)
-page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً من مصادر مفتوحة معلنة (OpenStreetMap). كل سجل موسوم بمصدره؛ ما ليس له مصدر لا يُنشر.</p></div></section>'
+page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً لأنشطة مدينة المحلة الكبرى وقراها، تُراجع قبل النشر.</p></div></section>'
 page += '<div class="wrap body"><div class="units">' + "".join(cards) + "</div></div>" + foot(1)
 write("categories/index.html", page)
 
@@ -167,7 +196,7 @@ for s in CATS:
     _subtxt="، ".join(x for x,_ in _subs.most_common(6))
     _intro=(f'يضم هذا القسم {len(recs)} نشاطاً مسجلاً في {s["name_ar"]} بمدينة المحلة الكبرى وقراها بمحافظة الغربية، '
             f'أكثرها في {_top}.' + (f' يشمل تصنيفات مثل {_subtxt}.' if _subtxt else '') +
-            ' كل سجل يعرض مصدره، ويظهر رقم الهاتف فقط عندما يكون منشوراً في المصدر أو بموافقة صاحبه.') if recs else 'لا سجلات موثقة في هذا القطاع بعد.'
+            ' يظهر رقم الهاتف فقط عندما يكون منشوراً أو بموافقة صاحبه.') if recs else 'لا سجلات موثقة في هذا القطاع بعد.'
     p2 = head(f'{s["name_ar"]} في المحلة الكبرى | دليل المحلة الكبرى', _intro[:300], 2, f'category/{s["slug"]}/', noindex=not recs)
     p2 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (s["name_ar"], "")], 2)
     p2 += f'<h1>{e(s["name_ar"])} في المحلة الكبرى</h1><p>{e(_intro)}</p></div></section>'
@@ -231,16 +260,16 @@ for r in B:
         kvrow("الإحداثيات", f'<bdi class="ltr" dir="ltr">{c["lat"]}, {c["lon"]}</bdi> <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query={c["lat"]},{c["lon"]}" target="_blank" rel="noopener noreferrer">عرض على الخريطة</a>')
     _area=area_label(r); _kind=r.get("specialty") or SUBNAMES.get(r.get("subcategory_slug")) or SECTORNAMES.get(r["category_slug"],"")
     _addr=loc.get("address_text") or " — ".join(x for x in (loc.get("neighborhood"),loc.get("street")) if x)
-    _meta=(r.get("description") or (f'{r["name_ar"]} — {_kind} في {_area}، مركز المحلة الكبرى، محافظة الغربية.'
-      + (f' العنوان: {_addr}.' if _addr else '') + (' رقم الهاتف منشور في الصفحة.' if contact.get("phone") else '')
-      + (f' مصدر البيانات: {r["source_name"]}.' if r.get("source_name") else ' بيانات بمصدر معلن في الصفحة.')))[:300]
+    _desc=public_description(r.get("description"))
+    _meta=(_desc or (f'{r["name_ar"]} — {_kind} في {_area}، مركز المحلة الكبرى، محافظة الغربية.'
+      + (f' العنوان: {_addr}.' if _addr else '') + (' رقم الهاتف منشور في الصفحة.' if contact.get("phone") else '')))[:300]
     _dis=f' ({_addr})' if (_TITLEKEYS[(r["name_ar"],_area)]>1 and _addr) else (f' ({r["id"]})' if _TITLEKEYS[(r["name_ar"],_area)]>1 else '')
     p3 = head(f'{r["name_ar"]}{_dis} في {_area} – {_kind} | دليل المحلة الكبرى', _meta, 2, f'business/{r["id"]}/')
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
     p3 += f'<h1>{e(r["name_ar"])}</h1><p>{e(_meta)}</p></div></section>'
     p3 += '<div class="wrap body">'
-    if r.get("description"):
-        paras = "".join(f"<p>{e(par)}</p>" for par in str(r["description"]).split("\n") if par.strip())
+    if _desc:
+        paras = "".join(f"<p>{e(par)}</p>" for par in _desc.split("\n") if par.strip())
         p3 += f'<section class="biz-desc"><h2>نبذة عن النشاط</h2>{paras}</section>'
     p3 += f'<div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
     same_as = [u for u in (website, facebook) if u]
@@ -248,8 +277,8 @@ for r in B:
           "name": r["name_ar"], "url": f"{BASE_URL}/business/{r['id']}/"}
     if contact.get("phone"):
         ld["telephone"] = contact["phone"]
-    if r.get("description"):
-        ld["description"] = r["description"]
+    if _desc:
+        ld["description"] = _desc
     if loc.get("address_text"):
         ld["address"] = {"@type": "PostalAddress", "streetAddress": loc["address_text"],
                          "addressLocality": "المحلة الكبرى", "addressCountry": "EG"}
@@ -258,7 +287,7 @@ for r in B:
     if loc.get("coordinates"):
         ld["geo"]={"@type":"GeoCoordinates","latitude":loc["coordinates"]["lat"],"longitude":loc["coordinates"]["lon"]}
     ld.setdefault("address",{"@type":"PostalAddress","addressLocality":_area,"addressRegion":"الغربية","addressCountry":"EG"})
-    if r.get("description"): ld["description"]=r["description"]
+    if _desc: ld["description"]=_desc
     p3 += ('<script type="application/ld+json">'
            + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
            + '</script>')

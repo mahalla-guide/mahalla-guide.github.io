@@ -170,8 +170,10 @@ def rows_to_candidates(rows, anchor_list, release=""):
             "phone": _first(r.get("phones")),
             "website": website,
             "address": (f"{freeform}، {locality}" if freeform and locality else freeform) or None,
-            "description": f"نشاط مسجل في Overture Maps (إصدار {release})." if release
-                           else "نشاط مسجل في Overture Maps.",
+            # Source is admin-only (2026-12-30): release stays in
+            # source_label / extra payload fields; description falls back
+            # to the area wording in source_proposals.
+            "description": None,
             "source_label": f"Overture Maps Places {release} (CDLA-Permissive-2.0)".strip(),
             "specialty_text": f"تصنيف Overture: {cat}",
             "extra": {"معرف Overture": r["id"], "تصنيف Overture": cat,
