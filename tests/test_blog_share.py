@@ -9,14 +9,14 @@ for needle in ["شارك المقال","wa.me","facebook.com/sharer","twitter.co
 assert "%26" in h  # title encoded
 caption=build_blog.share_caption(p)
 lines=caption.splitlines()
-assert lines[0]=="📝 مقال جديد | دليل المحلة الكبرى",lines
-assert lines[1]=="«عنوان & اختبار»",lines
+assert lines[0]=="«عنوان & اختبار»",lines
+assert "📝 مقال جديد | دليل المحلة الكبرى" not in caption,lines
 assert "سطر أول قصير عن المقال." in lines and "سطر ثانٍ يشرح الفائدة." in lines,lines
 assert "سطر ثالث" not in caption  # a few short lines only
 assert lines[-2]=="👇 اقرأ المقال كاملاً من هنا:" and lines[-1]=="https://www.daleelelmahalla.com/blog/x-y/",lines
 # Prefilled text reaches WhatsApp decoded, link included.
 assert urllib.parse.quote(caption,safe="") in h
-assert "مقال جديد" in urllib.parse.unquote(h)
+assert "📝 مقال جديد | دليل المحلة الكبرى" not in urllib.parse.unquote(h)
 # Long excerpt is trimmed, caption stays short.
 long=build_blog.share_caption({"slug":"x","title":"t","excerpt":"كلمة "*80})
 assert len(long)<420 and "…" in long,long
