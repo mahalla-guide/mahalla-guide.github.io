@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-30",
-  "record_count": 3477
+  "record_count": 3479
  },
  "records": [
   {
@@ -747,6 +747,22 @@
    "parent": "منية شنتنا عياش",
    "status": "verified_official",
    "href": "village/v039/"
+  },
+  {
+   "name": "حي أول المحلة الكبرى",
+   "norm": "حياولالمحلهالكبري",
+   "type": "district",
+   "parent": "مدينة المحلة الكبرى",
+   "status": "reported_secondary",
+   "href": "district/n001/"
+  },
+  {
+   "name": "حي ثانٍ المحلة الكبرى",
+   "norm": "حيثانالمحلهالكبري",
+   "type": "district",
+   "parent": "مدينة المحلة الكبرى",
+   "status": "reported_secondary",
+   "href": "district/n002/"
   },
   {
    "name": "التجارة والتسوق",

@@ -19,7 +19,10 @@ def test_homepage_city_simplify():
     page = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     for text in (gen, page):
         city = _city_section(text)
-        assert "<li>حي أول وحي ثانٍ، و11 شياخة.</li>" in city
+        # District names link to their pages (2026-12-30); still one clean line.
+        assert 'href="district/n001/"' in city and "حي أول" in city
+        assert 'href="district/n002/"' in city and "حي ثانٍ" in city
+        assert "و11 شياخة." in city
         for bad in BANNED:
             assert bad not in city, bad
 

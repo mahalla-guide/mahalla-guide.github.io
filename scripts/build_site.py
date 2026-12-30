@@ -46,6 +46,9 @@ for h in hamlets:
     href = "village/" + VID[h["parent_village"]] + "/" if h.get("parent_village") in VID else "hamlets/"
     idx.append({"name": h["name_ar"], "norm": norm(h["name_ar"]), "type": "hamlet",
                 "parent": h.get("parent_village") or h.get("local_unit"), "status": h["verification_status"], "href": href})
+for d in neighborhoods:
+    idx.append({"name": d["name_ar"], "norm": norm(d["name_ar"]), "type": "district",
+                "parent": "مدينة المحلة الكبرى", "status": d["verification_status"], "href": "district/" + d["id"] + "/"})
 for c in categories:
     idx.append({"name": c["name_ar"], "norm": norm(c["name_ar"]), "type": "category", "parent": None, "status": None, "href": "category/" + c["slug"] + "/"})
     for s in c["subcategories"]:
@@ -110,6 +113,10 @@ cat_cells = "".join(
     '</span></div></a>'
     for c in categories)
 
+district_counts = {}
+for r in biz:
+    if r["location"].get("area_type") == "city" and r["location"].get("district_id"):
+        district_counts[r["location"]["district_id"]] = district_counts.get(r["location"]["district_id"], 0) + 1
 sector_note = (f'{len(biz)} سجل نشاط موثق ومراجع في ' +
                str(sum(1 for c in categories if biz_counts.get(c["slug"]))) +
                ' قطاعاً.')
@@ -227,7 +234,7 @@ page = f"""<!DOCTYPE html>
 <h2>دليل مدينة المحلة الكبرى</h2>
 <p class="sub">عاصمة الغزل والنسيج في مصر — مركز محافظة الغربية.</p>
 <ul class="prose">
-<li>حي أول وحي ثانٍ، و11 شياخة.</li>
+<li><a href="district/n001/">حي أول</a> ({district_counts.get("n001", 0)} نشاطاً) و<a href="district/n002/">حي ثانٍ</a> ({district_counts.get("n002", 0)} نشاطاً)، و11 شياخة.</li>
 </ul>
 </div></section>
 
