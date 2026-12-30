@@ -97,10 +97,19 @@ markers_js = json.dumps(markers, ensure_ascii=False)
 biz_counts = {}
 for r in biz:
     biz_counts[r["category_slug"]] = biz_counts.get(r["category_slug"], 0) + 1
+def _activity_count(n):
+    if n == 1:
+        return 'نشاط واحد'
+    if n == 2:
+        return 'نشاطان'
+    if 3 <= n <= 10:
+        return f'{n} أنشطة'
+    return f'{n} نشاطاً'
+
 cat_cells = "".join(
     '<a class="cell" href="category/' + c["slug"] + '/"><span class="ic" aria-hidden="true">◈</span><div><b>' + e(c["name_ar"]) +
-    '</b><span>' + (str(biz_counts[c["slug"]]) + ' سجل موثق ومراجع · ' if biz_counts.get(c["slug"]) else 'لا سجلات موثقة بعد · ') +
-    str(len(c["subcategories"])) + ' تصنيفاً فرعياً</span></div></a>'
+    '</b><span>' + (_activity_count(biz_counts[c["slug"]]) if biz_counts.get(c["slug"]) else 'لا أنشطة بعد') +
+    '</span></div></a>'
     for c in categories)
 
 sector_note = (f'{len(biz)} سجل نشاط موثق ومراجع في ' +
