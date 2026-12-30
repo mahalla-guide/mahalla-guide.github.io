@@ -100,7 +100,7 @@ for r in biz:
     biz_counts[r["category_slug"]] = biz_counts.get(r["category_slug"], 0) + 1
 cat_cells = "".join(
     '<a class="cell" href="category/' + c["slug"] + '/"><span class="ic" aria-hidden="true">◈</span><div><b>' + e(c["name_ar"]) +
-    '</b><span>' + (str(biz_counts[c["slug"]]) + ' سجل بمصدر معلن · ' if biz_counts.get(c["slug"]) else 'لا سجلات موثقة بعد · ') +
+    '</b><span>' + (str(biz_counts[c["slug"]]) + ' سجل موثق ومراجع · ' if biz_counts.get(c["slug"]) else 'لا سجلات موثقة بعد · ') +
     str(len(c["subcategories"])) + ' تصنيفاً فرعياً</span></div></a>'
     for c in categories)
 
@@ -192,7 +192,7 @@ page = f"""<!DOCTYPE html>
 <main id="main">
 <section class="hero"><div class="wrap">
 <h1>دليل المحلة الكبرى</h1>
-<p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد — كل سجل بمصدر معلن.</p>
+<p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد.</p>
 <style>#sel-unit+.cb .cb-input{{padding-inline-start:44px}}#sel-unit+.cb .cb-clear{{inset-inline-start:4px}}</style>
 <form class="sbox" role="search" onsubmit="return false">
 <div class="fld" data-search><label for="q">ابحث في مدينة المحلة الكبرى وقراها</label><input id="q" type="search" autocomplete="off" aria-describedby="q-help" placeholder="اسم قرية أو وحدة أو نشاط، مثل: بشبيش"><div class="sug" hidden></div></div>
@@ -244,13 +244,13 @@ page = f"""<!DOCTYPE html>
 <h2>أضف نشاطك التجاري</h2>
 <p>باب مساهمات السكان مفتوح: أضف نشاطك، اقترح قرية أو عزبة، صحّح رقماً أو عنواناً، أو بلّغ عن نشاط مغلق.</p>
 <p><a class="btn pri" href="add/">أضف نشاطك الآن</a></p>
-<p><b>قاعدة ثابتة:</b> مساهمات السكان تمر بمراجعة قبل النشر. أما الأنشطة الواردة من المصادر الموثوقة المعلنة وفيها رقم جوال، فتُعتمد وتُنشر آلياً، وما عداها ينتظر المراجعة — مع توثيق مصدر المعلومة ووقت تقديمها.</p>
+<p><b>قاعدة ثابتة:</b> مساهمات السكان تمر بمراجعة قبل النشر. أما الأنشطة الواردة من المصادر الموثوقة وفيها رقم جوال، فتُعتمد وتُنشر آلياً، وما عداها ينتظر المراجعة.</p>
 </div></section>
 
 <section class="sec" id="about"><div class="wrap prose">
 <h2>عن الدليل</h2>
 <ul>
-<li>كل سجل من مصدر معلن مع رابط للسجل الأصلي.</li>
+<li>بيانات موثقة ومراجعة من إدارة الدليل، ويظهر للزائر ما تم اعتماده فقط.</li>
 <li>لا نكتب بيانات اتصال أو عناوين من عندنا، ولا نعرض تقييمات أو مراجعات.</li>
 <li>الحقول غير المتوفرة تُخفى ولا تُملأ بقيم افتراضية.</li>
 <li>الأولوية للمصادر الرسمية (محافظة الغربية، القرارات المنشورة في الوقائع المصرية)، ثم المصادر المفتوحة المعلنة (Wikidata ترخيص CC0).</li>
