@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3403
+  "record_count": 3423
  },
  "records": [
   {
@@ -27227,6 +27227,166 @@
    "parent": "الخدمات المهنية",
    "status": "PUBLISHED",
    "href": "business/b90667/"
+  },
+  {
+   "name": "Abbasia mosque",
+   "norm": "Abbasiamosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90668/"
+  },
+  {
+   "name": "El Kpeer Mosque",
+   "norm": "ElKpeerMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90669/"
+  },
+  {
+   "name": "Masjed Albanawy",
+   "norm": "MasjedAlbanawy",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90670/"
+  },
+  {
+   "name": "مسجد عمر بن الخطاب 19",
+   "norm": "مسجدعمربنالخطاب19",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90671/"
+  },
+  {
+   "name": "مسجد الأربعين 3",
+   "norm": "مسجدالاربعين3",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90672/"
+  },
+  {
+   "name": "Collector mayor Acommola",
+   "norm": "CollectormayorAcommola",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90673/"
+  },
+  {
+   "name": "Abou El-Magd Mosque",
+   "norm": "AbouEl-MagdMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90674/"
+  },
+  {
+   "name": "Mosque of Madinah 4",
+   "norm": "MosqueofMadinah4",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90675/"
+  },
+  {
+   "name": "Mosque of Omar ibn al-Khattab 7",
+   "norm": "MosqueofOmaribnal-Khattab7",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90676/"
+  },
+  {
+   "name": "Abu al-Qasim Mosque 2",
+   "norm": "Abual-QasimMosque2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90677/"
+  },
+  {
+   "name": "سيدى سليمان",
+   "norm": "سيديسليمان",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90678/"
+  },
+  {
+   "name": "Masged Al-Baraka",
+   "norm": "MasgedAl-Baraka",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90679/"
+  },
+  {
+   "name": "Alemsrih mosque",
+   "norm": "Alemsrihmosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90680/"
+  },
+  {
+   "name": "مسجد صنائع المعروف",
+   "norm": "مسجدصنايعالمعروف",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90681/"
+  },
+  {
+   "name": "مسجد ابو حسين 1",
+   "norm": "مسجدابوحسين1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90682/"
+  },
+  {
+   "name": "مسجد نور الإسلام 5",
+   "norm": "مسجدنورالاسلام5",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90683/"
+  },
+  {
+   "name": "مسجد الازهر 1",
+   "norm": "مسجدالازهر1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90684/"
+  },
+  {
+   "name": "مسجد عثمان بن عفان 3",
+   "norm": "مسجدعثمانبنعفان3",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90685/"
+  },
+  {
+   "name": "مسجد افنيش الكبير",
+   "norm": "مسجدافنيشالكبير",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90686/"
+  },
+  {
+   "name": "Masjed Al Khawas",
+   "norm": "MasjedAlKhawas",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90687/"
   }
  ]
 }
