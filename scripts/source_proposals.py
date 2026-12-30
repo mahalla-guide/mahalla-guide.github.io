@@ -140,7 +140,9 @@ def classify(candidates, source, records, contributions, existing_requests,
             "المنطقة": area,
             "العنوان بالتفصيل": c.get("address") or
                 f"{area_name} (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
-            "وصف مختصر للنشاط": c.get("description") or f"نشاط مسجل في {c['source_label']}.",
+            # Public description never names the data source (admin-only,
+            # 2026-12-30); it stays in the «مصدر البيانات» payload field below.
+            "وصف مختصر للنشاط": c.get("description") or f"نشاط في {area_name}.",
             "مصدر البيانات": c["source_label"],
             ELEMENT_KEY: str(c["element"]),
             "تاريخ الاستخراج": today,

@@ -71,7 +71,9 @@ def parse_bindings(bindings):
             "lat": float(m.group(2)), "lon": float(m.group(1)),
             "phone": (b.get("phone") or {}).get("value"),
             "website": (b.get("website") or {}).get("value"),
-            "description": f"{label} مسجل في ويكي بيانات (Wikidata).",
+            # Source is admin-only (2026-12-30): keep it in source_label /
+            # extra payload fields, never in the public description.
+            "description": f"{label} في مدينة المحلة الكبرى وقراها.",
             "source_label": "Wikidata (CC0)",
             "specialty_text": label,
             "extra": {"معرف Wikidata": qid,
