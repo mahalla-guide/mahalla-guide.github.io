@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261230-2">
+<link rel="stylesheet" href="admin.css?v=20261230-3">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261230-2" defer></script>
+<script src="admin.js?v=20261230-3" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -159,6 +159,8 @@
     <div class="field"><label for="b-ver">حالة التحقق</label><select id="b-ver"><option value="">الكل</option><option value="PUBLISHED">منشور ومؤكد</option><option value="UNVERIFIED">غير مؤكد</option></select></div>
     <div class="field"><label for="b-act">حالة النشاط</label><select id="b-act"><option value="">الكل</option><option value="active">نشط</option><option value="inactive">غير نشط</option></select></div>
     <div class="field"><label for="b-phone">الهاتف</label><select id="b-phone"><option value="">الكل</option><option value="has">له هاتف</option><option value="none">بدون هاتف</option></select></div>
+    <div class="field"><label for="b-coords">الإحداثيات</label><select id="b-coords"><option value="">الكل</option><option value="has">له إحداثيات</option><option value="none">بدون إحداثيات</option></select></div>
+    <div class="field"><label for="b-facebook">فيسبوك</label><select id="b-facebook"><option value="">الكل</option><option value="has">له فيسبوك</option><option value="none">بدون فيسبوك</option></select></div>
     <div class="field"><label for="b-sort">الترتيب</label><select id="b-sort"><option value="name">الاسم</option><option value="cat">القطاع</option><option value="area">المنطقة</option></select></div>
   </div>
   <p id="b-msg" class="msg" role="status"></p>
