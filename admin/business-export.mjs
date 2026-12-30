@@ -40,7 +40,11 @@ export function mount({sb,base,filters,records,canExport}){
   const hasPhone=r=>!!String(r.contact?.phone??'').trim();
   const hasFacebook=r=>!!String(r.contact?.facebook??'').trim();
   const hasCoords=r=>{const c=r.location?.coordinates;if(!c||c.lat==null||c.lon==null)return false;const lat=Number(c.lat),lon=Number(c.lon);return Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180&&!(lat===0&&lon===0);};
-  const records=params.scope!=='filtered'?all:all.filter(r=>
+  // Named `selected`, not `records`: a same-named const here would shadow
+  // the mount() `records` callback for the whole snapshot() scope and the
+  // `if(records)` above would throw a TDZ ReferenceError on every preview
+  // (the 2026-12-30 export failure).
+  const selected=params.scope!=='filtered'?all:all.filter(r=>
    (!f.cat||r.category_slug===f.cat)&&(!f.area||areaOf(r)===f.area)&&
    (!f.ver||r.verification_status===f.ver)&&
    // public snapshot holds active rows only
@@ -49,7 +53,7 @@ export function mount({sb,base,filters,records,canExport}){
    (!f.coords||(f.coords==='has')===hasCoords(r))&&
    (!f.facebook||(f.facebook==='has')===hasFacebook(r))&&
    (!q||norm(`${r.name_ar} ${r.name_en??''} ${r.contact?.phone??''}`).includes(q)));
-  return {records,total:records.length,scope:params.scope,revision,generated_at:new Date().toISOString()};
+  return {records:selected,total:selected.length,scope:params.scope,revision,generated_at:new Date().toISOString()};
  }
  const status=s=>{msg.textContent=s;};
  const showError=e=>{status(['sign_in_required','admin_required'].includes(e.message)?'التصدير للمسؤولين المصرّح لهم فقط.':'تعذر تجهيز التصدير. جرّب مرة أخرى أو تواصل مع مسؤول الدليل.');};
