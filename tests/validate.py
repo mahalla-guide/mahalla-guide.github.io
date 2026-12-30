@@ -84,7 +84,7 @@ for base, _, files in os.walk(ROOT):
             html_files.append(os.path.join(base, fn))
 check(len(html_files) >= 75, f"expected >=75 html pages, found {len(html_files)}")
 
-ALLOWED_EXT = re.compile(r"^https?://(www\.daleelelmahalla\.com|www\.openstreetmap\.org|openstreetmap\.org|overturemaps\.org|unpkg\.com|tile\.openstreetmap\.org|www\.wikidata\.org|gharbeia\.gov\.eg|ar\.wikipedia\.org|www\.alamiria\.com|openadmindata\.org|www\.google\.com/maps/search/|schema\.org|wa\.me/|www\.facebook\.com/sharer|t\.me/share|twitter\.com/intent|x\.com/intent|www\.linkedin\.com/sharing|icpqzsemkqnelijqzllh\.supabase\.co/storage/v1/object/public/blog-images/)")
+ALLOWED_EXT = re.compile(r"^https?://(www\.daleelelmahalla\.com|www\.openstreetmap\.org|openstreetmap\.org|overturemaps\.org|unpkg\.com|tile\.openstreetmap\.org|www\.wikidata\.org|gharbeia\.gov\.eg|ar\.wikipedia\.org|www\.alamiria\.com|openadmindata\.org|www\.google\.com/maps/search/|schema\.org|wa\.me/|www\.facebook\.com/sharer|t\.me/share|twitter\.com/intent|x\.com/intent|www\.linkedin\.com/sharing|icpqzsemkqnelijqzllh\.supabase\.co/storage/v1/object/public/blog-images/|icpqzsemkqnelijqzllh\.supabase\.co/storage/v1/object/public/business-images/)")
 # Business contact links (website/facebook/whatsapp) are declared record data:
 # allow exactly the http/https URLs stored in records.json contact fields
 # (plus wa.me/<digits> derived from a stored whatsapp number), nothing else.

@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20261230-4">
+<link rel="stylesheet" href="admin.css?v=20261230-5">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20261230-4" defer></script>
+<script src="admin.js?v=20261230-5" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -184,6 +184,8 @@
       <div class="field"><label for="be-phone">رقم الهاتف</label><input id="be-phone" dir="ltr" inputmode="tel" maxlength="24">
         <label class="check" for="be-phone-show"><input type="checkbox" id="be-phone-show"> إظهار رقم الهاتف للزوار</label>
         <p class="mute small">لو المفتاح مقفول يبقى الرقم محفوظاً هنا ومخفياً عن الموقع. تشغيله وحفظ التعديل ينشر الرقم حتى لو كانت موافقة مقدّم الطلب الأصلية «لا» — فلا تشغّله إلا بموافقة صاحب النشاط.</p></div>
+      <div class="field"><label for="be-image">صورة النشاط (اختيارية — من لوحة الأدمن فقط)</label><input id="be-image" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif"><p class="mute small">JPG أو PNG أو WebP أو GIF أو AVIF — بحد أقصى 5 ميجا. تظهر أعلى صفحة النشاط وعند مشاركته. الزوار لا يستطيعون رفع صورة للنشاط.</p>
+        <div id="be-image-preview" hidden><img id="be-image-img" alt="معاينة صورة النشاط" style="max-width:100%;max-height:240px;border-radius:10px;display:block;margin:6px 0"><label class="check" for="be-image-remove"><input type="checkbox" id="be-image-remove"> إزالة الصورة الحالية</label></div></div>
       <div class="field"><label for="be-desc">وصف مختصر</label><textarea id="be-desc" rows="3" maxlength="600"></textarea></div>
       <div class="field"><label for="be-website">الموقع الإلكتروني</label><input id="be-website" dir="ltr" inputmode="url" maxlength="240" placeholder="https://"></div>
       <div class="field"><label for="be-facebook">صفحة فيسبوك</label><input id="be-facebook" dir="ltr" inputmode="url" maxlength="240" placeholder="https://facebook.com/"></div>

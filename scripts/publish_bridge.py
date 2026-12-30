@@ -435,7 +435,13 @@ def fetch_approved():
 
 OVERRIDE_FIELDS = {"name_ar", "category_slug", "subcategory_slug", "specialty",
                    "description", "working_hours", "contact", "location", "active",
-                   "phone_consent"}
+                   "phone_consent", "image_url"}
+# Activity images are admin-only uploads (migration 024): the override may
+# only point at this project's public business-images bucket, never at an
+# arbitrary external URL a visitor could have supplied.
+BUSINESS_IMAGE_RE = re.compile(
+    r"^https://icpqzsemkqnelijqzllh\.supabase\.co/storage/v1/object/public/"
+    r"business-images/[A-Za-z0-9._~%/-]+$")
 OVERRIDE_CONTACT = {"phone", "website", "facebook"}
 OVERRIDE_LOCATION = {"area_type", "village_id", "address_text"}
 
@@ -475,6 +481,9 @@ def validate_override_fields(fields, ctx, record):
         return "حالة النشاط (active) يجب أن تكون true أو false"
     if "phone_consent" in fields and not isinstance(fields["phone_consent"], bool):
         return "إظهار الهاتف (phone_consent) يجب أن يكون true أو false"
+    if "image_url" in fields and fields["image_url"] is not None and \
+            not BUSINESS_IMAGE_RE.match(str(fields["image_url"])):
+        return "رابط صورة النشاط غير صالح"
     category = fields.get("category_slug", record.get("category_slug"))
     if category not in ctx.sectors:
         return f"قطاع غير معروف: {category or '(فارغ)'}"
@@ -504,7 +513,7 @@ def validate_override_fields(fields, ctx, record):
 
 
 def apply_edit(record, fields, ctx, override):
-    for k in ("name_ar", "category_slug", "specialty", "description", "working_hours"):
+    for k in ("name_ar", "category_slug", "specialty", "description", "working_hours", "image_url"):
         if k in fields:
             v = fields[k]
             record[k] = str(v).strip() if isinstance(v, str) and v.strip() else (v or None)

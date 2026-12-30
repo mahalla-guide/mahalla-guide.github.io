@@ -233,3 +233,5 @@ main{min-height:50vh}
 
 /* bidi isolation: phones, coordinates, Latin names/URLs inside RTL pages */
 .ltr{direction:ltr;unicode-bidi:isolate}
+
+.biz-figure{margin:0 0 18px}.biz-img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:14px}
