@@ -140,8 +140,8 @@ def area_options():
  out.append('<optgroup label="غير مذكورة"><option value="أخرى / عزبة أو منطقة غير مذكورة">أخرى / عزبة أو منطقة غير مذكورة</option></optgroup>')
  return "".join(out)
 def share_caption(p,excerpt_limit=180):
- """Ready caption making clear this is an article, in a few short lines
- (user request 2026-12-29): label, title, up to two short excerpt lines,
+ """Ready caption in a few short lines (user request 2026-12-29;
+ label line removed 2026-12-30): title, up to two short excerpt lines,
  then the link. Facebook/LinkedIn ignore prefilled text and read the page's
  og:title/og:description instead, so those carry the same «مقال» label."""
  url=f"{BASE}/blog/{p['slug']}/"; title=(p.get("title") or "").strip()
@@ -164,7 +164,7 @@ def share_caption(p,excerpt_limit=180):
   s=lines[0]; cuts=[m.start() for m in re.finditer("،",s)]
   cut=min(cuts,key=lambda i:abs(i-len(s)//2))
   lines=[s[:cut+1].strip(),s[cut+1:].strip()]
- caption="\n".join([f"📝 مقال جديد | دليل المحلة الكبرى",f"«{title}»"]+lines+["👇 اقرأ المقال كاملاً من هنا:",url])
+ caption="\n".join([f"«{title}»"]+lines+["👇 اقرأ المقال كاملاً من هنا:",url])
  return caption
 def share_html(p):
  """Social share row at the end of every article (user request 2026-12-29),
