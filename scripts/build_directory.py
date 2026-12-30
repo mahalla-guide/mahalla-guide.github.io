@@ -247,6 +247,9 @@ for r in B:
     kvrow("التخصص", e(r["specialty"]) if r.get("specialty") else None)
     if loc["area_type"] == "village" and loc["village_id"] and loc["village_id"] in VIL:
         kvrow("المنطقة", f'<a href="../../village/{loc["village_id"]}/">{e(VIL[loc["village_id"]]["name_ar"])}</a>')
+    elif loc.get("district_id") in ("n001", "n002"):
+        _dn = "حي أول" if loc["district_id"] == "n001" else "حي ثانٍ"
+        kvrow("المنطقة", f'<a href="../../district/{loc["district_id"]}/">المحلة الكبرى — {_dn}</a>')
     else:
         kvrow("المنطقة", "مدينة المحلة الكبرى")
     kvrow("العنوان بالتفصيل", f"<bdi>{e(loc['address_text'])}</bdi>" if loc.get("address_text") else None)

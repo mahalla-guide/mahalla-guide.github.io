@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build geographic pages: /villages/, /village/<id>/, /local-units/, /local-unit/<id>/, /hamlets/.
+"""Build geographic pages: /villages/, /village/<id>/, /local-units/, /local-unit/<id>/, /hamlets/, /district/<id>/.
 Real pages only, from verified data; every record shows status + sources + dates.
 URLs use stable record IDs (v001/u001/h001) — robust against Arabic-slug collisions."""
 import json, os, html
@@ -17,12 +17,18 @@ def load(p):
 units = load("data/geography/local-units.json")
 villages = load("data/geography/villages.json")
 hamlets = load("data/geography/hamlets.json")
+districts = load("data/geography/neighborhoods.json")
 biz_path = os.path.join(ROOT, "data/businesses/records.json")
 biz = json.load(open(biz_path, encoding="utf-8"))["records"] if os.path.exists(biz_path) else []
 BIZ_BY_VILLAGE = {}
+BIZ_BY_DISTRICT = {}
 for r in biz:
     vid = r["location"].get("village_id")
     if vid: BIZ_BY_VILLAGE.setdefault(vid, []).append(r)
+    # District pages list city activities already assigned to that district;
+    # village records keep their village page even if a district_id is present.
+    if r["location"].get("area_type") == "city" and r["location"].get("district_id"):
+        BIZ_BY_DISTRICT.setdefault(r["location"]["district_id"], []).append(r)
 e = html.escape
 U = {u["id"]: u for u in units}
 UBYNAME = {u["name_ar"]: u for u in units}
@@ -201,6 +207,36 @@ for v in villages:
     _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":"القرى","item":BASE_URL+"/villages/"},{"@type":"ListItem","position":3,"name":v["name_ar"],"item":f'{BASE_URL}/village/{v["id"]}/'}]}
     page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + foot(2)
     write(f'village/{v["id"]}/index.html', page)
+
+
+# ---------- /district/<id>/ (حي أول / حي ثانٍ) ----------
+for d in districts:
+    db = sorted(BIZ_BY_DISTRICT.get(d["id"], []), key=lambda r: r["name_ar"])
+    from collections import Counter as _DC
+    _cats=json.load(open(os.path.join(ROOT,"data/categories/categories.json"),encoding="utf-8"))["records"]
+    _cn={c["slug"]:c["name_ar"] for c in _cats}; _cc=_DC(r["category_slug"] for r in db)
+    _ctxt="، ".join(f"{_cn.get(k,k)} ({n})" for k,n in _cc.most_common(5))
+    _dintro=(f'{d["name_ar"]} أحد حيي مدينة المحلة الكبرى، مركز المحلة الكبرى، محافظة الغربية. '
+             f'يضم الدليل {len(db)} نشاطاً مسجلاً فيه' + (f'، منها {_ctxt}' if _ctxt else '') + '.')
+    page = head(f'أنشطة وخدمات {d["name_ar"]} – مدينة المحلة الكبرى | دليل المحلة الكبرى',
+                _dintro[:300], 2, f'district/{d["id"]}/', noindex=not db)
+    page += '<section class="ph"><div class="wrap">' + crumbs([("المدينة", ""), (d["name_ar"], "")], 2)
+    page += f'<h1>{e(d["name_ar"])}</h1><p>{e(_dintro)}</p></div></section>'
+    page += '<div class="wrap body"><div class="two"><div>' + kv([
+        ("النوع", "حي"),
+        ("المدينة", "المحلة الكبرى"),
+        ("المركز", "المحلة الكبرى"), ("المحافظة", "الغربية"),
+    ]) + "</div><div>"
+    _other = [x for x in districts if x["id"] != d["id"]]
+    if _other:
+        page += '<h2 class="prose">الحي الآخر</h2><ul class="vl">' + "".join(
+            f'<li><a href="../../district/{o["id"]}/">{e(o["name_ar"])}</a></li>' for o in _other) + "</ul>"
+    if db:
+        page += f'<h2 class="prose">أنشطة مسجلة في {e(d["name_ar"])} ({len(db)})</h2><ul class="vl one">' + "".join(
+            f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in db) + "</ul>"
+    _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":d["name_ar"],"item":f'{BASE_URL}/district/{d["id"]}/'}]}
+    page += f'</div></div></div><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + foot(2)
+    write(f'district/{d["id"]}/index.html', page)
 
 # ---------- /local-units/ + /local-unit/<id>/ ----------
 def unit_row(u):
