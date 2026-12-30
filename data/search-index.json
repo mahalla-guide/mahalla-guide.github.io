@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-26",
-  "record_count": 3391
+  "record_count": 3403
  },
  "records": [
   {
@@ -27131,6 +27131,102 @@
    "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90655/"
+  },
+  {
+   "name": "Grand Soft. جراند سوفت",
+   "norm": "GrandSoft.جراندسوفت",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90656/"
+  },
+  {
+   "name": "د.محمد شعيب استشارى مخ واعصاب الاطفال",
+   "norm": "د.محمدشعيباستشاريمخواعصابالاطفال",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90657/"
+  },
+  {
+   "name": "VOLN villa",
+   "norm": "VOLNvilla",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90658/"
+  },
+  {
+   "name": "مركز د/مصطفى جمعة صيام لجراحات العيون و الليزك و إصلاح الحول",
+   "norm": "مركزد/مصطفيجمعهصياملجراحاتالعيونوالليزكواصلاحالحول",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90659/"
+  },
+  {
+   "name": "معارض الراشد للنجف والكريستال",
+   "norm": "معارضالراشدللنجفوالكريستال",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90660/"
+  },
+  {
+   "name": "أكاديمية وليد النمر لتعليم فن قيادة السيارات بالمحلة الكبرى",
+   "norm": "اكاديميهوليدالنمرلتعليمفنقيادهالسياراتبالمحلهالكبري",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90661/"
+  },
+  {
+   "name": "TRUST contact lens center",
+   "norm": "TRUSTcontactlenscenter",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90662/"
+  },
+  {
+   "name": "مايلو لتصنيع الفوندي",
+   "norm": "مايلولتصنيعالفوندي",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90663/"
+  },
+  {
+   "name": "طالعه ترافيل",
+   "norm": "طالعهترافيل",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90664/"
+  },
+  {
+   "name": "لوكيشن",
+   "norm": "لوكيشن",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90665/"
+  },
+  {
+   "name": "أكاديميا - Academia",
+   "norm": "اكاديميا-Academia",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90666/"
+  },
+  {
+   "name": "O2 Marketing Agency",
+   "norm": "O2MarketingAgency",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90667/"
   }
  ]
 }
