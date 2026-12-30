@@ -178497,7 +178497,7 @@
         "google_maps_url": null
       },
       "contact": {
-        "phone": "0 10 66349087",
+        "phone": "+20 10 66349087",
         "whatsapp": null,
         "website": null,
         "facebook": "https://www.facebook.com/share/1ERkFmHtSj/"
@@ -178516,16 +178516,17 @@
           "name": "تعديل إداري من لوحة تحكم الدليل",
           "url": "https://www.daleelelmahalla.com/admin/",
           "license": null,
-          "source_last_modified": "2026-12-26"
+          "source_last_modified": "2026-12-30"
         }
       ],
       "contribution_id": "MG-20261224-B0968",
       "data_extracted_at": "2026-12-24",
-      "last_reviewed": "2026-12-26",
+      "last_reviewed": "2026-12-30",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
+      "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90004-my9ymqxe-k5d4dg.jpg",
       "admin_override": {
         "action": "edit",
-        "updated_at": "2026-12-26"
+        "updated_at": "2026-12-30"
       },
       "phone_consent": true
     },

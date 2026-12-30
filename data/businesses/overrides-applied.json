@@ -168,7 +168,7 @@
       "action": "edit",
       "fields": {
         "contact": {
-          "phone": "0 10 66349087",
+          "phone": "+20 10 66349087",
           "website": null,
           "facebook": "https://www.facebook.com/share/1ERkFmHtSj/"
         },
@@ -178,6 +178,7 @@
           "village_id": "v041",
           "address_text": "منشأة الأمراء، وحدة محلة حسن، مركز المحلة الكبرى"
         },
+        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90004-my9ymqxe-k5d4dg.jpg",
         "specialty": "الجمعيات الأهلية",
         "description": "جمعية أهلية محلية مقيدة برقم 1057 منذ 2007، تعمل في المساعدات الاجتماعية والأنشطة الصحية ورعاية الطفولة والأمومة وتمكين المرأة والحج والعمرة.",
         "category_slug": "public-services",
@@ -186,7 +187,7 @@
       },
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
-      "updated_at": "2026-12-26T18:35:27.222+00:00"
+      "updated_at": "2026-12-30T09:56:16.846+00:00"
     },
     {
       "business_id": "b90005",
