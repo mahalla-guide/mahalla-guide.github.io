@@ -18791,7 +18791,7 @@
     {
       "id": "b00271",
       "slug": "b00271",
-      "name_ar": " مدرسة دمرو تعليم أساسي",
+      "name_ar": "مدرسة دمرو تعليم أساسي",
       "name_en": null,
       "name_popular": null,
       "logo": null,
@@ -18806,7 +18806,7 @@
         "village_id": "v040",
         "hamlet_id": null,
         "district_id": null,
-        "local_unit_id": null,
+        "local_unit_id": "u006",
         "neighborhood": null,
         "street": "دمرو منطقة النشو",
         "address_text": null,
@@ -18835,10 +18835,16 @@
           "record_id": "c8b9b8be-3d58-43e3-955d-808a555b4717",
           "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
           "checked_at": "2026-12-09"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2026-12-30"
         }
       ],
       "data_extracted_at": "2026-12-09",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2026-12-30",
       "osm_element": null,
       "osm_kind": null,
       "overture_id": "c8b9b8be-3d58-43e3-955d-808a555b4717",
@@ -18856,7 +18862,13 @@
       "imported_at": "2026-12-09",
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً.",
-      "confidence_level": "medium"
+      "confidence_level": "medium",
+      "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b00271-my9xq7yq-dqi7gi.png",
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2026-12-30"
+      },
+      "phone_consent": true
     },
     {
       "id": "b00272",
