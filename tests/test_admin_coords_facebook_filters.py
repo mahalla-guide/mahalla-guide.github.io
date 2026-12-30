@@ -20,5 +20,5 @@ assert "coordinates:loc.coordinates||null" in admin
 assert "coordinates:loc.coordinates!=null?loc.coordinates" in admin
 # listeners wired and cache busted
 assert "'cat','area','ver','act','phone','coords','facebook','sort'" in admin
-assert "admin.js?v=20261230-5" in index and "admin.css?v=20261230-5" in index
+assert "admin.js?v=20261230-6" in index and "admin.css?v=20261230-6" in index
 print("admin coordinates/facebook filter tests passed")

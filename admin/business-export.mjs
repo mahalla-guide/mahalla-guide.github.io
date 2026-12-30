@@ -1,7 +1,7 @@
 import { csv,json,xlsx,filename } from './business-export-formats.mjs';
 const types={csv:'text/csv;charset=utf-8',json:'application/json;charset=utf-8',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
 const number=new Intl.NumberFormat('ar-EG-u-nu-latn');
-export function mount({sb,base,filters,canExport}){
+export function mount({sb,base,filters,records,canExport}){
  const find=id=>document.getElementById(id),button=find('b-export-open'),dialog=find('b-export'),scope=find('b-export-scope'),format=find('b-export-format'),msg=find('b-export-count'),download=find('b-export-download');
  const url=new URL('/functions/v1/business-export',base);
  if(url.protocol!=='https:')throw Error('HTTPS required');
@@ -16,6 +16,14 @@ export function mount({sb,base,filters,canExport}){
 
  const norm=s=>String(s??'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
  async function snapshot(params){
+  // Preferred: the admin list itself (merged overrides + inactive rows),
+  // filtered by the exact same code as the on-screen list. The public
+  // snapshot below cannot see inactive businesses, so a status filter
+  // would silently export the wrong set.
+  if(records){
+   const provided=records(params.scope);
+   if(Array.isArray(provided))return {records:provided,total:provided.length,scope:params.scope,revision:'admin-list',generated_at:new Date().toISOString()};
+  }
   // Data is the public records snapshot; fetching it same-origin (gzip +
   // browser cache) avoids the edge function relaying ~7MB, which timed
   // out on mobile. Authorization still goes through the edge function.
@@ -29,9 +37,17 @@ export function mount({sb,base,filters,canExport}){
   const byN=Object.fromEntries((JSON.parse(hoodsText).records??[]).map(v=>[v.id,v.name_ar]));
   const areaOf=r=>r.location?.village_id&&byV[r.location.village_id]?byV[r.location.village_id]:r.location?.district_id&&byN[r.location.district_id]?byN[r.location.district_id]:'مدينة المحلة الكبرى';
   const f=params.filters??{},q=norm(f.q);
+  const hasPhone=r=>!!String(r.contact?.phone??'').trim();
+  const hasFacebook=r=>!!String(r.contact?.facebook??'').trim();
+  const hasCoords=r=>{const c=r.location?.coordinates;if(!c||c.lat==null||c.lon==null)return false;const lat=Number(c.lat),lon=Number(c.lon);return Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180&&!(lat===0&&lon===0);};
   const records=params.scope!=='filtered'?all:all.filter(r=>
    (!f.cat||r.category_slug===f.cat)&&(!f.area||areaOf(r)===f.area)&&
    (!f.ver||r.verification_status===f.ver)&&
+   // public snapshot holds active rows only
+   (!f.act||f.act==='active')&&
+   (!f.phone||(f.phone==='has')===hasPhone(r))&&
+   (!f.coords||(f.coords==='has')===hasCoords(r))&&
+   (!f.facebook||(f.facebook==='has')===hasFacebook(r))&&
    (!q||norm(`${r.name_ar} ${r.name_en??''} ${r.contact?.phone??''}`).includes(q)));
   return {records,total:records.length,scope:params.scope,revision,generated_at:new Date().toISOString()};
  }
@@ -57,7 +73,7 @@ export function mount({sb,base,filters,canExport}){
   // shape other than {authorized:true}, even for the owner.
   button.hidden=!(canExport&&canExport());
  }
- button.addEventListener('click',()=>{scope.value='all';format.value='xlsx';dialog.showModal();preview();});
+ button.addEventListener('click',()=>{const f=filters?filters():{};scope.value=Object.values(f).some(v=>String(v??'').trim())?'filtered':'all';format.value='xlsx';dialog.showModal();preview();});
  scope.addEventListener('change',()=>preview());
  dialog.addEventListener('close',()=>{generation++;pending=null;params=null;});
  download.addEventListener('click',async()=>{
