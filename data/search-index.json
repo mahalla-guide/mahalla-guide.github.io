@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-30",
-  "record_count": 3476
+  "record_count": 3477
  },
  "records": [
   {
@@ -27811,6 +27811,14 @@
    "parent": "المطاعم والأغذية",
    "status": "PUBLISHED",
    "href": "business/b90740/"
+  },
+  {
+   "name": "الأستاذ هشام عطية لتعليم الخط العربي",
+   "norm": "الاستاذهشامعطيهلتعليمالخطالعربي",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90741/"
   }
  ]
 }
