@@ -182,11 +182,18 @@ SCHEMA_TYPES={"restaurants":"Restaurant","cafes":"CafeOrCoffeeShop","fast-food":
 counts = {}
 for r in B: counts[r["category_slug"]] = counts.get(r["category_slug"], 0) + 1
 cards = []
+def _activity_count(n):
+    if n == 1:
+        return 'نشاط واحد'
+    if n == 2:
+        return 'نشاطان'
+    if 3 <= n <= 10:
+        return f'<b>{n}</b> أنشطة'
+    return f'<b>{n}</b> نشاطاً'
 for s in CATS:
     n = counts.get(s["slug"], 0)
-    sub_note = f"{len(s.get('subcategories',[]))} تصنيفاً فرعياً"
-    body = f"<b>{n}</b> سجل بمصدر معلن" if n else "لا سجلات موثقة بعد — تُضاف فقط من مصادر معلنة"
-    cards.append(f'<div class="unit"><h3><a href="../category/{s["slug"]}/">{e(s["name_ar"])}</a></h3><p>{body}<br><span class="sub">{sub_note}</span></p></div>')
+    body = _activity_count(n) if n else "لا أنشطة بعد"
+    cards.append(f'<div class="unit"><h3><a href="../category/{s["slug"]}/">{e(s["name_ar"])}</a></h3><p>{body}</p></div>')
 page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط بمصادر معلنة في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من {len(CATS)}.", 1, "categories/")
 page += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), ("القطاعات", "")], 1)
 page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً لأنشطة مدينة المحلة الكبرى وقراها، تُراجع قبل النشر.</p></div></section>'
