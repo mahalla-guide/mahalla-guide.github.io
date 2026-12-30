@@ -4,8 +4,8 @@ assert "call('preview'" not in s and "call('download'" not in s, "edge must not 
 assert "call('access')" in s
 assert "/data/businesses/records.json" in s
 assert "AbortSignal.timeout(60000)" in s
-assert "20261228-2" in pathlib.Path('admin/index.html').read_text()
-assert "business-export.mjs?v=20261228-2" in pathlib.Path('admin/admin.js').read_text()
+assert "20261230-6" in pathlib.Path('admin/index.html').read_text()
+assert "business-export.mjs?v=20261230-6" in pathlib.Path('admin/admin.js').read_text()
 print("ok")
 
 fn=pathlib.Path('supabase/functions/business-export/index.ts').read_text()
@@ -21,3 +21,15 @@ assert '"access"' in fn and '"preview"' not in fn and '"download"' not in fn
 route = s[s.index('function route(isBusiness)'):s.index('button.addEventListener')]
 assert "call('access')" not in route, "access probe in route hides export button after load"
 assert "button.hidden=!(canExport&&canExport())" in route
+
+# Filtered export must respect EVERY list filter, status included, and use
+# the admin list (inactive rows are absent from public records.json).
+admin_js = pathlib.Path('admin/admin.js').read_text()
+for key in ('act:B.act', 'phone:B.phone', 'coords:B.coords', 'facebook:B.facebook'):
+    assert key in admin_js, key
+assert 'records:function(scope){return bizExportRecords(scope)}' in admin_js
+assert 'function bizFiltered(all)' in admin_js and 'var l=bizFiltered(all);' in admin_js
+assert "scope==='filtered'?bizFiltered(all):all" in admin_js
+for key in ('f.act', 'f.phone', 'f.coords', 'f.facebook'):
+    assert key in s, key
+assert "scope.value=Object.values(f).some" in s, "open dialog defaults to filtered when filters set"

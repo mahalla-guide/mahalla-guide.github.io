@@ -84,8 +84,8 @@ function init(){
     if(!cfg.supabase_url||!cfg.supabase_anon_key){setMsg('login-msg','إعدادات الاتصال غير مكتملة.');showLogin();return}
     sb=window.supabase.createClient(cfg.supabase_url,cfg.supabase_anon_key,{auth:{detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev){if(ev==='SIGNED_OUT'){loaded=false;rows=[];if(businessExport)businessExport.clear();showLogin()}});
-    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261229-1').then(function(m){
-      businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver}},canExport:function(){return canEdit()}});
+    return (cfg.business_export_enabled===true?import('./business-export.mjs?v=20261230-6').then(function(m){
+      businessExport=m.mount({sb:sb,base:cfg.supabase_url,filters:function(){return {q:$('b-search').value.trim(),cat:B.cat,area:B.area,ver:B.ver,act:B.act,phone:B.phone,coords:B.coords,facebook:B.facebook}},records:function(scope){return bizExportRecords(scope)},canExport:function(){return canEdit()}});
     }).catch(function(){toast('تعذر تحميل واجهة تصدير الأنشطة','bad')}):Promise.resolve()).then(function(){return sb.auth.getSession()}).then(function(r){
       var session=r.data&&r.data.session;
       if(AUTH_LANDING){
@@ -557,14 +557,39 @@ function bizHasCoords(r){var c=bizField(r,'location','coordinates');
   if(!c||c.lat==null||c.lon==null||c.lat===''||c.lon==='')return false;
   var lat=Number(c.lat),lon=Number(c.lon);
   return isFinite(lat)&&isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180&&!(lat===0&&lon===0)}
+function bizAll(){return dir.recs.concat(inactiveRecs())}
+/* Single source of truth for the businesses list AND filtered export:
+   every filter (search/sector/area/verification/status/phone/coords/
+   facebook) applies identically, inactive rows included. */
+function bizFiltered(all){
+  var q=norm(B.q);
+  var l=bizFiltered(all);
+  return l;
+}
+function bizExportRecord(r){
+  var ov=OV[r.id],f=(ov&&ov.action==='edit'&&ov.fields)||{};
+  var out=JSON.parse(JSON.stringify(r));
+  Object.keys(out).forEach(function(k){if(k.charAt(0)==='_')delete out[k]});
+  ['name_ar','category_slug','specialty','description','working_hours','image_url'].forEach(function(k){
+    if(Object.prototype.hasOwnProperty.call(f,k))out[k]=f[k]});
+  if(f.contact)out.contact=Object.assign({},out.contact||{},f.contact);
+  if(f.location)out.location=Object.assign({},out.location||{},f.location);
+  out.area=r._area;out.admin_active=!isInactive(r);
+  out.admin_override=ov?ov.action:null;
+  return out;
+}
+function bizExportRecords(scope){
+  if(!dirOK)return null;
+  var all=bizAll();
+  return (scope==='filtered'?bizFiltered(all):all).map(bizExportRecord);
+}
 function renderBiz(){
   if(!dirOK){$('b-rows').innerHTML='';$('b-empty').hidden=false;$('b-empty').innerHTML='<strong>تعذر تحميل بيانات الدليل</strong><p>حدّث الصفحة وحاول مرة أخرى.</p>';return}
   fillSelect('b-cat',[['','كل القطاعات']].concat(dir.cats.map(function(c){return [c.slug,c.name_ar]})),B.cat);
   var areas={};dir.recs.forEach(function(r){areas[r._area]=1});
   fillSelect('b-area',[['','كل المناطق']].concat(Object.keys(areas).sort(function(a,b){return a.localeCompare(b,'ar')}).map(function(a){return [a,a]})),B.area);
   $('b-cat').value=B.cat;
-  var q=norm(B.q);
-  var all=dir.recs.concat(inactiveRecs());
+  var all=bizAll();
   var nHas=all.filter(bizHasPhone).length;
   $('b-phone').options[0].text='الكل ('+num(all.length)+')';
   $('b-phone').options[1].text='له هاتف ('+num(nHas)+')';
@@ -577,17 +602,7 @@ function renderBiz(){
   $('b-facebook').options[0].text='الكل ('+num(all.length)+')';
   $('b-facebook').options[1].text='له فيسبوك ('+num(nFb)+')';
   $('b-facebook').options[2].text='بدون فيسبوك ('+num(all.length-nFb)+')';
-  var l=all.filter(function(r){
-    if(B.cat&&r.category_slug!==B.cat)return false;if(B.area&&r._area!==B.area)return false;if(B.ver&&r.verification_status!==B.ver)return false;
-    if(B.act==='active'&&isInactive(r))return false;if(B.act==='inactive'&&!isInactive(r))return false;
-    if(B.phone==='has'&&!bizHasPhone(r))return false;if(B.phone==='none'&&bizHasPhone(r))return false;
-    if(B.coords==='has'&&!bizHasCoords(r))return false;if(B.coords==='none'&&bizHasCoords(r))return false;
-    if(B.facebook==='has'&&!bizHasFacebook(r))return false;if(B.facebook==='none'&&bizHasFacebook(r))return false;
-    return !q||r._n.indexOf(q)>=0});
-  l.sort(function(a,b){
-    if(B.sort==='cat')return catName(a.category_slug).localeCompare(catName(b.category_slug),'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
-    if(B.sort==='area')return a._area.localeCompare(b._area,'ar')||a.name_ar.localeCompare(b.name_ar,'ar');
-    return a.name_ar.localeCompare(b.name_ar,'ar')});
+  var l=bizFiltered(all);
   var pages=Math.max(1,Math.ceil(l.length/BPER));if(B.page>pages)B.page=pages;
   var tb=$('b-rows');tb.innerHTML='';
   l.slice((B.page-1)*BPER,B.page*BPER).forEach(function(r){var tr=el('tr');
