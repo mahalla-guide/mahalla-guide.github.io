@@ -2,6 +2,13 @@
 """Sync published blog posts from Supabase (if configured) and build /blog/ static pages.
 If table is not applied yet or fetch fails, keep repo data/blog/posts.json so directory builds never break."""
 import html, json, os, re, shutil, urllib.parse, urllib.request
+from datetime import datetime, timezone
+try:
+ from zoneinfo import ZoneInfo
+ CAIRO=ZoneInfo("Africa/Cairo")
+except Exception:
+ from datetime import timedelta
+ CAIRO=timezone(timedelta(hours=2))
 ROOT=os.environ.get("SITE_ROOT",os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE="https://www.daleelelmahalla.com"; e=html.escape
 def load_local():
@@ -56,6 +63,17 @@ def sync():
  except Exception as ex:
   print("blog sync: anon fallback FAILED:",ex)
  return load_local()
+def display_date(p):
+ # published_at is the approval instant in UTC; show its calendar date in
+ # Egypt (Africa/Cairo), so an article approved after midnight local time
+ # does not appear dated the previous (UTC) day.
+ raw=str(p.get("published_at") or "")
+ try:
+  dt=datetime.fromisoformat(raw.replace("Z","+00:00"))
+ except ValueError:
+  return raw[:10]
+ if dt.tzinfo is None: return raw[:10]
+ return dt.astimezone(CAIRO).date().isoformat()
 def inline(s):
  s=e(s)
  s=re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",r'<a href="\2">\1</a>',s)
@@ -181,7 +199,7 @@ def build():
  keep={p["slug"] for p in posts}|{"suggest"}
  for name in os.listdir(blog):
   if os.path.isdir(os.path.join(blog,name)) and name not in keep: shutil.rmtree(os.path.join(blog,name))
- cards="".join(f'<article class="card">{(f'<a href="{p["slug"]}/"><img class="blog-card-img" src="{e(valid_image(p))}" alt="{e(p["title"])}" loading="lazy"></a>' if valid_image(p) else "")}<h2><a href="{p["slug"]}/">{e(p["title"])}</a></h2><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></article>' for p in posts) or "<p>لا مقالات منشورة بعد.</p>"
+ cards="".join(f'<article class="card">{(f'<a href="{p["slug"]}/"><img class="blog-card-img" src="{e(valid_image(p))}" alt="{e(p["title"])}" loading="lazy"></a>' if valid_image(p) else "")}<h2><a href="{p["slug"]}/">{e(p["title"])}</a></h2><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(display_date(p))}</p></article>' for p in posts) or "<p>لا مقالات منشورة بعد.</p>"
  open(os.path.join(blog,"index.html"),"w",encoding="utf-8").write(page("مقالات دليل المحلة الكبرى","مقالات وأدلة محلية عن المحلة الكبرى والقرى والخدمات والأنشطة.",1,"blog/",
   f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p><p><a class="btn pri" href="suggest/">اقترح مقالاً</a></p></div></section><div class="wrap body">{cards}</div>'))
  for p in posts:
@@ -190,7 +208,7 @@ def build():
   if valid_image(p): ld["image"]=valid_image(p)
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
   open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"]+" | دليل المحلة الكبرى","مقال من دليل المحلة الكبرى: "+(p.get("excerpt") or p["title"]),2,f'blog/{p["slug"]}/',
-   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(str(p.get("published_at") or "")[:10])}</p></div></section><article class="wrap body prose">{(f'<figure class="article-hero"><img src="{e(valid_image(p))}" alt="{e(p["title"])}"></figure>' if valid_image(p) else "")}{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld,valid_image(p)))
+   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(display_date(p))}</p></div></section><article class="wrap body prose">{(f'<figure class="article-hero"><img src="{e(valid_image(p))}" alt="{e(p["title"])}"></figure>' if valid_image(p) else "")}{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld,valid_image(p)))
  suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read().replace("<!--AREA_OPTIONS-->",area_options())
  os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
  open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest))
