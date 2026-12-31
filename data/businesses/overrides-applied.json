@@ -340,6 +340,64 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2026-12-30T19:59:25.833+00:00"
+    },
+    {
+      "business_id": "b90781",
+      "action": "edit",
+      "fields": {
+        "active": false,
+        "contact": {
+          "phone": null,
+          "website": null,
+          "facebook": null
+        },
+        "name_ar": "Al Rahma Mosque 6",
+        "location": {
+          "area_type": "village",
+          "village_id": "v041",
+          "coordinates": null,
+          "address_text": "قرية منشية الأمراء (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+          "google_maps_url": null
+        },
+        "image_url": null,
+        "specialty": "دور العبادة",
+        "description": "مسجد في مدينة المحلة الكبرى وقراها.",
+        "category_slug": "public-services",
+        "phone_consent": false,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-31T14:38:47.888+00:00"
+    },
+    {
+      "business_id": "b90787",
+      "action": "edit",
+      "fields": {
+        "active": false,
+        "contact": {
+          "phone": null,
+          "website": null,
+          "facebook": null
+        },
+        "name_ar": "Captain Youssef Mosque",
+        "location": {
+          "area_type": "village",
+          "village_id": "v041",
+          "coordinates": null,
+          "address_text": "قرية منشية الأمراء (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+          "google_maps_url": null
+        },
+        "image_url": null,
+        "specialty": "دور العبادة",
+        "description": "مسجد في مدينة المحلة الكبرى وقراها.",
+        "category_slug": "public-services",
+        "phone_consent": false,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2026-12-31T14:38:51.655+00:00"
     }
   ],
   "originals": {
@@ -1150,6 +1208,98 @@
       "phone_consent": true,
       "data_extracted_at": "2026-12-30",
       "last_reviewed": "2026-12-30",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90781": {
+      "id": "b90781",
+      "slug": "b90781",
+      "name_ar": "Al Rahma Mosque 6",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد في مدينة المحلة الكبرى وقراها.",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية منشية الأمراء (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261231-B243B",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-31"
+        }
+      ],
+      "contribution_id": "MG-20261231-B243B",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-31",
+      "last_reviewed": "2026-12-31",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90787": {
+      "id": "b90787",
+      "slug": "b90787",
+      "name_ar": "Captain Youssef Mosque",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مسجد في مدينة المحلة الكبرى وقراها.",
+      "category_slug": "public-services",
+      "subcategory_slug": "worship",
+      "specialty": "دور العبادة",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v041",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قرية منشية الأمراء (لا عنوان مفصل في المصدر — الإسناد تلقائي بأقرب نقطة ويحتاج تأكيداً)",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20261231-58164",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-31"
+        }
+      ],
+      "contribution_id": "MG-20261231-58164",
+      "phone_consent": false,
+      "data_extracted_at": "2026-12-31",
+      "last_reviewed": "2026-12-31",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   }
