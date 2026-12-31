@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-31",
-  "record_count": 3528
+  "record_count": 3540
  },
  "records": [
   {
@@ -28227,6 +28227,102 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90790/"
+  },
+  {
+   "name": "مدرسة عبد الحى خليل",
+   "norm": "مدرسهعبدالحيخليل",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90791/"
+  },
+  {
+   "name": "موقف طلعت حرب",
+   "norm": "موقفطلعتحرب",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90792/"
+  },
+  {
+   "name": "المحله الكبري ابو راضي",
+   "norm": "المحلهالكبريابوراضي",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90793/"
+  },
+  {
+   "name": "دمتنو",
+   "norm": "دمتنو",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90794/"
+  },
+  {
+   "name": "مدرسة اعدادي بنين",
+   "norm": "مدرسهاعداديبنين",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90795/"
+  },
+  {
+   "name": "مضرب ومصنع اعلاف النصر",
+   "norm": "مضربومصنعاعلافالنصر",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90796/"
+  },
+  {
+   "name": "مقابر قرية محلة ابو على",
+   "norm": "مقابرقريهمحلهابوعلي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90797/"
+  },
+  {
+   "name": "مصنع كيان لكفرات الانتريهات والركن والسفره",
+   "norm": "مصنعكيانلكفراتالانتريهاتوالركنوالسفره",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90798/"
+  },
+  {
+   "name": "Misr Spinning & Weaving Co الصفحة الرسميه لشركة مصر للغزل والنسج",
+   "norm": "MisrSpinning&WeavingCoالصفحهالرسميهلشركهمصرللغزلوالنسج",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90799/"
+  },
+  {
+   "name": "النجار تكستايل",
+   "norm": "النجارتكستايل",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90800/"
+  },
+  {
+   "name": "Queen_Accessories",
+   "norm": "Queen_Accessories",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90801/"
+  },
+  {
+   "name": "Бусирис",
+   "norm": "Бусирис",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90802/"
   }
  ]
 }
