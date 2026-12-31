@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-31",
-  "record_count": 3494
+  "record_count": 3508
  },
  "records": [
   {
@@ -27955,6 +27955,118 @@
    "parent": "مصانع المحلة الكبرى",
    "status": "PUBLISHED",
    "href": "business/b90756/"
+  },
+  {
+   "name": "مصنع  EVia للمفروشات",
+   "norm": "مصنعEViaللمفروشات",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90757/"
+  },
+  {
+   "name": "مجموعة الماسة للاستثماروالتسويق العقاري",
+   "norm": "مجموعهالماسهللاستثماروالتسويقالعقاري",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90758/"
+  },
+  {
+   "name": "صدى المحلة الاخبارية MNE.NEWS l",
+   "norm": "صديالمحلهالاخباريهMNE.NEWSl",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90759/"
+  },
+  {
+   "name": "English Planet skills",
+   "norm": "EnglishPlanetskills",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90760/"
+  },
+  {
+   "name": "JOY HUB Mall",
+   "norm": "JOYHUBMall",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90761/"
+  },
+  {
+   "name": "منسوج - Mansooj",
+   "norm": "منسوج-Mansooj",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90762/"
+  },
+  {
+   "name": "مكتب العماد تورز للرحلات والنقل الجماعي",
+   "norm": "مكتبالعمادتورزللرحلاتوالنقلالجماعي",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90763/"
+  },
+  {
+   "name": "عيادات الأسرة التخصصية بشبراملس",
+   "norm": "عياداتالاسرهالتخصصيهبشبراملس",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90764/"
+  },
+  {
+   "name": "كرمالك - kermalek",
+   "norm": "كرمالك-kermalek",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90765/"
+  },
+  {
+   "name": "شركة أوديتور للخدمات والحلول المحاسبية",
+   "norm": "شركهاوديتورللخدماتوالحلولالمحاسبيه",
+   "type": "business",
+   "parent": "الخدمات المالية",
+   "status": "PUBLISHED",
+   "href": "business/b90766/"
+  },
+  {
+   "name": "قرية فيستيفال السياحية / طريق المحله طنطا",
+   "norm": "قريهفيستيفالالسياحيه/طريقالمحلهطنطا",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90767/"
+  },
+  {
+   "name": "Magico",
+   "norm": "Magico",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90768/"
+  },
+  {
+   "name": "البرادعي",
+   "norm": "البرادعي",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90769/"
+  },
+  {
+   "name": "Dragon marketing agency",
+   "norm": "Dragonmarketingagency",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90770/"
   }
  ]
 }
