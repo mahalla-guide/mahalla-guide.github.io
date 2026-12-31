@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2026-12-31",
-  "record_count": 3508
+  "record_count": 3528
  },
  "records": [
   {
@@ -28067,6 +28067,166 @@
    "parent": "الخدمات المهنية",
    "status": "PUBLISHED",
    "href": "business/b90770/"
+  },
+  {
+   "name": "Abdulhaleem Mahmoud Mosque",
+   "norm": "AbdulhaleemMahmoudMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90771/"
+  },
+  {
+   "name": "مسجد الحاج ابراهيم القميرى",
+   "norm": "مسجدالحاجابراهيمالقميري",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90772/"
+  },
+  {
+   "name": "Dnhoshr mosque",
+   "norm": "Dnhoshrmosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90773/"
+  },
+  {
+   "name": "Abu Bakr mosque in Shoubra Malakan",
+   "norm": "AbuBakrmosqueinShoubraMalakan",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90774/"
+  },
+  {
+   "name": "Mosque Almatmdip",
+   "norm": "MosqueAlmatmdip",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90775/"
+  },
+  {
+   "name": "Manshia Mosque 3",
+   "norm": "ManshiaMosque3",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90776/"
+  },
+  {
+   "name": "El Beshlawy mosque",
+   "norm": "ElBeshlawymosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90777/"
+  },
+  {
+   "name": "Zeny mosque",
+   "norm": "Zenymosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90778/"
+  },
+  {
+   "name": "Azab Mosque",
+   "norm": "AzabMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90779/"
+  },
+  {
+   "name": "مسجد الدكتور سيد عتمان",
+   "norm": "مسجدالدكتورسيدعتمان",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90780/"
+  },
+  {
+   "name": "Al Rahma Mosque 6",
+   "norm": "AlRahmaMosque6",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90781/"
+  },
+  {
+   "name": "المسجد الكبير الجابريه",
+   "norm": "المسجدالكبيرالجابريه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90782/"
+  },
+  {
+   "name": "Ms. Khadija Mosque 2",
+   "norm": "Ms.KhadijaMosque2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90783/"
+  },
+  {
+   "name": "مسجد أبو هرجه",
+   "norm": "مسجدابوهرجه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90784/"
+  },
+  {
+   "name": "مسجد المتولي 2",
+   "norm": "مسجدالمتولي2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90785/"
+  },
+  {
+   "name": "Aboul Hasan Mosque",
+   "norm": "AboulHasanMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90786/"
+  },
+  {
+   "name": "Captain Youssef Mosque",
+   "norm": "CaptainYoussefMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90787/"
+  },
+  {
+   "name": "المسجد الكبير بالمعتمدية",
+   "norm": "المسجدالكبيربالمعتمديه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90788/"
+  },
+  {
+   "name": "Khalil Kurdish mosque",
+   "norm": "KhalilKurdishmosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90789/"
+  },
+  {
+   "name": "مسجد السلام بمحلة روح مركز طنطا",
+   "norm": "مسجدالسلامبمحلهروحمركزطنطا",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90790/"
   }
  ]
 }
