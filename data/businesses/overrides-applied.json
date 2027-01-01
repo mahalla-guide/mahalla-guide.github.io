@@ -102,6 +102,32 @@
       "updated_at": "2026-12-24T21:16:14.26+00:00"
     },
     {
+      "business_id": "b01440",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+20402247370",
+          "website": null,
+          "facebook": "https://www.facebook.com/106011611856264"
+        },
+        "name_ar": "سنتر كيلاني",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": "شارع 23 يوليو أمام عمر أفندي"
+        },
+        "image_url": null,
+        "specialty": "الملابس",
+        "description": "الكيلانى سنتر للملابس بشارع 23 يوليو أمام عمر أفندي بالمحلة الكبرى.",
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-01T16:36:26.629+00:00"
+    },
+    {
       "business_id": "b01546",
       "action": "delete",
       "fields": {
@@ -674,6 +700,76 @@
       "source_name": "Overture Maps (مصدرها الأساسي Meta)",
       "source_url": "https://overturemaps.org/",
       "source_record_id": "5dfde611-f661-40b4-8c09-9fe7667e2d0e",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b01440": {
+      "id": "b01440",
+      "slug": "b01440",
+      "name_ar": "سنتر كيلاني",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "clothing",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "El Bahr St",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.970403,
+          "lon": 31.166863,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+20402247370",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/106011611856264"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "6c199ce9-7470-4a83-bb62-1092570dca80",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "6c199ce9-7470-4a83-bb62-1092570dca80",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 0.38,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "6c199ce9-7470-4a83-bb62-1092570dca80",
       "license": "CDLA-Permissive-2.0",
       "imported_at": "2026-12-09",
       "last_verified_at": null,

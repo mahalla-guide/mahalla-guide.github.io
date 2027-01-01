@@ -98999,10 +98999,10 @@
       "name_popular": null,
       "logo": null,
       "photo": null,
-      "description": null,
+      "description": "الكيلانى سنتر للملابس بشارع 23 يوليو أمام عمر أفندي بالمحلة الكبرى.",
       "category_slug": "trade-shopping",
       "subcategory_slug": "clothing",
-      "specialty": null,
+      "specialty": "الملابس",
       "location": {
         "area_type": "city",
         "city": "المحلة الكبرى",
@@ -99012,7 +99012,7 @@
         "local_unit_id": null,
         "neighborhood": null,
         "street": "El Bahr St",
-        "address_text": null,
+        "address_text": "شارع 23 يوليو أمام عمر أفندي",
         "coordinates": {
           "lat": 30.970403,
           "lon": 31.166863,
@@ -99038,10 +99038,16 @@
           "record_id": "6c199ce9-7470-4a83-bb62-1092570dca80",
           "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
           "checked_at": "2026-12-09"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
         }
       ],
       "data_extracted_at": "2026-12-09",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2027-01-01",
       "osm_element": null,
       "osm_kind": null,
       "overture_id": "6c199ce9-7470-4a83-bb62-1092570dca80",
@@ -99059,7 +99065,13 @@
       "imported_at": "2026-12-09",
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
-      "confidence_level": "medium"
+      "confidence_level": "medium",
+      "image_url": null,
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2027-01-01"
+      },
+      "phone_consent": true
     },
     {
       "id": "b01441",
