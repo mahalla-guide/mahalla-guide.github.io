@@ -60,6 +60,21 @@ def main():
     assert r["contact"]["phone"] == "0402239990", r["contact"]
     assert r["phone_consent"] is True
 
+    # Consent marker in desc (live RPC drops consent keys, keeps desc):
+    # marker yes publishes and is stripped from the description.
+    r = convert({**BASE, "وصف مختصر للنشاط":
+                 BASE["وصف مختصر للنشاط"] + " [phone-consent:yes]"})
+    assert r["contact"]["phone"] == "01000000000", r["contact"]
+    assert "phone-consent" not in r["description"], r["description"]
+    # Marker no hides; explicit «لا» vetoes marker yes.
+    r = convert({**BASE, "وصف مختصر للنشاط":
+                 BASE["وصف مختصر للنشاط"] + " [phone-consent:no]"})
+    assert r["contact"]["phone"] is None, r["contact"]
+    r = convert({**BASE, "موافقة نشر رقم الهاتف": "لا",
+                 "وصف مختصر للنشاط":
+                 BASE["وصف مختصر للنشاط"] + " [phone-consent:yes]"})
+    assert r["contact"]["phone"] is None, r["contact"]
+
     # Admin override cannot silently reintroduce phone when consent is
     # «لا»: a legacy override without the toggle stays hidden.
     r = convert({**BASE, "موافقة نشر رقم الهاتف": "لا"})

@@ -390,6 +390,12 @@ export function validateImport(table, ctx) {
     // category_label carrying the Arabic label and category_slug the slug,
     // makes every field survive whichever RPC variant is live; the bridge
     // prefers the Arabic keys and maps a label back to its slug.
+    // Consent marker in the description: the live import RPC drops
+    // every consent key but keeps desc, so this is the only consent
+    // signal that reliably reaches the publish bridge (which strips
+    // it before publishing). «لا» is carried too, never assumed.
+    const descMarked = raw.description + ' [phone-consent:' +
+      (consent === 'نعم' ? 'yes' : 'no') + ']';
     const payload = errors.length ? null : {
       'اسم النشاط': raw.name,
       'القطاع': sector.slug,
@@ -397,8 +403,8 @@ export function validateImport(table, ctx) {
       ...(specialtyFree ? { 'اكتب التخصص': specialtyFree } : {}),
       'المنطقة': area,
       'العنوان بالتفصيل': raw.address,
-      'وصف مختصر للنشاط': raw.description,
-      'وصف مختصر': raw.description,
+      'وصف مختصر للنشاط': descMarked,
+      'وصف مختصر': descMarked,
       ...(phoneOk ? { 'رقم هاتف النشاط': raw.phone } : {}),
       'موافقة نشر رقم الهاتف': consent,
       'موافقة نشر الهاتف': consent,
@@ -427,8 +433,8 @@ export function validateImport(table, ctx) {
       area_label: raw.area,
       address: raw.address,
       address_text: raw.address,
-      description: raw.description,
-      desc: raw.description,
+      description: descMarked,
+      desc: descMarked,
       ...(phoneOk ? { phone: raw.phone, phone_number: raw.phone, business_phone: raw.phone, contact_phone: raw.phone, telephone: raw.phone, mobile: raw.phone, tel: raw.phone } : {}),
       consent_publish_phone: consent,
       publish_phone: consent,

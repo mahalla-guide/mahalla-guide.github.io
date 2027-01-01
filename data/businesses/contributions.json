@@ -39457,7 +39457,7 @@
         "google_maps_url": null
       },
       "contact": {
-        "phone": null,
+        "phone": "0402382543",
         "whatsapp": null,
         "website": null,
         "facebook": null
@@ -39474,7 +39474,7 @@
         }
       ],
       "contribution_id": "MG-20270101-1B3C5",
-      "phone_consent": false,
+      "phone_consent": true,
       "data_extracted_at": "2027-01-01",
       "last_reviewed": "2027-01-01",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
@@ -39503,7 +39503,7 @@
         "google_maps_url": null
       },
       "contact": {
-        "phone": null,
+        "phone": "0402237942",
         "whatsapp": null,
         "website": null,
         "facebook": null
@@ -39520,7 +39520,7 @@
         }
       ],
       "contribution_id": "MG-20270101-327A1",
-      "phone_consent": false,
+      "phone_consent": true,
       "data_extracted_at": "2027-01-01",
       "last_reviewed": "2027-01-01",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."

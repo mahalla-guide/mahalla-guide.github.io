@@ -38,9 +38,9 @@ assert.equal(r.rows[0].payload['مواعيد العمل'], 'يومياً 6 صب�
 const pl = r.rows[0].payload;
 assert.equal(pl['العنوان بالتفصيل'], good[4]);
 assert.equal(pl.address, good[4]);
-assert.equal(pl['وصف مختصر للنشاط'], good[5]);
-assert.equal(pl['وصف مختصر'], good[5]);
-assert.equal(pl.description, good[5]);
+assert.equal(pl['وصف مختصر للنشاط'], good[5] + ' [phone-consent:yes]');
+assert.equal(pl['وصف مختصر'], good[5] + ' [phone-consent:yes]');
+assert.equal(pl.description, good[5] + ' [phone-consent:yes]');
 assert.equal(pl.category_slug, 'food-restaurants');
 assert.equal(pl.category_label, 'المطاعم والأغذية');
 assert.equal(pl.name, good[0]);
@@ -53,7 +53,7 @@ assert.equal(pl.working_hours, good[9]);
 assert.equal(pl.data_source, good[10]);
 
 assert.equal(pl.category, 'food-restaurants'); // slug, not label
-assert.equal(pl.desc, good[5]);
+assert.equal(pl.desc, good[5] + ' [phone-consent:yes]');
 assert.equal(pl.address_text, good[4]);
 assert.equal(pl.name_ar, good[0]);
 assert.equal(pl.subcategory, 'المخابز');
@@ -67,7 +67,7 @@ const EN = ['name','name_ar','category','category_slug','category_label',
   'consent_publish_phone','publish_phone','website','website_url',
   'facebook','facebook_url','working_hours','hours','data_source','source','notes'];
 const stored = Object.fromEntries(Object.entries(pl).filter(([k]) => EN.includes(k)));
-assert.equal(stored.desc, good[5]);
+assert.equal(stored.desc, good[5] + ' [phone-consent:yes]');
 assert.equal(stored.category, 'food-restaurants');
 assert.equal(stored.address_text, good[4]);
 assert.equal(stored.phone_number, good[6]);

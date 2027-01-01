@@ -231,7 +231,17 @@ def match_specialty(ctx, specialty):
             best = (score, slug)
     return best[1] if best else None
 
-def phone_consent(payload):
+# The live import_requests RPC drops every consent key from the stored
+# payload (2027-01-01 dalilimex batch: phones hidden despite consent
+# «نعم» in the reviewed file), while desc survives. Excel import
+# therefore also carries consent as a trailing marker in the
+# description; the bridge reads it and strips it before publishing.
+# A blanket excel_import=>show rule would leak «لا» rows, whose
+# consent is dropped exactly the same way, so the marker must say yes.
+CONSENT_MARKER_RE = re.compile(r"\s*\[phone-consent:(yes|no)\]\s*$")
+
+
+def phone_consent(payload, description=""):
     """Explicit consent only, fail-closed: any negative answer under any
     label variant vetoes publishing, even if another variant says yes.
     Submitter contact fields are never consulted here."""
@@ -241,7 +251,10 @@ def phone_consent(payload):
     negatives = ("لا", "no", "false", "0", "غير موافق")
     if any(v in negatives or v.startswith("لا") for v in vals):
         return False
-    return any(v in ("نعم", "true", "1", "yes", "موافق") for v in vals)
+    if any(v in ("نعم", "true", "1", "yes", "موافق") for v in vals):
+        return True
+    m = CONSENT_MARKER_RE.search(str(description or ""))
+    return bool(m and m.group(1) == "yes")
 
 
 def convert(req, ctx, existing, taken_ids):
@@ -259,7 +272,8 @@ def convert(req, ctx, existing, taken_ids):
     address = pick(payload, "address")
     description = pick(payload, "description")
     phone = pick(payload, "phone")
-    consent = phone_consent(payload)
+    consent = phone_consent(payload, description)
+    description = CONSENT_MARKER_RE.sub("", description).strip()
     website = pick(payload, "website")
     facebook = pick(payload, "facebook")
 
