@@ -14,7 +14,7 @@ var AUTH_LANDING=(function(){
 function cleanAuthHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 var STATUSES=['جديد','قيد المراجعة','يحتاج استكمال','مرفوض','معتمد للنشر','تم النشر'];
 var OPEN=[0,1,2];
-var SKIP_KEYS=['رقم الطلب','نوع الطلب','الصفحة','وقت الإرسال','أقر بأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها واعتمادها'];
+var SKIP_KEYS=['رقم الطلب','نوع الطلب','الصفحة','وقت الإرسال','أقر بأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها واعتمادها','name','category_slug','category_label','specialty','area','area_label','address','description','phone','consent_publish_phone','website','facebook','working_hours','data_source','notes'];
 var CONFIRM_STATUS=['مرفوض','تم النشر'];
 var PER=20,BPER=25;
 var sb=null,rows=[],current=null,view='',loaded=false,businessExport=null;
@@ -1120,7 +1120,7 @@ $('u-pass').addEventListener('submit',function(ev){
    validation live in import-core.mjs (unit-tested, no external library). */
 var impCore=null,impResult=null,impSel={};
 function renderImport(){
-  if(!impCore)import('./import-core.mjs?v=20261228-4').then(function(m){impCore=m})
+  if(!impCore)import('./import-core.mjs?v=20270101-1').then(function(m){impCore=m})
     .catch(function(){setMsg('imp-msg','تعذر تحميل وحدة الاستيراد. حدّث الصفحة.')});
 }
 function impAreaLabel(a){
@@ -1168,7 +1168,7 @@ function impPreview(res){
 }
 $('imp-template').addEventListener('click',function(){
   var b=this;b.disabled=true;
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-4'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-1'),
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
     impCore=a[0];
@@ -1198,7 +1198,7 @@ $('imp-file').addEventListener('change',function(){
   setMsg('imp-msg','جارٍ قراءة الملف وفحصه…',true);
   var isCsv=/\.csv$/i.test(f.name);
   var read=isCsv?f.text():f.arrayBuffer();
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20261228-4'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-1'),
                read,
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){

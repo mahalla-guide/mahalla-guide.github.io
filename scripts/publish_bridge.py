@@ -64,11 +64,15 @@ RESERVED_ID_START = 90001
 # English field names are accepted too for future importers (e.g. Excel).
 KEYS = {
     "name": ["اسم النشاط", "business_name", "name_ar", "name"],
-    "category": ["القطاع", "category", "category_slug"],
+    # category_label last: it carries the Arabic label (mapped to its slug
+    # in convert), but a drifted import RPC may have stored the slug there;
+    # either value resolves, while القطاع/category_slug stay authoritative.
+    "category": ["القطاع", "category_slug", "category", "category_label"],
     "specialty": ["التخصص (اختياري)", "التخصص", "specialty"],
     "location": ["المنطقة", "location", "area"],
-    "address": ["العنوان بالتفصيل", "العنوان", "address"],
-    "description": ["وصف مختصر للنشاط", "وصف مختصر", "الوصف", "description"],
+    "address": ["العنوان بالتفصيل", "العنوان", "address", "address_text"],
+    "description": ["وصف مختصر للنشاط", "وصف مختصر", "الوصف", "description",
+                    "description_ar"],
     "phone": ["رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone"],
     "website": ["الموقع أو صفحة فيسبوك (اختياري)", "الموقع أو صفحة فيسبوك", "الموقع أو فيسبوك", "website", "facebook"],
     "working_hours": ["مواعيد العمل", "working_hours"],

@@ -32,6 +32,23 @@ assert.equal(r.fatal, null); assert.equal(r.valid, 1);
 assert.equal(r.rows[0].payload['القطاع'], 'food-restaurants');
 assert.equal(r.rows[0].payload['المنطقة'], 'v016'); // بلقينا
 assert.equal(r.rows[0].payload['مواعيد العمل'], 'يومياً 6 صباحاً – 10 مساءً');
+// dual-key payload: English aliases mirror the Arabic canonical keys so a
+// drifted live import_requests RPC rebuilding from English keys cannot drop
+// address/description or store the slug as category_label
+const pl = r.rows[0].payload;
+assert.equal(pl['العنوان بالتفصيل'], good[4]);
+assert.equal(pl.address, good[4]);
+assert.equal(pl['وصف مختصر للنشاط'], good[5]);
+assert.equal(pl['وصف مختصر'], good[5]);
+assert.equal(pl.description, good[5]);
+assert.equal(pl.category_slug, 'food-restaurants');
+assert.equal(pl.category_label, 'المطاعم والأغذية');
+assert.equal(pl.name, good[0]);
+assert.equal(pl.area, 'v016');
+assert.equal(pl.phone, good[6]);
+assert.equal(pl.consent_publish_phone, 'نعم');
+assert.equal(pl.working_hours, good[9]);
+assert.equal(pl.data_source, good[10]);
 
 // slug + village id + free specialty -> أخرى + اكتب التخصص
 const free = [...good]; free[0] = 'ورشة الحدادة الحديثة'; free[1] = 'maintenance-crafts';
@@ -73,8 +90,9 @@ const csv = '\uFEFF' + H.join(';') + '\n' +
 r = validateImport(parseCSV(csv), ctx);
 assert.equal(r.valid, 1, JSON.stringify(r));
 
-// XLSX: the committed custom template parses; example row is valid
-const buf = readFileSync('admin/import-template.xlsx');
+// XLSX: the client-generated custom template parses; example row is valid
+// (no committed .xlsx lives in the repo — the template is built in-browser)
+const buf = buildTemplateXLSX(cats, villages);
 const table = await parseXLSX(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 assert.equal(table[0][0], 'اسم النشاط*');
 r = validateImport(table, { cats, villages, directory: [], requests: [] });
