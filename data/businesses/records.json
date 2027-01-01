@@ -217191,6 +217191,650 @@
       "data_extracted_at": "2027-01-01",
       "last_reviewed": "2027-01-01",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90844",
+      "slug": "b90844",
+      "name_ar": "آرت لاين للمفروشات والستائر",
+      "name_en": null,
+      "name_popular": null,
+      "description": "آرت لاين للمفروشات والستائر والبلايند بطريق دمرو، محلة البرج، المحلة الكبرى.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "طريق دمرو، محلة البرج، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-5030D",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-5030D",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90845",
+      "slug": "b90845",
+      "name_ar": "مصطفى محمد شفيق عيد وشركاه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مصطفى محمد شفيق عيد وشركاه للمنسوجات، أول طريق المنصورة بالمحلة الكبرى.",
+      "category_slug": "textiles-fabrics",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "أول طريق المنصورة، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-920F4",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-920F4",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90846",
+      "slug": "b90846",
+      "name_ar": "معامل البرج – فرع المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "معامل البرج للتحاليل الطبية، فرع المحلة الكبرى بشارع وابور الثلج، برج الأمل.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع وابور الثلج، برج الأمل، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-E83A9",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-E83A9",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90847",
+      "slug": "b90847",
+      "name_ar": "الياسمين لذوى الخيوط",
+      "name_en": null,
+      "name_popular": null,
+      "description": "الياسمين لذوى الخيوط بالمنطقة الصناعية الجديدة في المحلة الكبرى، يعمل منذ عام 1975.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "15 شارع الأليني، المنطقة الصناعية الجديدة، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-46503",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-46503",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90848",
+      "slug": "b90848",
+      "name_ar": "عيادة الدكتور عماد صلاح مشرقي – الباطنة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "عيادة الدكتور عماد صلاح مشرقي لأمراض الباطنة، 3 شارع طلعت حرب بالمحلة الكبرى.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "3 شارع طلعت حرب، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-202CE",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-202CE",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90849",
+      "slug": "b90849",
+      "name_ar": "المركز العربي للاستيراد والتصدير والتوريدات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "المركز العربي للاستيراد والتصدير والتوريدات، أجهزة كمبيوتر ومستلزماتها بشارع محمود نصر من شارع الجلاء بالمحلة الكبرى.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "1 شارع محمود نصر، من شارع الجلاء، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-C4211",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-C4211",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90850",
+      "slug": "b90850",
+      "name_ar": "مصر للبترول – فرع المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مصر للبترول، فرع المحلة الكبرى بميدان الشون، خدمات بترولية ووقود.",
+      "category_slug": "automotive-transport",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ميدان الشون، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-5AEFB",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-5AEFB",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90851",
+      "slug": "b90851",
+      "name_ar": "مصنع البدوى لصناعة البلاستيك",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مصنع البدوى لصناعة البلاستيك بشارع مرفق الأتوبيس أمام شركة الزيوت والصابون بالمحلة الكبرى، يعمل منذ عام 1987.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع مرفق الأتوبيس، أمام شركة الزيوت والصابون، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-39892",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-39892",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90852",
+      "slug": "b90852",
+      "name_ar": "معامل ألفا – فرع المحلة الكبرى",
+      "name_en": null,
+      "name_popular": null,
+      "description": "معامل ألفا للتحاليل الطبية ببرج همام بلازا، شارع 23 يوليو، ميدان الشون، المحلة الكبرى.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "برج همام بلازا، شارع 23 يوليو، ميدان الشون، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-E319F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-E319F",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90853",
+      "slug": "b90853",
+      "name_ar": "بيور فارما",
+      "name_en": null,
+      "name_popular": null,
+      "description": "بيور فارما للأسمدة ومكافحة الآفات، 3 شارع السلام متفرع من شارع الجلاء بالمحلة الكبرى.",
+      "category_slug": "agriculture-livestock",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "3 شارع السلام، متفرع من شارع الجلاء، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-CD321",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-CD321",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90854",
+      "slug": "b90854",
+      "name_ar": "راحة للمفروشات – القطان جروب",
+      "name_en": null,
+      "name_popular": null,
+      "description": "راحة للمفروشات – القطان جروب، مفروشات ومستلزمات فنادق بالمنطقة الصناعية الجديدة في المحلة الكبرى.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المنطقة الصناعية الجديدة، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-A3045",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-A3045",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90855",
+      "slug": "b90855",
+      "name_ar": "شركة بولى بلاست لصناعات البلاستيك",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شركة بولى بلاست لصناعات البلاستيك، 22 شارع أبو شاهين بالمحلة الكبرى، تعمل منذ عام 2004.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "22 شارع أبو شاهين، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-C833F",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-C833F",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90856",
+      "slug": "b90856",
+      "name_ar": "معامل المختبر – فرع المحلة الكبرى 2",
+      "name_en": null,
+      "name_popular": null,
+      "description": "معامل المختبر للتحاليل الطبية، فرع شارع 26 يوليو بميدان الشؤون في المحلة الكبرى.",
+      "category_slug": "health-medical",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "عمارة 57 شارع 26 يوليو، ميدان الشؤون، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-AC6F7",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-AC6F7",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90857",
+      "slug": "b90857",
+      "name_ar": "مصنع السهيلى للنسيج",
+      "name_en": null,
+      "name_popular": null,
+      "description": "مصنع السهيلى للنسيج بشارع نعمان الأعثر بالمنطقة الصناعية الجديدة في المحلة الكبرى.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع نعمان الأعثر، المنطقة الصناعية الجديدة، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-D1E21",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-D1E21",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2027-01-01",
-  "record_count": 3581
+  "record_count": 3595
  },
  "records": [
   {
@@ -28651,6 +28651,118 @@
    "parent": "الغزل والنسيج والمنسوجات",
    "status": "PUBLISHED",
    "href": "business/b90843/"
+  },
+  {
+   "name": "آرت لاين للمفروشات والستائر",
+   "norm": "ارتلاينللمفروشاتوالستاير",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90844/"
+  },
+  {
+   "name": "مصطفى محمد شفيق عيد وشركاه",
+   "norm": "مصطفيمحمدشفيقعيدوشركاه",
+   "type": "business",
+   "parent": "الغزل والنسيج والمنسوجات",
+   "status": "PUBLISHED",
+   "href": "business/b90845/"
+  },
+  {
+   "name": "معامل البرج – فرع المحلة الكبرى",
+   "norm": "معاملالبرج–فرعالمحلهالكبري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90846/"
+  },
+  {
+   "name": "الياسمين لذوى الخيوط",
+   "norm": "الياسمينلذويالخيوط",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90847/"
+  },
+  {
+   "name": "عيادة الدكتور عماد صلاح مشرقي – الباطنة",
+   "norm": "عيادهالدكتورعمادصلاحمشرقي–الباطنه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90848/"
+  },
+  {
+   "name": "المركز العربي للاستيراد والتصدير والتوريدات",
+   "norm": "المركزالعربيللاستيرادوالتصديروالتوريدات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90849/"
+  },
+  {
+   "name": "مصر للبترول – فرع المحلة الكبرى",
+   "norm": "مصرللبترول–فرعالمحلهالكبري",
+   "type": "business",
+   "parent": "السيارات والمواصلات",
+   "status": "PUBLISHED",
+   "href": "business/b90850/"
+  },
+  {
+   "name": "مصنع البدوى لصناعة البلاستيك",
+   "norm": "مصنعالبدويلصناعهالبلاستيك",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90851/"
+  },
+  {
+   "name": "معامل ألفا – فرع المحلة الكبرى",
+   "norm": "معاملالفا–فرعالمحلهالكبري",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90852/"
+  },
+  {
+   "name": "بيور فارما",
+   "norm": "بيورفارما",
+   "type": "business",
+   "parent": "الزراعة والثروة الحيوانية",
+   "status": "PUBLISHED",
+   "href": "business/b90853/"
+  },
+  {
+   "name": "راحة للمفروشات – القطان جروب",
+   "norm": "راحهللمفروشات–القطانجروب",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90854/"
+  },
+  {
+   "name": "شركة بولى بلاست لصناعات البلاستيك",
+   "norm": "شركهبوليبلاستلصناعاتالبلاستيك",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90855/"
+  },
+  {
+   "name": "معامل المختبر – فرع المحلة الكبرى 2",
+   "norm": "معاملالمختبر–فرعالمحلهالكبري2",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90856/"
+  },
+  {
+   "name": "مصنع السهيلى للنسيج",
+   "norm": "مصنعالسهيليللنسيج",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90857/"
   }
  ]
 }
