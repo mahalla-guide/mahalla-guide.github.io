@@ -51,6 +51,32 @@
       "updated_at": "2026-12-25T03:19:10.078+00:00"
     },
     {
+      "business_id": "b00322",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+20402387707",
+          "website": null,
+          "facebook": "https://www.facebook.com/109467897148547"
+        },
+        "name_ar": "برفكت هوم",
+        "location": {
+          "area_type": "village",
+          "village_id": "v048",
+          "address_text": null
+        },
+        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b00322-mydks82g-7k0vob.jpg",
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-01T22:39:39.532+00:00"
+    },
+    {
       "business_id": "b00354",
       "action": "edit",
       "fields": {
@@ -591,6 +617,76 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً. التصنيف كمصنع مبني على الاسم فقط، لم يُتحقق من الإنتاج أو التشغيل الفعلي.",
       "confidence_level": "low"
+    },
+    "b00322": {
+      "id": "b00322",
+      "slug": "b00322",
+      "name_ar": "برفكت هوم",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "home-supplies",
+      "specialty": null,
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v048",
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "شارع سعد محمد سعد، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.981464,
+          "lon": 31.178679,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+20402387707",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/109467897148547"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "e5d5d0f5-03a4-4bf7-81c6-12d9912f7c99",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "e5d5d0f5-03a4-4bf7-81c6-12d9912f7c99",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.67,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "e5d5d0f5-03a4-4bf7-81c6-12d9912f7c99",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
     },
     "b00354": {
       "id": "b00354",

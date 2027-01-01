@@ -22312,7 +22312,7 @@
         "village_id": "v048",
         "hamlet_id": null,
         "district_id": "n001",
-        "local_unit_id": null,
+        "local_unit_id": "u010",
         "neighborhood": null,
         "street": "شارع سعد محمد سعد، المحلة الكبرى (قسم 2)، المحلة الكبرى، الغربية،",
         "address_text": null,
@@ -22341,10 +22341,16 @@
           "record_id": "e5d5d0f5-03a4-4bf7-81c6-12d9912f7c99",
           "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
           "checked_at": "2026-12-09"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
         }
       ],
       "data_extracted_at": "2026-12-09",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2027-01-01",
       "osm_element": null,
       "osm_kind": null,
       "overture_id": "e5d5d0f5-03a4-4bf7-81c6-12d9912f7c99",
@@ -22362,7 +22368,13 @@
       "imported_at": "2026-12-09",
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
-      "confidence_level": "medium"
+      "confidence_level": "medium",
+      "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b00322-mydks82g-7k0vob.jpg",
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2027-01-01"
+      },
+      "phone_consent": true
     },
     {
       "id": "b00323",
