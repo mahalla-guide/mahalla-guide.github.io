@@ -39432,6 +39432,98 @@
       "data_extracted_at": "2027-01-01",
       "last_reviewed": "2027-01-01",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90858",
+      "slug": "b90858",
+      "name_ar": "ارتكس للتصدير والاستيراد والتوكيلات التجارية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "ارتكس للتصدير والاستيراد والتوكيلات التجارية، وكيل ماكينات خياطة ومنسوجات بشارع سعد محمد سعد بالمحلة الكبرى.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "10 شارع سعد محمد سعد، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-1B3C5",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-1B3C5",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90859",
+      "slug": "b90859",
+      "name_ar": "البلتاجي للمقاولات والتجارة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "البلتاجي للمقاولات والتجارة بشارع جراج الهناوي من شارع شكري القوتلي بالمحلة الكبرى.",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع جراج الهناوي، من شارع شكري القوتلي، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-327A1",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-327A1",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }
