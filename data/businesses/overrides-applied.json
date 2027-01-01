@@ -77,6 +77,32 @@
       "updated_at": "2026-12-27T14:03:30.399+00:00"
     },
     {
+      "business_id": "b00357",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+20402200006",
+          "website": null,
+          "facebook": "https://www.facebook.com/195634843810432"
+        },
+        "name_ar": "بيت المطرزات",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": "36 ش العزازى متفرع من ش نجاح زايد - منشية ناصر, المحلة الكبرى, الغربية قريب من مستشفى المحلة الكبرى"
+        },
+        "image_url": null,
+        "specialty": "المفروشات",
+        "description": "بيت التطريز للمفروشات، 36 شارع العزازي بمنشية ناصر أبو شاهين، المحلة الكبرى.",
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-01T16:37:02.118+00:00"
+    },
+    {
       "business_id": "b00397",
       "action": "edit",
       "fields": {
@@ -635,6 +661,76 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
       "confidence_level": "low"
+    },
+    "b00357": {
+      "id": "b00357",
+      "slug": "b00357",
+      "name_ar": "بيت المطرزات",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "home-supplies",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "36 ش العزازى متفرع من ش نجاح زايد - منشية ناصر, المحلة الكبرى, الغربية قريب من مستشفى المحلة الكبرى العام",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.973077,
+          "lon": 31.179369,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+20402200006",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/195634843810432"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "1319ee68-b6ab-4052-b06e-f9146ec53a8b",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "1319ee68-b6ab-4052-b06e-f9146ec53a8b",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.59,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "1319ee68-b6ab-4052-b06e-f9146ec53a8b",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
     },
     "b00397": {
       "id": "b00397",

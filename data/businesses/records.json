@@ -24704,10 +24704,10 @@
       "name_popular": null,
       "logo": null,
       "photo": null,
-      "description": null,
+      "description": "بيت التطريز للمفروشات، 36 شارع العزازي بمنشية ناصر أبو شاهين، المحلة الكبرى.",
       "category_slug": "trade-shopping",
       "subcategory_slug": "home-supplies",
-      "specialty": null,
+      "specialty": "المفروشات",
       "location": {
         "area_type": "city",
         "city": "المحلة الكبرى",
@@ -24717,7 +24717,7 @@
         "local_unit_id": null,
         "neighborhood": null,
         "street": "36 ش العزازى متفرع من ش نجاح زايد - منشية ناصر, المحلة الكبرى, الغربية قريب من مستشفى المحلة الكبرى العام",
-        "address_text": null,
+        "address_text": "36 ش العزازى متفرع من ش نجاح زايد - منشية ناصر, المحلة الكبرى, الغربية قريب من مستشفى المحلة الكبرى",
         "coordinates": {
           "lat": 30.973077,
           "lon": 31.179369,
@@ -24743,10 +24743,16 @@
           "record_id": "1319ee68-b6ab-4052-b06e-f9146ec53a8b",
           "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
           "checked_at": "2026-12-09"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
         }
       ],
       "data_extracted_at": "2026-12-09",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2027-01-01",
       "osm_element": null,
       "osm_kind": null,
       "overture_id": "1319ee68-b6ab-4052-b06e-f9146ec53a8b",
@@ -24764,7 +24770,13 @@
       "imported_at": "2026-12-09",
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
-      "confidence_level": "medium"
+      "confidence_level": "medium",
+      "image_url": null,
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2027-01-01"
+      },
+      "phone_consent": true
     },
     {
       "id": "b00358",
