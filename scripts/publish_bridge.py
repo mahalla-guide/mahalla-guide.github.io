@@ -548,6 +548,37 @@ def validate_override_fields(fields, ctx, record):
     return None
 
 
+def district_from_address(loc):
+    """قسم/حي named in the address wins: قسم 2/ثانٍ -> n002, قسم 1/أول -> n001."""
+    addr = norm(" ".join(str((loc or {}).get(k) or "")
+                         for k in ("street", "address_text", "neighborhood")))
+    if any(s in addr for s in ("قسم2", "قسم٢", "قسمثان", "حيثان")):
+        return "n002"
+    if any(s in addr for s in ("قسم1", "قسم١", "قسماول", "حياول")):
+        return "n001"
+    return None
+
+
+def normalize_city_district(records):
+    """Yusuf's rule (2027-01-02): a record carrying BOTH a village_id (from
+    nearest-village assignment) and a district_id (source locality قسم 1/2)
+    is a city record — the district wins over the nearest village. District
+    comes from the address قسم when present, else the source district.
+    Returns how many records were flipped."""
+    flipped = 0
+    for record in records:
+        loc = record.get("location") or {}
+        if loc.get("village_id") and loc.get("district_id") in ("n001", "n002"):
+            loc["district_id"] = district_from_address(loc) or loc["district_id"]
+            loc["area_type"] = "city"
+            loc["village_id"] = None
+            loc["hamlet_id"] = None
+            loc["local_unit_id"] = None
+            record["location"] = loc
+            flipped += 1
+    return flipped
+
+
 def apply_edit(record, fields, ctx, override):
     for k in ("name_ar", "category_slug", "specialty", "description", "working_hours", "image_url"):
         if k in fields:
@@ -583,12 +614,9 @@ def apply_edit(record, fields, ctx, override):
             # District is not an override field; derive it from the address
             # (قسم 2 / حي ثانٍ -> n002, قسم 1 / حي أول -> n001) so a city
             # record never keeps a stale district from its village days.
-            addr = norm(" ".join(str(record["location"].get(k) or "")
-                                 for k in ("street", "address_text")))
-            if any(s in addr for s in ("قسم2", "قسم٢", "حيثان")):
-                record["location"]["district_id"] = "n002"
-            elif any(s in addr for s in ("قسم1", "قسم١", "حياول")):
-                record["location"]["district_id"] = "n001"
+            derived = district_from_address(record["location"])
+            if derived:
+                record["location"]["district_id"] = derived
         if "address_text" in loc:
             v = loc["address_text"]
             record["location"]["address_text"] = str(v).strip() if isinstance(v, str) and v.strip() else None
@@ -649,6 +677,19 @@ def apply_overrides(records, overrides, ctx, state):
                             or record.get("category_slug")})
             continue
         edited = apply_edit(copy.deepcopy(record), fields, ctx, ov)
+        # An override that merely carries the record's existing village
+        # (the edit form saving the displayed area) must not undo the
+        # city-district rule: restore the district so normalization below
+        # flips it back to city. Moving to a DIFFERENT village is an
+        # explicit admin choice and is respected as-is.
+        orig_loc = record.get("location") or {}
+        ov_loc = fields.get("location") or {}
+        if (orig_loc.get("village_id") and orig_loc.get("district_id")
+                and ov_loc.get("area_type") == "village"
+                and ov_loc.get("village_id") == orig_loc.get("village_id")):
+            edited["location"]["district_id"] = (
+                district_from_address(edited["location"])
+                or orig_loc["district_id"])
         # Phone visibility is tied to an explicit decision, never silent:
         # - override phone_consent True (admin switched «إظهار رقم الهاتف
         #   للزوار» ON in the edit form) publishes the override phone,
@@ -674,6 +715,7 @@ def apply_overrides(records, overrides, ctx, state):
     # Preserve directory order: original order first, restored/new at end by id.
     order = {r["id"]: i for i, r in enumerate(records)}
     out = sorted(by_id.values(), key=lambda r: (order.get(r["id"], len(order)), r["id"]))
+    normalize_city_district(out)
     new_state = {"overrides": overrides or [], "originals": originals}
     return out, applied, new_state
 
