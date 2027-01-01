@@ -28,16 +28,16 @@ export const COLUMNS = [
 
 // Header aliases (normalized) so hand-made files still map.
 const ALIASES = {
-  name: ['اسم النشاط', 'النشاط', 'business_name', 'name'],
-  sector: ['القطاع', 'sector', 'category'],
-  specialty: ['التخصص', 'التصنيف الفرعي', 'specialty'],
-  area: ['المنطقة', 'القرية', 'area', 'location'],
-  address: ['العنوان بالتفصيل', 'العنوان', 'address'],
-  description: ['وصف مختصر', 'وصف مختصر للنشاط', 'الوصف', 'description'],
-  phone: ['رقم هاتف النشاط', 'رقم الهاتف', 'الهاتف', 'phone'],
+  name: ['اسم النشاط', 'النشاط', 'business_name', 'name_ar', 'name'],
+  sector: ['القطاع', 'sector', 'category_slug', 'category'],
+  specialty: ['التخصص', 'التصنيف الفرعي', 'specialty', 'subcategory'],
+  area: ['المنطقة', 'القرية', 'area_id', 'village_id', 'area', 'location'],
+  address: ['العنوان بالتفصيل', 'العنوان', 'address_text', 'address'],
+  description: ['وصف مختصر', 'وصف مختصر للنشاط', 'الوصف', 'description', 'desc'],
+  phone: ['رقم هاتف النشاط', 'رقم الهاتف', 'الهاتف', 'phone_number', 'phone'],
   consent: ['موافقة نشر الهاتف', 'موافقة نشر رقم الهاتف', 'نشر الهاتف'],
-  website: ['الموقع أو فيسبوك', 'الموقع أو صفحة فيسبوك', 'الموقع', 'فيسبوك', 'website', 'facebook'],
-  hours: ['مواعيد العمل', 'المواعيد', 'working_hours'],
+  website: ['الموقع الإلكتروني', 'الموقع أو فيسبوك', 'الموقع أو صفحة فيسبوك', 'الموقع', 'فيسبوك', 'website_url', 'facebook_url', 'website', 'facebook'],
+  hours: ['مواعيد العمل', 'المواعيد', 'working_hours', 'hours'],
   source: ['مصدر البيانات', 'المصدر', 'source'],
   notes: ['ملاحظات', 'notes'],
 };
@@ -293,9 +293,9 @@ export function validateImport(table, ctx) {
     const p = r.payload || {};
     const nm = normName(r.business_name || p['اسم النشاط']);
     if (nm && !reqNames.has(nm)) reqNames.set(nm, r.request_no);
-    const pk = phoneKey(p['رقم هاتف النشاط'] || p['رقم الهاتف']);
+    const pk = phoneKey(p['رقم هاتف النشاط'] || p['رقم الهاتف'] || p.phone_number || p.phone);
     if (pk && !reqPhones.has(pk)) reqPhones.set(pk, r.request_no);
-    const fk = facebookKey(p['الموقع أو صفحة فيسبوك'] || p['الموقع أو فيسبوك']);
+    const fk = facebookKey(p['الموقع أو صفحة فيسبوك'] || p['الموقع أو فيسبوك'] || p.facebook_url || p.facebook);
     if (fk && !reqFb.has(fk)) reqFb.set(fk, r.request_no);
   }
   const seenNames = new Map(), seenPhones = new Map(), seenNameArea = new Map(), seenFb = new Map();
@@ -402,26 +402,43 @@ export function validateImport(table, ctx) {
       ...(phoneOk ? { 'رقم هاتف النشاط': raw.phone } : {}),
       'موافقة نشر رقم الهاتف': consent,
       'موافقة نشر الهاتف': consent,
-      ...(raw.website ? { 'الموقع أو صفحة فيسبوك': raw.website,
+      // Non-Facebook site goes in the website field only, never the
+      // Facebook field; a Facebook page keeps the combined Arabic key
+      // the RPC's facebook-only contact rule reads.
+      ...(raw.website && fbKey ? { 'الموقع أو صفحة فيسبوك': raw.website,
                           'الموقع أو فيسبوك': raw.website } : {}),
+      ...(raw.website && !fbKey ? { 'الموقع الإلكتروني': raw.website } : {}),
       ...(raw.hours ? { 'مواعيد العمل': raw.hours } : {}),
       'مصدر البيانات': raw.source,
       ...(raw.notes ? { 'ملاحظات الاستيراد': raw.notes,
                         'ملاحظات': raw.notes } : {}),
       name: raw.name,
+      name_ar: raw.name,
+      // category carries the slug (live RPC stores English desc/category);
+      // category_label stays the Arabic label for display.
+      category: sector.slug,
       category_slug: sector.slug,
       category_label: sector.name_ar,
       specialty: specialtyFree || specialty,
+      subcategory: specialtyFree || specialty,
       area,
+      area_id: area,
+      ...(area.startsWith('v') ? { village_id: area } : {}),
       area_label: raw.area,
       address: raw.address,
+      address_text: raw.address,
       description: raw.description,
-      ...(phoneOk ? { phone: raw.phone } : {}),
+      desc: raw.description,
+      ...(phoneOk ? { phone: raw.phone, phone_number: raw.phone } : {}),
       consent_publish_phone: consent,
-      ...(raw.website ? { website: raw.website,
-                          ...(fbKey ? { facebook: raw.website } : {}) } : {}),
-      ...(raw.hours ? { working_hours: raw.hours } : {}),
+      publish_phone: consent,
+      ...(raw.website && fbKey ? { facebook: raw.website,
+                          facebook_url: raw.website } : {}),
+      ...(raw.website && !fbKey ? { website: raw.website,
+                          website_url: raw.website } : {}),
+      ...(raw.hours ? { working_hours: raw.hours, hours: raw.hours } : {}),
       data_source: raw.source,
+      source: raw.source,
       ...(raw.notes ? { notes: raw.notes } : {}),
     };
     const ok = !errors.length && !dupReasons.length;

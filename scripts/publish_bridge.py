@@ -68,15 +68,17 @@ KEYS = {
     # in convert), but a drifted import RPC may have stored the slug there;
     # either value resolves, while القطاع/category_slug stay authoritative.
     "category": ["القطاع", "category_slug", "category", "category_label"],
-    "specialty": ["التخصص (اختياري)", "التخصص", "specialty"],
-    "location": ["المنطقة", "location", "area"],
+    "specialty": ["التخصص (اختياري)", "التخصص", "specialty", "subcategory"],
+    "location": ["المنطقة", "area_id", "village_id", "location", "area"],
     "address": ["العنوان بالتفصيل", "العنوان", "address", "address_text"],
     "description": ["وصف مختصر للنشاط", "وصف مختصر", "الوصف", "description",
-                    "description_ar"],
-    "phone": ["رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone"],
-    "website": ["الموقع أو صفحة فيسبوك (اختياري)", "الموقع أو صفحة فيسبوك", "الموقع أو فيسبوك", "website", "facebook"],
-    "working_hours": ["مواعيد العمل", "working_hours"],
-    "data_source": ["مصدر البيانات", "data_source"],
+                    "description_ar", "desc"],
+    "phone": ["رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone_number", "phone"],
+    "website": ["الموقع الإلكتروني", "website_url", "website"],
+    "facebook": ["الموقع أو صفحة فيسبوك (اختياري)", "الموقع أو صفحة فيسبوك",
+                 "الموقع أو فيسبوك", "facebook_url", "facebook"],
+    "working_hours": ["مواعيد العمل", "working_hours", "hours"],
+    "data_source": ["مصدر البيانات", "data_source", "source"],
     "consent_phone": ["موافقة نشر رقم الهاتف", "موافقة نشر الهاتف",
                       "أوافق على نشر رقم هاتف النشاط في الدليل بعد المراجعة (اختياري)",
                       "consent_publish_phone", "publish_phone"],
@@ -253,6 +255,7 @@ def convert(req, ctx, existing, taken_ids):
     phone = pick(payload, "phone")
     consent = phone_consent(payload)
     website = pick(payload, "website")
+    facebook = pick(payload, "facebook")
 
     if not name:
         return None, "اسم النشاط مفقود"
@@ -319,11 +322,16 @@ def convert(req, ctx, existing, taken_ids):
 
     contact = {"phone": phone if (phone and consent) else None,
                "whatsapp": None, "website": None, "facebook": None}
-    if website:
-        if "facebook.com" in website:
-            contact["facebook"] = website
-        elif re.match(r"https?://", website):
-            contact["website"] = website
+    # Website and Facebook are separate fields; a facebook.com URL that
+    # landed in the website field (old combined column) still routes to
+    # contact.facebook, never the other way round.
+    for url in (website, facebook):
+        if not url or not re.match(r"https?://", url):
+            continue
+        if "facebook.com" in url:
+            contact["facebook"] = contact["facebook"] or url
+        else:
+            contact["website"] = contact["website"] or url
 
     today = datetime.date.today().isoformat()
     biz_id = taken_ids.get(request_no)
