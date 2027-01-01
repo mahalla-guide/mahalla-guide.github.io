@@ -9,7 +9,7 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="hdr"><div class="wrap"><a class="logo" href="../../">دليل المحلة الكبرى</a>
 <nav class="nav"><a href="../../">الرئيسية</a><a href="../../categories/">الأنشطة</a><a href="../../villages/">القرى</a><a href="../../blog/">المقالات</a><a href="../../add/">أضف نشاطك</a><a href="../../contact/">تواصل معنا</a></nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div></div></header>
-<main id="main"><section class="ph"><div class="wrap"><h1>اقترح مقالاً</h1><p>شاركنا موضوعاً محلياً مفيداً بتنسيق جاهز للنشر. يراجعه فريق الدليل، ولا يُنشر إلا بعد اعتماده من الإدارة.</p></div></section>
+<main id="main"><section class="ph"><div class="wrap"><h1>اقترح مقالاً</h1><p>شاركنا موضوعاً محلياً مفيداً. اكتب النص فقط، والتنسيق الاحترافي يتم تلقائياً عند النشر. يراجعه فريق الدليل، ولا يُنشر إلا بعد اعتماده من الإدارة.</p></div></section>
 <div class="wrap body"><form id="suggest-form" class="card suggest-card">
 <style>
 .suggest-card{max-width:760px;margin:auto;display:grid;gap:14px}
@@ -17,15 +17,13 @@
 .suggest-card input,.suggest-card select,.suggest-card textarea{width:100%;box-sizing:border-box}
 .suggest-card textarea{min-height:260px;line-height:1.9;resize:vertical}
 .suggest-card small{font-weight:400;color:var(--mute)}
-.fmtbar{display:flex;flex-wrap:wrap;gap:6px}
-.fmtbar button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:7px 12px}
 .author-choice{border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:8px}
 .author-choice legend{font-weight:700;padding:0 6px}
 .author-choice label{display:flex;gap:8px;align-items:center;font-weight:400}
 .author-choice input{width:auto;min-height:auto}
 #suggest-preview{border:1px dashed var(--line);border-radius:var(--r);padding:14px;line-height:1.9}
 #suggest-preview:empty{display:none}
-#suggest-preview h2{font-size:19px;margin:16px 0 4px}
+#suggest-preview h2{font-size:19px;margin:16px 0 4px}#suggest-preview blockquote{margin:12px 0;padding:8px 14px;border-inline-start:4px solid var(--acc,#104638);background:var(--soft,#f2f6f3);border-radius:8px}
 </style>
 <label>الاسم *<input name="name" required minlength="2" autocomplete="name" placeholder="اسمك الكريم"></label>
 <label>رقم الهاتف *<input name="phone" required dir="ltr" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"><small>للتواصل بشأن المقال فقط، ولا يُنشر رقمك.</small></label>
@@ -33,14 +31,8 @@
 <label>عنوان المقال المقترح *<input name="title" required minlength="3" placeholder="عنوان واضح ومختصر"></label>
 <div>
 <label for="suggest-body">نص المقال *</label>
-<div class="fmtbar" role="toolbar" aria-label="أدوات التنسيق">
-<button type="button" data-fmt="h2">عنوان فرعي</button>
-<button type="button" data-fmt="bold">خط عريض</button>
-<button type="button" data-fmt="list">قائمة نقطية</button>
-<button type="button" data-fmt="para">فقرة جديدة</button>
-</div>
-<small>اكتب فقرة ثم اترك سطراً فارغاً قبل الفقرة التالية. استخدم «عنوان فرعي» لتقسيم المقال، وستظهر معاينة حية بالأسفل كما سيُنشر بعد المراجعة.</small>
-<textarea id="suggest-body" name="body" rows="14" required minlength="20" placeholder="ابدأ بمقدمة قصيرة توضح الفكرة…&#10;&#10;## عنوان فرعي&#10;اكتب التفاصيل هنا…"></textarea>
+<small>اكتب النص كما هو، فقرة بعد فقرة، واترك سطراً فارغاً بين الفقرات. العناوين والقوائم والتنسيق الاحترافي تتم تلقائياً عند النشر، وستظهر معاينة حية بالأسفل.</small>
+<textarea id="suggest-body" name="body" rows="14" required minlength="20" placeholder="اكتب نص المقال هنا…&#10;&#10;فقرة بعد فقرة، واترك سطراً فارغاً بين كل فقرة والتالية."></textarea>
 <small id="suggest-count"></small>
 </div>
 <div><strong>معاينة التنسيق</strong><div id="suggest-preview" class="prose" aria-live="polite"></div></div>
@@ -53,20 +45,44 @@
 (function(){
 var ta=document.getElementById('suggest-body'),pv=document.getElementById('suggest-preview'),ct=document.getElementById('suggest-count');
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function inline(s){return esc(s).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}
+
+function autoFormatHtml(t,escFn){
+ var blocks=String(t||'').split(/\n\s*\n/).map(function(b){return b.trim()}).filter(Boolean);
+ function inline(x){return escFn(x).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')}
+ function clean(l){return l.trim().replace(/^#{1,3}\s+/,'')}
+ function isList(l){return /^([-*•·]|\d{1,2}[.)\-]|[٠-٩]{1,2}[.)\-])\s+/.test(l.trim())}
+ function listText(l){return l.trim().replace(/^([-*•·]|\d{1,2}[.)\-]|[٠-٩]{1,2}[.)\-])\s+/,'')}
+ function ordered(l){return /^(\d{1,2}|[٠-٩]{1,2})[.)\-]\s+/.test(l.trim())}
+ var out=[];
+ blocks.forEach(function(block,bi){
+  var lines=block.split('\n').map(function(l){return l.trim()}).filter(Boolean);
+  if(lines.every(isList)){var tag=lines.every(ordered)?'ol':'ul';out.push('<'+tag+'>'+lines.map(function(l){return '<li>'+inline(listText(l))+'</li>'}).join('')+'</'+tag+'>');return}
+  var run=[],i=0;
+  function flush(){if(run.length){out.push('<p>'+inline(run.map(clean).join(' '))+'</p>');run=[]}}
+  while(i<lines.length){var l=lines[i];
+   if(isList(l)){flush();var grp=[];while(i<lines.length&&isList(lines[i]))grp.push(lines[i++]);
+    var tg=grp.every(ordered)?'ol':'ul';out.push('<'+tg+'>'+grp.map(function(x){return '<li>'+inline(listText(x))+'</li>'}).join('')+'</'+tg+'>');continue}
+   if(l.indexOf('>')===0){flush();out.push('<blockquote>'+inline(l.replace(/^>\s?/,''))+'</blockquote>');i++;continue}
+   run.push(l);i++}
+  if(run.length===1){var raw=run[0],l2=clean(raw),plain=l2.replace(/\*\*/g,'');
+   var label=l2.match(/^(\*\*)?([^:：]{2,30})(\*\*)?[:：]\s*(.+)$/);
+   var nxt=blocks[bi+1]||'';
+   var words=plain.split(/\s+/).length;
+   var heading=plain.length<=60&&!/[.،؛؟!…]$/.test(plain)&&bi>0&&!label&&((words>=2&&words<=8)||(words===1&&isList((nxt.split('\n')[0]||''))))&&nxt.length>plain.length&&!/^\*\*.+\*\*$/.test(l2);
+   if(plain.length>15&&((/^[«"“]/.test(plain)&&/[»"”]$/.test(plain))||plain[0]==='"'))out.push('<blockquote>'+inline(plain)+'</blockquote>');
+   else if(/^#{1,3}\s/.test(raw)||heading)out.push('<h2>'+inline(plain)+'</h2>');
+   else if(label)out.push('<p><strong>'+inline(label[2].trim())+':</strong> '+inline(label[4])+'</p>');
+   else out.push('<p>'+inline(l2)+'</p>')}
+  else if(run.length&&run.every(function(x){return /^(\*\*)?[^:：]{2,30}(\*\*)?[:：]\s*.+$/.test(clean(x))})){
+   run.forEach(function(x){var m=clean(x).match(/^(\*\*)?([^:：]{2,30})(\*\*)?[:：]\s*(.+)$/);
+    out.push('<p><strong>'+inline(m[2].trim())+':</strong> '+inline(m[4])+'</p>')})}
+  else flush();
+ });
+ return out.join('');
+}
 function formatBody(t){return t.replace(/\r\n/g,'\n').split('\n').map(function(l){return l.trim()}).join('\n').replace(/\n{3,}/g,'\n\n').trim()}
-function preview(){var t=formatBody(ta.value);ct.textContent=t?t.length+' حرفاً':'';
- pv.innerHTML=t.split(/\n\s*\n/).map(function(b){var lines=b.split('\n').filter(Boolean);
-  if(lines.every(function(l){return l.indexOf('- ')===0}))return '<ul>'+lines.map(function(l){return '<li>'+inline(l.slice(2))+'</li>'}).join('')+'</ul>';
-  return lines.map(function(l){if(l.indexOf('## ')===0)return '<h2>'+inline(l.slice(3))+'</h2>';if(l.indexOf('# ')===0)return '<h2>'+inline(l.slice(2))+'</h2>';return '<p>'+inline(l)+'</p>'}).join('')}).join('')}
+function preview(){var t=formatBody(ta.value);ct.textContent=t?t.length+' حرفاً':'';pv.innerHTML=autoFormatHtml(t,esc)}
 ta.addEventListener('input',preview);
-document.querySelectorAll('[data-fmt]').forEach(function(b){b.addEventListener('click',function(){
- var s=ta.selectionStart,e=ta.selectionEnd,sel=ta.value.slice(s,e),ins='';
- if(b.dataset.fmt==='h2')ins='\n\n## '+(sel||'عنوان فرعي')+'\n';
- else if(b.dataset.fmt==='bold')ins='**'+(sel||'نص مهم')+'**';
- else if(b.dataset.fmt==='list')ins='\n- '+(sel||'نقطة أولى')+'\n- نقطة ثانية\n';
- else ins='\n\n';
- ta.setRangeText(ins,s,e,'end');ta.focus();preview()})});
 document.getElementById('suggest-form').addEventListener('submit',async function(ev){ev.preventDefault();
  var f=ev.target,m=document.getElementById('suggest-msg'),fd=new FormData(f);
  var show=fd.get('show_author')==='yes';
@@ -81,7 +97,7 @@ document.getElementById('suggest-form').addEventListener('submit',async function
    r2.body=row.body+'\n\n[إظهار اسم الناشر: '+(show?'نعم':'لا')+']';
    r=await send(r2)}
   if(!r.ok)throw 0;
-  f.reset();preview();m.textContent='تم استلام اقتراحك بتنسيقه، شكراً لك. سيراجعه فريق الدليل قبل أي نشر، وسيُحترم اختيارك بشأن إظهار الاسم.'}
+  f.reset();preview();m.textContent='تم استلام اقتراحك، شكراً لك. سيتم تنسيقه احترافياً تلقائياً عند النشر. سيراجعه فريق الدليل قبل أي نشر، وسيُحترم اختيارك بشأن إظهار الاسم.'}
  catch(e){m.textContent='تعذر الإرسال الآن، حاول مرة أخرى.'}});
 })();
 </script>

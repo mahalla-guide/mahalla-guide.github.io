@@ -82,22 +82,53 @@ def inline(s):
  s=re.sub(r"([\w.+-]+@[\w-]+\.[\w.]+)",r'<a href="mailto:\1" dir="ltr">\1</a>',s)
  return s
 def render_body(body):
- out=[]; items=[]
- def flush():
-  if items: out.append("<ul>"+"".join(f"<li>{inline(i)}</li>" for i in items)+"</ul>"); items.clear()
- for block in re.split(r"\n\s*\n",body or ""):
-  block=block.strip()
-  if not block: continue
+ # Auto professional formatting (2027-01-01): user writes plain text only;
+ # headings/lists/quotes/labels are detected at render, wording unchanged.
+ # Existing markdown markers are honoured/stripped, never shown raw.
+ out=[]; blocks=[b.strip() for b in re.split(r"\n\s*\n",body or "") if b.strip()]
+ def clean(l): return re.sub(r"^#{1,3}\s+","",l.strip())
+ def is_list(l): return bool(re.match(r"^([-*•·]|\d{1,2}[.)\-]|[٠-٩]{1,2}[.)\-])\s+",l.strip()))
+ def list_text(l): return re.sub(r"^([-*•·]|\d{1,2}[.)\-]|[٠-٩]{1,2}[.)\-])\s+","",l.strip())
+ def ordered(l): return bool(re.match(r"^(\d{1,2}|[٠-٩]{1,2})[.)\-]\s+",l.strip()))
+ for bi,block in enumerate(blocks):
   lines=[l.strip() for l in block.splitlines() if l.strip()]
-  if all(l.startswith(("- ","* ")) for l in lines):
-   items.extend(l[2:] for l in lines); continue
-  flush()
-  for l in lines:
-   if l.startswith("### "): out.append(f"<h3>{inline(l[4:])}</h3>")
-   elif l.startswith("## "): out.append(f"<h2>{inline(l[3:])}</h2>")
-   elif l.startswith("# "): out.append(f"<h2>{inline(l[2:])}</h2>")
+  if all(is_list(l) for l in lines):
+   tag="ol" if all(ordered(l) for l in lines) else "ul"
+   out.append(f"<{tag}>"+"".join(f"<li>{inline(list_text(l))}</li>" for l in lines)+f"</{tag}>"); continue
+  # mixed block: split runs of list lines from prose lines
+  run=[]
+  def flush_run():
+   if run: out.append("<p>"+inline(" ".join(clean(x) for x in run))+"</p>"); run.clear()
+  i=0
+  while i<len(lines):
+   l=lines[i]
+   if is_list(l):
+    flush_run(); grp=[]
+    while i<len(lines) and is_list(lines[i]): grp.append(lines[i]); i+=1
+    tag="ol" if all(ordered(x) for x in grp) else "ul"
+    out.append(f"<{tag}>"+"".join(f"<li>{inline(list_text(x))}</li>" for x in grp)+f"</{tag}>"); continue
+   if l.startswith(">"):
+    flush_run(); out.append(f"<blockquote>{inline(l.lstrip('> ').strip())}</blockquote>"); i+=1; continue
+   run.append(l); i+=1
+  if len(run)==1:
+   l=clean(run[0]); plain=re.sub(r"\*\*","",l)
+   quoted=len(plain)>15 and ((plain[0] in '«"“' and plain[-1] in '»"”') or plain.startswith('"'))
+   label=re.match(r"^(\*\*)?([^:：]{2,30})(\*\*)?[:：]\s*(.+)$",l)
+   nxt=blocks[bi+1] if bi+1<len(blocks) else ""
+   heading=(len(plain)<=60 and not re.search(r"[.،؛؟!…]$",plain) and bi>0
+            and not label and (2<=len(plain.split())<=8 or (len(plain.split())==1 and is_list(nxt.splitlines()[0]))) and len(nxt)>len(plain)
+            and not re.fullmatch(r"\*\*.+\*\*",l))
+   if quoted: out.append(f"<blockquote>{inline(plain)}</blockquote>")
+   elif re.match(r"^#{1,3}\s",run[0]) or heading: out.append(f"<h2>{inline(plain)}</h2>")
+   elif label: out.append(f"<p><strong>{inline(label.group(2).strip())}:</strong> {inline(label.group(4))}</p>")
+   elif re.fullmatch(r"\*\*.+\*\*",l): out.append(f"<p>{inline(l)}</p>")
    else: out.append(f"<p>{inline(l)}</p>")
- flush(); return "".join(out)
+  elif run and all(re.match(r"^(\*\*)?[^:：]{2,30}(\*\*)?[:：]\s*.+$",clean(x)) for x in run):
+   for x in run:
+    m=re.match(r"^(\*\*)?([^:：]{2,30})(\*\*)?[:：]\s*(.+)$",clean(x))
+    out.append(f"<p><strong>{inline(m.group(2).strip())}:</strong> {inline(m.group(4))}</p>")
+  elif run: flush_run()
+ return "".join(out)
 def valid_image(p):
  """Cover image URL from the DB/repo, https only (never javascript:/data:)."""
  u=str((p or {}).get("image_url") or "").strip()
