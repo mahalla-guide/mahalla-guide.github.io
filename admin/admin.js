@@ -1139,7 +1139,7 @@ $('u-pass').addEventListener('submit',function(ev){
    validation live in import-core.mjs (unit-tested, no external library). */
 var impCore=null,impResult=null,impSel={};
 function renderImport(){
-  if(!impCore)import('./import-core.mjs?v=20270101-3').then(function(m){impCore=m})
+  if(!impCore)import('./import-core.mjs?v=20270101-4').then(function(m){impCore=m})
     .catch(function(){setMsg('imp-msg','تعذر تحميل وحدة الاستيراد. حدّث الصفحة.')});
 }
 function impAreaLabel(a){
@@ -1187,7 +1187,7 @@ function impPreview(res){
 }
 $('imp-template').addEventListener('click',function(){
   var b=this;b.disabled=true;
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-3'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-4'),
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
     impCore=a[0];
@@ -1217,7 +1217,7 @@ $('imp-file').addEventListener('change',function(){
   setMsg('imp-msg','جارٍ قراءة الملف وفحصه…',true);
   var isCsv=/\.csv$/i.test(f.name);
   var read=isCsv?f.text():f.arrayBuffer();
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-3'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-4'),
                read,
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
