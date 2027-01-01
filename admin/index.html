@@ -7,9 +7,9 @@
 <meta name="description" content="لوحة إدارة دليل المحلة الكبرى (للإدارة فقط).">
 <title>لوحة الإدارة | دليل المحلة الكبرى</title>
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="admin.css?v=20270101-1">
+<link rel="stylesheet" href="admin.css?v=20270101-2">
 <script src="supabase.min.js" defer></script>
-<script src="admin.js?v=20270101-1" defer></script>
+<script src="admin.js?v=20270101-2" defer></script>
 <meta name="theme-color" content="#104638">
 <link rel="icon" sizes="16x16" type="image/png" href="../assets/images/favicon-16.png">
 <link rel="icon" sizes="32x32" type="image/png" href="../assets/images/favicon-32.png">
@@ -385,6 +385,15 @@
   </div>
 </div>
 
+<dialog id="bulk-delete-dlg" class="dlg" aria-labelledby="bdd-title" aria-describedby="bdd-body">
+  <form id="bdd-form" novalidate>
+    <h2 id="bdd-title">حذف الطلبات المحددة</h2>
+    <p id="bdd-body"></p>
+    <div class="field"><label for="bdd-confirm">للتأكيد اكتب عدد الطلبات التي ستُحذف (<span id="bdd-count"></span>)</label><input id="bdd-confirm" inputmode="numeric" autocomplete="off" dir="ltr"></div>
+    <p id="bdd-msg" class="msg" role="alert"></p>
+    <div class="actions"><button type="submit" class="btn danger" id="bdd-save">حذف نهائي</button><button type="button" class="btn" id="bdd-cancel">إلغاء</button></div>
+  </form>
+</dialog>
 <dialog id="dlg" class="dlg" aria-labelledby="dlg-t" aria-describedby="dlg-b">
   <form method="dialog"><h2 id="dlg-t"></h2><p id="dlg-b"></p>
   <div class="actions"><button value="ok" class="btn pri" id="dlg-ok">تأكيد</button><button value="cancel" class="btn" id="dlg-cancel">إلغاء</button></div></form>
