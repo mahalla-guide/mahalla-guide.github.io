@@ -14,7 +14,7 @@ var AUTH_LANDING=(function(){
 function cleanAuthHash(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 var STATUSES=['جديد','قيد المراجعة','يحتاج استكمال','مرفوض','معتمد للنشر','تم النشر'];
 var OPEN=[0,1,2];
-var SKIP_KEYS=['رقم الطلب','نوع الطلب','الصفحة','وقت الإرسال','أقر بأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها واعتمادها','name','name_ar','category','category_slug','category_label','specialty','subcategory','area','area_id','village_id','area_label','address','address_text','description','desc','phone','phone_number','consent_publish_phone','publish_phone','website','website_url','facebook','facebook_url','working_hours','hours','data_source','source','notes'];
+var SKIP_KEYS=['رقم الطلب','نوع الطلب','الصفحة','وقت الإرسال','أقر بأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها واعتمادها','name','name_ar','category','category_slug','category_label','specialty','subcategory','area','area_id','village_id','area_label','address','address_text','description','desc','phone','phone_number','business_phone','contact_phone','telephone','mobile','tel','consent_publish_phone','publish_phone','phone_consent','publish_phone_consent','consent_to_publish_phone','show_phone','phone_visible','display_phone','consent','website','website_url','facebook','facebook_url','working_hours','hours','data_source','source','notes'];
 var CONFIRM_STATUS=['مرفوض','تم النشر'];
 var PER=20,BPER=25;
 var sb=null,rows=[],current=null,view='',loaded=false,businessExport=null;
@@ -67,7 +67,9 @@ function chip(si){return '<span class="st s'+(si<0?0:si)+'">'+esc(STATUSES[si]||
 function sidx(s){return STATUSES.indexOf(s)}
 function pay(r,key){var p=r.payload||{};if(p[key]!=null&&p[key]!=='')return p[key];
   var k=Object.keys(p).filter(function(x){return x.indexOf(key)>=0})[0];return k?p[k]:''}
-function catName(v){if(!v)return '—';if(dirOK&&dir.catBySlug[v])return dir.catBySlug[v].name_ar;return vlabel('القطاع',v)}
+var CAT_AR={'trade-shopping':'التجارة والتسوق','food-restaurants':'المطاعم والأغذية','health-medical':'الصحة والطب','education':'التعليم','professional-services':'الخدمات المهنية','maintenance-crafts':'الصيانة والحرف','automotive-transport':'السيارات والمواصلات','financial-services':'الخدمات المالية','public-services':'الخدمات العامة','events-entertainment':'المناسبات والترفيه','textiles-fabrics':'الغزل والنسيج والمنسوجات','agriculture-livestock':'الزراعة والثروة الحيوانية','industry-factories':'مصانع المحلة الكبرى'};
+function catName(v){if(!v)return '—';if(dirOK&&dir.catBySlug[v])return dir.catBySlug[v].name_ar;if(CAT_AR[v])return CAT_AR[v];return vlabel('القطاع',v)}
+function sectorOf(r){var p=(r&&r.payload)||{};return p['القطاع']||p.category_slug||p.category||p.category_label||''}
 
 /* confirm dialog */
 function confirmBox(title,body,okText){return new Promise(function(res){
@@ -281,7 +283,7 @@ function renderRows(){
     tr.innerHTML='<td class="chk" data-label=""><input type="checkbox" aria-label="تحديد الطلب '+esc(r.request_no)+'"'+(R.sel[r.id]?' checked':'')+'></td>'+
       '<td class="ltr" data-label="رقم الطلب"><a href="#/requests/'+encodeURIComponent(r.request_no)+'">'+esc(r.request_no)+'</a></td>'+
       '<td data-label="اسم النشاط" class="nm">'+esc(r.business_name||'—')+'</td>'+
-      '<td data-label="القطاع">'+esc(catName(pay(r,'القطاع')||(r.payload&&(r.payload.category||r.payload.category_slug||r.payload.category_label))))+'</td>'+
+      '<td data-label="القطاع">'+esc(catName(sectorOf(r)))+'</td>'+
       '<td data-label="الحالة">'+chip(si)+'</td>'+
       '<td data-label="تاريخ الإرسال">'+esc(fdate(r.created_at))+'</td>'+
       '<td data-label="آخر مراجعة">'+esc(fdate(r.reviewed_at))+'</td>';
@@ -474,7 +476,7 @@ function openDetail(r){
     dl.appendChild(dt);dl.appendChild(dd);}
   add('رقم الطلب',r.request_no,true);add('تاريخ الإرسال',fdate(r.created_at));add('آخر مراجعة',fdate(r.reviewed_at));add('المصدر',r.source,true);
   var p=r.payload||{};
-  var EN=[['اسم النشاط',['name_ar','name']],['القطاع',['category','category_slug','category_label']],['التخصص',['specialty','subcategory']],['المنطقة',['area_id','area','village_id']],['العنوان بالتفصيل',['address_text','address']],['وصف مختصر للنشاط',['desc','description']],['رقم هاتف النشاط',['phone_number','phone']],['موافقة نشر رقم الهاتف',['consent_publish_phone','publish_phone']],['الموقع الإلكتروني',['website_url','website']],['صفحة فيسبوك',['facebook_url','facebook']],['مواعيد العمل',['hours','working_hours']],['مصدر البيانات',['source','data_source']]];
+  var EN=[['اسم النشاط',['name_ar','name']],['القطاع',['category_slug','category','category_label']],['التخصص',['specialty','subcategory']],['المنطقة',['area_id','area','village_id']],['العنوان بالتفصيل',['address_text','address']],['وصف مختصر للنشاط',['desc','description']],['رقم هاتف النشاط',['phone_number','business_phone','contact_phone','telephone','mobile','tel','phone']],['موافقة نشر رقم الهاتف',['consent_publish_phone','publish_phone','phone_consent','publish_phone_consent','consent_to_publish_phone','show_phone','phone_visible','display_phone','consent']],['الموقع الإلكتروني',['website_url','website']],['صفحة فيسبوك',['facebook_url','facebook']],['مواعيد العمل',['hours','working_hours']],['مصدر البيانات',['source','data_source']]];
   EN.forEach(function(pair){if(p[pair[0]]!=null&&p[pair[0]]!=='')return;
     for(var i=0;i<pair[1].length;i++){var v=p[pair[1][i]];if(v!=null&&v!==''){
       add(pair[0],pair[0]==='القطاع'?catName(v):v,/^https?:\/\//.test(v)||/^[+\d][\d\s\-()]+$/.test(v));break}}});
@@ -1137,7 +1139,7 @@ $('u-pass').addEventListener('submit',function(ev){
    validation live in import-core.mjs (unit-tested, no external library). */
 var impCore=null,impResult=null,impSel={};
 function renderImport(){
-  if(!impCore)import('./import-core.mjs?v=20270101-2').then(function(m){impCore=m})
+  if(!impCore)import('./import-core.mjs?v=20270101-3').then(function(m){impCore=m})
     .catch(function(){setMsg('imp-msg','تعذر تحميل وحدة الاستيراد. حدّث الصفحة.')});
 }
 function impAreaLabel(a){
@@ -1170,7 +1172,7 @@ function impPreview(res){
       (r.ok?' checked':' disabled')+'></td>'+
       '<td data-label="الصف">'+num(r.rowNum)+'</td>'+
       '<td data-label="اسم النشاط" class="nm">'+esc(r.raw.name||'—')+'</td>'+
-      '<td data-label="القطاع">'+esc(r.payload?catName(r.payload['القطاع']||r.payload.category||r.payload.category_slug||r.payload.category_label):(r.raw.sector||'—'))+'</td>'+
+      '<td data-label="القطاع">'+esc(r.payload?catName(sectorOf(r)):(r.raw.sector||'—'))+'</td>'+
       '<td data-label="المنطقة">'+esc(r.payload?impAreaLabel(r.payload['المنطقة']||r.payload.area_id||r.payload.area):(r.raw.area||'—'))+'</td>'+
       '<td data-label="الهاتف" class="ltr">'+esc(r.raw.phone||'—')+'</td>'+
       '<td data-label="الحالة">'+state+'</td>';
@@ -1185,7 +1187,7 @@ function impPreview(res){
 }
 $('imp-template').addEventListener('click',function(){
   var b=this;b.disabled=true;
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-2'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-3'),
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){
     impCore=a[0];
@@ -1215,7 +1217,7 @@ $('imp-file').addEventListener('change',function(){
   setMsg('imp-msg','جارٍ قراءة الملف وفحصه…',true);
   var isCsv=/\.csv$/i.test(f.name);
   var read=isCsv?f.text():f.arrayBuffer();
-  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-2'),
+  Promise.all([impCore?Promise.resolve(impCore):import('./import-core.mjs?v=20270101-3'),
                read,
                new Promise(function(res){ensureDir(res)})])
   .then(function(a){

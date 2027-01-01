@@ -47,6 +47,8 @@ assert.equal(pl.name, good[0]);
 assert.equal(pl.area, 'v016');
 assert.equal(pl.phone, good[6]);
 assert.equal(pl.consent_publish_phone, 'نعم');
+assert.equal(pl.telephone, good[6]); assert.equal(pl.mobile, good[6]);
+assert.equal(pl.phone_consent, 'نعم'); assert.equal(pl.consent, 'نعم'); assert.equal(pl.show_phone, 'نعم');
 assert.equal(pl.working_hours, good[9]);
 assert.equal(pl.data_source, good[10]);
 

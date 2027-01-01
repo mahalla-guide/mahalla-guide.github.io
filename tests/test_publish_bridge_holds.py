@@ -74,6 +74,22 @@ def main():
     assert hold is None, hold
     assert rec["contact"]["facebook"] == fb_only["facebook_url"]
     assert rec["contact"]["website"] is None
+    # Phone/consent alias variants a drifted RPC may store instead:
+    for pk, ck, cv in (("telephone", "phone_consent", True),
+                       ("mobile", "consent", "نعم"),
+                       ("contact_phone", "show_phone", "yes"),
+                       ("business_phone", "publish_phone_consent", "موافق")):
+        p2 = dict(en_only); del p2["phone_number"]; del p2["publish_phone"]
+        p2[pk] = "0402239990"; p2[ck] = cv
+        rec, hold = pb.convert({"request_no": "MG-TEST-ALIAS", "source": "excel_import",
+                                "payload": p2}, ctx, [], {})
+        assert hold is None, (pk, ck, hold)
+        assert rec["contact"]["phone"] == "0402239990", (pk, ck, rec["contact"])
+    # Any negative alias vetoes, even beside a yes (fail-closed).
+    p3 = dict(en_only, phone_consent="لا")
+    rec, hold = pb.convert({"request_no": "MG-TEST-VETO", "source": "excel_import",
+                            "payload": p3}, ctx, [], {})
+    assert hold is None and rec["contact"]["phone"] is None, rec["contact"]
     print("test_publish_bridge_holds: ok")
 
 
