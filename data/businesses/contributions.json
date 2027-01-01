@@ -36902,6 +36902,650 @@
       "data_extracted_at": "2026-12-31",
       "last_reviewed": "2026-12-31",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90803",
+      "slug": "b90803",
+      "name_ar": "صيدليه د مصطفي الحسنين الجديده",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في مدينة المحلة الكبرى.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "pharmacies",
+      "specialty": "الصيدليات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع نعمان الاعصر, اول Al Shashtawi Square، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201095044557",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/102268938819294"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-78D5A",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-78D5A",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90804",
+      "slug": "b90804",
+      "name_ar": "ابوجبل لخدمات السيارات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في قرية شبرا بابل.",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": "car-repair",
+      "specialty": "صيانة السيارات",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v003",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u003",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شبرابابل طريق المحله الكبري، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201019335438",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/107107711629173"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-7DC62",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-7DC62",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90805",
+      "slug": "b90805",
+      "name_ar": "عياده د احمد ابراهيم المغاوري لجراحة الاوعية الدموية",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في مدينة المحلة الكبرى.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "clinics",
+      "specialty": "العيادات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "نادى 23 يوليو، البندر, امام السنترال الجديد، المحلة الكبرى قسم 1",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201140805093",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/113868834877768"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-61564",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-61564",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90806",
+      "slug": "b90806",
+      "name_ar": "Dr Amr Badawy Clinic عيادةدكتورعمروبدوي لأمراض النساءوالمناظيروتأخر الحمل",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في مدينة المحلة الكبرى.",
+      "category_slug": "health-medical",
+      "subcategory_slug": "hospitals",
+      "specialty": "المستشفيات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المحلة الكبرى - شارع ٦ أكتوبر - أمام مستشفى المحلة العام (القصر) - بجوار صيدلية المحمودي، المحلة الكبرى قسم 1",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201286182272",
+        "whatsapp": null,
+        "website": "https://youtube.com/@amrbadawy1989?si=JWUPQzwm0iQ-hYyX",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-32423",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-32423",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90807",
+      "slug": "b90807",
+      "name_ar": "سنتر المجد التعليمي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في مدينة المحلة الكبرى.",
+      "category_slug": "education",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: tutoring_service",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "�المقر الأول : الشون ميدان الإمام بجوار ماركت الحنفي � المقر الثاني: امتداد ش أبو الحسن أمام ادم للمكياج، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201212570709",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/105740938860612"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-9C842",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-9C842",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90808",
+      "slug": "b90808",
+      "name_ar": "الصيد يجمعنا",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في مدينة المحلة الكبرى.",
+      "category_slug": "professional-services",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: media_service",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ميدان الشون، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201554057887",
+        "whatsapp": null,
+        "website": "https://elkhbrnews.blogspot.com/?m=1",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-C2E25",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-C2E25",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90809",
+      "slug": "b90809",
+      "name_ar": "محل البدر لبيع مستلزمات معامل الالبان و المخللات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في قرية محلة أبو علي القنطرة.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: shopping",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع الثورة ..منية سمنود مركز اجا دقهلية - طريق سمنود اجا .",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201007753200",
+        "whatsapp": null,
+        "website": "https://maps.app.goo.gl/CpotJi6yk4eawUTG9",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-31D1D",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-31D1D",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90810",
+      "slug": "b90810",
+      "name_ar": "Ahmed Fawzy - احمد فوزي",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في قرية السجاعية.",
+      "category_slug": "professional-services",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: professional_service",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v027",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u008",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "قطور",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201064573683",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/178043190519340"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-30667",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-30667",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90811",
+      "slug": "b90811",
+      "name_ar": "Town Club ( Go Padel )",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في قرية ديرب هاشم.",
+      "category_slug": "events-entertainment",
+      "subcategory_slug": "clubs",
+      "specialty": "الأندية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v056",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u006",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "امام مسجد الامام الخطيب، شارع المستشار، المحلة الكبرى قسم 1",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201063942391",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/153382484527223"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-C49C4",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-C49C4",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90812",
+      "slug": "b90812",
+      "name_ar": "ابو يزن لانظمة عرض المحلات",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في مدينة المحلة الكبرى.",
+      "category_slug": "industry-factories",
+      "subcategory_slug": null,
+      "specialty": "تصنيف Overture: manufacturer",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "معارض ابو يزن، المحلة الكبري سوق, Al Hadadin، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201006370264",
+        "whatsapp": null,
+        "website": "https://linktr.ee/Aboyazan_1",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-28C92",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-28C92",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90813",
+      "slug": "b90813",
+      "name_ar": "AKNAN designs",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في مدينة المحلة الكبرى.",
+      "category_slug": "maintenance-crafts",
+      "subcategory_slug": "contracting",
+      "specialty": "المقاولات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "طلعت حرب، المحلة الكبرى قسم 2",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201558611884",
+        "whatsapp": null,
+        "website": "http://www.tiktok.com/@aknan911",
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-5B9AB",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-5B9AB",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90814",
+      "slug": "b90814",
+      "name_ar": "Jolly kids Nursery",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في قرية محلة أبو علي القنطرة.",
+      "category_slug": "education",
+      "subcategory_slug": "nurseries",
+      "specialty": "الحضانات",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v010",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u010",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "ابو شاهين /شارع عبد العزيز يونس/امتداد كافيه بنادورا بجوار سنتر التفوق، المحلة الكبرى قسم 1",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201018864217",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/Jolly-kids-103372855809616/"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-E9785",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-E9785",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90815",
+      "slug": "b90815",
+      "name_ar": "سلامه استور - Salama store",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في قرية الهياتم.",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": "clothing",
+      "specialty": "الملابس",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v007",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u007",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "الهياتم مركز المحله الكبري شارع عواض، El-Mahalla el-Kubra",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201204995119",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/100764806323527"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-D6FF1",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-D6FF1",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90816",
+      "slug": "b90816",
+      "name_ar": "Gymnastic  Academy",
+      "name_en": null,
+      "name_popular": null,
+      "description": "نشاط في قرية المعتمدية.",
+      "category_slug": "events-entertainment",
+      "subcategory_slug": "clubs",
+      "specialty": "الأندية",
+      "location": {
+        "area_type": "village",
+        "city": "المحلة الكبرى",
+        "village_id": "v009",
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": "u009",
+        "neighborhood": null,
+        "street": null,
+        "address_text": "المعتمدية نادى المعتمدية الرياضى طريق المحلة كفر الشيخ الزراعي، مركز المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201011647782",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/111031990448463"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-6F986",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-6F986",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

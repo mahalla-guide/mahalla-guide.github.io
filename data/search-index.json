@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2027-01-01",
-  "record_count": 3540
+  "record_count": 3554
  },
  "records": [
   {
@@ -28323,6 +28323,118 @@
    "parent": "المناسبات والترفيه",
    "status": "PUBLISHED",
    "href": "business/b90802/"
+  },
+  {
+   "name": "صيدليه د مصطفي الحسنين الجديده",
+   "norm": "صيدليهدمصطفيالحسنينالجديده",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90803/"
+  },
+  {
+   "name": "ابوجبل لخدمات السيارات",
+   "norm": "ابوجبللخدماتالسيارات",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90804/"
+  },
+  {
+   "name": "عياده د احمد ابراهيم المغاوري لجراحة الاوعية الدموية",
+   "norm": "عيادهداحمدابراهيمالمغاوريلجراحهالاوعيهالدمويه",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90805/"
+  },
+  {
+   "name": "Dr Amr Badawy Clinic عيادةدكتورعمروبدوي لأمراض النساءوالمناظيروتأخر الحمل",
+   "norm": "DrAmrBadawyClinicعيادهدكتورعمروبدويلامراضالنساءوالمناظيروتاخرالحمل",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90806/"
+  },
+  {
+   "name": "سنتر المجد التعليمي",
+   "norm": "سنترالمجدالتعليمي",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90807/"
+  },
+  {
+   "name": "الصيد يجمعنا",
+   "norm": "الصيديجمعنا",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90808/"
+  },
+  {
+   "name": "محل البدر لبيع مستلزمات معامل الالبان و المخللات",
+   "norm": "محلالبدرلبيعمستلزماتمعاملالالبانوالمخللات",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90809/"
+  },
+  {
+   "name": "Ahmed Fawzy - احمد فوزي",
+   "norm": "AhmedFawzy-احمدفوزي",
+   "type": "business",
+   "parent": "الخدمات المهنية",
+   "status": "PUBLISHED",
+   "href": "business/b90810/"
+  },
+  {
+   "name": "Town Club ( Go Padel )",
+   "norm": "TownClub(GoPadel)",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90811/"
+  },
+  {
+   "name": "ابو يزن لانظمة عرض المحلات",
+   "norm": "ابويزنلانظمهعرضالمحلات",
+   "type": "business",
+   "parent": "مصانع المحلة الكبرى",
+   "status": "PUBLISHED",
+   "href": "business/b90812/"
+  },
+  {
+   "name": "AKNAN designs",
+   "norm": "AKNANdesigns",
+   "type": "business",
+   "parent": "الصيانة والحرف",
+   "status": "PUBLISHED",
+   "href": "business/b90813/"
+  },
+  {
+   "name": "Jolly kids Nursery",
+   "norm": "JollykidsNursery",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90814/"
+  },
+  {
+   "name": "سلامه استور - Salama store",
+   "norm": "سلامهاستور-Salamastore",
+   "type": "business",
+   "parent": "التجارة والتسوق",
+   "status": "PUBLISHED",
+   "href": "business/b90815/"
+  },
+  {
+   "name": "Gymnastic  Academy",
+   "norm": "GymnasticAcademy",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90816/"
   }
  ]
 }
