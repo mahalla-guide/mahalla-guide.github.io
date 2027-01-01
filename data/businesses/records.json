@@ -22369,7 +22369,7 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
       "confidence_level": "medium",
-      "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b00322-mydks82g-7k0vob.jpg",
+      "image_url": null,
       "admin_override": {
         "action": "edit",
         "updated_at": "2027-01-01"

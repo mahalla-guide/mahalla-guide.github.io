@@ -65,7 +65,7 @@
           "village_id": "v048",
           "address_text": null
         },
-        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b00322-mydks82g-7k0vob.jpg",
+        "image_url": null,
         "specialty": null,
         "description": null,
         "category_slug": "trade-shopping",
@@ -74,7 +74,7 @@
       },
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
-      "updated_at": "2027-01-01T22:39:39.532+00:00"
+      "updated_at": "2027-01-01T22:43:29.238+00:00"
     },
     {
       "business_id": "b00354",
