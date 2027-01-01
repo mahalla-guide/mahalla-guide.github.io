@@ -34,8 +34,8 @@ const ALIASES = {
   area: ['المنطقة', 'القرية', 'area_id', 'village_id', 'area', 'location'],
   address: ['العنوان بالتفصيل', 'العنوان', 'address_text', 'address'],
   description: ['وصف مختصر', 'وصف مختصر للنشاط', 'الوصف', 'description', 'desc'],
-  phone: ['رقم هاتف النشاط', 'رقم الهاتف', 'الهاتف', 'phone_number', 'phone'],
-  consent: ['موافقة نشر الهاتف', 'موافقة نشر رقم الهاتف', 'نشر الهاتف'],
+  phone: ['رقم هاتف النشاط', 'رقم الهاتف', 'الهاتف', 'phone_number', 'business_phone', 'contact_phone', 'telephone', 'mobile', 'tel', 'phone'],
+  consent: ['موافقة نشر الهاتف', 'موافقة نشر رقم الهاتف', 'نشر الهاتف', 'consent_publish_phone', 'publish_phone', 'phone_consent', 'publish_phone_consent', 'show_phone', 'phone_visible', 'consent'],
   website: ['الموقع الإلكتروني', 'الموقع أو فيسبوك', 'الموقع أو صفحة فيسبوك', 'الموقع', 'فيسبوك', 'website_url', 'facebook_url', 'website', 'facebook'],
   hours: ['مواعيد العمل', 'المواعيد', 'working_hours', 'hours'],
   source: ['مصدر البيانات', 'المصدر', 'source'],
@@ -293,7 +293,7 @@ export function validateImport(table, ctx) {
     const p = r.payload || {};
     const nm = normName(r.business_name || p['اسم النشاط']);
     if (nm && !reqNames.has(nm)) reqNames.set(nm, r.request_no);
-    const pk = phoneKey(p['رقم هاتف النشاط'] || p['رقم الهاتف'] || p.phone_number || p.phone);
+    const pk = phoneKey(p['رقم هاتف النشاط'] || p['رقم الهاتف'] || p.phone_number || p.business_phone || p.contact_phone || p.telephone || p.mobile || p.tel || p.phone);
     if (pk && !reqPhones.has(pk)) reqPhones.set(pk, r.request_no);
     const fk = facebookKey(p['الموقع أو صفحة فيسبوك'] || p['الموقع أو فيسبوك'] || p.facebook_url || p.facebook);
     if (fk && !reqFb.has(fk)) reqFb.set(fk, r.request_no);
@@ -429,9 +429,16 @@ export function validateImport(table, ctx) {
       address_text: raw.address,
       description: raw.description,
       desc: raw.description,
-      ...(phoneOk ? { phone: raw.phone, phone_number: raw.phone } : {}),
+      ...(phoneOk ? { phone: raw.phone, phone_number: raw.phone, business_phone: raw.phone, contact_phone: raw.phone, telephone: raw.phone, mobile: raw.phone, tel: raw.phone } : {}),
       consent_publish_phone: consent,
       publish_phone: consent,
+      phone_consent: consent,
+      publish_phone_consent: consent,
+      consent_to_publish_phone: consent,
+      show_phone: consent,
+      phone_visible: consent,
+      display_phone: consent,
+      consent: consent,
       ...(raw.website && fbKey ? { facebook: raw.website,
                           facebook_url: raw.website } : {}),
       ...(raw.website && !fbKey ? { website: raw.website,

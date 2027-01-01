@@ -73,7 +73,9 @@ KEYS = {
     "address": ["العنوان بالتفصيل", "العنوان", "address", "address_text"],
     "description": ["وصف مختصر للنشاط", "وصف مختصر", "الوصف", "description",
                     "description_ar", "desc"],
-    "phone": ["رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "phone_number", "phone"],
+    "phone": ["رقم هاتف النشاط", "رقم هاتف النشاط (اختياري)", "رقم الهاتف", "الهاتف",
+              "phone_number", "business_phone", "contact_phone", "telephone",
+              "mobile", "tel", "phone"],
     "website": ["الموقع الإلكتروني", "website_url", "website"],
     "facebook": ["الموقع أو صفحة فيسبوك (اختياري)", "الموقع أو صفحة فيسبوك",
                  "الموقع أو فيسبوك", "facebook_url", "facebook"],
@@ -81,7 +83,10 @@ KEYS = {
     "data_source": ["مصدر البيانات", "data_source", "source"],
     "consent_phone": ["موافقة نشر رقم الهاتف", "موافقة نشر الهاتف",
                       "أوافق على نشر رقم هاتف النشاط في الدليل بعد المراجعة (اختياري)",
-                      "consent_publish_phone", "publish_phone"],
+                      "consent_publish_phone", "publish_phone", "phone_consent",
+                      "publish_phone_consent", "consent_to_publish_phone",
+                      "show_phone", "phone_visible", "display_phone",
+                      "نشر الهاتف", "consent"],
 }
 
 
@@ -232,10 +237,11 @@ def phone_consent(payload):
     Submitter contact fields are never consulted here."""
     values = [str(payload[k]).strip() for k in KEYS["consent_phone"]
               if payload.get(k) is not None and str(payload[k]).strip() != ""]
-    negatives = ("لا", "no", "false", "False", "0")
-    if any(v in negatives or v.startswith("لا") for v in values):
+    vals = [v.lower() for v in values]
+    negatives = ("لا", "no", "false", "0", "غير موافق")
+    if any(v in negatives or v.startswith("لا") for v in vals):
         return False
-    return any(v in ("نعم", "true", "True", "1", "yes") for v in values)
+    return any(v in ("نعم", "true", "1", "yes", "موافق") for v in vals)
 
 
 def convert(req, ctx, existing, taken_ids):
