@@ -53,6 +53,13 @@ def main():
     r = convert({**BASE, "موافقة نشر رقم الهاتف": "نعم"})
     assert r["contact"]["phone"] == "01000000000", r["contact"]
 
+    # Landline with consent under the phone_consent alias (drifted RPC
+    # English keys) publishes unchanged, leading 040 intact.
+    r = convert({**BASE, "رقم هاتف النشاط": "0402239990",
+                 "phone_consent": "نعم"})
+    assert r["contact"]["phone"] == "0402239990", r["contact"]
+    assert r["phone_consent"] is True
+
     # Admin override cannot silently reintroduce phone when consent is
     # «لا»: a legacy override without the toggle stays hidden.
     r = convert({**BASE, "موافقة نشر رقم الهاتف": "لا"})
