@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2027-01-01",
-  "record_count": 3555
+  "record_count": 3580
  },
  "records": [
   {
@@ -28443,6 +28443,206 @@
    "parent": "مصانع المحلة الكبرى",
    "status": "PUBLISHED",
    "href": "business/b90817/"
+  },
+  {
+   "name": "Collector corner 1",
+   "norm": "Collectorcorner1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90818/"
+  },
+  {
+   "name": "Nawawi mosque",
+   "norm": "Nawawimosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90819/"
+  },
+  {
+   "name": "Alkhiaat mosque",
+   "norm": "Alkhiaatmosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90820/"
+  },
+  {
+   "name": "Suhaimi mosque",
+   "norm": "Suhaimimosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90821/"
+  },
+  {
+   "name": "مسجد ابو بكر 2",
+   "norm": "مسجدابوبكر2",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90822/"
+  },
+  {
+   "name": "Mosque of the Martyr Hussein Zaki Talat",
+   "norm": "MosqueoftheMartyrHusseinZakiTalat",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90823/"
+  },
+  {
+   "name": "مسجد الرحمة 26",
+   "norm": "مسجدالرحمه26",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90824/"
+  },
+  {
+   "name": "Mosque Alnieamuh Almohdah",
+   "norm": "MosqueAlnieamuhAlmohdah",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90825/"
+  },
+  {
+   "name": "Alhaj Dissouqy Mansour Mosque",
+   "norm": "AlhajDissouqyMansourMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90826/"
+  },
+  {
+   "name": "Sidi Izz al-Din Mosque",
+   "norm": "SidiIzzal-DinMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90827/"
+  },
+  {
+   "name": "Haj Ibrahim Turki Mosque",
+   "norm": "HajIbrahimTurkiMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90828/"
+  },
+  {
+   "name": "مسجد الرحمة والسكينة",
+   "norm": "مسجدالرحمهوالسكينه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90829/"
+  },
+  {
+   "name": "Saad Ibn Muaaz Mosque",
+   "norm": "SaadIbnMuaazMosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90830/"
+  },
+  {
+   "name": "مسجد الأربعين - محلة زياد",
+   "norm": "مسجدالاربعين-محلهزياد",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90831/"
+  },
+  {
+   "name": "Mannan mosque",
+   "norm": "Mannanmosque",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90832/"
+  },
+  {
+   "name": "مسجد الإحسان 1",
+   "norm": "مسجدالاحسان1",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90833/"
+  },
+  {
+   "name": "مسجد الحاج أمين",
+   "norm": "مسجدالحاجامين",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90834/"
+  },
+  {
+   "name": "Salam Mosque 9",
+   "norm": "SalamMosque9",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90835/"
+  },
+  {
+   "name": "مسجد الاربعين 9",
+   "norm": "مسجدالاربعين9",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90836/"
+  },
+  {
+   "name": "مسجد ناصر بالعثمانية",
+   "norm": "مسجدناصربالعثمانيه",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90837/"
+  },
+  {
+   "name": "مركز آل الشامي الإسلامي",
+   "norm": "مركزالالشاميالاسلامي",
+   "type": "business",
+   "parent": "الخدمات العامة",
+   "status": "PUBLISHED",
+   "href": "business/b90838/"
+  },
+  {
+   "name": "Adam caffe",
+   "norm": "Adamcaffe",
+   "type": "business",
+   "parent": "المطاعم والأغذية",
+   "status": "PUBLISHED",
+   "href": "business/b90839/"
+  },
+  {
+   "name": "Show Room furniture",
+   "norm": "ShowRoomfurniture",
+   "type": "business",
+   "parent": "التعليم",
+   "status": "PUBLISHED",
+   "href": "business/b90840/"
+  },
+  {
+   "name": "عزبه القرنفلي",
+   "norm": "عزبهالقرنفلي",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90841/"
+  },
+  {
+   "name": "ميدان المحجوب المحلة الكبري",
+   "norm": "ميدانالمحجوبالمحلهالكبري",
+   "type": "business",
+   "parent": "المناسبات والترفيه",
+   "status": "PUBLISHED",
+   "href": "business/b90842/"
   }
  ]
 }
