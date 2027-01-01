@@ -380,6 +380,16 @@ export function validateImport(table, ctx) {
     if (pk && !seenPhones.has(pk)) seenPhones.set(pk, rowNum);
     if (fbKey && !seenFb.has(fbKey)) seenFb.set(fbKey, rowNum);
 
+    // Dual-key payload: canonical Arabic keys (migration 009/013/025 +
+    // publish_bridge KEYS) AND English aliases. The live import_requests
+    // RPC has drifted before (2026-12-29: stored payloads stripped of
+    // phone/address/description) and a drifted variant that rebuilds the
+    // stored payload from English keys (name/category_label/area/phone/…)
+    // silently drops every field it does not read, and stores the sector
+    // slug where a label belongs. Sending both key sets, with
+    // category_label carrying the Arabic label and category_slug the slug,
+    // makes every field survive whichever RPC variant is live; the bridge
+    // prefers the Arabic keys and maps a label back to its slug.
     const payload = errors.length ? null : {
       'اسم النشاط': raw.name,
       'القطاع': sector.slug,
@@ -388,12 +398,31 @@ export function validateImport(table, ctx) {
       'المنطقة': area,
       'العنوان بالتفصيل': raw.address,
       'وصف مختصر للنشاط': raw.description,
+      'وصف مختصر': raw.description,
       ...(phoneOk ? { 'رقم هاتف النشاط': raw.phone } : {}),
       'موافقة نشر رقم الهاتف': consent,
-      ...(raw.website ? { 'الموقع أو صفحة فيسبوك': raw.website } : {}),
+      'موافقة نشر الهاتف': consent,
+      ...(raw.website ? { 'الموقع أو صفحة فيسبوك': raw.website,
+                          'الموقع أو فيسبوك': raw.website } : {}),
       ...(raw.hours ? { 'مواعيد العمل': raw.hours } : {}),
       'مصدر البيانات': raw.source,
-      ...(raw.notes ? { 'ملاحظات الاستيراد': raw.notes } : {}),
+      ...(raw.notes ? { 'ملاحظات الاستيراد': raw.notes,
+                        'ملاحظات': raw.notes } : {}),
+      name: raw.name,
+      category_slug: sector.slug,
+      category_label: sector.name_ar,
+      specialty: specialtyFree || specialty,
+      area,
+      area_label: raw.area,
+      address: raw.address,
+      description: raw.description,
+      ...(phoneOk ? { phone: raw.phone } : {}),
+      consent_publish_phone: consent,
+      ...(raw.website ? { website: raw.website,
+                          ...(fbKey ? { facebook: raw.website } : {}) } : {}),
+      ...(raw.hours ? { working_hours: raw.hours } : {}),
+      data_source: raw.source,
+      ...(raw.notes ? { notes: raw.notes } : {}),
     };
     const ok = !errors.length && !dupReasons.length;
     if (ok) result.valid++;
