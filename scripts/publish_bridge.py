@@ -238,6 +238,8 @@ def convert(req, ctx, existing, taken_ids):
     request_no = req.get("request_no") or pick(payload, "name")
     name = pick(payload, "name") or str(req.get("business_name") or "").strip()
     category = pick(payload, "category")
+    # Exact Arabic sector label -> slug (import drift safety net; no reclassify).
+    category = {c["name_ar"]: slug for slug, c in ctx.sectors.items()}.get(category, category)
     specialty = pick(payload, "specialty")
     if specialty == "أخرى":
         specialty = str(payload.get("اكتب التخصص") or "").strip()
@@ -267,6 +269,8 @@ def convert(req, ctx, existing, taken_ids):
            "hamlet_id": None, "district_id": None, "local_unit_id": None,
            "neighborhood": None, "street": None, "address_text": address or None,
            "coordinates": None, "google_maps_url": None}
+    if location in ("مدينة المحلة الكبرى", "المحلة الكبرى", "المدينة"):
+        location = "city-mahalla"
     if location == "city-mahalla":
         loc["area_type"] = "city"
         na = norm(address)
