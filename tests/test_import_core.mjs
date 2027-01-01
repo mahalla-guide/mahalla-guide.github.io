@@ -50,6 +50,51 @@ assert.equal(pl.consent_publish_phone, 'نعم');
 assert.equal(pl.working_hours, good[9]);
 assert.equal(pl.data_source, good[10]);
 
+assert.equal(pl.category, 'food-restaurants'); // slug, not label
+assert.equal(pl.desc, good[5]);
+assert.equal(pl.address_text, good[4]);
+assert.equal(pl.name_ar, good[0]);
+assert.equal(pl.subcategory, 'المخابز');
+assert.equal(pl.area_id, 'v016'); assert.equal(pl.village_id, 'v016');
+assert.equal(pl.phone_number, good[6]);
+assert.equal(pl.hours, good[9]); assert.equal(pl.source, good[10]);
+// Simulated drifted RPC: retains ONLY known English keys, drops Arabic.
+const EN = ['name','name_ar','category','category_slug','category_label',
+  'specialty','subcategory','area','area_id','village_id','area_label',
+  'address','address_text','description','desc','phone','phone_number',
+  'consent_publish_phone','publish_phone','website','website_url',
+  'facebook','facebook_url','working_hours','hours','data_source','source','notes'];
+const stored = Object.fromEntries(Object.entries(pl).filter(([k]) => EN.includes(k)));
+assert.equal(stored.desc, good[5]);
+assert.equal(stored.category, 'food-restaurants');
+assert.equal(stored.address_text, good[4]);
+assert.equal(stored.phone_number, good[6]);
+assert.equal(stored.area_id, 'v016');
+// Non-Facebook website: website field only, never facebook/combined.
+const site = [...good]; site[0]='ارتكس مثال'; site[6]='0402382543';
+site[8]='https://artex-egypt.com';
+r = validateImport([H, site], ctx);
+assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
+assert.equal(r.rows[0].payload.website, 'https://artex-egypt.com');
+assert.equal(r.rows[0].payload.website_url, 'https://artex-egypt.com');
+assert.equal(r.rows[0].payload['الموقع الإلكتروني'], 'https://artex-egypt.com');
+assert.equal(r.rows[0].payload.facebook, undefined);
+assert.equal(r.rows[0].payload.facebook_url, undefined);
+assert.equal(r.rows[0].payload['الموقع أو صفحة فيسبوك'], undefined);
+// Website column header maps too (file with الموقع الإلكتروني instead).
+const H2 = [...H]; H2[8] = 'الموقع الإلكتروني';
+r = validateImport([H2, site], ctx);
+assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
+assert.equal(r.rows[0].payload.website, 'https://artex-egypt.com');
+// Facebook page: facebook field + combined Arabic key, no website.
+const fb = [...good]; fb[0]='صفحة مثال'; fb[6]='01055550000';
+fb[8]='https://www.facebook.com/example.page';
+r = validateImport([H, fb], ctx);
+assert.equal(r.valid, 1, JSON.stringify(r.rows[0].errors));
+assert.equal(r.rows[0].payload.facebook_url, fb[8]);
+assert.equal(r.rows[0].payload['الموقع أو صفحة فيسبوك'], fb[8]);
+assert.equal(r.rows[0].payload.website, undefined);
+
 // slug + village id + free specialty -> أخرى + اكتب التخصص
 const free = [...good]; free[0] = 'ورشة الحدادة الحديثة'; free[1] = 'maintenance-crafts';
 free[2] = 'تشكيل معادن بالليزر'; free[3] = 'v041'; free[6] = '01155554444';

@@ -47,6 +47,33 @@ def main():
         assert rec["location"]["address_text"] == base["address"]
         assert rec["description"] == base["description"]
         assert rec["contact"]["phone"] == base["phone"]
+    # Simulated drifted RPC retaining only English desc/category/
+    # address_text/website_url: convert must keep every field, website
+    # in contact.website (not facebook), facebook_url in contact.facebook.
+    en_only = {"name": "ارتكس الاختبار", "category": "industry-factories",
+               "subcategory": "المعادن والماكينات", "area_id": "city-mahalla",
+               "address_text": "10 شارع سعد محمد سعد، المحلة الكبرى",
+               "desc": "ارتكس للتصدير والاستيراد والتوكيلات التجارية بالمحلة",
+               "phone_number": "0402382543", "publish_phone": "نعم",
+               "website_url": "https://artex-egypt.com",
+               "hours": "يومياً 9 صباحاً – 5 مساءً", "source": "اختبار"}
+    rec, hold = pb.convert({"request_no": "MG-TEST-EN", "source": "excel_import",
+                            "payload": en_only}, ctx, [], {})
+    assert hold is None, hold
+    assert rec["category_slug"] == "industry-factories"
+    assert rec["description"] == en_only["desc"]
+    assert rec["location"]["address_text"] == en_only["address_text"]
+    assert rec["contact"]["phone"] == "0402382543"
+    assert rec["contact"]["website"] == "https://artex-egypt.com"
+    assert rec["contact"]["facebook"] is None
+    assert rec["working_hours"] == en_only["hours"]
+    fb_only = dict(en_only, facebook_url="https://www.facebook.com/artex.example")
+    del fb_only["website_url"]
+    rec, hold = pb.convert({"request_no": "MG-TEST-EN2", "source": "excel_import",
+                            "payload": fb_only}, ctx, [], {})
+    assert hold is None, hold
+    assert rec["contact"]["facebook"] == fb_only["facebook_url"]
+    assert rec["contact"]["website"] is None
     print("test_publish_bridge_holds: ok")
 
 
