@@ -217145,6 +217145,52 @@
       "data_extracted_at": "2027-01-01",
       "last_reviewed": "2027-01-01",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90843",
+      "slug": "b90843",
+      "name_ar": "عبد السميع الشامي وشركاه",
+      "name_en": null,
+      "name_popular": null,
+      "description": "شركة عبد السميع الشامي وشركاه للمنسوجات في مدينة المحلة الكبرى، شارع محمد خليل أمام مسجد أبو العباسي.",
+      "category_slug": "textiles-fabrics",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شارع محمد خليل أمام مسجد أبو العباسي، المحلة الكبرى",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270101-46FFC",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-01"
+        }
+      ],
+      "contribution_id": "MG-20270101-46FFC",
+      "phone_consent": false,
+      "data_extracted_at": "2027-01-01",
+      "last_reviewed": "2027-01-01",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

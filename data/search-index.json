@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2027-01-01",
-  "record_count": 3580
+  "record_count": 3581
  },
  "records": [
   {
@@ -28643,6 +28643,14 @@
    "parent": "المناسبات والترفيه",
    "status": "PUBLISHED",
    "href": "business/b90842/"
+  },
+  {
+   "name": "عبد السميع الشامي وشركاه",
+   "norm": "عبدالسميعالشاميوشركاه",
+   "type": "business",
+   "parent": "الغزل والنسيج والمنسوجات",
+   "status": "PUBLISHED",
+   "href": "business/b90843/"
   }
  ]
 }
