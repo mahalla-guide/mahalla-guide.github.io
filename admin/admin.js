@@ -316,9 +316,22 @@ $('bulk-delete').addEventListener('click',function(){
   var blocked=sel.filter(function(r){return DELETABLE.indexOf(r.status)<0});
   if(!okRows.length){toast('لا يمكن حذف المحدد: الطلبات «معتمد للنشر» و«تم النشر» محمية من الحذف. ألغِ تحديدها أو غيّر حالتها أولاً.','bad');return}
   var note=blocked.length?(' سيتم تخطي '+num(blocked.length)+' طلب محمي («معتمد للنشر»/«تم النشر»): '+blocked.map(function(r){return r.request_no+' ('+r.status+')'}).join('، ')+'.'):'';
-  var typed=window.prompt('سيتم حذف '+num(okRows.length)+' طلب غير منشور نهائياً (جديد/قيد المراجعة/يحتاج استكمال/مرفوض)، ويُسجَّل الحذف في سجل التدقيق.'+note+'\nللتأكيد اكتب عدد الطلبات التي ستُحذف ('+okRows.length+'):');
-  if(typed==null)return;
-  if(String(typed).trim()!==String(okRows.length)){toast('لم يتم الحذف: العدد المكتوب غير مطابق','bad');return}
+  bulkDeletePending={okRows:okRows,blocked:blocked};
+  $('bdd-body').textContent='سيتم حذف '+num(okRows.length)+' طلب غير منشور نهائياً (جديد/قيد المراجعة/يحتاج استكمال/مرفوض)، ويُسجَّل الحذف في سجل التدقيق.'+note;
+  $('bdd-count').textContent=okRows.length;
+  $('bdd-confirm').value='';setMsg('bdd-msg','');
+  var d=$('bulk-delete-dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+  $('bdd-confirm').focus();
+});
+var bulkDeletePending=null;
+function closeBulkDeleteDlg(){var d=$('bulk-delete-dlg');if(d.close)d.close();d.removeAttribute('open');bulkDeletePending=null}
+$('bdd-cancel').addEventListener('click',closeBulkDeleteDlg);
+$('bdd-form').addEventListener('submit',function(ev){
+  ev.preventDefault();if(!bulkDeletePending)return;
+  var okRows=bulkDeletePending.okRows,blocked=bulkDeletePending.blocked;
+  var typed=$('bdd-confirm').value.trim().replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)});
+  if(typed!==String(okRows.length)){setMsg('bdd-msg','لم يتم الحذف: العدد المكتوب غير مطابق.');$('bdd-confirm').focus();return}
+  closeBulkDeleteDlg();
   var b=$('bulk-delete');b.disabled=true;
   sb.rpc('delete_requests',{p_ids:okRows.map(function(r){return r.id})}).then(function(r){
     b.disabled=false;
