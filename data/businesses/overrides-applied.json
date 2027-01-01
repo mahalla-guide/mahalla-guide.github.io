@@ -61,8 +61,8 @@
         },
         "name_ar": "برفكت هوم",
         "location": {
-          "area_type": "village",
-          "village_id": "v048",
+          "area_type": "city",
+          "village_id": null,
           "address_text": null
         },
         "image_url": null,

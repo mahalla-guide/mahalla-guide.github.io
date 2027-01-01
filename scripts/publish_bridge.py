@@ -574,11 +574,21 @@ def apply_edit(record, fields, ctx, override):
         if loc["area_type"] == "village":
             vid = loc["village_id"]
             record["location"]["village_id"] = vid
+            record["location"]["district_id"] = None
             record["location"]["local_unit_id"] = ctx.unit_id_by_name.get(
                 norm(ctx.villages[vid].get("local_unit") or ""))
         else:
             record["location"]["village_id"] = None
             record["location"]["local_unit_id"] = None
+            # District is not an override field; derive it from the address
+            # (قسم 2 / حي ثانٍ -> n002, قسم 1 / حي أول -> n001) so a city
+            # record never keeps a stale district from its village days.
+            addr = norm(" ".join(str(record["location"].get(k) or "")
+                                 for k in ("street", "address_text")))
+            if any(s in addr for s in ("قسم2", "قسم٢", "حيثان")):
+                record["location"]["district_id"] = "n002"
+            elif any(s in addr for s in ("قسم1", "قسم١", "حياول")):
+                record["location"]["district_id"] = "n001"
         if "address_text" in loc:
             v = loc["address_text"]
             record["location"]["address_text"] = str(v).strip() if isinstance(v, str) and v.strip() else None
