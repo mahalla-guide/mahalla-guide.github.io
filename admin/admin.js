@@ -1420,11 +1420,10 @@ function renderSuggestionList(){
     var slug='post-'+Date.now().toString(36);
     var body=clean+'\n\n**المنطقة:** '+x.area+(show?'\n\n**بقلم:** '+x.name:'');
     var row={slug:slug,title:x.title,excerpt:suggestionExcerpt(clean),body:body,status:'published',published_at:new Date().toISOString()};
-    if(x.image_url)row.image_url=x.image_url;
     var withAuthor=Object.assign({author_name:show?x.name:null},row);
     sb.from('blog_posts').insert(withAuthor).then(function(r2){
      if(r2.error){
-      var plain=Object.assign({},row);delete plain.image_url;
+      var plain=Object.assign({},row);
       sb.from('blog_posts').insert(plain).then(function(r3){
        if(r3.error){toast(r3.error.message,'bad');return}
        sb.from('blog_suggestions').update({status:'approved'}).eq('id',x.id)

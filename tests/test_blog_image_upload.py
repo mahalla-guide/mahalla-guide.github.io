@@ -22,13 +22,17 @@ for needle in ['id="blog-image"', 'id="blog-image-preview"', 'id="blog-image-rem
     assert needle in admin_html, needle
 for needle in ["blogUploadImage", "blogImagePreview", "blogImageError",
                "sb.storage.from('blog-images')", "row.image_url=url",
-               "row.image_url=null", "if(x.image_url)row.image_url=x.image_url"]:
+               "row.image_url=null"]:
     assert needle in admin, needle
 
-# Public suggestions: optional upload with preview + 5MB/type validation.
+# Public suggestions: article image is admin-only (2027-01-01) — no upload
+# field, no storage call, no image_url in the submitted row.
 for needle in ['id="suggest-image"', "suggest-image-preview", "imageError",
-               "/storage/v1/object/blog-images/", "row.image_url="]:
-    assert needle in suggest, needle
+               "/storage/v1/object/blog-images/", "row.image_url"]:
+    assert needle not in suggest, needle
+assert "if(x.image_url)row.image_url" not in admin
+mig26 = (root / "supabase/migrations/026_blog_image_admin_only.sql").read_text(encoding="utf-8")
+assert "drop policy if exists blog_images_suggestion_insert" in mig26
 
 # Public rendering: only https images, hero/card/og/twitter/JSON-LD.
 assert build_blog.valid_image({"image_url": "https://x.example/a.jpg"}) == "https://x.example/a.jpg"
