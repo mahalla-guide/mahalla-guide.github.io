@@ -152,7 +152,7 @@ for x, name, cat, locality, best, dist in kept_raw:
            "address_text": None,
            "coordinates": {"lat": round(lat,6), "lon": round(lon,6), "source": "Overture Maps", "precision": "نقطة POI من Overture"},
            "google_maps_url": None}
-    if best[3] == "village" and dist <= 2.5:
+    if best[3] == "village" and dist <= 2.5 and not loc["district_id"]:
         loc["area_type"] = "village"; loc["village_id"] = best[4]
     r = {"id": bid, "slug": bid, "name_ar": name, "name_en": None, "name_popular": None,
          "logo": None, "photo": None, "description": None,
