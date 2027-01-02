@@ -197624,15 +197624,15 @@
       "name_en": null,
       "name_popular": null,
       "description": "نشاط مسجل في Overture Maps (إصدار 2026-12-16.0).",
-      "category_slug": "food-restaurants",
+      "category_slug": "professional-services",
       "subcategory_slug": null,
-      "specialty": "تصنيف Overture: food_service",
+      "specialty": null,
       "location": {
         "area_type": "city",
         "city": "المحلة الكبرى",
         "village_id": null,
         "hamlet_id": null,
-        "district_id": null,
+        "district_id": "n002",
         "local_unit_id": null,
         "neighborhood": null,
         "street": null,
@@ -197655,13 +197655,24 @@
           "url": "https://www.daleelelmahalla.com/add/",
           "license": null,
           "source_last_modified": "2026-12-28"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2027-01-02"
         }
       ],
       "contribution_id": "MG-20261228-D612C",
       "phone_consent": true,
       "data_extracted_at": "2026-12-28",
-      "last_reviewed": "2026-12-28",
-      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+      "last_reviewed": "2027-01-02",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
+      "image_url": null,
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2027-01-02"
+      }
     },
     {
       "id": "b90417",
