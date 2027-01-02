@@ -114,7 +114,7 @@ def foot(depth):
     base = "../" * depth
     return f"""</main>
 <footer class="ftr"><div class="wrap">
-<p>دليل المحلة الكبرى — بيانات موثقة ومراجعة من إدارة الدليل. <a href="{base}">الرئيسية</a> · <a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p>
+<p>دليل المحلة الكبرى — بيانات موثقة ومراجعة من إدارة الدليل. <a href="{base}">الرئيسية</a> · <a href="{base}about/">عن الدليل</a> · <a href="{base}blog/">المقالات</a> · <a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p>
 </div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>"""

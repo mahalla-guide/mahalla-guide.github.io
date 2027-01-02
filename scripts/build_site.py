@@ -165,10 +165,14 @@ ld = {
               "geo": {"@type": "GeoCoordinates", "latitude": city["coordinates"]["lat"], "longitude": city["coordinates"]["lon"]},
               "containedInPlace": {"@type": "AdministrativeArea", "name": "محافظة الغربية، مصر"}},
     "publisher": {"@type": "Organization", "@id": BASE_URL + "/#organization",
-                  "name": "دليل المحلة الكبرى", "url": BASE_URL + "/",
+                  "name": "دليل المحلة الكبرى",
+                  "alternateName": ["دليل المحلة", "Mahalla El-Kubra Guide"],
+                  "url": BASE_URL + "/",
                   "email": "info@daleelelmahalla.com",
                   "logo": BASE_URL + "/assets/images/logo-icon.png",
-                  "areaServed": {"@type": "City", "name": "المحلة الكبرى"}},
+                  "areaServed": [{"@type": "City", "name": "المحلة الكبرى"},
+                                 {"@type": "AdministrativeArea", "name": "مركز المحلة الكبرى، محافظة الغربية، مصر"}],
+                  "sameAs": ["https://github.com/mahalla-guide/mahalla-guide.github.io"]},
     "potentialAction": {"@type": "SearchAction",
                         "target": {"@type": "EntryPoint", "urlTemplate": BASE_URL + "/browse/?q={search_term_string}"},
                         "query-input": "required name=search_term_string"},
@@ -286,7 +290,7 @@ page = f"""<!DOCTYPE html>
 <div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية، بلا تقييمات ولا مراجعات.</p></div>
 <div><h3>الأقسام</h3><ul><li><a href="#city">المدينة والمركز</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
 <a href="browse/">تصفح وفلترة</a>
-<a href="add/">أضف نشاطك</a></li><li><a href="blog/">المقالات</a>
+<a href="add/">أضف نشاطك</a></li><li><a href="about/">عن الدليل</a> · <a href="blog/">المقالات</a>
 <a href="contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></li></ul></div>
 </div>
 <div class="base"><span>© 2026 دليل المحلة الكبرى</span></div>

@@ -77,7 +77,7 @@ def head(title, desc, depth, path="", noindex=False):
 def foot(depth):
     base = "../" * depth
     return f"""</main>
-<footer class="ftr"><div class="wrap"><p><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><p><a href="{base}about/">عن الدليل</a> · <a href="{base}blog/">المقالات</a> · <a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>
 """
@@ -463,6 +463,61 @@ contact += foot(1)
 write("contact/index.html", contact)
 write_sitemap()
 print("contact page built")
+
+
+# ---------- /about/ (SEO item 5: standalone entity page) ----------
+# Counts and the update date are computed at build time (Africa/Cairo),
+# never hardcoded; the publish bridge rebuilds every few minutes, so both
+# stay current. No source/methodology talk on public pages (Yusuf rule).
+from datetime import datetime as _dt
+try:
+    from zoneinfo import ZoneInfo as _ZI
+    _about_today = _dt.now(_ZI("Africa/Cairo")).date().isoformat()
+except Exception:
+    _about_today = _dt.now().date().isoformat()
+_about_biz = len(load("data/businesses/records.json")) if os.path.exists(biz_path) else 0
+_org_ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": BASE_URL + "/#organization",
+     "name": "دليل المحلة الكبرى",
+     "alternateName": ["دليل المحلة", "Mahalla El-Kubra Guide"],
+     "url": BASE_URL + "/", "email": "info@daleelelmahalla.com",
+     "logo": BASE_URL + "/assets/images/logo-icon.png",
+     "areaServed": [{"@type": "City", "name": "المحلة الكبرى"},
+                    {"@type": "AdministrativeArea", "name": "مركز المحلة الكبرى، محافظة الغربية، مصر"}],
+     "sameAs": ["https://github.com/mahalla-guide/mahalla-guide.github.io"]},
+    {"@type": "WebSite", "@id": BASE_URL + "/#website", "url": BASE_URL + "/",
+     "name": "دليل المحلة الكبرى",
+     "alternateName": ["دليل المحلة", "Mahalla El-Kubra Guide"],
+     "inLanguage": "ar-EG",
+     "publisher": {"@id": BASE_URL + "/#organization"}}]}
+about = head("عن الدليل | دليل المحلة الكبرى",
+    "عن دليل المحلة الكبرى: إدارة الدليل ونطاق تغطيته لمدينة المحلة الكبرى ومركزها وقراها، وسياسة النشر والمراجعة والاعتماد، ووسيلة التواصل مع الإدارة.",
+    1, "about/")
+about += ('<section class="ph"><div class="wrap">' + crumbs([("عن الدليل", "")], 1) +
+    '<h1>عن الدليل</h1><p>دليل المحلة الكبرى مرجع محلي عربي يجمع مدينة المحلة الكبرى ومركزها وقراها وعزبها وخدماتها وأنشطتها في مكان واحد يسهل البحث فيه.</p></div></section>')
+about += ('<div class="wrap body prose">'
+    '<h2>من يدير الدليل؟</h2>'
+    '<p>يدير الدليل فريق إدارة دليل المحلة الكبرى، وهو المسؤول عن مراجعة ما يُنشر فيه واعتماده وتحديثه والرد على طلبات التصحيح والحذف. بيانات موثقة ومراجعة من إدارة الدليل، ويظهر للزائر ما تم اعتماده فقط.</p>'
+    '<h2>نطاق التغطية</h2>'
+    '<p>يغطي الدليل مدينة المحلة الكبرى بحييها، ومركز المحلة الكبرى بوحداته المحلية الـ' + str(len(units)) + ' وقراه الـ' + str(len(villages)) + ' وعزبها التابعة، بمحافظة الغربية. ويضم الدليل حالياً ' + str(_about_biz) + ' سجل نشاط منشوراً، والعدد يتحدث مع كل نشر جديد.</p>'
+    '<h2>سياسة النشر والمراجعة والاعتماد</h2>'
+    '<ul>'
+    '<li>مساهمات السكان وأصحاب الأنشطة والمقالات المقترحة تمر بمراجعة إدارة الدليل قبل النشر، ولا تظهر للزائر قبل اعتمادها.</li>'
+    '<li>رقم هاتف صاحب النشاط لا يُنشر إلا بموافقته الصريحة، وبيانات التواصل المرسلة للمراجعة لا تُعرض للزوار.</li>'
+    '<li>الحقول غير المتوفرة تُخفى ولا تُملأ بقيم افتراضية، ولا نعرض تقييمات أو مراجعات.</li>'
+    '<li>طلبات تصحيح البيانات أو حذفها تُراجع قبل تنفيذ أي تغيير، ويمكن لصاحب النشاط طلب تعديل بياناته أو إخفائها بالتواصل مع الإدارة.</li>'
+    '</ul>'
+    '<h2>آخر تحديث</h2>'
+    '<p>آخر تحديث لبيانات الدليل: <time datetime="' + _about_today + '">' + _about_today + '</time> (بتوقيت القاهرة)، ويُحدَّث هذا التاريخ تلقائياً مع كل إعادة بناء للموقع.</p>'
+    '<h2>تواصل مع إدارة الدليل</h2>'
+    '<p>للاستفسار أو تصحيح بيانات نشاط أو طلب حذفها: <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a>، أو من <a href="../contact/">صفحة تواصل معنا</a>. ولإضافة نشاطك استخدم <a href="../add/">صفحة أضف نشاطك</a>.</p>'
+    '<p>المستودع الرسمي للموقع: <a href="https://github.com/mahalla-guide/mahalla-guide.github.io" target="_blank" rel="noopener noreferrer"><span dir="ltr">github.com/mahalla-guide/mahalla-guide.github.io</span></a></p>'
+    '</div>')
+about += '<script type="application/ld+json">' + json.dumps(_org_ld, ensure_ascii=False) + '</script>'
+about += foot(1)
+write("about/index.html", about)
+write_sitemap()
+print("about page built")
 
 # ---------- /favorites/ (user favorites, localStorage; noindex, not in sitemap) ----------
 fav = head("مفضلتي | دليل المحلة الكبرى",
