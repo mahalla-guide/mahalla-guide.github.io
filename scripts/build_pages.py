@@ -67,7 +67,7 @@ def head(title, desc, depth, path="", noindex=False):
 <header class="hdr"><div class="wrap">
 <a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="{base}">الرئيسية</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}hamlets/">العزب</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a>
+<a href="{base}">الرئيسية</a><a href="{base}categories/">الأنشطة</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>
@@ -384,18 +384,18 @@ def norm_ar(s):
 
 browse = []
 for u in units:
-    browse.append({"id": u["id"], "kind": "unit", "type": "unit", "name": u["name_ar"], "norm": norm_ar(u["name_ar"]),
-                   "unit": u["name_ar"], "status": u["verification_status"], "coords": bool(u.get("coordinates")),
+    browse.append({"id": u["id"], "kind": "unit", "type": "unit", "name": u["name_ar"],
+                   "unit": u["name_ar"], "_status": u["verification_status"], "coords": bool(u.get("coordinates")),
                    "href": "../local-unit/" + u["id"] + "/", "parent_id": None})
 VID2 = {v["id"]: v for v in villages}
 for v in villages:
-    browse.append({"id": v["id"], "kind": "village", "type": v["type"], "name": v["name_ar"], "norm": norm_ar(v["name_ar"]),
-                   "unit": v.get("local_unit"), "status": v["verification_status"], "coords": bool(v.get("coordinates")),
+    browse.append({"id": v["id"], "kind": "village", "type": v["type"], "name": v["name_ar"],
+                   "unit": v.get("local_unit"), "_status": v["verification_status"], "coords": bool(v.get("coordinates")),
                    "href": "../village/" + v["id"] + "/", "parent_id": None})
 for h in hamlets:
     pv = next((x for x in villages if norm_ar(x["name_ar"]) == norm_ar(h.get("parent_village"))), None)
-    browse.append({"id": h["id"], "kind": "hamlet", "type": "hamlet_izba", "name": h["name_ar"], "norm": norm_ar(h["name_ar"]),
-                   "unit": h.get("local_unit"), "status": h["verification_status"], "coords": False,
+    browse.append({"id": h["id"], "kind": "hamlet", "type": "hamlet_izba", "name": h["name_ar"],
+                   "unit": h.get("local_unit"), "_status": h["verification_status"], "coords": False,
                    "href": ("../village/" + pv["id"] + "/") if pv else "../hamlets/", "parent_id": pv["id"] if pv else None})
 # business records join browse data
 biz = []
@@ -407,18 +407,34 @@ if os.path.exists(biz_path):
     for r in json.load(open(biz_path,encoding="utf-8"))["records"]:
         v = V.get(r["location"].get("village_id") or "")
         unit_name = v["local_unit"] if v else None
-        browse.append({"id": r["id"], "kind": "business", "type": "business", "name": r["name_ar"], "norm": norm_ar(r["name_ar"]),
+        # Phone/WhatsApp are booleans for the filter only, and only for a
+        # number that is actually displayed: present and not vetoed by
+        # phone_consent False (admin toggle / submitter refusal). Legacy
+        # records with no consent field keep their already-public number,
+        # matching publish_bridge. No phone number enters the index.
+        _shown = r.get("phone_consent") is not False
+        browse.append({"id": r["id"], "kind": "business", "type": "business", "name": r["name_ar"],
                        "unit": unit_name or ("مدينة المحلة الكبرى" if (r["location"].get("area_type")=="city" and not r["location"].get("village_id")) else ""),
-                       "status": r["verification_status"], "coords": True,
-                       "phone": bool(r["contact"]["phone"]), "whatsapp": bool(r["contact"]["whatsapp"]),
-                       "sector": r["category_slug"], "sector_name": CATSLUGS.get(r["category_slug"], r["category_slug"]),
+                       "_status": r["verification_status"], "coords": bool(r["location"].get("coordinates")),
+                       "phone": bool(r["contact"].get("phone")) and _shown,
+                       "whatsapp": bool(r["contact"].get("whatsapp")) and _shown,
+                       "sector": r["category_slug"],
                        "href": "../business/" + r["id"] + "/", "parent_id": r["location"].get("village_id")})
     biz = [1]
+# Sort once at build time (same rank-then-name order browse.js used before),
+# then drop the internal status: data/browse-index.json carries display and
+# filter fields only — no source fields, no status, no phone numbers.
+_RANK = {"verified_official": 0, "VERIFIED": 0, "PUBLISHED": 1, "reported_secondary": 2, "UNVERIFIED": 3}
+browse.sort(key=lambda r: (_RANK.get(r.pop("_status", None), 4), r["name"]))
+os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+with open(os.path.join(ROOT, "data", "browse-index.json"), "w", encoding="utf-8") as _bf:
+    json.dump({"records": browse}, _bf, ensure_ascii=False, separators=(",", ":"))
+print("browse-index.json written:", len(browse), "records")
 unit_opts2 = '<option value="مدينة المحلة الكبرى">مدينة المحلة الكبرى</option>' + "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
 sector_opts = "".join(f'<option value="{k}">{e(v)}</option>' for k,v in CATSLUGS.items()) if biz else ""
 bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، توفر الإحداثيات.", 1, "browse/", noindex=True)
 bpage += '<section class="ph"><div class="wrap">' + crumbs([("تصفح وفلترة", "browse/"), ("البحث المتقدم", "")], 1)
-bpage += f'<h1>تصفح وفلترة</h1><p>{len(browse)} سجل مناطق. فلاتر الأنشطة (التصنيف، الهاتف، واتساب) تعمل على سجلات الأنشطة المنشورة في الدليل.</p></div></section>'
+bpage += f'<h1>تصفح وفلترة</h1><p>{len(browse)} سجلاً في الدليل. فلاتر الأنشطة (التصنيف، الهاتف، واتساب) تعمل على سجلات الأنشطة المنشورة في الدليل.</p></div></section>'
 biz_filters = ('''
 <div><label for="b-sector">التصنيف</label><select id="b-sector"><option value="">كل القطاعات</option>''' + sector_opts + '''</select></div>
 <div><label for="b-phone">توفر هاتف</label><select id="b-phone"><option value="">الكل</option><option value="yes">متوفر</option><option value="no">غير متوفر</option></select></div>
@@ -433,10 +449,11 @@ bpage += f'''<div class="wrap body">
 <div><label for="b-coords">الإحداثيات</label><select id="b-coords"><option value="">الكل</option><option value="yes">متوفرة</option><option value="no">غير متوفرة</option></select></div>
 {biz_filters}
 </div>
-<div class="filter-bar"><p id="b-count" class="sub" role="status" aria-live="polite"></p><button type="button" class="btn ghost" id="b-reset">إعادة ضبط الفلاتر</button></div>
+<div class="filter-bar"><p id="b-count" class="sub" role="status" aria-live="polite">جارٍ تحميل البيانات…</p><button type="button" class="btn ghost" id="b-reset">إعادة ضبط الفلاتر</button></div>
 <div class="tblwrap"><table class="dt"><tr><td><b>الاسم</b></td><td><b>النوع</b></td><td><b>الوحدة</b></td><td><b>التصنيف</b></td><td><b>إحداثيات</b></td></tr><tbody id="b-results"></tbody></table></div>
+<nav id="b-pager" class="filter-bar" aria-label="ترقيم النتائج"></nav>
+<noscript><p>البحث والفلترة يحتاجان تفعيل JavaScript. يمكنك تصفح <a href="../categories/">الأنشطة</a> و<a href="../villages/">القرى</a> مباشرة.</p></noscript>
 </div>
-<script>window.BROWSE_DATA = {json.dumps(browse, ensure_ascii=False)};</script>
 <script src="../assets/js/combobox.js" defer></script>
 <script src="../assets/js/browse.js" defer></script>'''
 bpage += foot(1)

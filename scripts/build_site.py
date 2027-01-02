@@ -209,12 +209,12 @@ page = f"""<!DOCTYPE html>
 <a class="logo" href="./"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="26" height="26" rx="3"/><path d="M4 13h26M4 22h26M13 4v26M22 4v26"/></svg><span>دليل المحلة الكبرى<small>MAHALLA EL-KUBRA GUIDE</small></span></a>
 <nav class="nav" aria-label="القائمة الرئيسية">
 <a href="./" aria-current="page">الرئيسية</a>
-<a href="#city">المدينة والمركز</a>
-<a href="#categories">القطاعات</a>
-<a href="map/">الخريطة</a>
-<a href="add/">أضف نشاطك</a>
 <a href="categories/">الأنشطة</a>
-<a href="#about">عن الدليل</a>
+<a href="villages/">القرى</a>
+<a href="local-units/">الوحدات</a>
+<a href="map/">الخريطة</a>
+<a href="browse/">تصفح وفلترة</a>
+<a href="add/">أضف نشاطك</a>
 <a href="blog/">المقالات</a>
 <a href="contact/">تواصل معنا</a>
 </nav>
