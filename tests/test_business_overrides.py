@@ -122,6 +122,19 @@ def main():
     assert a6[0]["status"] == "rejected"
     assert {r["id"]: r for r in o6}["b00001"] == base[0]
 
+    # Regression (2027-01-02): admin hide sends full location incl.
+    # coordinates/google_maps_url; it must not reject active=false.
+    hide = [{"business_id": "b00001", "action": "edit",
+             "fields": {"active": False, "name_ar": "Error",
+                        "location": {"area_type": "city", "village_id": None,
+                                     "address_text": None,
+                                     "coordinates": {"lat": 30.95, "lon": 31.15},
+                                     "google_maps_url": None}}}]
+    o7, a7, _ = pb.apply_overrides(copy.deepcopy(base), hide, CTX,
+                                   {"overrides": [], "originals": {}})
+    assert a7[0]["status"] == "applied" and a7[0]["active"] is False, a7
+    assert "b00001" not in {r["id"] for r in o7}
+
     print("test_business_overrides: OK")
 
 

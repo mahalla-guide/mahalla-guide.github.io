@@ -479,7 +479,7 @@ BUSINESS_IMAGE_RE = re.compile(
     r"^https://icpqzsemkqnelijqzllh\.supabase\.co/storage/v1/object/public/"
     r"business-images/[A-Za-z0-9._~%/-]+$")
 OVERRIDE_CONTACT = {"phone", "website", "facebook"}
-OVERRIDE_LOCATION = {"area_type", "village_id", "address_text"}
+OVERRIDE_LOCATION = {"area_type", "village_id", "address_text", "coordinates", "google_maps_url"}
 
 
 def overrides_state_path():
@@ -545,6 +545,15 @@ def validate_override_fields(fields, ctx, record):
             return f"نوع منطقة غير معروف: {area or '(فارغ)'}"
         if area == "village" and loc.get("village_id") not in ctx.villages:
             return f"قرية غير معروفة: {loc.get('village_id') or '(فارغة)'}"
+        coords = loc.get("coordinates")
+        if coords is not None:
+            if not isinstance(coords, dict) or not isinstance(coords.get("lat"), (int, float)) \
+                    or not isinstance(coords.get("lon"), (int, float)) \
+                    or not (-90 <= coords["lat"] <= 90 and -180 <= coords["lon"] <= 180):
+                return "إحداثيات غير صالحة"
+        gmaps = loc.get("google_maps_url")
+        if gmaps and not re.match(r"https?://", str(gmaps)):
+            return "رابط خرائط غير صالح"
     return None
 
 
@@ -620,6 +629,10 @@ def apply_edit(record, fields, ctx, override):
         if "address_text" in loc:
             v = loc["address_text"]
             record["location"]["address_text"] = str(v).strip() if isinstance(v, str) and v.strip() else None
+        if loc.get("coordinates"):
+            record["location"]["coordinates"] = loc["coordinates"]
+        if loc.get("google_maps_url"):
+            record["location"]["google_maps_url"] = loc["google_maps_url"]
     today = date_part(override.get("updated_at"), datetime.date.today().isoformat())
     record["last_reviewed"] = today
     record["admin_override"] = {"action": "edit", "updated_at": today}

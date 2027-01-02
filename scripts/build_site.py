@@ -197,7 +197,6 @@ page = f"""<!DOCTYPE html>
 <meta name="theme-color" content="#123f34">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -273,6 +272,7 @@ page = f"""<!DOCTYPE html>
 
 <section class="sec" id="about"><div class="wrap prose">
 <h2>عن الدليل</h2>
+<p><strong>دليل المحلة</strong> هو الصيغة القصيرة لاسم الدليل، ويجمع مدينة المحلة الكبرى وقرى المركز وعزبها وخدماتها وأنشطتها المحلية في مكان واحد يسهل البحث فيه والوصول إلى العناوين وأرقام التواصل المنشورة.</p>
 <ul>
 <li>بيانات موثقة ومراجعة من إدارة الدليل، ويظهر للزائر ما تم اعتماده فقط.</li>
 <li>لا نكتب بيانات اتصال أو عناوين من عندنا، ولا نعرض تقييمات أو مراجعات.</li>
@@ -292,25 +292,54 @@ page = f"""<!DOCTYPE html>
 <div class="base"><span>© 2026 دليل المحلة الكبرى</span></div>
 </div></footer>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/combobox.js" defer></script>
 <script src="assets/js/search.js" defer></script>\n<script src="assets/js/share.js" defer></script>
 <script>
-window.addEventListener("load", function () {{
-  if (!window.L) return;
-  var markers = {markers_js};
-  var map = L.map("map").setView([{city["coordinates"]["lat"]}, {city["coordinates"]["lon"]}], 11);
-  L.tileLayer("https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
-    attribution: "&copy; OpenStreetMap contributors", maxZoom: 18
-  }}).addTo(map);
-  var ST = {{verified_official: "مؤكد رسمياً", reported_secondary: "بيانات ثانوية"}};
-  markers.forEach(function (m) {{
-    L.circleMarker([m.lat, m.lon], {{radius: 7, color: "#16745c", fillOpacity: 0.65}})
-      .addTo(map)
-      .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + m.precision + "</small>");
-  }});
-}});
+(function () {{
+  var started = false;
+  function initMap() {{
+    if (started || !window.L) return;
+    started = true;
+    var markers = {markers_js};
+    var map = L.map("map").setView([{city["coordinates"]["lat"]}, {city["coordinates"]["lon"]}], 11);
+    L.tileLayer("https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png", {{
+      attribution: "&copy; OpenStreetMap contributors", maxZoom: 18
+    }}).addTo(map);
+    markers.forEach(function (m) {{
+      L.circleMarker([m.lat, m.lon], {{radius: 7, color: "#16745c", fillOpacity: 0.65}})
+        .addTo(map)
+        .bindPopup("<b>" + m.name + "</b><br>" + (m.unit || "") + "<br><small>" + m.precision + "</small>");
+    }});
+  }}
+  function loadLeaflet() {{
+    if (window.L) {{ initMap(); return; }}
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=";
+    css.crossOrigin = "";
+    document.head.appendChild(css);
+    var js = document.createElement("script");
+    js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
+    js.crossOrigin = "";
+    js.onload = initMap;
+    document.body.appendChild(js);
+  }}
+  var sec = document.getElementById("map-sec") || document.getElementById("map");
+  if (sec && "IntersectionObserver" in window) {{
+    var io = new IntersectionObserver(function (entries) {{
+      if (entries.some(function (en) {{ return en.isIntersecting; }})) {{
+        io.disconnect();
+        loadLeaflet();
+      }}
+    }}, {{rootMargin: "300px"}});
+    io.observe(sec);
+  }} else {{
+    loadLeaflet();
+  }}
+}})();
 </script>
 </body>
 </html>

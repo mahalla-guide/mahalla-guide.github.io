@@ -158,6 +158,70 @@ def public_description(desc):
     text = "\n".join(ln for ln in lines if ln).strip()
     return text or None
 
+
+def meta_desc(text, limit=158):
+    """Meta description: complete sentences only, never cut mid-word (SEO 2027-01-02)."""
+    text = " ".join(str(text).split())
+    if len(text) <= limit:
+        return text
+    out = ""
+    for sent in re.split(r"(?<=[.!؟])\s+", text):
+        cand = (out + " " + sent).strip()
+        if len(cand) <= limit:
+            out = cand
+        else:
+            break
+    if len(out) >= 100:
+        return out
+    return text[:limit - 1].rsplit(" ", 1)[0].rstrip("،؛:") + "."
+
+_DAYS = {"الاثنين": "Mo", "الثلاثاء": "Tu", "الأربعاء": "We", "الخميس": "Th",
+         "الجمعة": "Fr", "السبت": "Sa", "الأحد": "Su"}
+def _hour(tok, pm_hint=False):
+    m = re.fullmatch(r"(\d{1,2})(?::(\d{2}))?\s*(ص|م)?", tok.strip())
+    if not m:
+        return None
+    h, mi, ap = int(m.group(1)), int(m.group(2) or 0), m.group(3)
+    if h > 24 or mi > 59:
+        return None
+    if ap == "م" and h < 12:
+        h += 12
+    elif ap == "ص" and h == 12:
+        h = 0
+    elif not ap and pm_hint and h < 12:
+        h += 12
+    return f"{h:02d}:{mi:02d}"
+def opening_hours_schema(text):
+    """Arabic working-hours text -> schema.org openingHours list.
+    Returns [] when any part cannot be parsed exactly (never guess)."""
+    if not text:
+        return []
+    text = str(text).strip()
+    if "24 ساعة" in text:
+        return ["Mo-Su 00:00-24:00"]
+    out = []
+    for seg in re.split(r"[؛;]", text):
+        seg = seg.strip()
+        if not seg or ":" not in seg:
+            return []
+        day, rest = seg.split(":", 1)
+        day = day.strip()
+        if "مغلق" in rest:
+            continue
+        code = "Mo-Su" if day in ("يومياً", "يوميا", "كل يوم") else _DAYS.get(day)
+        if not code:
+            return []
+        for rng in re.split(r"[,،]", rest):
+            parts = rng.split("إلى")
+            if len(parts) != 2:
+                return []
+            end = _hour(parts[1])
+            start = _hour(parts[0], pm_hint=parts[1].strip().endswith("م"))
+            if not start or not end:
+                return []
+            out.append(f"{code} {start}-{end}")
+    return out
+
 def area_label(r):
     loc = r["location"]
     if loc["area_type"] == "village" and loc["village_id"] and loc["village_id"] in VIL:
@@ -211,9 +275,15 @@ for s in CATS:
     _intro=(f'يضم هذا القسم {len(recs)} نشاطاً مسجلاً في {s["name_ar"]} بمدينة المحلة الكبرى وقراها بمحافظة الغربية، '
             f'أكثرها في {_top}.' + (f' يشمل تصنيفات مثل {_subtxt}.' if _subtxt else '') +
             ' يظهر رقم الهاتف فقط عندما يكون منشوراً أو بموافقة صاحبه.') if recs else 'لا سجلات موثقة في هذا القطاع بعد.'
-    p2 = head(f'{s["name_ar"]} في المحلة الكبرى | دليل المحلة الكبرى', _intro[:300], 2, f'category/{s["slug"]}/', noindex=not recs)
+    _ctitle = (f'{s["name_ar"]} | دليل المحلة الكبرى' if "المحلة الكبرى" in s["name_ar"]
+               else f'{s["name_ar"]} في المحلة الكبرى | دليل المحلة الكبرى')
+    _cmeta = meta_desc(f'{s["name_ar"]} بمدينة المحلة الكبرى وقرى المركز بمحافظة الغربية: '
+                       f'{len(recs)} نشاطاً مسجلاً في الدليل مع العناوين وأرقام الهواتف المنشورة '
+                       f'وروابط التواصل' + (f'، ويشمل {_subtxt}' if _subtxt else '') + '.')
+    p2 = head(_ctitle, _cmeta, 2, f'category/{s["slug"]}/', noindex=not recs)
     p2 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (s["name_ar"], "")], 2)
-    p2 += f'<h1>{e(s["name_ar"])} في المحلة الكبرى</h1><p>{e(_intro)}</p></div></section>'
+    _ch1 = s["name_ar"] if "المحلة الكبرى" in s["name_ar"] else f'{s["name_ar"]} في المحلة الكبرى'
+    p2 += f'<h1>{e(_ch1)}</h1><p>{e(_intro)}</p></div></section>'
     if recs:
         rows = "".join(
             f'<tr><td><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></td>'
@@ -222,11 +292,11 @@ for s in CATS:
             f'<td>{"✓" if r["contact"]["phone"] else "—"}</td></tr>' for r in recs)
         p2 += '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>هاتف</b></td></tr>' + rows + "</table></div></div>" + foot(2)
     else:
-        p2 += '<div class="wrap body"><p>لا سجلات موثقة في هذا القطاع بعد. تُضاف السجلات فقط من مصادر رسمية أو مفتوحة معلنة.</p></div>' + foot(2)
+        p2 += '<div class="wrap body"><p>لا أنشطة مسجلة في هذا القطاع بعد. يمكنك إضافة نشاطك ليظهر هنا بعد المراجعة.</p></div>' + foot(2)
     if recs:
         _rel=[x for x in CATS if x["slug"]!=s["slug"] and counts.get(x["slug"])][:6]
         p2=p2.replace("</main>", '<div class="wrap body"><h2 class="prose">قطاعات ذات صلة</h2><ul class="vl">'+"".join(f'<li><a href="../{x["slug"]}/">{e(x["name_ar"])}</a></li>' for x in _rel)+'</ul></div></main>')
-        _items=[{"@type":"ListItem","position":i+1,"name":r["name_ar"],"url":f"{BASE_URL}/business/{r['id']}/"} for i,r in enumerate(recs[:20])]
+        _items=[{"@type":"ListItem","position":i+1,"name":r["name_ar"],"url":f"{BASE_URL}/business/{r['id']}/"} for i,r in enumerate(recs)]
         p2=p2.replace("</main>", ld_script(breadcrumb_ld([("الرئيسية",""),("الأنشطة","categories/"),(s["name_ar"],f'category/{s["slug"]}/')]))+ld_script({"@context":"https://schema.org","@type":"ItemList","name":s["name_ar"],"numberOfItems":len(recs),"itemListElement":_items})+"</main>")
         urls.append({"url":f'/category/{s["slug"]}/',"lastmod":max([d for d in map(rec_date,recs) if d],default=None)})
     write(f'category/{s["slug"]}/index.html', p2)
@@ -278,11 +348,15 @@ for r in B:
     _area=area_label(r); _kind=r.get("specialty") or SUBNAMES.get(r.get("subcategory_slug")) or SECTORNAMES.get(r["category_slug"],"")
     _addr=loc.get("address_text") or " — ".join(x for x in (loc.get("neighborhood"),loc.get("street")) if x)
     _desc=public_description(r.get("description"))
-    _meta=(_desc or (f'{r["name_ar"]} — {_kind} في {_area}، مركز المحلة الكبرى، محافظة الغربية.'
-      + (f' العنوان: {_addr}.' if _addr else '') + (' رقم الهاتف منشور في الصفحة.' if contact.get("phone") else '')))[:300]
+    _meta=meta_desc((_desc + " " if _desc and len(_desc) < 100 else "") +
+      (_desc if _desc and len(_desc) >= 100 else
+       f'{r["name_ar"]} — {_kind} في {_area}، مركز المحلة الكبرى، محافظة الغربية.'
+       + (f' العنوان: {_addr}.' if _addr else '')
+       + (' رقم الهاتف منشور في الصفحة.' if contact.get("phone") else ' تصفح بيانات التواصل المنشورة والأنشطة المشابهة في المنطقة.')))
     _dis=f' ({_addr})' if (_TITLEKEYS[(r["name_ar"],_area)]>1 and _addr) else (f' ({r["id"]})' if _TITLEKEYS[(r["name_ar"],_area)]>1 else '')
     _img=activity_image(r)
-    p3 = head(f'{r["name_ar"]}{_dis} في {_area} – {_kind} | دليل المحلة الكبرى', _meta, 2, f'business/{r["id"]}/', image=_img)
+    _bmain = r["name_ar"] if "المحلة" in r["name_ar"] else f'{r["name_ar"]} في {_area}'
+    p3 = head(f'{_bmain}{_dis} – {_kind} | دليل المحلة الكبرى', _meta, 2, f'business/{r["id"]}/', image=_img)
     p3 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (SECTORNAMES.get(r["category_slug"],""), f'category/{r["category_slug"]}/'), (r["name_ar"], "")], 2)
     # No auto intro paragraph (Yusuf, 2026-12-30): _meta stays in <head>
     # for SEO/share only; the visible description is the admin-approved
@@ -311,6 +385,12 @@ for r in B:
         ld["sameAs"] = same_as
     if loc.get("coordinates"):
         ld["geo"]={"@type":"GeoCoordinates","latitude":loc["coordinates"]["lat"],"longitude":loc["coordinates"]["lon"]}
+    ld["areaServed"]={"@type":"AdministrativeArea","name":_area + "، محافظة الغربية، مصر"}
+    _oh=opening_hours_schema(r.get("working_hours"))
+    if _oh:
+        ld["openingHours"]=_oh
+    if r.get("price_range"):
+        ld["priceRange"]=str(r["price_range"])
     ld.setdefault("address",{"@type":"PostalAddress","addressLocality":_area,"addressRegion":"الغربية","addressCountry":"EG"})
     if _desc: ld["description"]=_desc
     p3 += ('<script type="application/ld+json">'
