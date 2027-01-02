@@ -42,7 +42,7 @@ page = f"""<!DOCTYPE html>
 <li>بيانات التواصل معك تبقى عند المراجع ولا تُعرض.</li></ul></aside>
 </div></div>
 </main>
-<footer class="ftr"><div class="wrap"><p><a href="../contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><p><a href="../about/">عن الدليل</a> · <a href="../contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
 <script src="../assets/js/main.js" defer></script><script src="../assets/js/form.js" defer></script>
 </body></html>
 """
