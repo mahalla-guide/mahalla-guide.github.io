@@ -39524,6 +39524,52 @@
       "data_extracted_at": "2027-01-01",
       "last_reviewed": "2027-01-01",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    {
+      "id": "b90860",
+      "slug": "b90860",
+      "name_ar": "عيادة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "استشاري امراص النساء والتوليد والحقن المجهري\nوجراحات اورام الرحم والمبايض وجراحات المناظير",
+      "category_slug": "health-medical",
+      "subcategory_slug": "doctors",
+      "specialty": "الأطباء",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "محله البرج طريق الزراعه القديمه بجوار مطعم ابو سعده للمشويات وتعاون غزل المحله",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01068855746",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/d.ashrf.bd.al.zym"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270102-RAUVC",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-02"
+        }
+      ],
+      "contribution_id": "MG-20270102-RAUVC",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-02",
+      "last_reviewed": "2027-01-02",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   ]
 }

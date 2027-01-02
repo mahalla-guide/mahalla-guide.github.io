@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2027-01-02",
-  "record_count": 3594
+  "record_count": 3595
  },
  "records": [
   {
@@ -28755,6 +28755,14 @@
    "parent": "الصيانة والحرف",
    "status": "PUBLISHED",
    "href": "business/b90859/"
+  },
+  {
+   "name": "عيادة",
+   "norm": "عياده",
+   "type": "business",
+   "parent": "الصحة والطب",
+   "status": "PUBLISHED",
+   "href": "business/b90860/"
   }
  ]
 }
