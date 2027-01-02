@@ -116,7 +116,7 @@ def head(title, desc, depth, path="", noindex=False, image=""):
 <header class="hdr"><div class="wrap">
 <a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية">
-<a href="{base}">الرئيسية</a><a href="{base}categories/">الأنشطة</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a>
+<a href="{base}">الرئيسية</a><a href="{base}categories/">الأنشطة</a><a href="{base}villages/">القرى</a><a href="{base}add/">أضف نشاطك</a><details class="nav-more"><summary>المزيد</summary><div class="nav-more-menu"><a href="{base}local-units/">الوحدات</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a></div></details>
 </nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div>
 </div></header>
