@@ -5064,7 +5064,7 @@
    "name": "تأسيس من الصفر مع مس/ندي مصطفي",
    "norm": "تاسيسمنالصفرمعمس/نديمصطفي",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "التعليم",
    "status": "PUBLISHED",
    "href": "business/b00432/"
   },
@@ -5432,7 +5432,7 @@
    "name": "مركز تبارك للعلاج الطبيعي والتغذية العلاجية",
    "norm": "مركزتباركللعلاجالطبيعيوالتغذيهالعلاجيه",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "الصحة والطب",
    "status": "PUBLISHED",
    "href": "business/b00479/"
   },
@@ -5648,7 +5648,7 @@
    "name": "H&M home collection",
    "norm": "H&Mhomecollection",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b00506/"
   },
@@ -7328,7 +7328,7 @@
    "name": "وظائف طلبات talabat jobs",
    "norm": "وظايفطلباتtalabatjobs",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "الخدمات المهنية",
    "status": "UNVERIFIED",
    "href": "business/b00718/"
   },
@@ -7592,7 +7592,7 @@
    "name": "جواهر فاشون",
    "norm": "جواهرفاشون",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "التجارة والتسوق",
    "status": "UNVERIFIED",
    "href": "business/b00752/"
   },
@@ -7600,7 +7600,7 @@
    "name": "مكتبه راشد",
    "norm": "مكتبهراشد",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "التجارة والتسوق",
    "status": "UNVERIFIED",
    "href": "business/b00753/"
   },
@@ -8376,7 +8376,7 @@
    "name": "المستشار عبدالرحمن عبداللا للمحاماه والاستشارات القانونية",
    "norm": "المستشارعبدالرحمنعبداللاللمحاماهوالاستشاراتالقانونيه",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "الخدمات المهنية",
    "status": "PUBLISHED",
    "href": "business/b00850/"
   },
@@ -8464,7 +8464,7 @@
    "name": "معرض انتريه عماره - Emara furniture",
    "norm": "معرضانتريهعماره-Emarafurniture",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "التجارة والتسوق",
    "status": "UNVERIFIED",
    "href": "business/b00861/"
   },
@@ -9672,7 +9672,7 @@
    "name": "مركز New Life للعلاج الطبيعي",
    "norm": "مركزNewLifeللعلاجالطبيعي",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "الصحة والطب",
    "status": "UNVERIFIED",
    "href": "business/b01013/"
   },
@@ -12856,7 +12856,7 @@
    "name": "العربي للمحاماه والاستشارات القانونيه وانهاء إجراءات كافه انواع التراخيص",
    "norm": "العربيللمحاماهوالاستشاراتالقانونيهوانهاءاجراءاتكافهانواعالتراخيص",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "الخدمات المهنية",
    "status": "UNVERIFIED",
    "href": "business/b01438/"
   },
@@ -18488,7 +18488,7 @@
    "name": "Tashgheel تشغيل",
    "norm": "Tashgheelتشغيل",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "الخدمات المهنية",
    "status": "UNVERIFIED",
    "href": "business/b02178/"
   },
@@ -19512,7 +19512,7 @@
    "name": "Negro Car Center",
    "norm": "NegroCarCenter",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "السيارات والمواصلات",
    "status": "UNVERIFIED",
    "href": "business/b02316/"
   },
@@ -19672,7 +19672,7 @@
    "name": "شركه الجيار للتوكيلات التجاريه",
    "norm": "شركهالجيارللتوكيلاتالتجاريه",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "التجارة والتسوق",
    "status": "UNVERIFIED",
    "href": "business/b02339/"
   },
@@ -24072,7 +24072,7 @@
    "name": "كريستينا للعطور",
    "norm": "كريستيناللعطور",
    "type": "business",
-   "parent": "المطاعم والأغذية",
+   "parent": "التجارة والتسوق",
    "status": "PUBLISHED",
    "href": "business/b90272/"
   },

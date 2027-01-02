@@ -180,6 +180,266 @@
       "updated_at": "2026-12-24T21:16:14.26+00:00"
     },
     {
+      "business_id": "b00432",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201090258334",
+          "website": null,
+          "facebook": "https://www.facebook.com/106347020743062"
+        },
+        "name_ar": "تأسيس من الصفر مع مس/ندي مصطفي",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "education",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:21:18.931+00:00"
+    },
+    {
+      "business_id": "b00479",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201146438654",
+          "website": null,
+          "facebook": "https://www.facebook.com/110670094584173"
+        },
+        "name_ar": "مركز تبارك للعلاج الطبيعي والتغذية العلاجية",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "health-medical",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:21:38.482+00:00"
+    },
+    {
+      "business_id": "b00506",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201015078150",
+          "website": "http://www.elmehallaelkobra.com/",
+          "facebook": "https://www.facebook.com/1695708624011654"
+        },
+        "name_ar": "H&M home collection",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:22:12.662+00:00"
+    },
+    {
+      "business_id": "b00718",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201099417242",
+          "website": "https://www.facebook.com/profile.php?id=100064064232005",
+          "facebook": "https://www.facebook.com/100659631790099"
+        },
+        "name_ar": "وظائف طلبات talabat jobs",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "professional-services",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:21:55.844+00:00"
+    },
+    {
+      "business_id": "b00752",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201558665035",
+          "website": "http://www.rukn-takhfidat.com/",
+          "facebook": "https://www.facebook.com/103976324455795"
+        },
+        "name_ar": "جواهر فاشون",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:22:30.055+00:00"
+    },
+    {
+      "business_id": "b00753",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201002772303",
+          "website": null,
+          "facebook": "https://www.facebook.com/1273070149489340"
+        },
+        "name_ar": "مكتبه راشد",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:22:48.421+00:00"
+    },
+    {
+      "business_id": "b00850",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201282020025",
+          "website": null,
+          "facebook": "https://www.facebook.com/102573971136082"
+        },
+        "name_ar": "المستشار عبدالرحمن عبداللا للمحاماه والاستشارات القانونية",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "professional-services",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:23:07.816+00:00"
+    },
+    {
+      "business_id": "b00861",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201000155772",
+          "website": null,
+          "facebook": "https://www.facebook.com/107589620705393"
+        },
+        "name_ar": "معرض انتريه عماره - Emara furniture",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:23:24.702+00:00"
+    },
+    {
+      "business_id": "b01013",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201017205655",
+          "website": null,
+          "facebook": "https://www.facebook.com/106769525140593"
+        },
+        "name_ar": "مركز New Life للعلاج الطبيعي",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "health-medical",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:23:41.215+00:00"
+    },
+    {
+      "business_id": "b01438",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": null,
+          "website": null,
+          "facebook": "https://www.facebook.com/107292771882521"
+        },
+        "name_ar": "العربي للمحاماه والاستشارات القانونيه وانهاء إجراءات كافه انواع التراخيص",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "professional-services",
+        "phone_consent": false,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:24:04.032+00:00"
+    },
+    {
       "business_id": "b01440",
       "action": "edit",
       "fields": {
@@ -242,6 +502,32 @@
       "updated_at": "2026-12-27T13:37:24.561+00:00"
     },
     {
+      "business_id": "b02178",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201060369840",
+          "website": null,
+          "facebook": "https://www.facebook.com/1741793886136170"
+        },
+        "name_ar": "Tashgheel تشغيل",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "professional-services",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:24:21.822+00:00"
+    },
+    {
       "business_id": "b02310",
       "action": "edit",
       "fields": {
@@ -274,6 +560,58 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2027-01-02T03:53:40.697+00:00"
+    },
+    {
+      "business_id": "b02316",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201212135600",
+          "website": null,
+          "facebook": "https://www.facebook.com/103321515562305"
+        },
+        "name_ar": "Negro Car Center",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "automotive-transport",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:24:39.105+00:00"
+    },
+    {
+      "business_id": "b02339",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201112220480",
+          "website": null,
+          "facebook": "https://www.facebook.com/1253550748045253"
+        },
+        "name_ar": "شركه الجيار للتوكيلات التجاريه",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:24:56.286+00:00"
     },
     {
       "business_id": "b02384",
@@ -376,6 +714,32 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2026-12-30T09:41:38.192+00:00"
+    },
+    {
+      "business_id": "b90272",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "0402242112",
+          "website": null,
+          "facebook": null
+        },
+        "name_ar": "كريستينا للعطور",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": "شكري القوتلي خلف التأمين الصحي"
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": "كريستينا للعطور — الحلويات في مدينة المحلة الكبرى، العنوان: شكري القوتلي خلف التأمين الصحي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:25:15.953+00:00"
     },
     {
       "business_id": "b90406",
@@ -1028,6 +1392,750 @@
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
       "confidence_level": "medium"
     },
+    "b00432": {
+      "id": "b00432",
+      "slug": "b00432",
+      "name_ar": "تأسيس من الصفر مع مس/ندي مصطفي",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "cafes",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "العنوان \\nالمحله الكبري/اابوراضي/ اخر شارع عادل الخفه _موناليزا امام بوابه مدرسه الشهيد محمد عطيه الحسيني\" المحله الراقيه\" سابقا\\n",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.979038,
+          "lon": 31.175224,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201090258334",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/106347020743062"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "52cc96fd-9f44-4d26-93e5-916dbca54b08",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        },
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "2b3a4064-1230-427d-bb13-c3a5c323129f",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "52cc96fd-9f44-4d26-93e5-916dbca54b08",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.61,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "merge_notes": [
+        "دمج 2 سجلات بنفس الاسم (أقصى بعد 0.86 كم) — يحتاج تأكيداً إن كان فرعاً واحداً"
+      ],
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "52cc96fd-9f44-4d26-93e5-916dbca54b08",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b00479": {
+      "id": "b00479",
+      "slug": "b00479",
+      "name_ar": "مركز تبارك للعلاج الطبيعي والتغذية العلاجية",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "شارع الجيش أمام مسجد قادوس ناصيته محل زورو ",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.975433,
+          "lon": 31.173214,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201146438654",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/110670094584173"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "e3ba7278-ad4e-484d-b45f-32aad57570af",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        },
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "5800adce-5f53-44b4-b270-492e352e2ee2",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "e3ba7278-ad4e-484d-b45f-32aad57570af",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.2,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "merge_notes": [
+        "دمج 2 سجلات بنفس الاسم (أقصى بعد 2.23 كم) — يحتاج تأكيداً إن كان فرعاً واحداً"
+      ],
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "e3ba7278-ad4e-484d-b45f-32aad57570af",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b00506": {
+      "id": "b00506",
+      "slug": "b00506",
+      "name_ar": "H&M home collection",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "cafes",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.976444,
+          "lon": 31.17434,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201015078150",
+        "whatsapp": null,
+        "website": "http://www.elmehallaelkobra.com/",
+        "facebook": "https://www.facebook.com/1695708624011654"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "5cec44e1-f3af-4350-82d8-b5a21c4e6184",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        },
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "47d7990a-e39a-4bf7-a58f-1b2e670e566b",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "5cec44e1-f3af-4350-82d8-b5a21c4e6184",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 1.35,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "merge_notes": [
+        "دمج 2 سجلات بنفس الاسم (أقصى بعد 0.71 كم) — يحتاج تأكيداً إن كان فرعاً واحداً"
+      ],
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "5cec44e1-f3af-4350-82d8-b5a21c4e6184",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b00718": {
+      "id": "b00718",
+      "slug": "b00718",
+      "name_ar": "وظائف طلبات talabat jobs",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "مصر ",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.984659,
+          "lon": 31.16912,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201099417242",
+        "whatsapp": null,
+        "website": "https://www.facebook.com/profile.php?id=100064064232005",
+        "facebook": "https://www.facebook.com/100659631790099"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "77ed6d1c-6675-4a1f-9ca7-c0f600c34c53",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "77ed6d1c-6675-4a1f-9ca7-c0f600c34c53",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.87,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "77ed6d1c-6675-4a1f-9ca7-c0f600c34c53",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b00752": {
+      "id": "b00752",
+      "slug": "b00752",
+      "name_ar": "جواهر فاشون",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "cafes",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.98227,
+          "lon": 31.171385,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201558665035",
+        "whatsapp": null,
+        "website": "http://www.rukn-takhfidat.com/",
+        "facebook": "https://www.facebook.com/103976324455795"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "24773a15-ea5f-4fb5-9098-772d7f9e435e",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "24773a15-ea5f-4fb5-9098-772d7f9e435e",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.7,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "24773a15-ea5f-4fb5-9098-772d7f9e435e",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b00753": {
+      "id": "b00753",
+      "slug": "b00753",
+      "name_ar": "مكتبه راشد",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "اخر شارع سعد محمد سعد امام مسجد الشامى",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.983077,
+          "lon": 31.171635,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201002772303",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/1273070149489340"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "12fea507-e9a7-4992-a401-16dca30c2f43",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "12fea507-e9a7-4992-a401-16dca30c2f43",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.79,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "12fea507-e9a7-4992-a401-16dca30c2f43",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b00850": {
+      "id": "b00850",
+      "slug": "b00850",
+      "name_ar": "المستشار عبدالرحمن عبداللا للمحاماه والاستشارات القانونية",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "سمنود - غربية",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.978327,
+          "lon": 31.170895,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201282020025",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/102573971136082"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "fd347558-a38a-44ff-a3e1-917765f2647e",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        },
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "c3142357-d072-487d-9f5a-8c8cdc6885a9",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "fd347558-a38a-44ff-a3e1-917765f2647e",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.3,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "merge_notes": [
+        "دمج 2 سجلات بنفس الاسم (أقصى بعد 0.45 كم) — يحتاج تأكيداً إن كان فرعاً واحداً"
+      ],
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "fd347558-a38a-44ff-a3e1-917765f2647e",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b00861": {
+      "id": "b00861",
+      "slug": "b00861",
+      "name_ar": "معرض انتريه عماره - Emara furniture",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "شارع طلعت حرب خلف بنك مصر  \\nبجوار حلواني الصعيدي ",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.977283,
+          "lon": 31.170674,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201000155772",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/107589620705393"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "7ad765c8-608b-45dc-abbc-2d4efe07a147",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "7ad765c8-608b-45dc-abbc-2d4efe07a147",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.19,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "7ad765c8-608b-45dc-abbc-2d4efe07a147",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b01013": {
+      "id": "b01013",
+      "slug": "b01013",
+      "name_ar": "مركز New Life للعلاج الطبيعي",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "المحله الكبرى موقف طلعت حرب برج الأطباء الدور الثالث",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.971826,
+          "lon": 31.170366,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201017205655",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/106769525140593"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "a4cc5569-6fb3-47e6-8a40-73be7cbeb9e1",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "a4cc5569-6fb3-47e6-8a40-73be7cbeb9e1",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 0.74,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "a4cc5569-6fb3-47e6-8a40-73be7cbeb9e1",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b01438": {
+      "id": "b01438",
+      "slug": "b01438",
+      "name_ar": "العربي للمحاماه والاستشارات القانونيه وانهاء إجراءات كافه انواع التراخيص",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "cafes",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "بجوار السجل المدني اول المحله الكبرى",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.97071,
+          "lon": 31.166891,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/107292771882521"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "99ef30fa-1d44-482b-bfcb-0f7e65df49e3",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "99ef30fa-1d44-482b-bfcb-0f7e65df49e3",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 0.4,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "99ef30fa-1d44-482b-bfcb-0f7e65df49e3",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "low"
+    },
     "b01440": {
       "id": "b01440",
       "slug": "b01440",
@@ -1238,6 +2346,76 @@
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
       "confidence_level": "low"
     },
+    "b02178": {
+      "id": "b02178",
+      "slug": "b02178",
+      "name_ar": "Tashgheel تشغيل",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n001",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "طنطا ",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.955289,
+          "lon": 31.156631,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201060369840",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/1741793886136170"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "6e914408-d439-4348-b055-f368ae42a34f",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "6e914408-d439-4348-b055-f368ae42a34f",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 1",
+        "distance_km": 1.61,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "6e914408-d439-4348-b055-f368ae42a34f",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
     "b02310": {
       "id": "b02310",
       "slug": "b02310",
@@ -1307,6 +2485,146 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
       "confidence_level": "low"
+    },
+    "b02316": {
+      "id": "b02316",
+      "slug": "b02316",
+      "name_ar": "Negro Car Center",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "fast-food",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "الشعبية شارع بنك مصر  (شارع ١٠ ) خلف شركة التيسير ",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.94489,
+          "lon": 31.150412,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201212135600",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/103321515562305"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "407d6aac-f1da-4196-a0b6-9aaf65b80126",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "407d6aac-f1da-4196-a0b6-9aaf65b80126",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 1.61,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "407d6aac-f1da-4196-a0b6-9aaf65b80126",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
+    },
+    "b02339": {
+      "id": "b02339",
+      "slug": "b02339",
+      "name_ar": "شركه الجيار للتوكيلات التجاريه",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "restaurants",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": " المحله الكبري ",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.947623,
+          "lon": 31.165536,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201112220480",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/1253550748045253"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "64e8b212-60a5-4b49-b47b-aec343defa57",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "64e8b212-60a5-4b49-b47b-aec343defa57",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 1.08,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "64e8b212-60a5-4b49-b47b-aec343defa57",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
     },
     "b02384": {
       "id": "b02384",
@@ -1512,6 +2830,52 @@
       "phone_consent": false,
       "data_extracted_at": "2026-12-26",
       "last_reviewed": "2026-12-26",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90272": {
+      "id": "b90272",
+      "slug": "b90272",
+      "name_ar": "كريستينا للعطور",
+      "name_en": null,
+      "name_popular": null,
+      "description": "كريستينا للعطور — الحلويات في مدينة المحلة الكبرى، العنوان: شكري القوتلي خلف التأمين الصحي. بيانات منشورة في مصدر دلتاوي وتحتاج تأكيداً عند المراجعة.",
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "desserts",
+      "specialty": "الحلويات",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "شكري القوتلي خلف التأمين الصحي",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "0402242112",
+        "whatsapp": null,
+        "website": null,
+        "facebook": null
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "استيراد إكسل من لوحة التحكم — المصدر المعلن: دلتاوي (deltawy.net) — رقم أرضي منشور بالمصدر: https://deltawy.net/page/259/%D9%83%D8%B1%D9%8A%D8%B3%D8%AA%D9%8A%D9%86%D8%A7-%D9%84%D9%84%D8%B9%D8%B7%D9%88%D8%B1 — طلب MG-20261227-586AD",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2026-12-27"
+        }
+      ],
+      "contribution_id": "MG-20261227-586AD",
+      "phone_consent": true,
+      "data_extracted_at": "2026-12-27",
+      "last_reviewed": "2026-12-27",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     },
     "b90406": {
