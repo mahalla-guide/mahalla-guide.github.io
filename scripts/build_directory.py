@@ -422,6 +422,18 @@ for r in B:
     if wa:
         kvrow("واتساب", ext_link(wa, "مراسلة واتساب"))
     website = safe_url(contact.get("website"))
+    # Display cleanup only (stored data untouched): drop a website that
+    # merely duplicates the Facebook page, and known junk destinations
+    # (adult telegram channel, generic yahoo.com) that are not the
+    # business's own site. Google Maps links stay: Yusuf directed them
+    # as the contact route for records with no phone/Facebook.
+    _fb = safe_url(contact.get("facebook"))
+    if website and _fb and website.rstrip("/") == _fb.rstrip("/"):
+        website = None
+    if website and urlparse(website).netloc.lower() in ("yahoo.com", "www.yahoo.com"):
+        website = None
+    if website and "t.me/xvideo" in website.lower():
+        website = None
     if website:
         kvrow("الموقع الإلكتروني", ext_link(website, "زيارة الموقع الإلكتروني"))
     facebook = safe_url(contact.get("facebook"))
