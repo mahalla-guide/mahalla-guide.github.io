@@ -22233,8 +22233,8 @@
       "logo": null,
       "photo": null,
       "description": null,
-      "category_slug": "food-restaurants",
-      "subcategory_slug": "cafes",
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
       "specialty": null,
       "location": {
         "area_type": "city",
@@ -22271,10 +22271,16 @@
           "record_id": "2b7764e9-33da-4655-848d-becae8f6c580",
           "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
           "checked_at": "2026-12-09"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2027-01-02"
         }
       ],
       "data_extracted_at": "2026-12-09",
-      "last_reviewed": "2026-12-09",
+      "last_reviewed": "2027-01-02",
       "osm_element": null,
       "osm_kind": null,
       "overture_id": "2b7764e9-33da-4655-848d-becae8f6c580",
@@ -22292,7 +22298,13 @@
       "imported_at": "2026-12-09",
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
-      "confidence_level": "medium"
+      "confidence_level": "medium",
+      "image_url": null,
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2027-01-02"
+      },
+      "phone_consent": true
     },
     {
       "id": "b00322",

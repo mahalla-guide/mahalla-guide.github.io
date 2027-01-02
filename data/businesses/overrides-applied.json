@@ -51,6 +51,32 @@
       "updated_at": "2026-12-25T03:19:10.078+00:00"
     },
     {
+      "business_id": "b00321",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "+201013606057",
+          "website": null,
+          "facebook": "https://www.facebook.com/100476301531893"
+        },
+        "name_ar": "الأمير للمطابخ الحديثة والديكور",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T10:20:48.187+00:00"
+    },
+    {
       "business_id": "b00322",
       "action": "edit",
       "fields": {
@@ -651,6 +677,76 @@
       "last_verified_at": null,
       "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3). إسناد المنطقة تلقائي بالمسافة، يحتاج تأكيداً. التصنيف كمصنع مبني على الاسم فقط، لم يُتحقق من الإنتاج أو التشغيل الفعلي.",
       "confidence_level": "low"
+    },
+    "b00321": {
+      "id": "b00321",
+      "slug": "b00321",
+      "name_ar": "الأمير للمطابخ الحديثة والديكور",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "food-restaurants",
+      "subcategory_slug": "cafes",
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "منشية البكرى - شارع الخليفة المأمون\\n- امتداد محل بيانكو",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.982022,
+          "lon": 31.178806,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "+201013606057",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/100476301531893"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "2b7764e9-33da-4655-848d-becae8f6c580",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "2b7764e9-33da-4655-848d-becae8f6c580",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 1.63,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "2b7764e9-33da-4655-848d-becae8f6c580",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "medium"
     },
     "b00322": {
       "id": "b00322",
