@@ -680,14 +680,16 @@
           "village_id": "v041",
           "address_text": "منشية الآمراء بجوار مدرسة السرايا بمنشية الآمراء"
         },
+        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90005-myec8i99-9g51kp.jpg",
         "specialty": "مضرب أرز وطحن غلال",
         "description": "مضرب أرز وطحن غلال، بنوفر خدمات ضرب الأرز وطحن الغلال بأعلى جودة وعناية، مع الحرص على نظافة الشغل والحفاظ على جودة المحصول. هدفنا نكسب ثقة أهل بلدنا ورضا كل زبون، ونسعد بخدمتكم في أي وقت.",
         "category_slug": "professional-services",
+        "phone_consent": true,
         "working_hours": null
       },
       "note": null,
-      "updated_by": "yusuffezzat@gmail.com",
-      "updated_at": "2026-12-25T04:07:16.666+00:00"
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T11:28:08.98+00:00"
     },
     {
       "business_id": "b90009",
