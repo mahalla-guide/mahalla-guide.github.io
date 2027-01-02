@@ -216,6 +216,40 @@
       "updated_at": "2026-12-27T13:37:24.561+00:00"
     },
     {
+      "business_id": "b02310",
+      "action": "edit",
+      "fields": {
+        "active": false,
+        "contact": {
+          "phone": null,
+          "website": null,
+          "facebook": "https://www.facebook.com/106154467460751"
+        },
+        "name_ar": "Error",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "coordinates": {
+            "lat": 30.950638,
+            "lon": 31.151747,
+            "source": "Overture Maps",
+            "precision": "نقطة POI من Overture"
+          },
+          "address_text": null,
+          "google_maps_url": null
+        },
+        "image_url": null,
+        "specialty": null,
+        "description": null,
+        "category_slug": "trade-shopping",
+        "phone_consent": false,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T03:53:40.697+00:00"
+    },
+    {
       "business_id": "b02384",
       "action": "edit",
       "fields": {
@@ -1102,6 +1136,76 @@
       "source_name": "Overture Maps (مصدرها الأساسي Meta)",
       "source_url": "https://overturemaps.org/",
       "source_record_id": "caad248d-5ab3-4d91-b6b9-f6f11da18a0d",
+      "license": "CDLA-Permissive-2.0",
+      "imported_at": "2026-12-09",
+      "last_verified_at": null,
+      "verification_notes": "مصدر مفتوح معروف، لم يؤكده صاحب المنشأة (المستوى 3).",
+      "confidence_level": "low"
+    },
+    "b02310": {
+      "id": "b02310",
+      "slug": "b02310",
+      "name_ar": "Error",
+      "name_en": null,
+      "name_popular": null,
+      "logo": null,
+      "photo": null,
+      "description": null,
+      "category_slug": "trade-shopping",
+      "subcategory_slug": null,
+      "specialty": null,
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": "n002",
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": "الشعبية أمام Cina spa Gem",
+        "address_text": null,
+        "coordinates": {
+          "lat": 30.950638,
+          "lon": 31.151747,
+          "source": "Overture Maps",
+          "precision": "نقطة POI من Overture"
+        },
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": null,
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/106154467460751"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "UNVERIFIED",
+      "sources": [
+        {
+          "type": "open_data",
+          "title": "Overture Maps (مصدرها الأساسي Meta)",
+          "url": "https://overturemaps.org/",
+          "record_id": "9611fcd1-f68a-46fa-bb55-f0cbb55dc5cf",
+          "extract": "Overture Places release 2026-11 (CDLA-Permissive-2.0)",
+          "checked_at": "2026-12-09"
+        }
+      ],
+      "data_extracted_at": "2026-12-09",
+      "last_reviewed": "2026-12-09",
+      "osm_element": null,
+      "osm_kind": null,
+      "overture_id": "9611fcd1-f68a-46fa-bb55-f0cbb55dc5cf",
+      "area_assignment": {
+        "method": "source_locality",
+        "anchor": "المحلة الكبرى قسم 2",
+        "distance_km": 2.0,
+        "note": "الإسناد من حقل المنطقة في المصدر"
+      },
+      "verification_level": 3,
+      "source_name": "Overture Maps (مصدرها الأساسي Meta)",
+      "source_url": "https://overturemaps.org/",
+      "source_record_id": "9611fcd1-f68a-46fa-bb55-f0cbb55dc5cf",
       "license": "CDLA-Permissive-2.0",
       "imported_at": "2026-12-09",
       "last_verified_at": null,
