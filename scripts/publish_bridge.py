@@ -888,6 +888,14 @@ def cmd_sync(args):
 
     for req in requests:
         request_no = req.get("request_no")
+        # Owner data-completion (migration 027): linked to an existing
+        # activity code; never converted into a new record (no duplicates)
+        # and never auto-published. The admin applies accepted data to the
+        # existing record manually, then closes the request.
+        if (req.get("payload") or {}).get("نوع الطلب") == "تكملة بيانات نشاط":
+            report["held"].append({"request_no": request_no,
+                "reason": "طلب تكملة بيانات مرتبط بنشاط موجود — يطبقه الأدمن يدوياً على السجل نفسه"})
+            continue
         record, reason = convert(req, ctx, existing, taken)
         if reason:
             report["held"].append({"request_no": request_no, "reason": reason})
