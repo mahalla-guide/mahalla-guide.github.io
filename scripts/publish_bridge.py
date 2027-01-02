@@ -561,9 +561,13 @@ def district_from_address(loc):
     """قسم/حي named in the address wins: قسم 2/ثانٍ -> n002, قسم 1/أول -> n001."""
     addr = norm(" ".join(str((loc or {}).get(k) or "")
                          for k in ("street", "address_text", "neighborhood")))
-    if any(s in addr for s in ("قسم2", "قسم٢", "قسمثان", "حيثان")):
+    second = any(s in addr for s in ("قسم2", "قسم٢", "قسمثان", "حيثان"))
+    first = any(s in addr for s in ("قسم1", "قسم١", "قسماول", "حياول"))
+    if second and first:
+        return None  # conflicting signals: hold, never guess
+    if second:
         return "n002"
-    if any(s in addr for s in ("قسم1", "قسم١", "قسماول", "حياول")):
+    if first:
         return "n001"
     return None
 
@@ -585,7 +589,30 @@ def normalize_city_district(records):
             loc["local_unit_id"] = None
             record["location"] = loc
             flipped += 1
+        elif (loc.get("area_type") == "city" and not loc.get("village_id")
+              and loc.get("district_id") not in ("n001", "n002")):
+            # City record with no district: derive only from an explicit,
+            # non-conflicting قسم/حي named in its own address.
+            derived = district_from_address(loc)
+            if derived:
+                loc["district_id"] = derived
+                record["location"] = loc
+                flipped += 1
     return flipped
+
+
+def derive_subcategories(records, ctx):
+    """Fill a missing subcategory from the record's own specialty text
+    when it matches a subcategory of the same sector. No guessing:
+    match_specialty requires a name overlap and the sector must agree."""
+    filled = 0
+    for record in records:
+        if not record.get("subcategory_slug") and record.get("specialty"):
+            slug = match_specialty(ctx, record["specialty"])
+            if slug and ctx.sub_sector.get(slug) == record.get("category_slug"):
+                record["subcategory_slug"] = slug
+                filled += 1
+    return filled
 
 
 def apply_edit(record, fields, ctx, override):
@@ -729,6 +756,7 @@ def apply_overrides(records, overrides, ctx, state):
     order = {r["id"]: i for i, r in enumerate(records)}
     out = sorted(by_id.values(), key=lambda r: (order.get(r["id"], len(order)), r["id"]))
     normalize_city_district(out)
+    derive_subcategories(out, ctx)
     new_state = {"overrides": overrides or [], "originals": originals}
     return out, applied, new_state
 

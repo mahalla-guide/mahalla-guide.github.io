@@ -331,6 +331,16 @@ for u in units:
     if hs:
         page += f'<h2 class="prose">العزب ({len(hs)})</h2><ul class="vl">' + "".join(
             f'<li><span>{e(h["name_ar"])}</span>' + (f'<span class="seat">{e(h["parent_village"])}</span>' if h.get("parent_village") else "") + '</li>' for h in hs) + "</ul>"
+    ub = [r for v in vs for r in BIZ_BY_VILLAGE.get(v["id"], [])]
+    if ub:
+        page += (f'<h2 class="prose">أنشطة وخدمات في قرى الوحدة ({len(ub)})</h2>'
+                 f'<p>أنشطة مسجلة في قرى الوحدة المحلية {e(u["name_ar"])} بمركز المحلة الكبرى، '
+                 f'منها محلات وخدمات وعيادات وورش. اختر نشاطاً لعرض عنوانه وبيانات التواصل المنشورة، '
+                 f'أو افتح صفحة قريته لعرض أنشطتها كاملة.</p><ul class="vl one">' + "".join(
+            f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>'
+            for r in ub[:50]) + "</ul>")
+        if len(ub) > 50:
+            page += f'<p>يُعرض أول 50 نشاطاً من {len(ub)}؛ بقية الأنشطة في صفحات قراها أعلاه.</p>'
     page += '</div>' + foot(2)
     write(f'local-unit/{u["id"]}/index.html', page)
 

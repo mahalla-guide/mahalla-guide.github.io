@@ -259,8 +259,15 @@ def build():
   f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p><p><a class="btn pri" href="suggest/">اقترح مقالاً</a></p></div></section><div class="wrap body">{cards}</div>'))
  for p in posts:
   paras=render_body(link_home_in_body(p))
-  ld={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p.get("excerpt",""),"datePublished":p.get("published_at"),"dateModified":p.get("updated_at") or p.get("published_at"),"inLanguage":"ar-EG","publisher":{"@type":"Organization","@id":BASE+"/#organization","name":"دليل المحلة الكبرى","url":BASE+"/"}}
+  ld={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p.get("excerpt",""),"datePublished":p.get("published_at"),"dateModified":p.get("updated_at") or p.get("published_at"),"inLanguage":"ar-EG","mainEntityOfPage":f'{BASE}/blog/{p["slug"]}/',"publisher":{"@type":"Organization","@id":BASE+"/#organization","name":"دليل المحلة الكبرى","url":BASE+"/"}}
+  _am=re.search(r"بقلم:?\**\s*([^\n*]{2,60})",p.get("body") or "")
+  ld["author"]=({"@type":"Person","name":_am.group(1).strip()} if _am else
+                {"@type":"Organization","@id":BASE+"/#organization","name":"دليل المحلة الكبرى","url":BASE+"/"})
   if valid_image(p): ld["image"]=valid_image(p)
+  ld=[ld,{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE+"/"},
+   {"@type":"ListItem","position":2,"name":"المقالات","item":BASE+"/blog/"},
+   {"@type":"ListItem","position":3,"name":p["title"],"item":f'{BASE}/blog/{p["slug"]}/'}]}]
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
   open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"],"مقال من دليل المحلة الكبرى: "+(p.get("excerpt") or p["title"]),2,f'blog/{p["slug"]}/',
    f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(display_date(p))}</p></div></section><article class="wrap body prose">{(f'<figure class="article-hero"><img src="{e(valid_image(p))}" alt="{e(p["title"])}"></figure>' if valid_image(p) else "")}{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld,valid_image(p)))
