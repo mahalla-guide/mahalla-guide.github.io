@@ -40,7 +40,7 @@ html,body{overflow-x:hidden}
 .hero{background:var(--deep);color:#fff;padding:56px 0 48px;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px}
 .hero h1{font-size:34px;margin:0 0 8px;line-height:1.35;font-weight:700}
 .hero p{margin:0 0 28px;color:#cfe3da;max-width:660px}
-.sbox{background:var(--bg);color:var(--ink);padding:12px;border-radius:var(--r);display:grid;grid-template-columns:2fr 1fr auto;gap:8px}
+.sbox{background:var(--bg);color:var(--ink);padding:12px;border-radius:var(--r);display:grid;grid-template-columns:1fr auto;gap:8px}
 .sbox label{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
 .fld{position:relative}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;min-height:44px;width:100%}
