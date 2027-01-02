@@ -32,6 +32,7 @@
 <section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../">الرئيسية</a></li><li>تواصل معنا</li></ol>
 <h1>تواصل معنا</h1><p>يسعدنا سماعك بخصوص دليل المحلة الكبرى.</p></div></section>
 <div class="wrap body prose">
+<div id="activity-complete" hidden></div>
 <h2>البريد الإلكتروني</h2>
 <p><a class="btn pri" href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p>
 <h2>إضافة نشاط جديد</h2>
@@ -40,7 +41,25 @@
 <p>إذا وجدت بيانات غير صحيحة عن نشاطك، أو أردت تعديلها أو حذفها من الدليل، راسلنا بالبريد واذكر اسم النشاط ورابط صفحته في الدليل والتصحيح المطلوب، وما يثبت صلتك بالنشاط إن أمكن. تُراجع الطلبات قبل تنفيذ أي تغيير.</p>
 <h2>متى يصلك الرد؟</h2>
 <p>نراجع الرسائل والطلبات تباعاً، وقد يستغرق الرد بعض الوقت بحسب حجم الطلبات. إذا كان طلبك تصحيحاً عاجلاً لبيانات خاطئة، اذكر ذلك في عنوان الرسالة.</p>
-</div></main>
+</div>
+<script>
+(function(){var q=new URLSearchParams(location.search);var code=(q.get('activity')||'').trim();var name=(q.get('name')||'').trim();
+if(!code&&!name)return;var box=document.getElementById('activity-complete');if(!box)return;
+var h=document.createElement('h2');h.textContent='تكملة بيانات نشاطك';
+var p=document.createElement('p');p.textContent='أنت بتكمل بيانات: '+(name||code)+(code?' ('+code+')':'')+'. ابعتلنا مواعيد العمل أو صورة أو منيو أو أي تصحيح، وهنراجعه قبل النشر.';
+var subject='تكملة بيانات نشاط: '+(name||code)+(code?' ('+code+')':'');
+var body='السلام عليكم،
+أنا صاحب نشاط: '+(name||code)+(code?' ('+code+')':'')+'
+رابط الصفحة: https://www.daleelelmahalla.com/business/'+code+'/
+البيانات اللي عايز أضيفها أو أصححها:
+- مواعيد العمل:
+- صورة / منيو (مرفقة):
+- تصحيحات أخرى:
+';
+var a=document.createElement('a');a.className='btn pri';a.textContent='ابعت البيانات بالإيميل';
+a.href='mailto:info@daleelelmahalla.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+var p2=document.createElement('p');p2.appendChild(a);box.appendChild(h);box.appendChild(p);box.appendChild(p2);box.hidden=false;})();
+</script></main>
 <footer class="ftr"><div class="wrap"><p><a href="../about/">عن الدليل</a> · <a href="../blog/">المقالات</a> · <a href="../contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span class="brand-footer"><img class="brand-mark" src="../assets/images/logo-mark.webp" width="28" height="28" alt="">© 2027 دليل المحلة الكبرى</span></div></div></footer>
 <script src="../assets/js/main.js" defer></script>
 </body></html>
