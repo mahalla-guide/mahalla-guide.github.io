@@ -1,7 +1,7 @@
 {
  "metadata": {
   "generated_at": "2027-01-02",
-  "record_count": 3597
+  "record_count": 3594
  },
  "records": [
   {
@@ -19469,14 +19469,6 @@
    "href": "business/b02309/"
   },
   {
-   "name": "Error",
-   "norm": "Error",
-   "type": "business",
-   "parent": "التجارة والتسوق",
-   "status": "UNVERIFIED",
-   "href": "business/b02310/"
-  },
-  {
    "name": "Emarits Palace . Abu Dhabi . U.A.E",
    "norm": "EmaritsPalace.AbuDhabi.U.A.E",
    "type": "business",
@@ -28149,14 +28141,6 @@
    "href": "business/b90780/"
   },
   {
-   "name": "Al Rahma Mosque 6",
-   "norm": "AlRahmaMosque6",
-   "type": "business",
-   "parent": "الخدمات العامة",
-   "status": "PUBLISHED",
-   "href": "business/b90781/"
-  },
-  {
    "name": "المسجد الكبير الجابريه",
    "norm": "المسجدالكبيرالجابريه",
    "type": "business",
@@ -28195,14 +28179,6 @@
    "parent": "الخدمات العامة",
    "status": "PUBLISHED",
    "href": "business/b90786/"
-  },
-  {
-   "name": "Captain Youssef Mosque",
-   "norm": "CaptainYoussefMosque",
-   "type": "business",
-   "parent": "الخدمات العامة",
-   "status": "PUBLISHED",
-   "href": "business/b90787/"
   },
   {
    "name": "المسجد الكبير بالمعتمدية",
