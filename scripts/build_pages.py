@@ -2,7 +2,7 @@
 """Build geographic pages: /villages/, /village/<id>/, /local-units/, /local-unit/<id>/, /hamlets/, /district/<id>/.
 Real pages only, from verified data; every record shows status + sources + dates.
 URLs use stable record IDs (v001/u001/h001) — robust against Arabic-slug collisions."""
-import json, os, html
+import json, os, html, re
 
 from brand_identity import brand_html
 import build_blog
@@ -94,17 +94,41 @@ def kv(rows):
     body = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows if v)
     return f'<div class="tblwrap"><table class="dt">{body}</table></div>'
 
+
+def meta_desc(text, limit=158):
+    """Meta description: complete sentences only, never cut mid-word (SEO 2027-01-02)."""
+    text = " ".join(str(text).split())
+    if len(text) <= limit:
+        return text
+    out = ""
+    for sent in re.split(r"(?<=[.!؟])\s+", text):
+        cand = (out + " " + sent).strip()
+        if len(cand) <= limit:
+            out = cand
+        else:
+            break
+    if len(out) >= 100:
+        return out
+    return text[:limit - 1].rsplit(" ", 1)[0].rstrip("،؛:") + "."
+
+def item_list(name, recs):
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": name,
+            "numberOfItems": len(recs),
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": r["name_ar"],
+                                 "url": f"{BASE_URL}/business/{r['id']}/"} for i, r in enumerate(recs)]}
+
 written = []
 def sitemap_entries():
-    """Honest lastmod: business/category from record dates; village from its newest
-    record; static pages omit lastmod. Empty villages + noindex pages (/browse/, /favorites/) excluded."""
+    """Generated from the same written-pages list as the pages themselves, so
+    every village page (58, incl. ones with no activities yet) is included.
+    Honest lastmod: village from its newest record; static/empty pages omit
+    lastmod. Only noindex pages (/browse/, /favorites/) are excluded."""
     entries=[{"url":"/","lastmod":None}]
     for w in written:
         u="/"+w.replace("index.html","")
         if u in ("/browse/", "/favorites/"): continue  # noindex pages never enter the sitemap
         if u.startswith("/village/"):
             vid=u.split("/")[2]; recs=BIZ_BY_VILLAGE.get(vid,[])
-            if not recs: continue
             dates=[str(r.get(k))[:10] for r in recs for k in ("last_reviewed","imported_at") if r.get(k)]
             entries.append({"url":u,"lastmod":max(dates) if dates else None})
         else:
@@ -152,9 +176,9 @@ for n in order:
     secs.append(f'<section class="vgroup" id="u-{urec["id"] if urec else "none"}"><h2>{title} <small>{len(vs)}</small></h2><ul class="vl">{lis}</ul></section>')
 nver = sum(1 for v in villages if v["verification_status"] == "verified_official")
 write("villages/index.html", head("قرى مركز المحلة الكبرى | دليل المحلة الكبرى",
-    f"{len(villages)} قرية مسماة في 16 وحدة محلية.", 1, "villages/") +
+    meta_desc(f"قرى مركز المحلة الكبرى بمحافظة الغربية: {len(villages)} قرية مسماة في {len(units)} وحدة محلية، مع أنشطة وخدمات كل قرية وعزبها التابعة وروابط صفحاتها في الدليل."), 1, "villages/") +
     '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), ("كل القرى", "")], 1) +
-    f'<h1>قرى مركز المحلة الكبرى</h1><p>{len(villages)} قرية مسماة، مرتبة حسب الوحدة المحلية. العدد الرسمي 58 (16 رئيسية + 42 تابعة) حسب محافظة الغربية.</p></div></section>' +
+    f'<h1>قرى مركز المحلة الكبرى</h1><p>{len(villages)} قرية مسماة، مرتبة حسب الوحدة المحلية، ولكل قرية صفحة بأنشطتها وخدماتها وعزبها التابعة.</p></div></section>' +
     '<div class="wrap body">' + f'<nav class="jump" aria-label="الانتقال إلى وحدة">{jump}</nav>' + "".join(secs) + "</div>" + foot(1))
 
 # ---------- /village/<id>/ ----------
@@ -175,9 +199,19 @@ for v in villages:
     _ctxt="، ".join(f"{_cn.get(k,k)} ({n})" for k,n in _cc.most_common(5))
     _vintro=(f'{v["name_ar"]} قرية تابعة لوحدة {unit_name or "غير مسندة"} بمركز المحلة الكبرى، محافظة الغربية. '
              f'يضم الدليل {len(_vb)} نشاطاً مسجلاً فيها' + (f'، منها {_ctxt}' if _ctxt else '') +
-             f'، و{len(hs)} عزبة تابعة موثقة.') if _vb else f'{v["name_ar"]} قرية بمركز المحلة الكبرى. لا أنشطة مسجلة فيها في الدليل بعد.'
-    page = head(f'أنشطة وخدمات {v["name_ar"]} – مركز المحلة الكبرى | دليل المحلة الكبرى' if _vb else f'{v["name_ar"]} | قرية في مركز المحلة الكبرى',
-                _vintro[:300], 2, f'village/{v["id"]}/', noindex=not _vb)
+             f'، و{len(hs)} عزبة تابعة.') if _vb else (
+             f'{v["name_ar"]} قرية تابعة لوحدة {unit_name or "غير مسندة"} بمركز المحلة الكبرى، محافظة الغربية. '
+             f'تضم {len(hs)} عزبة تابعة، ولم تُسجل فيها أنشطة في الدليل بعد، ويمكنك إضافة نشاطك ليظهر هنا بعد المراجعة.')
+    _vtitle=(f'أنشطة وخدمات {v["name_ar"]} | دليل المحلة الكبرى' if "المحلة" in v["name_ar"]
+             else f'أنشطة وخدمات {v["name_ar"]} – مركز المحلة الكبرى | دليل المحلة الكبرى') if _vb else \
+            f'{v["name_ar"]} – قرية بمركز المحلة الكبرى | دليل المحلة الكبرى'
+    _vmeta=meta_desc(
+        f'{v["name_ar"]} بمركز المحلة الكبرى، محافظة الغربية: {len(_vb)} نشاطاً مسجلاً في الدليل '
+        f'مع العناوين وأرقام الهواتف المنشورة وروابط التواصل والخدمات المحلية في القرية وعزبها التابعة.'
+        if _vb else
+        f'{v["name_ar"]} قرية بمركز المحلة الكبرى، محافظة الغربية، تابعة لوحدة {unit_name or "غير مسندة"} '
+        f'وتضم {len(hs)} عزبة تابعة. تصفح قرى الوحدة وأضف نشاطك ليظهر في الدليل بعد المراجعة.')
+    page = head(_vtitle, _vmeta, 2, f'village/{v["id"]}/')
     page += '<section class="ph"><div class="wrap">' + crumbs([("القرى", "villages/"), (v["name_ar"], "")], 2)
     page += f'<h1>{e(v["name_ar"])}</h1><p>{e(_vintro)}</p></div></section>'
     page += '<div class="wrap body"><div class="two"><div>' + kv([
@@ -197,7 +231,8 @@ for v in villages:
             f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in vb) + "</ul>"
         page += ''
     _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":"القرى","item":BASE_URL+"/villages/"},{"@type":"ListItem","position":3,"name":v["name_ar"],"item":f'{BASE_URL}/village/{v["id"]}/'}]}
-    page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + foot(2)
+    _ild = (f'<script type="application/ld+json">{json.dumps(item_list("أنشطة " + v["name_ar"], vb), ensure_ascii=False)}</script>' if vb else "")
+    page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + _ild + foot(2)
     write(f'village/{v["id"]}/index.html', page)
 
 
@@ -210,8 +245,12 @@ for d in districts:
     _ctxt="، ".join(f"{_cn.get(k,k)} ({n})" for k,n in _cc.most_common(5))
     _dintro=(f'{d["name_ar"]} أحد حيي مدينة المحلة الكبرى، مركز المحلة الكبرى، محافظة الغربية. '
              f'يضم الدليل {len(db)} نشاطاً مسجلاً فيه' + (f'، منها {_ctxt}' if _ctxt else '') + '.')
-    page = head(f'أنشطة وخدمات {d["name_ar"]} – مدينة المحلة الكبرى | دليل المحلة الكبرى',
-                _dintro[:300], 2, f'district/{d["id"]}/', noindex=not db)
+    _dtitle=(f'أنشطة وخدمات {d["name_ar"]} | دليل المحلة الكبرى' if "المحلة" in d["name_ar"]
+             else f'أنشطة وخدمات {d["name_ar"]} – مدينة المحلة الكبرى | دليل المحلة الكبرى')
+    _dmeta=meta_desc(f'{d["name_ar"]} بمدينة المحلة الكبرى، محافظة الغربية: {len(db)} نشاطاً مسجلاً في الدليل'
+                     + (f'، منها {_ctxt}' if _ctxt else '') +
+                     '. تصفح العناوين وأرقام الهواتف المنشورة وروابط التواصل والخدمات المحلية.')
+    page = head(_dtitle, _dmeta, 2, f'district/{d["id"]}/', noindex=not db)
     page += '<section class="ph"><div class="wrap">' + crumbs([("المدينة", ""), (d["name_ar"], "")], 2)
     page += f'<h1>{e(d["name_ar"])}</h1><p>{e(_dintro)}</p></div></section>'
     page += '<div class="wrap body"><div class="two"><div>' + kv([
@@ -227,7 +266,8 @@ for d in districts:
         page += f'<h2 class="prose">أنشطة مسجلة في {e(d["name_ar"])} ({len(db)})</h2><ul class="vl one">' + "".join(
             f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in db) + "</ul>"
     _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":d["name_ar"],"item":f'{BASE_URL}/district/{d["id"]}/'}]}
-    page += f'</div></div></div><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + foot(2)
+    _ild = (f'<script type="application/ld+json">{json.dumps(item_list("أنشطة " + d["name_ar"], db), ensure_ascii=False)}</script>' if db else "")
+    page += f'</div></div></div><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + _ild + foot(2)
     write(f'district/{d["id"]}/index.html', page)
 
 # ---------- /local-units/ + /local-unit/<id>/ ----------
