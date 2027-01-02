@@ -40,13 +40,14 @@ html,body{overflow-x:hidden}
 .hero{background:var(--deep);color:#fff;padding:56px 0 48px;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px}
 .hero h1{font-size:34px;margin:0 0 8px;line-height:1.35;font-weight:700}
 .hero p{margin:0 0 28px;color:#cfe3da;max-width:660px}
-.sbox{background:var(--bg);color:var(--ink);padding:12px;border-radius:var(--r);display:grid;grid-template-columns:1fr auto;gap:8px}
-.sbox label{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.sbox{background:var(--bg);color:var(--ink);padding:16px;border-radius:8px;display:grid;grid-template-columns:1fr auto;gap:10px}
+.sbox label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
 .fld{position:relative}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:9px 10px;min-height:44px;width:100%}
-.sbox .btn{align-self:end;min-height:44px;padding-inline:22px}
+.sbox input[type=search]{min-height:56px;padding:14px 16px;font-size:18px;line-height:1.5;border-radius:6px}
+.sbox .btn{align-self:end;min-height:56px;padding-inline:28px;font-size:17px;font-weight:600;border-radius:6px;justify-content:center}
 .sug{position:absolute;top:100%;inset-inline:0;background:var(--bg);border:1px solid var(--line);border-top:0;z-index:10;max-height:320px;overflow:auto;color:var(--ink)}
-.sug button{display:flex;width:100%;gap:10px;align-items:center;text-align:start;border:0;background:none;font:inherit;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.sug button{display:flex;width:100%;min-height:48px;gap:10px;align-items:center;text-align:start;border:0;background:none;font:inherit;padding:12px 14px;cursor:pointer;color:var(--ink)}
 .sug button:hover,.sug button[aria-selected=true]{background:var(--soft)}
 .sug small{color:var(--mute);margin-inline-start:auto}
 .hero .hint{margin-top:12px;font-size:14px;color:#cfe3da}
