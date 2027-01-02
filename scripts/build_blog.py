@@ -159,10 +159,10 @@ def valid_image(p):
  if not u or any(c in u for c in ' \t\r\n"\'<>'): return ""
  parts=urllib.parse.urlsplit(u)
  return u if parts.scheme=="https" and parts.netloc else ""
-def page(title,desc,depth,path,body,ld=None,image=""):
+def page(title,desc,depth,path,body,ld=None,image="",noindex=False):
  base="../"*depth
- return f"""<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="noai,noimageai">
+ return f"""<!DOCTYPE html><html lang="ar-EG" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><meta name="robots" content="noai,noimageai{",noindex,follow" if noindex else ""}">
 <meta property="og:type" content="{'article' if depth==2 else 'website'}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta property="og:image" content="{e(image or BASE+'/assets/images/og-ar.png')}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{e(image or BASE+'/assets/images/og-ar.png')}">
@@ -172,7 +172,7 @@ def page(title,desc,depth,path,body,ld=None,image=""):
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a><header class="hdr"><div class="wrap"><a class="logo" href="{base}">دليل المحلة الكبرى</a>
 <nav class="nav" aria-label="القائمة الرئيسية"><a href="{base}">الرئيسية</a><a href="{base}categories/">الأنشطة</a><a href="{base}villages/">القرى</a><a href="{base}local-units/">الوحدات</a><a href="{base}map/">الخريطة</a><a href="{base}browse/">تصفح وفلترة</a><a href="{base}add/">أضف نشاطك</a><a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a></nav>
 <div class="tools"><button class="btn" data-theme-toggle aria-pressed="false">الوضع الليلي</button></div></div></header>
-<main id="main">{body}</main><footer class="ftr"><div class="wrap"><p><a href="{base}about/">عن الدليل</a> · <a href="{base}blog/">المقالات</a> · <a href="{base}contact/">تواصل معنا</a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<main id="main">{body}</main><footer class="ftr"><div class="wrap"><p><a href="{base}about/">عن الدليل</a> · <a href="{base}blog/">المقالات</a> · <a href="{base}contact/">تواصل معنا</a></p><div class="base"><span>© {__import__("datetime").datetime.now().year} دليل المحلة الكبرى</span></div></div></footer>
 <script src="{base}assets/js/main.js" defer></script></body></html>"""
 def area_options():
  """City + every village as a real <select> choice, grouped by local unit.
@@ -266,6 +266,6 @@ def build():
    f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(display_date(p))}</p></div></section><article class="wrap body prose">{(f'<figure class="article-hero"><img src="{e(valid_image(p))}" alt="{e(p["title"])}"></figure>' if valid_image(p) else "")}{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld,valid_image(p)))
  suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read().replace("<!--AREA_OPTIONS-->",area_options())
  os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
- open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest))
+ open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest,noindex=True))
  print("blog built",len(posts)); return posts
 if __name__=="__main__": build()

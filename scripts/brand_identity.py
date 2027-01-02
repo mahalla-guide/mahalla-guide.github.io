@@ -52,10 +52,13 @@ def brand_html(content, rel):
         if 'class="brand-footer"' in text:
             return text
         logo = mark(prefix, 28, '')
-        for start in (f'<h3>{NAME}', f'<p>{NAME}', f'<span>© 2026 {NAME}'):
+        for start in (f'<h3>{NAME}', f'<p>{NAME}'):
             if start in text:
                 tag, label = start.split('>', 1)
                 return text.replace(start, tag + ' class="brand-footer">' + logo + label, 1)
+        m2 = re.search(r'<span>© \d{4} ' + re.escape(NAME), text)
+        if m2:
+            return text[:m2.start()] + '<span class="brand-footer">' + logo + text[m2.start()+len('<span>'):]
         return text
     content = re.sub(r'<footer\b.*?</footer>', footer, content, flags=re.S)
     if 'content="noai' not in content:

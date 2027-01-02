@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Build /add/index.html (submission page). Run after build_pages. Form fields live in data/forms.json,
 intake config in data/settings.json. Nothing is published from here: submissions only reach a reviewer."""
-import os
+import os, datetime
 from brand_identity import brand_html
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -9,7 +9,7 @@ BASE_URL = "https://www.daleelelmahalla.com"
 T = "أضف نشاطك إلى دليل المحلة الكبرى"
 D = "قدّم بيانات نشاطك ليراجعها الدليل. الحقول المعلّمة بـ * إلزامية حتى لا يتوقف نشر نشاطك بعد اعتماده. لا يُنشر أي نشاط قبل مراجعته واعتماده."
 page = f"""<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
+<html lang="ar-EG" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{T} | دليل المحلة الكبرى</title>
 <meta name="description" content="{D}">
@@ -42,7 +42,7 @@ page = f"""<!DOCTYPE html>
 <li>بيانات التواصل معك تبقى عند المراجع ولا تُعرض.</li></ul></aside>
 </div></div>
 </main>
-<footer class="ftr"><div class="wrap"><p><a href="../about/">عن الدليل</a> · <a href="../contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><p><a href="../about/">عن الدليل</a> · <a href="../contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© {datetime.datetime.now().year} دليل المحلة الكبرى</span></div></div></footer>
 <script src="../assets/js/main.js" defer></script><script src="../assets/js/form.js" defer></script>
 </body></html>
 """
