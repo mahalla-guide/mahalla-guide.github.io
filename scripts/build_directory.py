@@ -68,8 +68,8 @@ def whatsapp_url(v):
         digits = "20" + digits[1:]
     return f"https://wa.me/{digits}" if 10 <= len(digits) <= 15 else None
 
-BADGE = {"UNVERIFIED": '<span class="badge s">مصدر مفتوح — غير مؤكد رسمياً</span>',
-         "PUBLISHED": '<span class="badge v">منشور بمصدر معلن</span>',
+BADGE = {"UNVERIFIED": '<span class="badge s">قيد التحقق</span>',
+         "PUBLISHED": '<span class="badge v">منشور</span>',
          "VERIFIED": '<span class="badge v">مؤكد رسمياً</span>',
          "PENDING": '<span class="badge s">قيد المراجعة</span>',
          "INCOMPLETE": '<span class="badge s">بيانات ناقصة</span>'}
@@ -114,7 +114,7 @@ def foot(depth):
     base = "../" * depth
     return f"""</main>
 <footer class="ftr"><div class="wrap">
-<p>دليل المحلة الكبرى — بيانات بمصادر معلنة. <a href="{base}">الرئيسية</a> · <a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p>
+<p>دليل المحلة الكبرى — بيانات موثقة ومراجعة من إدارة الدليل. <a href="{base}">الرئيسية</a> · <a href="{base}blog/">المقالات</a><a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p>
 </div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>"""
@@ -194,7 +194,7 @@ for s in CATS:
     n = counts.get(s["slug"], 0)
     body = _activity_count(n) if n else "لا أنشطة بعد"
     cards.append(f'<div class="unit"><h3><a href="../category/{s["slug"]}/">{e(s["name_ar"])}</a></h3><p>{body}</p></div>')
-page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط بمصادر معلنة في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من {len(CATS)}.", 1, "categories/")
+page = head("دليل الأنشطة — القطاعات | دليل المحلة الكبرى", f"{len(B)} سجل نشاط في {sum(1 for s in CATS if counts.get(s['slug']))} قطاعاً من {len(CATS)} بمدينة المحلة الكبرى وقراها.", 1, "categories/")
 page += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), ("القطاعات", "")], 1)
 page += f'<h1>دليل الأنشطة</h1><p>{len(B)} سجلاً لأنشطة مدينة المحلة الكبرى وقراها، تُراجع قبل النشر.</p></div></section>'
 page += '<div class="wrap body"><div class="units">' + "".join(cards) + "</div></div>" + foot(1)

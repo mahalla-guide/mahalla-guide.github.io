@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Categories page cards: name + activity count only, like the homepage."""
-import pathlib, re
+import collections, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 build = (ROOT / "scripts/build_directory.py").read_text(encoding="utf-8")
@@ -22,6 +22,18 @@ for card in cards:
     assert re.search(
         r"<p>(<b>\d+</b> نشاطاً|<b>\d+</b> أنشطة|نشاطان|نشاط واحد|لا أنشطة بعد)</p>",
         card), card
-assert "<b>63</b> نشاطاً" in page  # السيارات والمواصلات
+# Each card count matches the published records for its sector (derived,
+# never hardcoded: counts grow with every approved activity).
+records = json.loads(
+    (ROOT / "data/businesses/records.json").read_text(encoding="utf-8"))["records"]
+expected = collections.Counter(r["category_slug"] for r in records)
+for card in cards:
+    slug = re.search(r'href="\.\./category/([^"]+)/"', card).group(1)
+    n = expected.get(slug, 0)
+    shown = (f"<b>{n}</b> نشاطاً" if n > 10 else
+             f"<b>{n}</b> أنشطة" if 3 <= n <= 10 else
+             "نشاطان" if n == 2 else
+             "نشاط واحد" if n == 1 else "لا أنشطة بعد")
+    assert f"<p>{shown}</p>" in card, (slug, n, card)
 
 print("test_categories_cards_simplify: OK")

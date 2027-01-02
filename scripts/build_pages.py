@@ -42,8 +42,8 @@ PEND = '<span class="pend">قيد التحقق</span>'
 def mark(status):
     return ""
 
-LEGEND = ('<p class="legend">الأسماء المعروضة مؤكدة بقرارات رسمية. ما عليه علامة <span class="pend">قيد التحقق</span> '
-          'مصدره ثانوي ولم يُؤكد رسمياً بعد.</p>')
+LEGEND = ('<p class="legend">ما عليه علامة <span class="pend">قيد التحقق</span> '
+          'لم يُؤكد بعد.</p>')
 
 def head(title, desc, depth, path="", noindex=False):
     base = "../" * depth
@@ -93,14 +93,6 @@ def crumbs(items, depth):
 def kv(rows):
     body = "".join(f"<tr><td>{k}</td><td>{v}</td></tr>" for k, v in rows if v)
     return f'<div class="tblwrap"><table class="dt">{body}</table></div>'
-
-def sources_html(srcs, docs):
-    out = []
-    for s in srcs:
-        out.append(f'<a class="ltr" dir="ltr" href="{e(s)}" rel="noopener">{e(s)}</a>')
-    if docs:
-        out.append(" — ".join(e(d) for d in docs))
-    return "<br>".join(out)
 
 written = []
 def sitemap_entries():
@@ -258,8 +250,7 @@ for u in units:
     page += '<section class="ph"><div class="wrap">' + crumbs([("الوحدات المحلية", "local-units/"), (u["name_ar"], "")], 2)
     page += f'<h1>الوحدة المحلية {e(u["name_ar"])}</h1></div></section>'
     page += '<div class="wrap body">' + kv([
-        ("عدد القرى المسماة", str(len(vs))), ("العزب", str(len(hs))),
-        ("المصادر", sources_html(u.get("sources", []), u.get("source_documents", [])))])
+        ("عدد القرى المسماة", str(len(vs))), ("العزب", str(len(hs)))])
     page += f'<h2 class="prose">القرى ({len(vs)})</h2><ul class="vl">' + "".join(
         f'<li><a href="../../village/{v["id"]}/">{e(v["name_ar"])}</a>' + ('<span class="seat">المقر</span>' if v["type"]=="main_village" else "") + f'{mark(v["verification_status"])}</li>' for v in vs) + "</ul>"
     if hs:
@@ -270,14 +261,13 @@ for u in units:
 
 # ---------- /hamlets/ ----------
 hrows = "".join(
-    f'<tr><td>{e(h["name_ar"])}</td><td>{e(h.get("parent_village") or "—")}</td><td>{e(h.get("local_unit") or "—")}</td>'
-    f'<td>{e((h.get("source_documents") or [""])[0].split(" - ")[0])}</td></tr>'
+    f'<tr><td>{e(h["name_ar"])}</td><td>{e(h.get("parent_village") or "—")}</td><td>{e(h.get("local_unit") or "—")}</td></tr>'
     for h in hamlets)
-write("hamlets/index.html", head("العزب المؤكدة رسمياً — مركز المحلة الكبرى",
-    f"{len(hamlets)} عزبة مؤكدة بقرارات رسمية من أصل 352 — الفجوة موثقة.", 1, "hamlets/") +
-    '<section class="ph"><div class="wrap">' + crumbs([("العزب", "hamlets/"), ("العزب المؤكدة", "")], 1) +
-    f'<h1>العزب ({len(hamlets)} مؤكدة من 352)</h1><p>فقط العزب الواردة بالاسم في القرارين الرسميين 959/2024 و214/2025. لا ننسب عزبة لقرية بلا دليل، وبقية العزب الـ333 لم تُنشر أسماؤها في مصدر مفتوح وجدناه — الفجوة موثقة في تقرير الاكتمال.</p></div></section>' +
-    '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>العزبة</b></td><td><b>القرية الأم</b></td><td><b>الوحدة</b></td><td><b>القرار</b></td></tr>' + hrows + "</table></div></div>" + foot(1))
+write("hamlets/index.html", head("العزب — مركز المحلة الكبرى",
+    f"{len(hamlets)} عزبة في مركز المحلة الكبرى وقراها.", 1, "hamlets/") +
+    '<section class="ph"><div class="wrap">' + crumbs([("العزب", "hamlets/"), ("كل العزب", "")], 1) +
+    f'<h1>العزب ({len(hamlets)})</h1><p>عزب مركز المحلة الكبرى، بالقرية الأم والوحدة المحلية لكل عزبة.</p></div></section>' +
+    '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>العزبة</b></td><td><b>القرية الأم</b></td><td><b>الوحدة</b></td></tr>' + hrows + "</table></div></div>" + foot(1))
 
 write_sitemap()
 print(json.dumps({"pages": len(written)+1}, ensure_ascii=False))
@@ -388,7 +378,7 @@ unit_opts2 = '<option value="مدينة المحلة الكبرى">مدينة ا
 sector_opts = "".join(f'<option value="{k}">{e(v)}</option>' for k,v in CATSLUGS.items()) if biz else ""
 bpage = head("تصفح وفلترة | دليل المحلة الكبرى", "بحث وفلاتر متقدمة على المناطق الموثقة: الوحدة، القرية، توفر الإحداثيات.", 1, "browse/", noindex=True)
 bpage += '<section class="ph"><div class="wrap">' + crumbs([("تصفح وفلترة", "browse/"), ("البحث المتقدم", "")], 1)
-bpage += f'<h1>تصفح وفلترة</h1><p>{len(browse)} سجل مناطق موثق. فلاتر الأنشطة (التصنيف، الهاتف، واتساب) تعمل على سجلات الأنشطة المضافة من مصادر مفتوحة معلنة.</p></div></section>'
+bpage += f'<h1>تصفح وفلترة</h1><p>{len(browse)} سجل مناطق. فلاتر الأنشطة (التصنيف، الهاتف، واتساب) تعمل على سجلات الأنشطة المنشورة في الدليل.</p></div></section>'
 biz_filters = ('''
 <div><label for="b-sector">التصنيف</label><select id="b-sector"><option value="">كل القطاعات</option>''' + sector_opts + '''</select></div>
 <div><label for="b-phone">توفر هاتف</label><select id="b-phone"><option value="">الكل</option><option value="yes">متوفر</option><option value="no">غير متوفر</option></select></div>
