@@ -208,7 +208,7 @@ page = f"""<!DOCTYPE html>
 <p>المدينة والقرى والعزب والخدمات والأنشطة المحلية في مكان واحد.</p>
 <style>#sel-unit+.cb .cb-input{{padding-inline-start:44px}}#sel-unit+.cb .cb-clear{{inset-inline-start:4px}}</style>
 <form class="sbox" role="search" onsubmit="return false">
-<div class="fld" data-search><label for="q">ابحث في مدينة المحلة الكبرى وقراها</label><input id="q" type="search" autocomplete="off" aria-describedby="q-help" placeholder="اسم قرية أو وحدة أو نشاط، مثل: بشبيش"><div class="sug" hidden></div></div>
+<div class="fld" data-search><label for="q">ابحث في مدينة المحلة الكبرى وقراها</label><input id="q" type="search" autocomplete="off" aria-describedby="q-help" placeholder="قولي بتدوّر على مين… وأنا أجيبهولك"><div class="sug" hidden></div></div>
 <div><label for="sel-unit">الوحدة المحلية</label><select id="sel-unit" data-combobox onchange="var t=document.getElementById(this.value);if(t)t.scrollIntoView({{behavior:'smooth'}})"><option value="city">مدينة المحلة الكبرى</option><option value="" selected>اختر الوحدة…</option>{"".join(f'<option value="u{u["id"]}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))}</select></div>
 <button class="btn pri" type="submit">بحث</button>
 </form>
