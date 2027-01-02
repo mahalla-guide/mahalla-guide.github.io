@@ -289,9 +289,9 @@ markers = [{"id": v["id"], "name": v["name_ar"], "lat": v["coordinates"]["lat"],
             "unit": v.get("local_unit"), "status": v["verification_status"]} for v in mmap]
 unit_opts = "".join(f'<option value="{e(u["name_ar"])}">{e(u["name_ar"])}</option>' for u in sorted(units, key=lambda x: x["id"]))
 map_page = head("الخريطة التفاعلية — قرى مركز المحلة الكبرى",
-    f"خريطة بـ{len(mmap)} قرية بإحداثيات موسومة المصدر، مع تصفية حسب الوحدة والاسم.", 1, "map/")
+    "استكشف مواقع القرى والأنشطة على الخريطة.", 1, "map/")
 map_page += '<section class="ph"><div class="wrap">' + crumbs([("الخريطة", "map/"), ("خريطة القرى", "")], 1)
-map_page += f'<h1>الخريطة التفاعلية</h1><p>{len(mmap)} قرية من 58 بإحداثيات Wikidata المعلنة (تقريبية). لا تُرسم حدود إدارية غير موثقة، وعند غياب إحداثيات قرية تُكتفى بصفحتها النصية.</p></div></section>'
+map_page += '<h1>الخريطة التفاعلية</h1><p>استكشف مواقع القرى والأنشطة على الخريطة.</p></div></section>'
 map_page += f'''<div class="wrap body">
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
 <div style="min-width:220px;flex:1"><label for="f-q">بحث باسم القرية</label><input id="f-q" type="search" autocomplete="off" placeholder="اكتب اسم القرية…"></div>
@@ -300,7 +300,6 @@ map_page += f'''<div class="wrap body">
 </div>
 <p class="sub" id="f-count" role="status" aria-live="polite"></p>
 <div id="map" style="height:560px" role="application" aria-label="خريطة قرى مركز المحلة الكبرى"></div>
-<p class="mapnote">الخلفية © OpenStreetMap contributors — العلامات: Wikidata (CC0). العلامة تقود إلى صفحة القرية.</p>
 </div>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>

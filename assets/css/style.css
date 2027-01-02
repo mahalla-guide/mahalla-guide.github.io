@@ -79,6 +79,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:
 .unit li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .unit li:last-child{border:0}
 .unit .cnt{font-size:12px;color:var(--mute)}
+.unit>p{margin:0;padding:12px 16px}
 /* badges */
 .badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:var(--r);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .badge.v{color:var(--ok);border-color:var(--ok)}
