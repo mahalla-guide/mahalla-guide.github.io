@@ -217997,7 +217997,7 @@
     {
       "id": "b90860",
       "slug": "b90860",
-      "name_ar": "عيادة",
+      "name_ar": "عيادة الدكتور أشرف عبد العظيم — استشاري أمراض النساء والتوليد",
       "name_en": null,
       "name_popular": null,
       "description": "استشاري امراص النساء والتوليد والحقن المجهري\nوجراحات اورام الرحم والمبايض وجراحات المناظير",
@@ -218032,13 +218032,24 @@
           "url": "https://www.daleelelmahalla.com/add/",
           "license": null,
           "source_last_modified": "2027-01-02"
+        },
+        {
+          "name": "تعديل إداري من لوحة تحكم الدليل",
+          "url": "https://www.daleelelmahalla.com/admin/",
+          "license": null,
+          "source_last_modified": "2027-01-02"
         }
       ],
       "contribution_id": "MG-20270102-RAUVC",
       "phone_consent": true,
       "data_extracted_at": "2027-01-02",
       "last_reviewed": "2027-01-02",
-      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً.",
+      "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90860-myen4rf1-zulzht.jpg",
+      "admin_override": {
+        "action": "edit",
+        "updated_at": "2027-01-02"
+      }
     }
   ]
 }

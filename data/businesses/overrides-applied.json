@@ -928,6 +928,32 @@
       "note": null,
       "updated_by": "yusuffezzat.wedding3@gmail.com",
       "updated_at": "2026-12-31T14:38:51.655+00:00"
+    },
+    {
+      "business_id": "b90860",
+      "action": "edit",
+      "fields": {
+        "contact": {
+          "phone": "01068855746",
+          "website": null,
+          "facebook": "https://www.facebook.com/d.ashrf.bd.al.zym"
+        },
+        "name_ar": "عيادة الدكتور أشرف عبد العظيم — استشاري أمراض النساء والتوليد",
+        "location": {
+          "area_type": "city",
+          "village_id": null,
+          "address_text": "محله البرج طريق الزراعه القديمه بجوار مطعم ابو سعده للمشويات وتعاون غزل المحله"
+        },
+        "image_url": "https://icpqzsemkqnelijqzllh.supabase.co/storage/v1/object/public/business-images/b90860-myen4rf1-zulzht.jpg",
+        "specialty": "الأطباء",
+        "description": "استشاري امراص النساء والتوليد والحقن المجهري\nوجراحات اورام الرحم والمبايض وجراحات المناظير",
+        "category_slug": "health-medical",
+        "phone_consent": true,
+        "working_hours": null
+      },
+      "note": null,
+      "updated_by": "yusuffezzat.wedding3@gmail.com",
+      "updated_at": "2027-01-02T16:33:10.258+00:00"
     }
   ],
   "originals": {
@@ -3226,6 +3252,52 @@
       "phone_consent": false,
       "data_extracted_at": "2026-12-31",
       "last_reviewed": "2026-12-31",
+      "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
+    },
+    "b90860": {
+      "id": "b90860",
+      "slug": "b90860",
+      "name_ar": "عيادة",
+      "name_en": null,
+      "name_popular": null,
+      "description": "استشاري امراص النساء والتوليد والحقن المجهري\nوجراحات اورام الرحم والمبايض وجراحات المناظير",
+      "category_slug": "health-medical",
+      "subcategory_slug": "doctors",
+      "specialty": "الأطباء",
+      "location": {
+        "area_type": "city",
+        "city": "المحلة الكبرى",
+        "village_id": null,
+        "hamlet_id": null,
+        "district_id": null,
+        "local_unit_id": null,
+        "neighborhood": null,
+        "street": null,
+        "address_text": "محله البرج طريق الزراعه القديمه بجوار مطعم ابو سعده للمشويات وتعاون غزل المحله",
+        "coordinates": null,
+        "google_maps_url": null
+      },
+      "contact": {
+        "phone": "01068855746",
+        "whatsapp": null,
+        "website": null,
+        "facebook": "https://www.facebook.com/d.ashrf.bd.al.zym"
+      },
+      "working_hours": null,
+      "services": [],
+      "verification_status": "PUBLISHED",
+      "sources": [
+        {
+          "name": "مساهمة صاحب النشاط عبر نموذج الدليل — طلب MG-20270102-RAUVC",
+          "url": "https://www.daleelelmahalla.com/add/",
+          "license": null,
+          "source_last_modified": "2027-01-02"
+        }
+      ],
+      "contribution_id": "MG-20270102-RAUVC",
+      "phone_consent": true,
+      "data_extracted_at": "2027-01-02",
+      "last_reviewed": "2027-01-02",
       "notes": "منشور بمصدر معلن (مساهمة صاحب النشاط بعد مراجعة واعتماد) — غير مؤكد رسمياً."
     }
   }
