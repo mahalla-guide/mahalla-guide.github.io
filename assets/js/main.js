@@ -96,7 +96,7 @@
     var count = document.createElement("span");
     count.setAttribute("data-fav-count", "");
     a.appendChild(count);
-    nav.appendChild(a);
+    nav.insertBefore(a, nav.querySelector(".nav-more"));
   }
 
   var path = location.pathname;
