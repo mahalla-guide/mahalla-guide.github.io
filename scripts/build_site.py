@@ -157,23 +157,39 @@ share_section = (
 
 ld = {
     "@context": "https://schema.org", "@type": "WebSite",
-    "name": "دليل المحلة الكبرى", "inLanguage": "ar",
+    "@id": BASE_URL + "/#website", "url": BASE_URL + "/",
+    "name": "دليل المحلة الكبرى",
+    "alternateName": ["دليل المحلة", "Mahalla El-Kubra Guide"],
+    "inLanguage": "ar-EG",
     "about": {"@type": "City", "name": "المحلة الكبرى",
+              "geo": {"@type": "GeoCoordinates", "latitude": city["coordinates"]["lat"], "longitude": city["coordinates"]["lon"]},
               "containedInPlace": {"@type": "AdministrativeArea", "name": "محافظة الغربية، مصر"}},
+    "publisher": {"@type": "Organization", "@id": BASE_URL + "/#organization",
+                  "name": "دليل المحلة الكبرى", "url": BASE_URL + "/",
+                  "email": "info@daleelelmahalla.com",
+                  "logo": BASE_URL + "/assets/images/logo-icon.png",
+                  "areaServed": {"@type": "City", "name": "المحلة الكبرى"}},
+    "potentialAction": {"@type": "SearchAction",
+                        "target": {"@type": "EntryPoint", "urlTemplate": BASE_URL + "/browse/?q={search_term_string}"},
+                        "query-input": "required name=search_term_string"},
 }
 
 page = f"""<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar-EG" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل المحلة الكبرى | المدينة والقرى والخدمات في مكان واحد</title>
-<meta name="description" content="دليل المحلة الكبرى: الوحدات المحلية والقرى والعزب والخدمات والأنشطة المحلية، ببيانات موثقة المصادر وحالات تحقق معلنة.">
+<meta name="description" content="دليل المحلة الكبرى لمدينة المحلة وقرى المركز بمحافظة الغربية: أرقام وعناوين المحلات والمطاعم والعيادات والصيدليات والخدمات والأنشطة في مكان واحد.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="دليل المحلة الكبرى">
-<meta property="og:description" content="المدينة والقرى والخدمات في مكان واحد — بيانات موثقة المصادر.">
+<meta property="og:description" content="أرقام وعناوين المحلات والمطاعم والعيادات والخدمات في مدينة المحلة الكبرى وقرى المركز.">
 <meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="دليل المحلة الكبرى"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{BASE_URL}/">
+<link rel="alternate" hreflang="ar-eg" href="{BASE_URL}/">
+<link rel="alternate" hreflang="x-default" href="{BASE_URL}/">
+<meta name="geo.region" content="EG-GH">
+<meta name="geo.placename" content="المحلة الكبرى، محافظة الغربية، مصر">
 <meta property="og:url" content="{BASE_URL}/">
 <meta property="og:image" content="{BASE_URL}/assets/images/og-ar.png">
 <meta property="og:image:width" content="1200">
@@ -267,7 +283,7 @@ page = f"""<!DOCTYPE html>
 
 <footer class="ftr"><div class="wrap">
 <div class="grid">
-<div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية موثقة المصادر، بلا تقييمات ولا مراجعات.</p></div>
+<div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية، بلا تقييمات ولا مراجعات.</p></div>
 <div><h3>الأقسام</h3><ul><li><a href="#city">المدينة والمركز</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
 <a href="browse/">تصفح وفلترة</a>
 <a href="add/">أضف نشاطك</a></li><li><a href="blog/">المقالات</a>
