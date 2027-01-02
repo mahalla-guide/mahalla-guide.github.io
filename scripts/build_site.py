@@ -280,10 +280,7 @@ page = f"""<!DOCTYPE html>
 <footer class="ftr"><div class="wrap">
 <div class="grid">
 <div><h3>دليل المحلة الكبرى</h3><p>مرجع رقمي محلي للمدينة والقرى: خدمات وأنشطة ومعلومات محلية، بلا تقييمات ولا مراجعات.</p></div>
-<div><h3>الأقسام</h3><ul><li><a href="#city">المدينة والمركز</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a>
-<a href="browse/">تصفح وفلترة</a>
-<a href="add/">أضف نشاطك</a></li><li><a href="about/">عن الدليل</a> · <a href="blog/">المقالات</a>
-<a href="contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></li></ul></div>
+<div><h3>الأقسام</h3><ul><li><a href="#city">المدينة والمركز</a></li><li><a href="#categories">القطاعات</a></li><li><a href="map/">الخريطة</a></li><li><a href="browse/">تصفح وفلترة</a></li><li><a href="add/">أضف نشاطك</a></li><li><a href="about/">عن الدليل</a></li><li><a href="blog/">المقالات</a></li><li><a href="contact/">تواصل معنا</a></li><li><a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></li></ul></div>
 </div>
 <div class="base"><span>© {TODAY[:4]} دليل المحلة الكبرى</span></div>
 </div></footer>
