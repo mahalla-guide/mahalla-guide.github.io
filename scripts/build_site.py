@@ -254,7 +254,7 @@ page = f"""<!DOCTYPE html>
 
 <section class="sec" id="units"><div class="wrap">
 <h2>الوحدات المحلية وقرى مركز المحلة الكبرى</h2>
-<p class="sub">{len(units)} وحدة محلية، {len(villages)} قرية مسماة. التفاصيل والمصادر في صفحات القرى.</p>
+<p class="sub">{len(units)} وحدة محلية، {len(villages)} قرية مسماة.</p>
 <div class="units">{"".join(unit_cards)}</div>
 </div></section>
 
