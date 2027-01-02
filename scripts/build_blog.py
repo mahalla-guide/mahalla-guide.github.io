@@ -250,6 +250,20 @@ def share_html(p):
   f'<button class="btn" type="button" data-caption="{e(caption)}" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.caption).then(()=>this.textContent=\'تم نسخ الكابشن ✓\')">نسخ الكابشن والرابط</button></div>'
   f'<p style="margin:.6rem 0 0" class="mute">اضغط «مشاركة الآن» ليظهر الكابشن تلقائياً في تطبيقك. فيسبوك ولينكدإن قد لا يعرضان النص الجاهز، فعند الضغط عليهما يُنسخ الكابشن لتلصقه فوق الرابط.</p></section>')
 
+POPULAR_SECTORS=(("food-restaurants","مطاعم المحلة الكبرى"),
+ ("health-medical","عيادات وصيدليات المحلة الكبرى"),
+ ("trade-shopping","محلات وأرقام المحلة الكبرى"),
+ ("industry-factories","مصانع المحلة الكبرى"))
+def popular_search_html(depth):
+ """«بحث شائع في المحلة الكبرى» sector links (internal linking):
+ the four most-searched sectors plus all activities, on /blog/ and
+ at the end of every article. Same anchors as /about/ and
+ /categories/; article text itself is untouched."""
+ base="../"*depth
+ lis="".join(f'<li><a href="{base}category/{slug}/">{label}</a></li>'
+             for slug,label in POPULAR_SECTORS)
+ lis+=f'<li><a href="{base}categories/">كل أنشطة وخدمات المحلة الكبرى وقراها</a></li>'
+ return f'<section aria-label="بحث شائع في المحلة الكبرى"><h2>بحث شائع في المحلة الكبرى</h2><ul class="vl">{lis}</ul></section>'
 def build():
  posts=apply_title_overrides([dict(p) for p in sync() if p.get("status","published")=="published" and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*",p.get("slug",""))])
  blog=os.path.join(ROOT,"blog"); os.makedirs(blog,exist_ok=True)
@@ -258,7 +272,7 @@ def build():
   if os.path.isdir(os.path.join(blog,name)) and name not in keep: shutil.rmtree(os.path.join(blog,name))
  cards="".join(f'<article class="card">{(f'<a href="{p["slug"]}/"><img class="blog-card-img" src="{e(valid_image(p))}" alt="{e(p["title"])}" loading="lazy"></a>' if valid_image(p) else "")}<h2><a href="{p["slug"]}/">{e(p["title"])}</a></h2><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(display_date(p))}</p></article>' for p in posts) or "<p>لا مقالات منشورة بعد.</p>"
  open(os.path.join(blog,"index.html"),"w",encoding="utf-8").write(page("مقالات دليل المحلة الكبرى","مقالات وأدلة محلية عن المحلة الكبرى والقرى والخدمات والأنشطة.",1,"blog/",
-  f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p><p><a class="btn pri" href="suggest/">اقترح مقالاً</a></p></div></section><div class="wrap body">{cards}</div>'))
+  f'<section class="ph"><div class="wrap"><h1>مقالات دليل المحلة الكبرى</h1><p>أدلة محلية عملية للمدينة والمركز والقرى.</p><p><a class="btn pri" href="suggest/">اقترح مقالاً</a></p></div></section><div class="wrap body">{cards}{popular_search_html(1)}</div>'))
  for p in posts:
   paras=render_body(link_home_in_body(p))
   ld={"@context":"https://schema.org","@type":"Article","headline":p["title"],"description":p.get("excerpt",""),"datePublished":p.get("published_at"),"dateModified":p.get("updated_at") or p.get("published_at"),"inLanguage":"ar-EG","mainEntityOfPage":f'{BASE}/blog/{p["slug"]}/',"publisher":{"@type":"Organization","@id":BASE+"/#organization","name":"دليل المحلة الكبرى","url":BASE+"/"}}
@@ -272,7 +286,7 @@ def build():
    {"@type":"ListItem","position":3,"name":p["title"],"item":f'{BASE}/blog/{p["slug"]}/'}]}]
   d=os.path.join(blog,p["slug"]); os.makedirs(d,exist_ok=True)
   open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(page(p["title"],"مقال من دليل المحلة الكبرى: "+(p.get("excerpt") or p["title"]),2,f'blog/{p["slug"]}/',
-   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(display_date(p))}</p></div></section><article class="wrap body prose">{(f'<figure class="article-hero"><img src="{e(valid_image(p))}" alt="{e(p["title"])}"></figure>' if valid_image(p) else "")}{paras}{share_html(p)}<p><a href="../../categories/">تصفح أنشطة وخدمات المحلة الكبرى</a></p></article>',ld,valid_image(p)))
+   f'<section class="ph"><div class="wrap"><ol class="crumbs"><li><a href="../../">الرئيسية</a></li><li><a href="../">المقالات</a></li><li>{e(p["title"])}</li></ol><h1>{e(p["title"])}</h1><p>{e(p.get("excerpt") or "")}</p><p class="mute">{e(display_date(p))}</p></div></section><article class="wrap body prose">{(f'<figure class="article-hero"><img src="{e(valid_image(p))}" alt="{e(p["title"])}"></figure>' if valid_image(p) else "")}{paras}{share_html(p)}{popular_search_html(2)}</article>',ld,valid_image(p)))
  suggest=open(os.path.join(ROOT,"scripts/blog_suggest.html"),encoding="utf-8").read().replace("<!--AREA_OPTIONS-->",area_options())
  os.makedirs(os.path.join(blog,"suggest"),exist_ok=True)
  open(os.path.join(blog,"suggest","index.html"),"w",encoding="utf-8").write(page("اقترح مقالاً | دليل المحلة الكبرى","اقترح مقالاً محلياً لدليل المحلة الكبرى للمراجعة من الإدارة.",2,"blog/suggest/",suggest,noindex=True))

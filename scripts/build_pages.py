@@ -45,18 +45,38 @@ e = html.escape
 # same computation here so district/village pages link to exactly those pages.
 COMBOS = sector_content.combos(biz)
 CAT_NAMES = {c["slug"]: c["name_ar"] for c in load("data/categories/categories.json")}
-def sector_area_links(kind, aid, depth):
+def sector_area_links(kind, aid, depth, records=()):
+    """Sector links for an area page (village/district).
+
+    Every sector actually present in the area gets one link: to its
+    sector x area page when that page exists (COMBOS, >=8 records),
+    otherwise to the sector page itself. Before this, areas whose
+    sectors all fell under the combo threshold (e.g. a village with
+    12 activities spread over 8 sectors) had no sector links at all.
+    The badge is the sector's record count inside this area.
+    """
     base = "../" * depth
-    items = sorted(
-        ((slug, rs) for (slug, k, a), rs in COMBOS.items() if k == kind and a == aid),
-        key=lambda x: -len(x[1]))
-    if not items:
+    counts = {}
+    for r in records:
+        slug = r.get("category_slug")
+        if slug:
+            counts[slug] = counts.get(slug, 0) + 1
+    if not counts:  # fall back to combo pages only (no records passed)
+        counts = {slug: len(rs) for (slug, k, a), rs in COMBOS.items()
+                  if k == kind and a == aid}
+    if not counts:
         return ""
-    lis = "".join(
-        f'<li><a href="{base}category/{slug}/{aid}/">'
-        f'{e(sector_content.combo_title(slug, CAT_NAMES.get(slug, slug), kind, aid, V))}</a>'
-        f'<span class="seat">{len(rs)}</span></li>'
-        for slug, rs in items)
+    lis = ""
+    for slug, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])):
+        if (slug, kind, aid) in COMBOS:
+            href = f"{base}category/{slug}/{aid}/"
+            label = sector_content.combo_title(
+                slug, CAT_NAMES.get(slug, slug), kind, aid, V)
+        else:
+            href = f"{base}category/{slug}/"
+            label = CAT_NAMES.get(slug, slug)
+        lis += (f'<li><a href="{href}">{e(label)}</a>'
+                f'<span class="seat">{n}</span></li>')
     return f'<h2 class="prose">القطاعات في هذه المنطقة</h2><ul class="vl">{lis}</ul>'
 U = {u["id"]: u for u in units}
 UBYNAME = {u["name_ar"]: u for u in units}
@@ -263,7 +283,7 @@ for v in villages:
         page += f'<h2 class="prose">أنشطة مسجلة في {e(v["name_ar"])} ({len(vb)})</h2><ul class="vl one">' + "".join(
             f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in vb) + "</ul>"
         page += ''
-    page += sector_area_links("village", v["id"], 2)
+    page += sector_area_links("village", v["id"], 2, vb)
     _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":"القرى","item":BASE_URL+"/villages/"},{"@type":"ListItem","position":3,"name":v["name_ar"],"item":f'{BASE_URL}/village/{v["id"]}/'}]}
     _ild = (f'<script type="application/ld+json">{json.dumps(item_list("أنشطة " + v["name_ar"], vb), ensure_ascii=False)}</script>' if vb else "")
     page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + _ild + foot(2)
@@ -299,7 +319,7 @@ for d in districts:
     if db:
         page += f'<h2 class="prose">أنشطة مسجلة في {e(d["name_ar"])} ({len(db)})</h2><ul class="vl one">' + "".join(
             f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in db) + "</ul>"
-    page += sector_area_links("district", d["id"], 2)
+    page += sector_area_links("district", d["id"], 2, db)
     _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":d["name_ar"],"item":f'{BASE_URL}/district/{d["id"]}/'}]}
     _ild = (f'<script type="application/ld+json">{json.dumps(item_list("أنشطة " + d["name_ar"], db), ensure_ascii=False)}</script>' if db else "")
     page += f'</div></div></div><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + _ild + foot(2)
