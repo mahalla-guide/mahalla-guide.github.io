@@ -44,21 +44,64 @@
 </div>
 <script>
 (function(){var q=new URLSearchParams(location.search);var code=(q.get('activity')||'').trim();var name=(q.get('name')||'').trim();
-if(!code&&!name)return;var box=document.getElementById('activity-complete');if(!box)return;
-var h=document.createElement('h2');h.textContent='تكملة بيانات نشاطك';
-var p=document.createElement('p');p.textContent='أنت بتكمل بيانات: '+(name||code)+(code?' ('+code+')':'')+'. ابعتلنا مواعيد العمل أو صورة أو منيو أو أي تصحيح، وهنراجعه قبل النشر.';
-var subject='تكملة بيانات نشاط: '+(name||code)+(code?' ('+code+')':'');
-var body='السلام عليكم،
-أنا صاحب نشاط: '+(name||code)+(code?' ('+code+')':'')+'
-رابط الصفحة: https://www.daleelelmahalla.com/business/'+code+'/
-البيانات اللي عايز أضيفها أو أصححها:
-- مواعيد العمل:
-- صورة / منيو (مرفقة):
-- تصحيحات أخرى:
-';
-var a=document.createElement('a');a.className='btn pri';a.textContent='ابعت البيانات بالإيميل';
-a.href='mailto:info@daleelelmahalla.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-var p2=document.createElement('p');p2.appendChild(a);box.appendChild(h);box.appendChild(p);box.appendChild(p2);box.hidden=false;})();
+if(!/^b[0-9]{5}$/.test(code))return;var box=document.getElementById('activity-complete');if(!box)return;
+function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e}
+box.appendChild(el('h2',null,'تكملة بيانات نشاطك'));
+box.appendChild(el('p',null,'أنت بتكمل بيانات نشاط موجود أصلاً في الدليل، فمش هيتعمل نشاط جديد ولا تكرار. الطلب يوصل لإدارة الدليل مرتبطاً بالنشاط، ويتراجع قبل أي نشر.'));
+var form=el('form',{novalidate:''});
+var honey=el('input',{type:'text',tabindex:'-1',autocomplete:'off','aria-hidden':'true',style:'position:absolute;inset-inline-start:-9999px;width:1px;height:1px;opacity:0'});form.appendChild(honey);
+function field(label,input,help){var w=el('div',{style:'margin-bottom:16px'});var id='upd-'+Math.random().toString(36).slice(2,8);input.id=id;
+w.appendChild(el('label',{'for':id,style:'display:block;font-size:14px;margin-bottom:2px'},label));w.appendChild(input);
+if(help)w.appendChild(el('div',{style:'font-size:12px;color:var(--mute)'},help));
+var err=el('div',{role:'alert',style:'color:var(--bad);font-size:13px'});w.appendChild(err);form.appendChild(w);return{input:input,err:err}}
+var inpStyle='width:100%;font:inherit;border:1px solid var(--line);border-radius:4px;padding:9px 10px;background:var(--bg);color:var(--ink)';
+var fName=field('اسم النشاط',el('input',{type:'text',readonly:'',value:name||code,style:inpStyle}));
+var fCode=field('كود النشاط',el('input',{type:'text',readonly:'',value:code,dir:'ltr',style:inpStyle}));
+var fSender=field('اسمك *',el('input',{type:'text',style:inpStyle,maxlength:'80'}));
+var fContact=field('وسيلة تواصل معك (هاتف أو بريد) *',el('input',{type:'text',style:inpStyle,maxlength:'80'}),'للمراجعة فقط، ولا تُعرض للزوار.');
+var fHours=field('مواعيد العمل',el('input',{type:'text',style:inpStyle,maxlength:'300',placeholder:'مثال: يومياً من 9 صباحاً إلى 11 مساءً'}));
+var fDesc=field('وصف أو تصحيحات',el('textarea',{rows:'4',style:inpStyle,maxlength:'3000'}));
+var fImg=field('رابط صورة أو منيو (اختياري)',el('input',{type:'url',dir:'ltr',style:inpStyle,maxlength:'500',placeholder:'https://'}),'رابط صورة أو منيو منشور، وهنراجعه قبل النشر.');
+var chkWrap=el('div',{style:'margin-bottom:16px'});var chk=el('input',{type:'checkbox',style:'width:auto;min-height:0;margin-inline-end:8px'});
+var chkLbl=el('label',{style:'display:flex;align-items:flex-start'});chkLbl.appendChild(chk);
+chkLbl.appendChild(el('span',null,'أقر بأن لي صلة بهذا النشاط وأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها *'));
+chkWrap.appendChild(chkLbl);var chkErr=el('div',{role:'alert',style:'color:var(--bad);font-size:13px'});chkWrap.appendChild(chkErr);form.appendChild(chkWrap);
+var btn=el('button',{type:'submit','class':'btn pri'},'إرسال طلب التكملة');form.appendChild(btn);
+var st=el('p',{'aria-live':'polite',style:'margin-top:12px'});form.appendChild(st);box.appendChild(form);box.hidden=false;
+var pendingRef=null;
+form.addEventListener('submit',function(ev){ev.preventDefault();st.textContent='';st.className='';
+function bad(f,m){f.err.textContent=m;return m?1:0}
+var n=0;n+=bad(fSender,fSender.input.value.trim().length<2?'هذا الحقل مطلوب':'');
+var cv=fContact.input.value.trim();n+=bad(fContact,/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(cv)||/^\+?[\d\s\-()]{7,20}$/.test(cv)?'':'أدخل هاتفاً أو بريداً صحيحاً');
+var hv=fHours.input.value.trim(),dv=fDesc.input.value.trim(),iv=fImg.input.value.trim();
+n+=bad(fDesc,hv||dv||iv?'':'اكتب مواعيد العمل أو وصفاً/تصحيحاً أو رابط صورة/منيو');
+n+=bad(fImg,!iv||/^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(iv)?'':'أدخل رابطاً صحيحاً يبدأ بـ http');
+chkErr.textContent=chk.checked?'':'الإقرار مطلوب';if(!chk.checked)n++;
+if(n){st.className='notice';st.textContent='صحّح الحقول المحددة ثم أعد المحاولة.';return}
+if(honey.value){st.textContent='تم استلام طلبك.';return}
+var last=0;try{last=+(localStorage.getItem('mg-last-update')||0)}catch(e){}
+if(Date.now()-last<30000){st.className='notice';st.textContent='انتظر قليلاً قبل إرسال طلب آخر.';return}
+if(!pendingRef)pendingRef='MG-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
+var body={'رقم الطلب':pendingRef,'نوع الطلب':'تكملة بيانات نشاط','كود النشاط':code,'اسم النشاط':name||code,
+'رابط صفحة النشاط':'https://www.daleelelmahalla.com/business/'+code+'/',
+'اسمك':fSender.input.value.trim(),'وسيلة تواصل معك (هاتف أو بريد)':cv,
+'أقر بأن لي صلة بهذا النشاط وأن البيانات صحيحة، وأعلم أنها لا تُنشر قبل مراجعتها':'نعم',
+'وقت الإرسال':new Date().toISOString(),'الصفحة':location.href.split('?')[0]};
+if(hv)body['مواعيد العمل']=hv;if(dv)body['وصف أو تصحيحات']=dv;if(iv)body['رابط صورة أو منيو']=iv;
+btn.disabled=true;btn.textContent='جارٍ الإرسال…';
+fetch('../data/settings.json').then(function(r){return r.json()}).then(function(cfg){var c=cfg.intake||{};
+if(c.provider!=='supabase'||!c.supabase_url||!c.supabase_anon_key)throw new Error('off');
+return fetch(c.supabase_url.replace(/\/$/,'')+'/rest/v1/rpc/submit_activity_update',{method:'POST',
+headers:{'Content-Type':'application/json','Accept':'application/json',apikey:c.supabase_anon_key,Authorization:'Bearer '+c.supabase_anon_key},
+body:JSON.stringify({p_payload:body})})}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){
+if(!r.ok||j.ok!==true||!j.request_no)throw new Error(r.status);return j})}).then(function(j){
+try{localStorage.setItem('mg-last-update',String(Date.now()))}catch(e){}
+form.hidden=true;var done=el('div',{role:'status'});
+done.appendChild(el('h3',null,j.duplicate?'طلبك ده وصل قبل كده':'تم استلام طلبك'));
+done.appendChild(el('p',null,'رقم الطلب: '+j.request_no+' — مرتبط بنشاط '+(name||code)+' ('+code+') وقيد المراجعة. مش هيتنشر أي تعديل قبل مراجعة إدارة الدليل.'));
+box.appendChild(done);done.scrollIntoView({behavior:'smooth',block:'start'});
+}).catch(function(){btn.disabled=false;btn.textContent='إرسال طلب التكملة';st.className='notice';st.setAttribute('role','alert');
+st.textContent='نعتذر، خدمة استقبال الطلبات غير متاحة مؤقتاً. يرجى المحاولة مرة أخرى لاحقاً.'})});})();
 </script></main>
 <footer class="ftr"><div class="wrap"><p><a href="../about/">عن الدليل</a> · <a href="../blog/">المقالات</a> · <a href="../contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span class="brand-footer"><img class="brand-mark" src="../assets/images/logo-mark.webp" width="28" height="28" alt="">© 2027 دليل المحلة الكبرى</span></div></div></footer>
 <script src="../assets/js/main.js" defer></script>
