@@ -172,7 +172,7 @@ ld = {
                   "logo": BASE_URL + "/assets/images/logo-icon.png",
                   "areaServed": [{"@type": "City", "name": "المحلة الكبرى"},
                                  {"@type": "AdministrativeArea", "name": "مركز المحلة الكبرى، محافظة الغربية، مصر"}],
-                  "sameAs": ["https://www.facebook.com/daleelelmahalla", "https://github.com/mahalla-guide/mahalla-guide.github.io"]},
+                  "sameAs": ["https://www.facebook.com/daleelelmahalla"]},
     "potentialAction": {"@type": "SearchAction",
                         "target": {"@type": "EntryPoint", "urlTemplate": BASE_URL + "/browse/?q={search_term_string}"},
                         "query-input": "required name=search_term_string"},

@@ -546,7 +546,7 @@ _org_ld = {"@context": "https://schema.org", "@graph": [
      "logo": BASE_URL + "/assets/images/logo-icon.png",
      "areaServed": [{"@type": "City", "name": "المحلة الكبرى"},
                     {"@type": "AdministrativeArea", "name": "مركز المحلة الكبرى، محافظة الغربية، مصر"}],
-     "sameAs": ["https://www.facebook.com/daleelelmahalla", "https://github.com/mahalla-guide/mahalla-guide.github.io"]},
+     "sameAs": ["https://www.facebook.com/daleelelmahalla"]},
     {"@type": "WebSite", "@id": BASE_URL + "/#website", "url": BASE_URL + "/",
      "name": "دليل المحلة الكبرى",
      "alternateName": ["دليل المحلة", "Mahalla El-Kubra Guide"],
@@ -578,7 +578,6 @@ about += ('<div class="wrap body prose">'
     '<li><a href="../category/health-medical/">عيادات وصيدليات المحلة الكبرى</a></li>'
     '<li><a href="../category/trade-shopping/">محلات وأرقام المحلة الكبرى</a></li>'
     '<li><a href="../categories/">كل أنشطة وخدمات المحلة الكبرى وقراها</a></li></ul>'
-    '<p>المستودع الرسمي للموقع: <a href="https://github.com/mahalla-guide/mahalla-guide.github.io" target="_blank" rel="noopener noreferrer"><span dir="ltr">github.com/mahalla-guide/mahalla-guide.github.io</span></a></p>'
     '</div>')
 about += '<script type="application/ld+json">' + json.dumps(_org_ld, ensure_ascii=False) + '</script>'
 about += foot(1)
