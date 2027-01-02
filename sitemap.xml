@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.daleelelmahalla.com/</loc></url>
+  <url><loc>https://www.daleelelmahalla.com/about/</loc></url>
   <url><loc>https://www.daleelelmahalla.com/blog/</loc></url>
   <url><loc>https://www.daleelelmahalla.com/blog/daleel-el-mahalla-city-and-villages/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/blog/daleel-el-mahalla-shops-clinics-restaurants/</loc><lastmod>2026-12-31</lastmod></url>
@@ -3398,17 +3399,46 @@
   <url><loc>https://www.daleelelmahalla.com/categories/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/agriculture-livestock/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/automotive-transport/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/automotive-transport/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/automotive-transport/n002/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/education/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/education/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/education/n002/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/education/v010/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/events-entertainment/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/events-entertainment/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/events-entertainment/n002/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/events-entertainment/v007/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/financial-services/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/food-restaurants/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/food-restaurants/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/food-restaurants/n002/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/food-restaurants/v010/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/health-medical/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/health-medical/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/health-medical/n002/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/health-medical/v010/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/industry-factories/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/industry-factories/n002/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/maintenance-crafts/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/maintenance-crafts/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/maintenance-crafts/n002/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/professional-services/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/professional-services/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/professional-services/n002/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/professional-services/v010/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/public-services/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/public-services/n001/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/public-services/n002/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/public-services/v005/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/public-services/v010/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/public-services/v049/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/textiles-fabrics/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/category/trade-shopping/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/trade-shopping/n001/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/trade-shopping/n002/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/trade-shopping/v007/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://www.daleelelmahalla.com/category/trade-shopping/v010/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/contact/</loc></url>
   <url><loc>https://www.daleelelmahalla.com/district/n001/</loc></url>
   <url><loc>https://www.daleelelmahalla.com/district/n002/</loc></url>
@@ -3490,5 +3520,4 @@
   <url><loc>https://www.daleelelmahalla.com/village/v062/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/village/v063/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://www.daleelelmahalla.com/villages/</loc></url>
-<url><loc>https://www.daleelelmahalla.com/add/</loc></url>
 </urlset>

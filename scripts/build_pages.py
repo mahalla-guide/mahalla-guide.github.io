@@ -6,6 +6,7 @@ import json, os, html, re
 
 from brand_identity import brand_html
 import build_blog
+import sector_content
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TODAY = "2026-12-09"
@@ -30,6 +31,23 @@ for r in biz:
     if r["location"].get("area_type") == "city" and r["location"].get("district_id"):
         BIZ_BY_DISTRICT.setdefault(r["location"]["district_id"], []).append(r)
 e = html.escape
+# Sector x area pages (SEO item 12, >=8 records) built by build_directory.py;
+# same computation here so district/village pages link to exactly those pages.
+COMBOS = sector_content.combos(biz)
+CAT_NAMES = {c["slug"]: c["name_ar"] for c in load("data/categories/categories.json")}
+def sector_area_links(kind, aid, depth):
+    base = "../" * depth
+    items = sorted(
+        ((slug, rs) for (slug, k, a), rs in COMBOS.items() if k == kind and a == aid),
+        key=lambda x: -len(x[1]))
+    if not items:
+        return ""
+    lis = "".join(
+        f'<li><a href="{base}category/{slug}/{aid}/">'
+        f'{e(sector_content.combo_title(slug, CAT_NAMES.get(slug, slug), kind, aid, V))}</a>'
+        f'<span class="seat">{len(rs)}</span></li>'
+        for slug, rs in items)
+    return f'<h2 class="prose">القطاعات في هذه المنطقة</h2><ul class="vl">{lis}</ul>'
 U = {u["id"]: u for u in units}
 UBYNAME = {u["name_ar"]: u for u in units}
 V = {v["id"]: v for v in villages}
@@ -230,6 +248,7 @@ for v in villages:
         page += f'<h2 class="prose">أنشطة مسجلة في {e(v["name_ar"])} ({len(vb)})</h2><ul class="vl one">' + "".join(
             f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in vb) + "</ul>"
         page += ''
+    page += sector_area_links("village", v["id"], 2)
     _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":"القرى","item":BASE_URL+"/villages/"},{"@type":"ListItem","position":3,"name":v["name_ar"],"item":f'{BASE_URL}/village/{v["id"]}/'}]}
     _ild = (f'<script type="application/ld+json">{json.dumps(item_list("أنشطة " + v["name_ar"], vb), ensure_ascii=False)}</script>' if vb else "")
     page += f'</div></div></div><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + _ild + foot(2)
@@ -265,6 +284,7 @@ for d in districts:
     if db:
         page += f'<h2 class="prose">أنشطة مسجلة في {e(d["name_ar"])} ({len(db)})</h2><ul class="vl one">' + "".join(
             f'<li><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></li>' for r in db) + "</ul>"
+    page += sector_area_links("district", d["id"], 2)
     _bcld={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE_URL+"/"},{"@type":"ListItem","position":2,"name":d["name_ar"],"item":f'{BASE_URL}/district/{d["id"]}/'}]}
     _ild = (f'<script type="application/ld+json">{json.dumps(item_list("أنشطة " + d["name_ar"], db), ensure_ascii=False)}</script>' if db else "")
     page += f'</div></div></div><script type="application/ld+json">{json.dumps(_bcld, ensure_ascii=False)}</script>' + _ild + foot(2)

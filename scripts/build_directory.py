@@ -7,6 +7,7 @@ import json, os, html, importlib.util, sys, shutil, re
 from urllib.parse import urlparse
 
 from brand_identity import brand_html
+import sector_content
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 for d in ("business", "category", "categories"):
@@ -265,6 +266,10 @@ page += '<div class="wrap body"><div class="units">' + "".join(cards) + "</div><
 write("categories/index.html", page)
 
 # ---- /category/<sector>/ ----
+# Sector x area combos (SEO item 12): >=8 records only, computed from data.
+COMBOS = sector_content.combos(B)
+from collections import Counter as _AC
+AREA_TOTALS = _AC(sector_content.area_key(r) for r in B)
 urls = [{"url":"/categories/","lastmod":max([d for d in map(rec_date,B) if d],default=None)}]
 for s in CATS:
     recs = [r for r in B if r["category_slug"] == s["slug"]]
@@ -284,22 +289,78 @@ for s in CATS:
     p2 += '<section class="ph"><div class="wrap">' + crumbs([("الأنشطة", "categories/"), (s["name_ar"], "")], 2)
     _ch1 = s["name_ar"] if "المحلة الكبرى" in s["name_ar"] else f'{s["name_ar"]} في المحلة الكبرى'
     p2 += f'<h1>{e(_ch1)}</h1><p>{e(_intro)}</p></div></section>'
+    _faq = []
     if recs:
+        # Item 8: unique >=250-word intro + real FAQ before the listing,
+        # every number computed from the records at build time.
+        _intro_html, _faq = sector_content.sector_intro_html(
+            s["slug"], s["name_ar"], recs, len(B), VIL, SUBNAMES)
+        p2 += _intro_html
         rows = "".join(
             f'<tr><td><a href="../../business/{r["id"]}/">{e(r["name_ar"])}</a></td>'
             f'<td>{e(SUBNAMES.get(r["subcategory_slug"],"—")) if r["subcategory_slug"] else "—"}</td>'
             f'<td>{e(area_label(r))}</td>'
             f'<td>{"✓" if r["contact"]["phone"] else "—"}</td></tr>' for r in recs)
-        p2 += '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>هاتف</b></td></tr>' + rows + "</table></div></div>" + foot(2)
+        p2 += '<div class="wrap body"><div class="tblwrap"><table class="dt"><tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>هاتف</b></td></tr>' + rows + "</table></div></div>"
+        # Item 12: link down to this sector's area pages (>=8 records).
+        _areas = sorted(
+            ((kind, aid, rs) for (slug, kind, aid), rs in COMBOS.items() if slug == s["slug"]),
+            key=lambda x: -len(x[2]))
+        if _areas:
+            _short = sector_content.SHORT.get(s["slug"], s["name_ar"])
+            p2 += (f'<div class="wrap body"><h2 class="prose">{e(_short)} بحسب المنطقة</h2><ul class="vl">'
+                   + "".join(
+                       f'<li><a href="{aid}/">{e(sector_content.combo_title(s["slug"], s["name_ar"], kind, aid, VIL))}</a>'
+                       f'<span class="seat">{len(rs)}</span></li>'
+                       for kind, aid, rs in _areas)
+                   + "</ul></div>")
+        p2 += foot(2)
     else:
         p2 += '<div class="wrap body"><p>لا أنشطة مسجلة في هذا القطاع بعد. يمكنك إضافة نشاطك ليظهر هنا بعد المراجعة.</p></div>' + foot(2)
     if recs:
         _rel=[x for x in CATS if x["slug"]!=s["slug"] and counts.get(x["slug"])][:6]
         p2=p2.replace("</main>", '<div class="wrap body"><h2 class="prose">قطاعات ذات صلة</h2><ul class="vl">'+"".join(f'<li><a href="../{x["slug"]}/">{e(x["name_ar"])}</a></li>' for x in _rel)+'</ul></div></main>')
         _items=[{"@type":"ListItem","position":i+1,"name":r["name_ar"],"url":f"{BASE_URL}/business/{r['id']}/"} for i,r in enumerate(recs)]
-        p2=p2.replace("</main>", ld_script(breadcrumb_ld([("الرئيسية",""),("الأنشطة","categories/"),(s["name_ar"],f'category/{s["slug"]}/')]))+ld_script({"@context":"https://schema.org","@type":"ItemList","name":s["name_ar"],"numberOfItems":len(recs),"itemListElement":_items})+"</main>")
+        p2=p2.replace("</main>", ld_script(breadcrumb_ld([("الرئيسية",""),("الأنشطة","categories/"),(s["name_ar"],f'category/{s["slug"]}/')]))+ld_script({"@context":"https://schema.org","@type":"ItemList","name":s["name_ar"],"numberOfItems":len(recs),"itemListElement":_items})+(ld_script(sector_content.faq_ld(_faq)) if _faq else "")+"</main>")
         urls.append({"url":f'/category/{s["slug"]}/',"lastmod":max([d for d in map(rec_date,recs) if d],default=None)})
     write(f'category/{s["slug"]}/index.html', p2)
+
+# ---- /category/<sector>/<area>/ (SEO item 12: sector x district/village) ----
+for (slug, kind, aid), recs in sorted(COMBOS.items()):
+    s = next(x for x in CATS if x["slug"] == slug)
+    _h1 = sector_content.combo_title(slug, s["name_ar"], kind, aid, VIL)
+    _desc = sector_content.combo_description(
+        slug, s["name_ar"], kind, aid, recs, counts.get(slug, 0),
+        AREA_TOTALS.get((kind, aid), 0), VIL, SUBNAMES)
+    _area_href = f"../../../district/{aid}/" if kind == "district" else f"../../../village/{aid}/"
+    _area_name = sector_content.area_label(kind, aid, VIL)
+    p4 = head(f"{_h1} | دليل المحلة الكبرى", meta_desc(_desc), 3, f"category/{slug}/{aid}/")
+    p4 += '<section class="ph"><div class="wrap">' + crumbs(
+        [("الأنشطة", "categories/"), (s["name_ar"], f"category/{slug}/"), (_h1, "")], 3)
+    p4 += f'<h1>{e(_h1)}</h1><p class="combo-desc">{e(_desc)}</p></div></section>'
+    rows = "".join(
+        f'<tr><td><a href="../../../business/{r["id"]}/">{e(r["name_ar"])}</a></td>'
+        f'<td>{e(SUBNAMES.get(r["subcategory_slug"],"—")) if r["subcategory_slug"] else "—"}</td>'
+        f'<td>{e(area_label(r))}</td>'
+        f'<td>{"✓" if r["contact"]["phone"] else "—"}</td></tr>' for r in recs)
+    p4 += ('<div class="wrap body"><div class="tblwrap"><table class="dt">'
+           '<tr><td><b>النشاط</b></td><td><b>التصنيف</b></td><td><b>المنطقة</b></td><td><b>هاتف</b></td></tr>'
+           + rows + "</table></div>")
+    p4 += (f'<h2 class="prose">روابط ذات صلة</h2><ul class="vl">'
+           f'<li><a href="../">كل {e(s["name_ar"])} في المحلة الكبرى ومركزها</a></li>'
+           f'<li><a href="{_area_href}">كل أنشطة وخدمات {e(_area_name)}</a></li>'
+           f'</ul></div>')
+    _items = [{"@type": "ListItem", "position": i + 1, "name": r["name_ar"],
+               "url": f"{BASE_URL}/business/{r['id']}/"} for i, r in enumerate(recs)]
+    p4 += ld_script(breadcrumb_ld([("الرئيسية", ""), ("الأنشطة", "categories/"),
+                                    (s["name_ar"], f"category/{slug}/"), (_h1, f"category/{slug}/{aid}/")]))
+    p4 += ld_script({"@context": "https://schema.org", "@type": "ItemList", "name": _h1,
+                     "numberOfItems": len(recs), "itemListElement": _items})
+    p4 += foot(3)
+    write(f"category/{slug}/{aid}/index.html", p4)
+    urls.append({"url": f"/category/{slug}/{aid}/",
+                 "lastmod": max([d for d in map(rec_date, recs) if d], default=None)})
+print("sector x area pages:", len(COMBOS))
 
 # ---- /business/<id>/ ----
 from collections import Counter as _BC
