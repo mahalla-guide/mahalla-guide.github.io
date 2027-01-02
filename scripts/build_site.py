@@ -3,7 +3,7 @@
 Counts are computed from the data at build time (Daleel reference convention).
 Sections with no verified data are omitted, never faked.
 """
-import json, os, html, unicodedata, datetime
+import json, os, html, unicodedata, datetime, shutil
 from zoneinfo import ZoneInfo
 
 from brand_identity import brand_html, brand_manifest
@@ -172,7 +172,7 @@ ld = {
                   "logo": BASE_URL + "/assets/images/logo-icon.png",
                   "areaServed": [{"@type": "City", "name": "المحلة الكبرى"},
                                  {"@type": "AdministrativeArea", "name": "مركز المحلة الكبرى، محافظة الغربية، مصر"}],
-                  "sameAs": ["https://github.com/mahalla-guide/mahalla-guide.github.io"]},
+                  "sameAs": ["https://www.facebook.com/daleelelmahalla", "https://github.com/mahalla-guide/mahalla-guide.github.io"]},
     "potentialAction": {"@type": "SearchAction",
                         "target": {"@type": "EntryPoint", "urlTemplate": BASE_URL + "/browse/?q={search_term_string}"},
                         "query-input": "required name=search_term_string"},
@@ -293,7 +293,7 @@ page = f"""<!DOCTYPE html>
 <a href="add/">أضف نشاطك</a></li><li><a href="about/">عن الدليل</a> · <a href="blog/">المقالات</a>
 <a href="contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></li></ul></div>
 </div>
-<div class="base"><span>© 2026 دليل المحلة الكبرى</span></div>
+<div class="base"><span>© {TODAY[:4]} دليل المحلة الكبرى</span></div>
 </div></footer>
 
 <script src="assets/js/main.js" defer></script>
@@ -350,6 +350,8 @@ page = f"""<!DOCTYPE html>
 """
 
 open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(brand_html(page, "index.html"))
+# Root /favicon.ico (browsers request it by default; was 404)
+shutil.copyfile(os.path.join(ROOT,"assets/images/favicon.ico"), os.path.join(ROOT,"favicon.ico"))
 open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(ROBOTS_TXT)
 open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

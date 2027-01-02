@@ -10,6 +10,16 @@ import sector_content
 
 ROOT = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TODAY = "2026-12-09"
+TEMPLATE_CHANGED = "2027-01-02"  # honest-lastmod floor, see build_directory
+def _cairo_year():
+    try:
+        from datetime import datetime as _d
+        from zoneinfo import ZoneInfo as _z
+        return _d.now(_z("Africa/Cairo")).year
+    except Exception:
+        from datetime import datetime as _d
+        return _d.now().year
+
 BASE_URL = "https://www.daleelelmahalla.com"
 
 def load(p):
@@ -67,7 +77,7 @@ def head(title, desc, depth, path="", noindex=False):
     base = "../" * depth
     canon = (f'<link rel="canonical" href="{BASE_URL}/{path}">\n<meta property="og:url" content="{BASE_URL}/{path}">' if path else "")
     return f"""<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
+<html lang="ar-EG" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -95,7 +105,7 @@ def head(title, desc, depth, path="", noindex=False):
 def foot(depth):
     base = "../" * depth
     return f"""</main>
-<footer class="ftr"><div class="wrap"><p><a href="{base}about/">عن الدليل</a> · <a href="{base}blog/">المقالات</a> · <a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© 2026 دليل المحلة الكبرى</span></div></div></footer>
+<footer class="ftr"><div class="wrap"><p><a href="{base}about/">عن الدليل</a> · <a href="{base}blog/">المقالات</a> · <a href="{base}contact/">تواصل معنا</a> · <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a></p><div class="base"><span>© {_cairo_year()} دليل المحلة الكبرى</span></div></div></footer>
 <script src="{base}assets/js/main.js" defer></script>
 </body></html>
 """
@@ -133,7 +143,7 @@ def item_list(name, recs):
     return {"@context": "https://schema.org", "@type": "ItemList", "name": name,
             "numberOfItems": len(recs),
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": r["name_ar"],
-                                 "url": f"{BASE_URL}/business/{r['id']}/"} for i, r in enumerate(recs)]}
+                                 "url": f"{BASE_URL}/business/{r['id']}/"} for i, r in enumerate(recs[:50])]}
 
 written = []
 def sitemap_entries():
@@ -141,14 +151,19 @@ def sitemap_entries():
     every village page (58, incl. ones with no activities yet) is included.
     Honest lastmod: village from its newest record; static/empty pages omit
     lastmod. Only noindex pages (/browse/, /favorites/) are excluded."""
-    entries=[{"url":"/","lastmod":None}]
+    _recs=load("data/businesses/records.json") if os.path.exists(biz_path) else []
+    _newest=max([str(r.get("last_reviewed"))[:10] for r in _recs if r.get("last_reviewed")],default=TEMPLATE_CHANGED)
+    _floor=max(_newest,TEMPLATE_CHANGED)
+    entries=[{"url":"/","lastmod":_floor}]
     for w in written:
         u="/"+w.replace("index.html","")
-        if u in ("/browse/", "/favorites/"): continue  # noindex pages never enter the sitemap
+        if u in ("/browse/", "/favorites/", "/blog/suggest/"): continue  # noindex pages never enter the sitemap
         if u.startswith("/village/"):
             vid=u.split("/")[2]; recs=BIZ_BY_VILLAGE.get(vid,[])
             dates=[str(r.get(k))[:10] for r in recs for k in ("last_reviewed","imported_at") if r.get(k)]
-            entries.append({"url":u,"lastmod":max(dates) if dates else None})
+            entries.append({"url":u,"lastmod":max(max(dates),TEMPLATE_CHANGED) if dates else TEMPLATE_CHANGED})
+        elif u.startswith(("/district/","/about/","/categories/")):
+            entries.append({"url":u,"lastmod":_floor})
         else:
             entries.append({"url":u,"lastmod":None})
     du=os.path.join(ROOT,"data/businesses/directory_urls.json")
@@ -521,7 +536,7 @@ _org_ld = {"@context": "https://schema.org", "@graph": [
      "logo": BASE_URL + "/assets/images/logo-icon.png",
      "areaServed": [{"@type": "City", "name": "المحلة الكبرى"},
                     {"@type": "AdministrativeArea", "name": "مركز المحلة الكبرى، محافظة الغربية، مصر"}],
-     "sameAs": ["https://github.com/mahalla-guide/mahalla-guide.github.io"]},
+     "sameAs": ["https://www.facebook.com/daleelelmahalla", "https://github.com/mahalla-guide/mahalla-guide.github.io"]},
     {"@type": "WebSite", "@id": BASE_URL + "/#website", "url": BASE_URL + "/",
      "name": "دليل المحلة الكبرى",
      "alternateName": ["دليل المحلة", "Mahalla El-Kubra Guide"],
@@ -548,6 +563,11 @@ about += ('<div class="wrap body prose">'
     '<p>آخر تحديث لبيانات الدليل: <time datetime="' + _about_today + '">' + _about_today + '</time> (بتوقيت القاهرة)، ويُحدَّث هذا التاريخ تلقائياً مع كل إعادة بناء للموقع.</p>'
     '<h2>تواصل مع إدارة الدليل</h2>'
     '<p>للاستفسار أو تصحيح بيانات نشاط أو طلب حذفها: <a href="mailto:info@daleelelmahalla.com"><span dir="ltr">info@daleelelmahalla.com</span></a>، أو من <a href="../contact/">صفحة تواصل معنا</a>. ولإضافة نشاطك استخدم <a href="../add/">صفحة أضف نشاطك</a>.</p>'
+    '<h2>بحث شائع في المحلة الكبرى</h2><ul>'
+    '<li><a href="../category/food-restaurants/">مطاعم المحلة الكبرى</a></li>'
+    '<li><a href="../category/health-medical/">عيادات وصيدليات المحلة الكبرى</a></li>'
+    '<li><a href="../category/trade-shopping/">محلات وأرقام المحلة الكبرى</a></li>'
+    '<li><a href="../categories/">كل أنشطة وخدمات المحلة الكبرى وقراها</a></li></ul>'
     '<p>المستودع الرسمي للموقع: <a href="https://github.com/mahalla-guide/mahalla-guide.github.io" target="_blank" rel="noopener noreferrer"><span dir="ltr">github.com/mahalla-guide/mahalla-guide.github.io</span></a></p>'
     '</div>')
 about += '<script type="application/ld+json">' + json.dumps(_org_ld, ensure_ascii=False) + '</script>'
