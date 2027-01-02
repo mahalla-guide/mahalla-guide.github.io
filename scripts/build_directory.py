@@ -4,7 +4,7 @@ Data source is admin-only (Yusuf, 2026-12-30): source_name/sources stay in the
 record for the admin list and licence attribution (LICENSE-DATA.md), but no
 source text is rendered on public activity pages. Missing fields stay hidden."""
 import json, os, html, importlib.util, sys, shutil, re
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 
 from brand_identity import brand_html
 import sector_content
@@ -473,6 +473,14 @@ for r in B:
         paras = "".join(f"<p>{e(par)}</p>" for par in _desc.split("\n") if par.strip())
         p3 += f'<section class="biz-desc"><h2>نبذة عن النشاط</h2>{paras}</section>'
     p3 += f'<div class="tblwrap"><table class="dt">{"".join(kv_rows)}</table></div>'
+    # Owner self-completion (Yusuf, 2027-01-02): no outreach to owners;
+    # the owner who lands here can send missing data via /contact/,
+    # which reads activity/name from the query and prefills the email.
+    _cq = f'../../contact/?activity={quote(r["id"])}&amp;name={quote(r["name_ar"])}'
+    p3 += ('<section class="prose owner-complete"><h2>صاحب النشاط؟</h2>'
+           '<p>بياناتك ناقصة؟ ابعتلنا مواعيد العمل أو صورة أو منيو أو أي تصحيح، '
+           'وهنراجعه قبل النشر.</p>'
+           f'<p><a class="btn pri" href="{_cq}">بياناتك ناقصة؟ كملها</a></p></section>')
     same_as = [u for u in (website, facebook) if u]
     ld = {"@context": "https://schema.org", "@type": SCHEMA_TYPES.get(r.get("subcategory_slug"),"LocalBusiness"),
           "name": r["name_ar"], "url": f"{BASE_URL}/business/{r['id']}/"}
